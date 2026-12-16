@@ -25,7 +25,7 @@ theme=open('theme.css').read().replace('__FONTS__','fonts');TY=open('frac.js').r
 html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Labo Lycée Langevin · physique-chimie</title><meta name="description" content="Labo Lycée Langevin (Beauvais) : labos virtuels, cours animés, exercices et entraînement aux ECE de physique-chimie pour la Terminale spécialité.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
 <style>{theme}
 .wrap{{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px)}}
 header{{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}}

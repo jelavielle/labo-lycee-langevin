@@ -33,3 +33,9 @@ Le script régénère toutes les pages à partir de `source/` et les recopie à 
 - Code : **MIT** (voir `LICENSE`)
 
 Les simulations sont idéalisées : elles servent à comprendre et à s'entraîner, et sont à confronter aux vraies mesures de TP.
+
+## Données personnelles
+
+Le site ne demande aucun compte et ne collecte aucune donnée : pas de formulaire, pas de cookie, pas de statistiques de visite, pas de publicité. Polices et bibliothèques sont hébergées sur le site lui-même (dossier `assets/`), donc la page n'appelle aucun service extérieur. La progression des élèves est gardée uniquement dans le navigateur de leur appareil (stockage local) et n'est jamais envoyée.
+
+Seul l'hébergeur voit passer les connexions, comme pour tout site web.

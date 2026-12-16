@@ -10,5 +10,6 @@ mkdir -p site/chapitres site/labs site/ece site/outils
 (cd labo && python3 build.py)
 (cd chapkit && python3 build.py)
 rm -f site/labs/rc-2d.html
+rm -rf ../assets && cp -r assets ../assets
 cp -r site/index.html site/chapitres site/labs site/ece site/outils ..
 echo "Site reconstruit."

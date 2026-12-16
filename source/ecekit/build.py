@@ -2,7 +2,7 @@ import glob,os,re,json
 B='../'
 theme=open(B+'chapkit/theme.css').read().replace('__FONTS__','../fonts');TY=open(B+'chapkit/frac.js').read()+'\n'+open(B+'chapkit/typo.js').read()+'\n'+open(B+'chapkit/mobile.js').read();css=open(B+'chapkit/chapkit.css').read()+open('ecekit.css').read()
 js=open(B+'chapkit/frac.js').read()+'\n'+open(B+'chapkit/glass.js').read()+'\n'+open(B+'outils/mathkit.js').read()+'\n'+open('anim.js').read()+'\n'+open('ecekit.js').read()
-FONT='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">'
+FONT='<link href="../assets/fonts.css" rel="stylesheet">'
 HEAD=lambda t:f'<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t}</title>{FONT}<style>{theme}{css}</style></head><body>'
 os.makedirs(B+'site/ece',exist_ok=True)
 # sujets : (fichier, chapitres liés, thème couleur, durée, description)

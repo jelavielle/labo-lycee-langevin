@@ -1,6 +1,6 @@
 import glob,os,re
 theme=open('theme.css').read().replace('__FONTS__','../fonts');TY=open('frac.js').read()+'\n'+open('typo.js').read()+'\n'+open('mobile.js').read();css=open('chapkit.css').read();g=open('frac.js').read()+'\n'+open('glass.js').read()+'\n'+open('bench.js').read()+'\n'+open('manip.js').read()+'\n'+open('../outils/mathkit.js').read()+'\n'+open('../outils/mathgraph.js').read();k=open('chapkit.js').read()+'\n'+open('drills.js').read()
-FONT='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">'
+FONT='<link href="../assets/fonts.css" rel="stylesheet">'
 for f in sorted(glob.glob('chapters/ch*.js')):
     n=os.path.basename(f)[:-3];src=open(f).read()
     mp='manips/'+n+'.js'
