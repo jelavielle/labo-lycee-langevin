@@ -1,0 +1,36 @@
+{/* Paillasse ch15 : réaliser une lunette afocale sur banc d'optique */
+const {t:T}=G;const X0=60,PXC=3.6,XR=cm=>X0+cm*PXC,LS=[10,20,50,100];
+const DEF={title:'Construire une lunette astronomique',kick:'Paillasse virtuelle · banc d’optique',help:'Prends une lentille, puis clique sur le banc pour la poser. Règle ensuite la position de l’oculaire pour obtenir une image nette.',
+mission(){const c=PICK([[50,10],[100,20],[100,10],[50,20]]);return{G:c[0]/c[1],f1:c[0],f2:c[1]}},
+init(){return{L:{},mode:'none',sel:null,obs:false,ans:null}},
+missionHTML:M=>`<p><b>Mission :</b> avec les lentilles disponibles (10, 20, 50 et 100 cm de distance focale), construis une lunette <b>afocale</b> de grossissement <b>G = ${String(M.G).replace('.',',')}</b> pour observer un objet très éloigné (à gauche). L’œil se place à droite.</p>`,
+objs(S){const o=LS.filter(f=>!Object.values(S.L).some(l=>l.f===f)).map((f,i)=>({id:'l'+f,name:'la lentille de '+f+' cm',box:[60+LS.indexOf(f)*70,340,50,44],pick:true}));
+  Object.entries(S.L).forEach(([k,l])=>o.push({id:'p'+k,name:'la lentille de '+l.f+' cm posée',box:[XR(l.x)-10,150,20,120]}));o.push({id:'banc',name:'le banc d’optique',box:[X0,262,500,22]});return o},
+pair(S){const L=Object.values(S.L).sort((a,b)=>a.x-b.x);return L.length===2?{o:L[0],k:L[1],d:L[1].x-L[0].x}:null},
+draw(S,M,E){let s=`<rect width="600" height="420" style="fill:#f7f8fa"/><rect x="${X0}" y="262" width="500" height="14" rx="4" style="fill:#9aa1ab"/>`;
+  for(let c=0;c<=130;c+=10)s+=`<line x1="${XR(c)}" y1="276" x2="${XR(c)}" y2="284" style="stroke:var(--ink)"/>`+T(XR(c),298,String(c),{s:9,c:'var(--mut)'});s+=T(XR(130),312,'cm',{s:9,c:'var(--mut)',a:'end'});
+  s+=`<path d="M20 180h30M20 210h30M20 240h30" style="stroke:#e4a11b;stroke-width:2"/>`+T(34,168,'objet à l’infini',{s:10,c:'var(--mut)'});s+=`<ellipse cx="575" cy="210" rx="12" ry="8" style="fill:#fff;stroke:var(--ink)"/><circle cx="571" cy="210" r="4" style="fill:#333"/>`+T(575,236,'œil',{s:10,c:'var(--mut)'});
+  Object.entries(S.L).forEach(([k,l])=>{const x=XR(l.x);s+=`<path d="M${x} 150q${-16+l.f/10} 60 0 120q${16-l.f/10} -60 0 -120z" style="fill:rgba(140,200,240,.35);stroke:var(--ink);stroke-width:1.6"/><line x1="${x}" y1="270" x2="${x}" y2="262" style="stroke:var(--ink);stroke-width:3"/>`+T(x,142,'f′ = '+l.f+' cm',{s:10,b:1})+T(x,318,E.fr(l.x,1)+' cm',{s:9,c:'var(--acc-ink)'});
+    if(S.sel===k)s+=`<rect x="${x-14}" y="134" width="28" height="140" rx="6" style="fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:5 4"/>`});
+  LS.forEach((f,i)=>{if(Object.values(S.L).some(l=>l.f===f))return;const x=85+i*70;s+=`<path d="M${x} 344q${-10+f/14} 18 0 36q${10-f/14} -18 0 -36z" style="fill:rgba(140,200,240,.35);stroke:var(--ink);stroke-width:1.4"/>`+T(x,398,f+' cm',{s:10,c:'var(--mut)'})});
+  const p=this.pair(S);if(p){const F=XR(p.o.x+p.o.f);s+=`<path d="M${XR(p.o.x)} 180L${F} 210M${XR(p.o.x)} 240L${F} 210" style="stroke:#e4a11b;stroke-width:1"/>`;s+=`<circle cx="${F}" cy="210" r="3" style="fill:#e4a11b"/>`+T(F,200,'F′₁',{s:10})}
+  if(S.obs&&p){const blur=Math.min(8,Math.abs(p.d-(p.o.f+p.k.f))*.9),g=p.o.f/p.k.f;s+=`<defs><filter id="lb"><feGaussianBlur stdDeviation="${blur.toFixed(2)}"/></filter><clipPath id="vc"><circle cx="490" cy="80" r="62"/></clipPath></defs><circle cx="490" cy="80" r="64" style="fill:#0f1420"/>`;
+    s+=`<g clip-path="url(#vc)"><g filter="url(#lb)" transform="translate(490 80) scale(${Math.min(6,g/2.5).toFixed(2)}) rotate(180)"><rect x="-5" y="-18" width="10" height="34" style="fill:#c9b28a"/><path d="M-9 -18L0 -28L9 -18z" style="fill:#a5452f"/><rect x="-14" y="16" width="28" height="3" style="fill:#6a8"/></g></g>`+T(490,160,blur<.6?'image nette (renversée)':'image floue',{s:11,b:1,c:blur<.6?'#2e9d5b':'#c0392b'})}
+  return s},
+svgClick(x,y,S,M,E){if(S.mode!=='place')return false;const cm=Math.round(((x-X0)/PXC)*2)/2;if(cm<0||cm>130)return E.say('Clique sur le banc.');if(Object.keys(S.L).length>=2)return E.say('Il y a déjà deux lentilles sur le banc.');S.L[S.hand]={f:+S.hand.slice(1),x:cm};S.sel=S.hand;S.hand=null;S.mode='none';S.obs=false;return E.say('Lentille de '+S.L[S.sel].f+' cm posée à '+E.fr(cm,1)+' cm.')},
+click(o,S,M,E){if(/^l\d+$/.test(o)&&!S.hand){S.hand=o;S.mode='place';E.say('Clique sur le banc à l’endroit où tu poses cette lentille.');return true}
+  if(/^p/.test(o)&&!S.hand){const k=o.slice(1);if(S.sel===k){delete S.L[k];S.sel=null;S.obs=false;E.say('Lentille retirée du banc.')}else{S.sel=k;E.say('Lentille sélectionnée : déplace-la avec les boutons, ou clique à nouveau pour la retirer.')}return true}return false},
+use(){return false},
+controls(S){const C=[];if(S.sel&&S.L[S.sel])C.push({label:'Lentille sélectionnée ('+S.L[S.sel].f+' cm)',items:[{t:'← 5 cm',a:'m-5'},{t:'← 0,5',a:'m-.5'},{t:'0,5 →',a:'m.5'},{t:'5 cm →',a:'m5'}]});
+  C.push({label:'Observation',items:[{t:'Regarder dans la lunette',a:'obs'}]});if(this.pair(S))C.push({label:'Exploitation',items:[{inp:'g',ph:'G =',u:''},{t:'Vérifier',a:'check'}]});return C},
+act(a,S,M,E){if(a[0]==='m'){const L=S.L[S.sel];L.x=Math.max(0,Math.min(130,L.x+ +a.slice(1)));return E.redraw()}
+  if(a==='obs'){const p=this.pair(S);if(!p)return E.say('Place deux lentilles sur le banc.');S.obs=true;if(p.o.f<p.k.f)E.err('L’objectif (côté objet) doit avoir la plus grande distance focale : sinon l’image est rapetissée.','inverse');
+    const e=p.d-(p.o.f+p.k.f);return Math.abs(e)<.6?E.ok('Image nette sans accommodation : le foyer image de l’objectif est confondu avec le foyer objet de l’oculaire.'):E.say('Image floue : déplace l’oculaire (écart actuel : '+E.fr(p.d,1)+' cm).')}
+  if(a==='check'){const p=this.pair(S),v=E.inp('g');S.ans=v;const g=p.o.f/p.k.f;return Math.abs(v-g)/g<.03?E.ok('G = f′₁ / f′₂ = '+E.fr(g,1)+'.'):E.err('Pour une lunette afocale, G = f′₁ / f′₂ (objectif / oculaire).','g')}},
+hint(S,M){const p=this.pair(S);if(!p)return 'Il faut G = f′₁ / f′₂ = '+M.G+' : choisis l’objectif (grande focale) et l’oculaire (petite focale), puis pose-les sur le banc, l’objectif à gauche.';
+  if(p.o.f!==M.f1||p.k.f!==M.f2)return 'Vérifie ton choix : G = f′₁ / f′₂ doit valoir '+M.G+'.';if(Math.abs(p.d-(p.o.f+p.k.f))>=.6)return 'Système afocal : la distance entre les lentilles doit valoir f′₁ + f′₂ = '+(p.o.f+p.k.f)+' cm. Ajuste puis regarde dans la lunette.';return 'Calcule G et vérifie-le.'},
+bilan(S,M,E){const p=this.pair(S);return{items:[[p&&p.o.f===M.f1&&p.k.f===M.f2,'Lentilles adaptées au grossissement demandé','objectif '+M.f1+' cm, oculaire '+M.f2+' cm'],[p&&p.o.f>p.k.f&&!E.has('inverse'),'Objectif du côté de l’objet'],[p&&Math.abs(p.d-(p.o.f+p.k.f))<.6&&S.obs,'Lunette afocale (image nette à l’infini)',p?'distance : '+E.fr(p.d,1)+' cm':''],[S.ans!=null&&p&&Math.abs(S.ans-p.o.f/p.k.f)/(p.o.f/p.k.f)<.03,'Grossissement','G = '+M.G]],
+  html:'<p class="small">Afocale : F′₁ = F₂. Un objet à l’infini donne une image à l’infini, observée sans fatigue.</p>'}},
+demo:[['f',(S,M,B)=>{S.hand='l'+M.f1;S.mode='place';B.svgClick(XR(10),270);S.hand='l'+M.f2;S.mode='place';B.svgClick(XR(10+M.f1+M.f2-3),270)}],['f',(S,M,B)=>{for(let k=0;k<6;k++)B.act('m.5')}],['a','obs'],['i','g',(S,M)=>String(M.G).replace('.',',')],['a','check']]};
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+}

@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapitre 4 · Radioactivité</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet"><style>/*
+VOICE: labo de classe vivant, clair, encourageant — pour des élèves de terminale
+IDEA: un classeur de TP à intercalaires colorés, un par grand thème du programme
+PICTURE: la paillasse animée (verrerie, appareils) au centre de chaque écran
+COLOUR and TYPE: blanc + quatre couleurs de thème (corail matière, bleu mouvement, ambre énergie, sarcelle ondes) ; Atkinson Hyperlegible + Fredoka pour les numéros
+LAYOUT: accueil en grille de 17 intercalaires numérotés ; chapitres et labos tiennent dans un écran, avec onglets et fenêtres
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#141416);--card:light-dark(#ffffff,#1d1d21);--ink:light-dark(#1b1b1f,#ededf0);--mut:light-dark(#5d5d66,#a6a6b0);--line:light-dark(#dedbd3,#33333a);--soft:light-dark(#f1efe9,#24242a);
+--matiere:#e4572e;--mouvement:#2e6fdb;--energie:#e89a1c;--ondes:#139f94;--ece:#6b4fbb;--maths:#c2417d;
+--acc:var(--matiere);--acc-soft:light-dark(color-mix(in srgb,var(--acc) 12%,#fff),color-mix(in srgb,var(--acc) 22%,#141416));--acc-ink:light-dark(color-mix(in srgb,var(--acc) 80%,#000),color-mix(in srgb,var(--acc) 70%,#fff))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,"Helvetica Neue",Helvetica,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1.5px solid var(--acc);border-radius:12px;background:var(--card);color:var(--acc-ink);cursor:pointer;font-weight:700}
+button:hover{background:var(--acc-soft)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.pri:hover{filter:brightness(1.08)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{font-family:"Fredoka",Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.v{position:relative;display:inline-block}.v::after{content:"";position:absolute;left:10%;right:5%;top:-.05em;border-top:1.5px solid currentColor}.v::before{content:"";position:absolute;right:4%;top:-.22em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nuc{display:inline-flex;align-items:center;white-space:nowrap}.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.62em;line-height:1.05;margin-right:.08em}
+sub,sup{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.25;white-space:nowrap}.fr>.nu{display:block;padding:0 .25em .08em}.fr>.de{display:block;padding:.1em .25em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}
+.sq{display:inline-flex;align-items:stretch;vertical-align:-.3em;white-space:nowrap;margin:0 .08em}.sq.sqf{vertical-align:middle}.sq>.sqs{display:flex;width:.6em;flex:none;padding-top:.02em}.sq>.sqs>svg{width:100%;height:100%;overflow:visible;display:block}.sq>.sqs path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.sq>.sqc{display:inline-flex;align-items:center;border-top:1.5px solid currentColor;padding:.12em .12em .05em .1em;line-height:1.15}
+html,body{height:100%}
+.app{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
+.top{display:flex;align-items:center;gap:14px;padding:10px max(2vw,12px);background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top .home{text-decoration:none;font-weight:700;color:var(--mut);padding:6px 10px;border-radius:10px}
+.top .home:hover{background:var(--soft)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:24px}
+.ttl{display:flex;flex-direction:column;line-height:1.15}
+.ttl small{color:var(--mut);font-size:13px}.ttl b{font-size:19px}
+.tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;padding:2px}
+.tabs button{flex:none;border:0;background:transparent;color:var(--mut);border-radius:10px;padding:8px 11px;font-size:14px;white-space:nowrap;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+.tabs button:not([aria-selected=true]):hover{background:var(--acc-soft);color:var(--acc-ink)}
+.panel{display:none;min-height:0}
+.panel.on{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:14px;padding:14px max(2vw,12px);min-height:0;height:100%}
+.stagebox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:0}
+.stagebox>svg{position:absolute;inset:0;width:100%;height:100%}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.side .scroll{flex:1;overflow:auto;min-height:0;padding-right:4px}
+.kick{font-size:13px;font-weight:700;color:var(--acc-ink);text-transform:none;margin:0}
+.side h2{font-size:24px;line-height:1.15;margin:.15em 0 .4em;text-wrap:balance}
+.side p{margin:.4em 0}
+.f{font-size:18px;background:var(--acc-soft);border-radius:10px;padding:8px 12px;margin:.6em 0;font-variant-numeric:tabular-nums;overflow-x:auto}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--acc)}.dots i.done{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+/* exercice */
+.q{background:var(--acc-soft);border-radius:14px;padding:12px 14px;margin:8px 0}
+.q .lab{font-weight:700;margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:8em;min-height:44px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;margin:6px 0}
+.opt:hover{border-color:var(--acc)}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:2px}
+.fb{font-weight:700;min-height:1.4em;margin:6px 0}
+.fb.ok{color:#178a4c}.fb.ko{color:#c0392b}
+.hint{border-left:4px solid var(--acc);padding:6px 10px;background:var(--soft);border-radius:0 10px 10px 0;margin:6px 0;display:none}
+.hint.on{display:block}
+.steps{list-style:none;padding:0;margin:0;display:flex;gap:4px}
+.steps li{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.steps li.done{background:var(--acc)}.steps li.cur{background:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.mat label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:center;font-size:14px}
+.mat label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.mat input{position:absolute;opacity:0;pointer-events:none}
+.mat svg{width:70px;height:70px}
+.order button{display:block;width:100%;text-align:left;margin:6px 0;font-weight:400;color:var(--ink);border-color:var(--line)}
+.order button.done{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.small{font-size:13px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start;padding:4px}
+.lab-card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--acc-soft);text-decoration:none}
+.lab-card b{font-size:17px}.lab-card span{color:var(--acc-ink);font-weight:700}
+@media(max-width:900px){.app{height:auto;min-height:100vh}.panel.on{grid-template-columns:minmax(0,1fr);height:auto}.stagebox{aspect-ratio:600/420}.tabs{margin-left:0;width:100%}}
+.rappel{border-left:4px solid var(--acc);background:var(--soft);padding:8px 12px;border-radius:8px;font-size:14px}
+
+/* paillasse manipulable */
+.bench svg .hit{fill:transparent;cursor:pointer;stroke:transparent;stroke-width:2}
+.bench svg .hit:hover{stroke:var(--acc);stroke-dasharray:4 4;fill:color-mix(in srgb,var(--acc) 6%,transparent)}
+.mission{background:var(--soft);border-radius:10px;padding:8px 12px}
+.hand{margin:6px 0}
+.msg{border-radius:10px;padding:8px 12px;border:1.5px solid var(--line);font-size:14px}
+.msg.ok{border-color:#2e9d5b;background:color-mix(in srgb,#2e9d5b 10%,transparent)}
+.msg.err{border-color:#d14b3a;background:color-mix(in srgb,#d14b3a 10%,transparent)}
+.bctrl{display:flex;flex-direction:column;gap:6px}
+.bctrl .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bctrl .grp>span{font-size:12px;font-weight:700;color:var(--mut);width:100%}
+.bctrl button{min-height:40px;padding:6px 10px;font-size:13.5px;touch-action:none;user-select:none;-webkit-user-select:none}
+.bctrl button.held{background:var(--acc);color:#fff}
+.bil{list-style:none;padding:0;margin:6px 0}.bil li{padding:4px 0}.bil .okk{color:#1f7a45}.bil .bad{color:#b23a2b}.bil small{color:var(--mut);margin-left:4px}
+
+details.rappel{border-left:4px solid var(--acc);background:var(--soft);padding:6px 12px;border-radius:8px;font-size:13.5px;margin-bottom:8px}
+details.rappel summary{cursor:pointer;font-weight:700;color:var(--acc-ink)}
+details.rappel p{margin:.35em 0}
+
+.stagebox.hasv>svg{top:46px;height:calc(100% - 46px)}
+.vtabs{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto;scrollbar-width:none;z-index:2}
+.vtabs::-webkit-scrollbar{display:none}
+.vtabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:34px;font:700 13.5px Arial,'Helvetica Neue',Helvetica,sans-serif;cursor:pointer}
+.vtabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.vtabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<noscript>Cette page nécessite JavaScript.</noscript>
+<script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
+   Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
+   Écriture explicite possible : \frac{a}{b}. */
+window.FRAC=window.FRAC||(()=>{
+const OPC=/^[A-Za-z0-9À-ÖØ-öø-ÿΑ-Ωα-ωϑϕϵ′″°½¼¾²³¹⁰-⁹⁺⁻ⁿⁱᵃ-ᶻ₀-₉₊₋ₐ-ₜΔ∞πℓ√ħ∑∫⃗]$/;
+const FUN=/^(ln|log|lg|exp|sin|cos|tan)$/;
+/* --- découpage en atomes --- */
+function atomsHTML(s){const A=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c==='<'){
+      const m=s.slice(i).match(/^<(sub|sup)\b[^>]*>[\s\S]*?<\/\1>/);
+      if(m){A.push({s:m[0],k:m[1],t:m[0].replace(/<[^>]+>/g,'')});i+=m[0].length;continue}
+      const o=s.slice(i).match(/^<span class="(v|nuc|fr|sq)"[^>]*>/);
+      if(o){let d=0,j=i;const re=/<span\b[^>]*>|<\/span>/g;re.lastIndex=i;let mm;while((mm=re.exec(s))){d+=mm[0][1]==='/'?-1:1;if(!d){j=re.lastIndex;break}}
+        if(j>i){const w=s.slice(i,j);A.push({s:w,k:o[1],t:w.replace(/<[^>]+>/g,'')});i=j;continue}}
+      const t=s.slice(i).match(/^<[^>]*>/);if(t){A.push({s:t[0],k:'tag',t:''});i+=t[0].length;continue}}
+    if(c==='&'){const e=s.slice(i).match(/^&(#?\w+);/);if(e){const n=e[1];A.push({s:e[0],k:'ch',c:n==='nbsp'||n==='#160'?' ':n==='lt'?'<':n==='gt'?'>':'&',t:n==='nbsp'?' ':''});i+=e[0].length;continue}}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;
+    if(s[i+cp.length]==='⃗')w+='⃗';
+    A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+function groupQ(A){for(let i=A.length-2;i>=0;i--){const a=A[i],b=A[i+1];if(a.k==='ch'&&a.c==='√'&&b&&b.k==='ch'&&b.c==='('){const m=matchFwd(A,i+1);if(m<0)continue;const inner=A.slice(i+2,m);A.splice(i,m-i+1,{k:'Q',a:inner,s:'',t:'√'})}}return A}
+function atomsTXT(s){const A=[];let i=0;
+  while(i<s.length){const m=s.slice(i).match(/^[_^]\{[^}]*\}/);if(m){A.push({s:m[0],k:m[0][0]==='_'?'sub':'sup',t:m[0].slice(2,-1)});i+=m[0].length;continue}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;if(s[i+cp.length]==='⃗')w+='⃗';A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+const isSp=a=>a&&a.k==='ch'&&(a.c===' '||a.c===' '||a.c===' ');
+const isDig=a=>a&&a.k==='ch'&&/[0-9]/.test(a.c);
+function opnd(A,j){const a=A[j];if(!a)return false;if(a.k==='sub'||a.k==='sup'||a.k==='v'||a.k==='nuc'||a.k==='fr'||a.k==='sq'||a.k==='F'||a.k==='Q')return true;if(a.k!=='ch')return false;
+  if(a.c===',')return isDig(A[j-1])&&isDig(A[j+1]);if(a.c==='\u202F'||a.c==='\u00A0'||a.c===' ')return isDig(A[j-1])&&isDig(A[j+1])&&isDig(A[j+2])&&isDig(A[j+3])&&!isDig(A[j+4])&&!(A[j+4]&&A[j+4].k==='ch'&&A[j+4].c===',');return OPC.test(a.c)}
+const OPEN='([',CLOSE=')]';
+function matchBack(A,j){let d=0;for(let k=j;k>=0;k--){const a=A[k];if(a.k!=='ch')continue;if(CLOSE.includes(a.c))d++;else if(OPEN.includes(a.c)){d--;if(!d)return k}}return -1}
+function matchFwd(A,j){let d=0;for(let k=j;k<A.length;k++){const a=A[k];if(a.k!=='ch')continue;if(OPEN.includes(a.c))d++;else if(CLOSE.includes(a.c)){d--;if(!d)return k}}return -1}
+const txt=L=>L.map(a=>a.k==='F'?'#':a.t).join('');
+const UNIT=/^\(?(?:(?:k|m|µ|μ|n|M|G|c|d|h)?(?:mol|g|m|s|J|W|L|V|K|Pa|N|C|A|Hz|eV|Wh|S|Ω|h|min|an|ans|j|jour|Bq|°C|T|t|lm|lx|cd|div|ua|UA|tr)(?:[²³23]|⁻¹|-1)?[·.]?)+\)?$/;
+const EL=/^(?:\((?:[A-Z][a-z]{0,2}[₀-₉0-9]*)+\)[₀-₉0-9]*|[A-Z][a-z]{0,2}[₀-₉0-9]*)+(?:[⁰¹²³⁴-⁹0-9]*[⁺⁻+−-])?$/;
+const SIMPLE=new Set(['O₂','H₂','I₂','Cl₂','Br₂','F₂','N₂','S','Fe','Cu','Zn','Ag','Al','Pb','Mg','Ni','Sn','Au','Pt','Na','Mn','Cr','Hg','Li','Ca','Co','O2','H2','I2','Cl2','Br2']);
+function species(t){if(!EL.test(t))return false;if(/[⁺⁻+−-]$/.test(t))return true;if(SIMPLE.has(t))return true;return(t.match(/[A-Z]/g)||[]).length>=2||/^H?Ind$/.test(t)}
+const WORDS=new Set(['et/ou','ou/et','oui/non','vrai/faux','and/or','acide/base','base/acide','Ox/Red','ox/red']);
+function skip(L,R,spaced){const l=txt(L),r=txt(R);
+  if(!spaced&&UNIT.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&!/[\[\]()]/.test(l+r)&&species(l)&&species(r))return true;
+  if(WORDS.has(l+'/'+r))return true;
+  if(/^(labs|outils|chapitres|ece|fonts|\.\.)$/.test(l))return true;
+  if(!spaced&&/^[a-zà-ÿ]{3,}$/.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(l)&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(r))return true;
+  if(/^[a-z]1$/.test(l)&&r==='2')return true;
+  return false}
+/* remplace chaque « / » de premier niveau par un atome fraction {k:'F',n:[...],d:[...]} */
+function fold(A){
+  for(let i=0;i<A.length;i++){const a=A[i];if(a.k!=='ch'||a.c!=='/')continue;
+    let j=i-1,spaced=false;while(isSp(A[j])){j--;spaced=true}
+    let e=j;while(j>=0){const b=A[j];if(b.k==='ch'&&b.c==='|'&&j===e){let k=j-1;while(k>=0&&!(A[k].k==='ch'&&A[k].c==='|'))k--;if(k<0)break;j=k-1;continue}if(b.k==='ch'&&CLOSE.includes(b.c)){const k=matchBack(A,j);if(k<0)break;j=k-1;continue}if(opnd(A,j)){j--;continue}break}
+    let ls=j+1;if(ls>e)continue;
+    /* fonction devant : ln 2 / t½ */
+    {let q=ls-1;if(isSp(A[q])){let w='',r=q-1;while(r>=0&&A[r].k==='ch'&&/[a-z]/.test(A[r].c)){w=A[r].c+w;r--}if(FUN.test(w)&&!(r>=0&&opnd(A,r)))ls=r+1}}
+    let k=i+1;while(isSp(A[k])){k++;spaced=true}const rs=k;
+    while(k<A.length){const b=A[k];if(b.k==='ch'&&OPEN.includes(b.c)){const m=matchFwd(A,k);if(m<0)break;k=m+1;continue}if(opnd(A,k)){k++;continue}break}
+    if(FUN.test(txt(A.slice(rs,k)))&&isSp(A[k])&&opnd(A,k+1)){k++;while(k<A.length&&opnd(A,k))k++}
+    const re=k-1;if(re<rs)continue;
+    const L=A.slice(ls,e+1),R=A.slice(rs,re+1);
+    if(skip(L,R,spaced))continue;
+    {let q=ls-1;while(isSp(A[q])||A[q]&&A[q].k==='tag')q--;let w='';while(q>=0&&A[q].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[q].c)){w=A[q].c+w;q--}
+     let r2=re+1;while(isSp(A[r2]))r2++;let w2='';while(r2<A.length&&A[r2].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[r2].c)){w2+=A[r2].c;r2++}
+     if(/^\d+$/.test(txt(L).trim())&&/^(image|Image|images|vue|Vue|tir|Tir|tirs|essai|étape|Étape|etape|Etape|défis|Défis|défi|Défi|question|Question|mission|Mission|page|Page|essai|Essai|score|Score|note|Note|niveau|Niveau|série|Série)$/.test(w)||/^(critères|critère|défis|défi|points|point|bonnes|questions|réussis|réussies|étapes)$/.test(w2))continue}
+    const strip=X=>{if(X.length>=2&&X[0].k==='ch'&&X[0].c==='('&&matchFwd(X,0)===X.length-1)return X.slice(1,-1);return X};
+    A.splice(ls,re-ls+1,{k:'F',n:strip(L),d:strip(R)});i=ls}
+  return A}
+/* ---- sortie HTML ---- */
+function outH(A){return A.map(a=>a.k==='F'?`<span class="fr"><span class="nu">${outH(a.n)}</span><span class="de">${outH(a.d)}</span></span>`:a.s).join('')}
+const EXPL=/\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+function html(s){if(s.indexOf('√(')>=0)s=sqH(s);if(s.indexOf('/')<0&&s.indexOf('\\frac')<0)return s;
+  let o=s.replace(EXPL,(m,a,b)=>`<span class="fr"><span class="nu">${html(a)}</span><span class="de">${html(b)}</span></span>`);
+  if(o.indexOf('/')<0)return o;
+  return outH(fold(atomsHTML(o)))}
+/* ---- sortie « parts » pour MK.R (SVG) ---- */
+function outP(A){const P=[];let buf='';for(const a of A){if(a.k==='F'){if(buf)P.push(buf);buf='';P.push({f:[outP(a.n),outP(a.d)]})}else if(a.k==='Q'){if(buf)P.push(buf);buf='';P.push({q:outP(fold(a.a))})}else buf+=a.s}if(buf)P.push(buf);return P}
+const SQS='<span class="sqs"><svg viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 14.5L3.6 12.6L7 23L11.6 .8"/></svg></span>';
+function sqH(s){let i;while((i=s.lastIndexOf('√('))>=0){let d=0,j=-1;for(let k=i+1;k<s.length;k++){if(s[k]==='(')d++;else if(s[k]===')'){d--;if(!d){j=k;break}}}if(j<0)break;const inner=s.slice(i+2,j);const ih=html(inner);s=s.slice(0,i)+`<span class="sq${ih.indexOf('class="fr"')>=0?' sqf':''}">${SQS}<span class="sqc">${ih}</span></span>`+s.slice(j+1)}return s}
+function parts(s){s=String(s);if(s.indexOf('<')>=0||(s.indexOf('/')<0&&s.indexOf('\\frac')<0&&s.indexOf('√(')<0))return null;
+  let A;const ex=[];let o=s.replace(EXPL,(m,a,b)=>{ex.push({k:'F',n:atomsTXT(a),d:atomsTXT(b)});return''});
+  A=groupQ(atomsTXT(o).map(a=>a.c===''?ex.shift():a));A.forEach(a=>{if(a.k==='F'){a.n=fold(a.n);a.d=fold(a.d)}});
+  A=fold(A);if(!A.some(a=>a.k==='F'||a.k==='Q'))return null;return outP(A)}
+return{html,parts,_fold:fold,_atomsTXT:atomsTXT}})();
+
+{
+let uid=0;
+const G={};
+G.LIQ='rgba(70,140,230,.38)';G.LIQ2='rgba(70,140,230,.18)';G.WATER='rgba(120,180,240,.22)';
+const W='stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linejoin:round;stroke-linecap:round';
+G.W=W;
+G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';s=String(s);
+  if(window.MK&&window.FRAC&&s.indexOf('<')<0){const fp=FRAC.parts(MK.norm(s));if(fp){let w=MK.W(fp,fs,o.b);const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail){fs*=avail/w;w=MK.W(fp,fs,o.b)}
+    const x0=a==='middle'?x-w/2:a==='end'?x-w:x;return MK.R(x0,y,fp,fs,col,o.b)}}
+  if(window.MK){const rich=MK.rich(s),n=rich?MK.norm(s):s.replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,'x');const w=MK.wSeg(n,fs,o.b);
+    const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
+    if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
+  return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
+/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
+  const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
+  const nx=o.nx||0,ny=o.ny||0;
+  if(lx)s+=ax(ox-nx,oy,ox+lx,oy)+G.t(ox+lx-2,oy+(yd<0?18:-8),o.xl||'x',{s:14,b:1,c,a:'end'});
+  if(ly)s+=ax(ox,oy-yd*ny,ox,oy+yd*ly)+G.t(ox-8,oy+yd*ly+(yd<0?6:12),o.yl||'y',{s:14,b:1,c,a:'end'});
+  if(!o.noO)s+=G.t(ox-7,oy+(yd<0?16:-6),'O',{s:14,b:1,c,a:'end'})+`<circle cx="${ox}" cy="${oy}" r="2.6" style="fill:${c}"/>`;
+  if(!o.nou){const A=(x2,y2)=>{const a=Math.atan2(y2-oy,x2-ox),h=7;return`<path d="M${ox} ${oy}L${x2} ${y2}M${(x2-h*Math.cos(a-.45)).toFixed(1)} ${(y2-h*Math.sin(a-.45)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.45)).toFixed(1)} ${(y2-h*Math.sin(a+.45)).toFixed(1)}" style="fill:none;stroke:${cu};stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>`};
+    if(lx)s+=A(ox+u,oy)+G.t(ox+u/2,oy+(yd<0?18:-8),o.il||'i⃗',{s:13,b:1,c:cu});
+    if(ly)s+=A(ox,oy+yd*u)+G.t(ox+(o.jleft?-12:12),oy+yd*u/2+5,o.jl||'j⃗',{s:13,b:1,c:cu,a:o.jleft?'end':'start'})}
+  return s};
+/* repère de Frenet en M : u⃗_t tangent (angle ang, en radians, sens du mouvement), u⃗_n vers le centre (cx,cy) */
+G.frenet=(x,y,ang,cx,cy,o={})=>{const L=o.L||42,c=o.c||'var(--acc)';const tx=Math.cos(ang),ty=Math.sin(ang),d=Math.hypot(cx-x,cy-y)||1,nx=(cx-x)/d,ny=(cy-y)/d;
+  const A=(x2,y2)=>{const a=Math.atan2(y2-y,x2-x),h=7;return`<path d="M${x} ${y}L${x2} ${y2}M${(x2-h*Math.cos(a-.45)).toFixed(1)} ${(y2-h*Math.sin(a-.45)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.45)).toFixed(1)} ${(y2-h*Math.sin(a+.45)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:3;stroke-linecap:round"/>`};
+  return A(x+tx*L,y+ty*L)+G.t(x+tx*(L+16),y+ty*(L+16)+5,'u⃗_t',{s:13,b:1,c})+A(x+nx*L,y+ny*L)+G.t(x+nx*(L+16),y+ny*(L+16)+5,'u⃗_n',{s:13,b:1,c})};
+G.clip=(path,inner)=>{const id='c'+(uid++);return`<clipPath id="${id}"><path d="${path}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`};
+/* bécher : coin haut-gauche (x,y), largeur w, hauteur h, niveau 0..1 */
+G.beaker=(x,y,w,h,lev=0,col=G.LIQ,lab='')=>{const p=`M${x} ${y}V${y+h-8}q0 8 8 8h${w-16}q8 0 8-8V${y}`;const ly=y+h-lev*(h-6);
+  return G.clip(`M${x} ${y}V${y+h-8}q0 8 8 8h${w-16}q8 0 8-8V${y}z`,`<rect x="${x}" y="${ly}" width="${w}" height="${h}" style="fill:${col}"/>`)+`<path d="${p}" style="${W}"/><path d="M${x-6} ${y}h8" style="${W}"/>`+(lab?G.t(x+w/2,y+h+20,lab,{s:13,c:'var(--mut)'}):'')};
+/* fiole jaugée : centre du fond (cx,by), échelle s, niveau : 0..1 remplit le ballon, 1..1.3 monte dans le col (1.2 = trait) */
+G.fiole=(cx,by,s=1,lev=0,col=G.LIQ,lab='',stop=false)=>{const r=42*s,nw=8*s,nh=120*s,top=by-2*r-nh;
+  const path=`M${cx-nw} ${top}V${by-2*r+6*s}C${cx-nw} ${by-2*r+18*s} ${cx-r} ${by-r*1.25} ${cx-r} ${by-r*.55}Q${cx-r} ${by} ${cx} ${by}Q${cx+r} ${by} ${cx+r} ${by-r*.55}C${cx+r} ${by-r*1.25} ${cx+nw} ${by-2*r+18*s} ${cx+nw} ${by-2*r+6*s}V${top}`;
+  const trait=by-2*r-nh*.55;let ly=lev<=1?by-lev*(2*r-4*s):by-2*r-(lev-1)/.2*(nh*.55);
+  return G.clip(path+'z',`<rect x="${cx-r}" y="${ly}" width="${2*r}" height="${by-ly+2}" style="fill:${col}"/>`)+`<path d="${path}" style="${W}"/><line x1="${cx-nw-5}" y1="${trait}" x2="${cx+nw+5}" y2="${trait}" style="stroke:var(--ink);stroke-width:2"/>`+
+   (stop?`<rect x="${cx-nw-3}" y="${top-14*s}" width="${2*nw+6}" height="${16*s}" rx="3" style="fill:var(--acc)"/>`:'')+(lab?G.t(cx,by+20,lab,{s:13,c:'var(--mut)'}):'')};
+G.fioleTrait=(cx,by,s=1)=>by-84*s-120*s*.55;
+/* pipette jaugée : pointe en (cx,tip), longueur L, niveau 0..1 (1 = trait) */
+G.pipette=(cx,tip,L=220,lev=0,col=G.LIQ,prop=true)=>{const top=tip-L,b0=tip-L*.62,b1=tip-L*.38,tr=top+L*.15,a=5,B=15;
+  const path=`M${cx-a} ${top}V${b0}C${cx-a} ${b0+10} ${cx-B} ${b0+14} ${cx-B} ${b0+26}V${b1-26}C${cx-B} ${b1-14} ${cx-a} ${b1-10} ${cx-a} ${b1}V${tip-18}L${cx-1.5} ${tip}h3L${cx+a} ${tip-18}V${b1}C${cx+a} ${b1-10} ${cx+B} ${b1-14} ${cx+B} ${b1-26}V${b0+26}C${cx+B} ${b0+14} ${cx+a} ${b0+10} ${cx+a} ${b0}V${top}`;
+  const ly=tip-lev*(tip-tr);const c2=col.replace(/[\d.]+\)$/,'0.75)');
+  return G.clip(path+'z',`<rect x="${cx-16}" y="${ly}" width="32" height="${tip-ly+2}" style="fill:${c2}"/>`)+`<path d="${path}" style="${W};stroke-width:1.8"/><line x1="${cx-11}" y1="${tr}" x2="${cx+11}" y2="${tr}" style="stroke:var(--ink);stroke-width:2.2"/>`+
+   (prop?`<ellipse cx="${cx}" cy="${top-18}" rx="15" ry="20" style="fill:var(--acc);opacity:.9"/><rect x="${cx-6}" y="${top-4}" width="12" height="10" style="fill:var(--acc)"/>`:'')};
+G.pipTrait=(tip,L=220)=>tip-L+L*.15;
+/* flacon : centre du fond, inclinaison en degrés */
+G.bottle=(cx,by,lab,col=G.LIQ,tilt=0,lev=.7)=>`<g transform="rotate(${tilt} ${cx} ${by-60})">`+G.clip(`M${cx-34} ${by-90}h68v84q0 6-6 6h-56q-6 0-6-6z`,`<rect x="${cx-40}" y="${by-90+(1-lev)*90}" width="80" height="100" style="fill:${col}"/>`)+
+  `<path d="M${cx-34} ${by-90}q0-14 14-20v-16h40v16q14 6 14 20v84q0 6-6 6h-56q-6 0-6-6z" style="${W}"/><rect x="${cx-24}" y="${by-62}" width="48" height="30" rx="3" style="fill:var(--card);stroke:var(--line)"/>${G.t(cx,by-42,lab,{s:11,b:1})}</g>`;
+G.pissette=(cx,by,ang=0)=>`<g transform="rotate(${ang} ${cx} ${by-50})"><path d="M${cx-26} ${by-80}h52l6 74q0 6-6 6h-52q-6 0-6-6z" style="${W};fill:${G.WATER}"/><path d="M${cx-6} ${by-80}v-12h12v12M${cx} ${by-92}q0-22 34-30l10-2" style="${W};stroke-width:2"/>${G.t(cx,by-36,'eau',{s:11,c:'var(--mut)'})}</g>`;
+G.meter=(x,y,w,h,txt,name)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><rect x="${x+10}" y="${y+10}" width="${w-20}" height="${h-38}" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>${G.t(x+w-18,y+10+(h-38)/2+9,txt,{a:'end',s:26,b:1})}${G.t(x+w/2,y+h-10,name,{s:12,c:'var(--mut)'})}`;
+G.electrode=(cx,ty,L=150)=>`<rect x="${cx-6}" y="${ty}" width="12" height="${L}" rx="5" style="fill:var(--ink)"/><circle cx="${cx}" cy="${ty+L}" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
+G.drop=(x,y,col=G.LIQ)=>`<path d="M${x} ${y-7}q6 8 0 12q-6-4 0-12z" style="fill:${col};stroke:var(--ink);stroke-width:1"/>`;
+G.arrow=(x1,y1,x2,y2,c='var(--acc)')=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:${c};stroke-width:3;fill:none"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}z" style="fill:${c}"/>`};
+G.bubble=(x,y,w,txt)=>{let fs=14;if(window.MK){const tw=MK.wSeg(MK.norm(txt),14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}return`<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" style="fill:var(--acc)"/>${G.t(x+w/2,y+17+fs*.36,txt,{s:fs,b:1,c:'#fff'})}`};
+G.zoom=(cx,cy,r,inner)=>{const id='z'+(uid++);return`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--card)"/><g clip-path="url(#${id})">${inner}</g><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`};
+G.ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+G.seg=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
+G.lerp=(a,b,t)=>a+(b-a)*t;
+window.G=G;
+}
+{
+const G=window.G,W=G.W,T=G.t;
+/* graphique SVG : boîte (x,y,w,h), plages xr/yr, séries [{pts,c,dots,dash,w}], étiquettes */
+G.plot=(x,y,w,h,xr,yr,series,xl='',yl='',o={})=>{const X=v=>x+(v-xr[0])/(xr[1]-xr[0])*w,Y=v=>y+h-(v-yr[0])/(yr[1]-yr[0])*h;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--card);stroke:var(--line)"/>`;
+  const tx=o.tx||[],ty=o.ty||[];tx.forEach(v=>{s+=`<line x1="${X(v)}" y1="${y}" x2="${X(v)}" y2="${y+h}" style="stroke:var(--line)"/>`+T(X(v),y+h+16,String(v).replace('.',','),{s:12,c:'var(--mut)'})});
+  ty.forEach(v=>{s+=`<line x1="${x}" y1="${Y(v)}" x2="${x+w}" y2="${Y(v)}" style="stroke:var(--line)"/>`+T(x-6,Y(v)+4,String(v).replace('.',','),{s:12,c:'var(--mut)',a:'end'})});
+  s+=T(x+w,y+h+34,xl,{a:'end',b:1,s:13})+T(x,y-8,yl,{a:'start',b:1,s:13});
+  series.forEach(se=>{const c=se.c||'var(--acc)';if(!se.dots&&se.pts.length>1)s+=`<path d="M${se.pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" style="fill:none;stroke:${c};stroke-width:${se.w||3};${se.dash?'stroke-dasharray:7 5':''}"/>`;
+    if(se.dots)se.pts.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" style="fill:${c}"/>`});if(se.label&&se.pts.length){const p=se.pts[se.pts.length-1];s+=T(X(p[0])-4,Y(p[1])-10,se.label,{a:'end',s:13,b:1,c})}});
+  return{svg:s,X,Y}};
+G.spectro=(x,y,disp,lam,cuveCol)=>`<rect x="${x}" y="${y}" width="250" height="130" rx="14" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><rect x="${x+14}" y="${y+14}" width="130" height="58" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>`+T(x+136,y+50,disp,{a:'end',s:24,b:1})+T(x+136,y+66,lam,{a:'end',s:12,c:'var(--mut)'})+
+  `<rect x="${x+170}" y="${y+18}" width="60" height="96" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><rect x="${x+188}" y="${y+34}" width="24" height="62" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><rect x="${x+190}" y="${y+48}" width="20" height="46" style="fill:${cuveCol||'transparent'}"/>`+T(x+70,y+112,'spectrophotomètre',{s:12,c:'var(--mut)'});
+G.tube=(cx,by,lev,col,lab)=>`<path d="M${cx-11} ${by-110}v96q0 13 11 13t11-13v-96" style="${W};stroke-width:2"/>`+G.clip(`M${cx-11} ${by-110}v96q0 13 11 13t11-13v-96z`,`<rect x="${cx-12}" y="${by-lev*100}" width="24" height="120" style="fill:${col}"/>`)+(lab?T(cx,by+20,lab,{s:12,b:1}):'');
+G.burette=(cx,ty,lev,col=G.LIQ,L=230)=>{const by=ty+L;let s=`<rect x="${cx-9}" y="${ty}" width="18" height="${L}" rx="3" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;const ly=ty+8+(1-lev)*(L-16);s+=`<rect x="${cx-7}" y="${ly}" width="14" height="${by-ly-2}" style="fill:${col}"/>`;
+  for(let i=0;i<=25;i++){const yy=ty+8+i*(L-16)/25;s+=`<line x1="${cx-9}" y1="${yy}" x2="${cx-(i%5?4:1)}" y2="${yy}" style="stroke:var(--ink);stroke-width:1"/>`}
+  s+=`<rect x="${cx-16}" y="${by+2}" width="32" height="7" rx="3" style="fill:var(--ink)"/><path d="M${cx-3} ${by}v22l3 8l3-8v-22" style="${W};stroke-width:1.6"/>`;return s};
+G.stand=(x,top,arm)=>`<rect x="${x-40}" y="378" width="120" height="8" rx="3" style="fill:var(--ink)"/><line x1="${x}" y1="378" x2="${x}" y2="${top}" style="stroke:var(--ink);stroke-width:5"/><line x1="${x}" y1="${top+40}" x2="${arm}" y2="${top+40}" style="stroke:var(--ink);stroke-width:3"/>`;
+G.stirrer=(x,y,w=150)=>`<rect x="${x}" y="${y}" width="${w}" height="20" rx="5" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><circle cx="${x+w-16}" cy="${y+10}" r="4" style="fill:var(--acc)"/>`;
+G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+seed*31)%360,r=((i*97+seed*13)%100)/100;const px=x+((i*53+seed*17)%w),py=y+((i*71+t*40*(i%2?1:-1)+h*4)%h+h)%h;
+  s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
+}
+
+/* Paillasse manipulable : l'élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
+   Bench(P,cfg) → {enter,tick}. Toutes les grandeurs sont simulées (volumes, concentrations, pH). */
+window.Bench=(P,cfg)=>{
+const G=window.G,T=G.t,W=G.W,{beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,zoom,lerp,ease,seg}=G;
+const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
+const SC=cfg.scenarios||[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]];
+const PIPS=[5,10,20,25,50];
+const col=(c,C0)=>`rgba(70,140,230,${(.12+.28*Math.min(1,c/C0)).toFixed(3)})`;
+let M,S;
+function mission(){const sc=PICK(SC),C0=PICK([.1,.05,.2,.5]);const F=sc[0],V1=sc[1],V0=sc[2];
+  let others=PIPS.filter(x=>x!==V0);others=others.sort(()=>Math.random()-.5).slice(0,2);const rack=[V0,...others].sort((a,b)=>a-b);
+  M={F,V1,V0,C0,C1:C0/F,rack};
+  S={hand:null,flacon:{tilt:0},A:{v:0,c:C0},B:{v:0,c:0},pip:null,pipAt:'rack',prop:'bench',pv:0,pc:C0,vac:0,
+     fv:0,fn:0,stop:false,mixed1:false,flips:0,homog:false,fill:'',elec:'support',read:null,readT:0,
+     log:[],flags:{flacon:false,bouche:false,accident:0,trait:false,vide:true},delivered:null,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true}}
+/* ----- grandeurs dérivées ----- */
+const Vp=()=>S.pip?M.rack[S.pip-1]:M.V0;
+const tolP=()=>Math.max(.03,Vp()*.003),tolF=()=>Math.max(.08,M.V1*.001);
+const fLev=v=>{const k=v/M.V1;return k<=.96?k/.96:1+(k-.96)/.04*.2};
+const fc=()=>S.fv?S.fn/S.fv:0;
+/* ----- géométrie ----- */
+const X={flacon:55,A:105,rack:[195,213,231],prop:268,fiole:330,bouchon:384,pis:422,B:478,elec:563};
+const FS=.9,FBY=384,TIP_RACK=383,L=200;
+function pipPos(){switch(S.pipAt){case'A-in':return{cx:X.A+32,tip:378};case'A-out':return{cx:X.A+52,tip:300};case'fiole':return{cx:X.fiole,tip:236};case'B':return{cx:X.B+28,tip:300};case'held':return{cx:285,tip:250};default:return{cx:X.rack[S.pip-1],tip:TIP_RACK}}}
+/* ----- messages ----- */
+function say(t,k='info'){S.msg=t;S.msgK=k;S.dirty=true;renderSide()}
+function err(t,code){S.log.push({t,code});say('⚠ '+t,'err')}
+/* ----- dessin ----- */
+const hit=(o,x,y,w,h,extra='')=>`<rect class="hit" data-o="${o}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" ${extra}/>`;
+function scene(){let s=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`;
+  const a=S.anim,ap=a?Math.min(1,a.t/a.d):0;
+  /* flacon S₀ */
+  let tilt=0,lift=0;if(a&&a.k==='pourA'){tilt=70*ease(seg(ap,0,.25))*(1-ease(seg(ap,.8,1)));lift=-70*ease(seg(ap,0,.2))*(1-ease(seg(ap,.85,1)))}
+  s+=`<g transform="translate(${a&&a.k==='pourA'?40*ease(seg(ap,0,.2))*(1-ease(seg(ap,.85,1))):0},${lift})">`+bottle(X.flacon,384,'S₀',col(M.C0,M.C0),tilt,.7)+`</g>`;
+  if(a&&a.k==='pourA'&&ap>.25&&ap<.8)s+=`<path d="M${X.flacon+75} ${300+lift}Q${X.flacon+85} ${290+lift} ${X.A+30} ${330}" style="stroke:${col(M.C0,M.C0)};stroke-width:6;fill:none"/>`;
+  s+=T(X.flacon,404,'flacon S₀',{s:11,c:'var(--mut)'});
+  /* bécher A */
+  s+=beaker(X.A,290,64,94,Math.min(.9,S.A.v/60),col(S.A.c||M.C0,M.C0),'')+T(X.A+32,404,'bécher',{s:11,c:'var(--mut)'});
+  /* support de pipettes */
+  s+=`<rect x="${X.rack[0]-14}" y="374" width="${X.rack[2]-X.rack[0]+28}" height="10" rx="3" style="fill:var(--line)"/>`;
+  M.rack.forEach((v,i)=>{if(S.pip===i+1&&S.pipAt!=='rack')return;s+=pipette(X.rack[i],TIP_RACK-6,L,0,col(M.C0,M.C0),false)});
+  M.rack.forEach((v,i)=>{s+=T(X.rack[i],400,String(v),{s:11,b:1,c:'var(--mut)'})});s+=T(X.rack[1],414,'pipettes (mL)',{s:10,c:'var(--mut)'});
+  /* propipette posée */
+  if(S.prop==='bench')s+=`<g transform="rotate(-70 ${X.prop} 362)"><ellipse cx="${X.prop}" cy="362" rx="13" ry="19" style="fill:var(--acc);opacity:.9"/><rect x="${X.prop-5}" y="376" width="10" height="10" style="fill:var(--acc)"/></g>`+T(X.prop+4,404,'propipette',{s:10,c:'var(--mut)'});
+  /* fiole */
+  let rot=0;if(a&&a.k==='shake')rot=10*Math.sin(ap*Math.PI*10);if(a&&a.k==='flip')rot=180*(1-Math.cos(2*Math.PI*a.n*ap))/2;
+  let ftilt=0;if(a&&a.k==='pourB')ftilt=-75*ease(seg(ap,0,.25))*(1-ease(seg(ap,.8,1)));
+  s+=`<g transform="${a&&a.k==='pourB'?`translate(${70*ease(seg(ap,0,.2))*(1-ease(seg(ap,.85,1)))},${-80*ease(seg(ap,0,.2))*(1-ease(seg(ap,.85,1)))}) `:''}rotate(${rot+ftilt} ${X.fiole} 300)">`+fiole(X.fiole,FBY,FS,fLev(S.fv),col(fc()||0,M.C0),'',S.stop)+`</g>`;
+  if(a&&a.k==='pourB'&&ap>.25&&ap<.8)s+=`<path d="M${X.fiole+40} 170Q${X.B+10} 190 ${X.B+28} 330" style="stroke:${col(fc(),M.C0)};stroke-width:5;fill:none"/>`;
+  s+=T(X.fiole,404,'fiole '+fr(M.V1,1)+' mL',{s:11,c:'var(--mut)'});
+  if(!S.stop)s+=`<rect x="${X.bouchon-8}" y="372" width="16" height="12" rx="3" style="fill:var(--acc)"/>`+T(X.bouchon,416,'bouchon',{s:10,c:'var(--mut)'});
+  /* pissette */
+  const pHeld=S.hand==='pis'&&S.fill;
+  if(pHeld){const k=S.hold==='pour'||S.hold==='drip'?1:0,ang=-(35+12*k);
+    s+=`<g transform="rotate(${ang} 421 217) translate(842,0) scale(-1,1)">`+pissette(421,267,0).replace(/<text[\s\S]*?<\/text>/g,'')+`</g>`;
+    if(S.hold==='pour')s+=`<path d="M338 194Q332 196 ${X.fiole} 212" style="stroke:rgba(120,180,240,.8);stroke-width:4;fill:none"/>`;
+    if(S.hold==='drip'&&(performance.now()/180|0)%2)s+=drop(X.fiole,206,'rgba(120,180,240,.8)')}
+  else s+=pissette(X.pis,384,0);
+  s+=T(X.pis,404,'eau distillée',{s:10,c:'var(--mut)'});
+  /* bécher B */
+  s+=beaker(X.B,300,56,84,Math.min(.9,S.B.v/50),col(S.B.c,M.C0),'')+T(X.B+28,404,'bécher propre',{s:10,c:'var(--mut)'});
+  /* pH-mètre + électrode */
+  const disp=S.read==null?'—':fr(S.read,2);s+=meter(440,12,150,78,disp,'pH-mètre');
+  s+=`<line x1="590" y1="384" x2="590" y2="120" style="stroke:var(--ink);stroke-width:3"/><line x1="590" y1="124" x2="${X.elec}" y2="124" style="stroke:var(--ink);stroke-width:3"/>`;
+  const ey=S.elec==='B'?270:S.elec==='A'?270:130,ex=S.elec==='B'?X.B+38:S.elec==='A'?X.A+44:X.elec;
+  s+=`<path d="M${ex} ${ey}Q${ex} 100 ${520} 90" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>`+electrode(ex,ey,100);
+  /* pipette en main / en place */
+  if(S.pip&&S.pipAt!=='rack'){const p=pipPos();let tip=p.tip,cx=p.cx;if(a&&a.k==='move'){tip=lerp(a.from.tip,p.tip,ease(ap));cx=lerp(a.from.cx,p.cx,ease(ap))}
+    s+=pipette(cx,tip,L,S.pv/Vp(),col(S.pc,M.C0),S.prop==='on');
+    if((S.hold==='E'||S.hold==='Vfull')&&S.pv>0&&(performance.now()/160|0)%2)s+=drop(cx,tip+12,col(S.pc,M.C0));
+    s+=T(cx+22,tip-L*.85+4,'trait',{s:10,a:'start',c:'var(--mut)'})}
+  /* loupe */
+  if(S.pip&&S.pipAt!=='rack'&&S.pv/Vp()>.8)s+=menZoom((S.pv-Vp())/(tolP()/4),col(S.pc,M.C0),'pipette');
+  else if(S.fv>M.V1*.9)s+=menZoom((S.fv-M.V1)/(tolF()/5),col(fc(),M.C0),'fiole');
+  /* zones cliquables */
+  s+=`<g class="hits">`+hit('flacon',X.flacon-38,270,76,114)+hit('A',X.A-4,282,72,102)+M.rack.map((v,i)=>S.pip===i+1&&S.pipAt!=='rack'?'':hit('pip'+(i+1),X.rack[i]-8,180,16,204)).join('')+
+    (S.prop==='bench'?hit('prop',X.prop-22,340,44,44):'')+hit('fiole',X.fiole-42,180,84,204)+(!S.stop?hit('bouchon',X.bouchon-12,362,24,22):'')+hit('pis',X.pis-30,290,60,94)+hit('B',X.B-4,292,64,92)+hit('elec',S.elec==='support'?X.elec-12:ex-12,S.elec==='support'?120:ey-10,24,120)+
+    (S.pip&&S.pipAt!=='rack'?(()=>{const p=pipPos();return hit('pip',p.cx-12,p.tip-L-40,24,L+40)})():'')+`</g>`;
+  /* sélection */
+  if(S.hand&&!(S.hand==='pis'&&S.fill)){const b={flacon:[X.flacon-38,270,76,114],pis:[X.pis-30,290,60,94],prop:[X.prop-22,340,44,44],bouchon:[X.bouchon-12,362,24,22],fiole:[X.fiole-42,180,84,204],elec:[ex-14,ey-10,28,120]}[S.hand];
+    let bb=b;if(S.hand==='pip'){const p=pipPos();bb=[p.cx-14,p.tip-L-42,28,L+44]}
+    if(bb)s+=`<rect x="${bb[0]}" y="${bb[1]}" width="${bb[2]}" height="${bb[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
+  return s}
+/* loupe sur le ménisque : off = écart (px) du bas du ménisque au-dessus du trait */
+function menZoom(off,c,what){off=Math.max(-70,Math.min(70,off));const cx=95,cy=80,r=60,y=cy-off;
+  return zoom(cx,cy,r,`<rect x="${cx-18}" y="${y-4.5}" width="36" height="140" style="fill:${c}"/><path d="M${cx-18} ${y-4.5}q18 9 36 0" style="fill:var(--card)"/><path d="M${cx-18} ${y-4.5}q18 9 36 0" style="fill:none;stroke:#555;stroke-width:1.4"/><line x1="${cx-40}" y1="${cy}" x2="${cx+40}" y2="${cy}" style="stroke:var(--ink);stroke-width:2.5"/><line x1="${cx-18}" y1="${cy-r}" x2="${cx-18}" y2="${cy+r}" style="stroke:var(--ink);stroke-width:2.5"/><line x1="${cx+18}" y1="${cy-r}" x2="${cx+18}" y2="${cy+r}" style="stroke:var(--ink);stroke-width:2.5"/>`)+T(cx,cy+r+14,'loupe : '+what,{s:11,b:1,c:'var(--acc-ink)'})}
+/* ----- actions ----- */
+const NAMES={flacon:'le flacon de S₀',pip:'la pipette',prop:'la propipette',pis:'la pissette',bouchon:'le bouchon',fiole:'la fiole jaugée',elec:'l’électrode du pH-mètre',A:'le bécher',B:'le bécher propre'};
+function anim(k,d,o={}){S.anim={k,t:0,d,...o};S.dirty=true}
+function click(o){if(S.anim||S.done)return;
+  if(/^pip\d$/.test(o)&&S.hand&&S.hand!=='pip'&&S.hand!=='prop')return say('Commence par reposer '+NAMES[S.hand]+' (clique dessus).');
+  if(/^pip\d$/.test(o)){const i=+o[3];const withProp=S.hand==='prop';if(S.pip&&S.pip!==i){if(S.pv>0)return err('Repose d’abord la pipette que tu utilises (elle contient du liquide).');S.pipAt='rack'}
+    S.pip=i;if(S.pipAt==='rack'){S.pipAt='held';S.pv=0}if(withProp){S.prop='on';S.vac=0;S.hand=null;return say('Propipette fixée sur la pipette jaugée de '+M.rack[i-1]+' mL. Ses trois valves : A (chasser l’air), S (aspirer), E (vider).','ok')}S.hand='pip';return say(`Tu tiens la pipette jaugée de ${M.rack[i-1]} mL${S.prop==='on'?' (avec propipette)':''}. Clique sur l’endroit où l’amener.`)}
+  if(o==='pip'&&S.hand==='prop'){S.prop='on';S.vac=0;S.hand=null;return say('Propipette fixée sur la pipette. Ses trois valves : A (chasser l’air), S (aspirer), E (vider).','ok')}
+  if(o==='pip'&&S.hand&&S.hand!=='pip')return say('Commence par reposer '+NAMES[S.hand]+' (clique dessus).');
+  if(o==='pip'){S.hand=S.hand==='pip'?null:'pip';return say(S.hand?'Pipette en main : clique sur un récipient.':'Pipette lâchée.')}
+  const h=S.hand;
+  if(!h){if(['flacon','pis','prop','bouchon','fiole','elec'].includes(o)){S.hand=o;return say('Tu prends '+NAMES[o]+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}
+    if(o==='A'||o==='B')return say('C’est '+NAMES[o]+'. Prends d’abord un objet, puis clique sur le bécher.');return}
+  if(h===o){S.hand=null;return say('Tu reposes '+NAMES[o]+'.')}
+  /* flacon */
+  if(h==='flacon'){if(o==='A'){if(S.A.v>30)return say('Le bécher contient déjà assez de solution mère.');anim('pourA',1.8,{done:()=>{S.A.v=Math.max(S.A.v,M.V0*1.6+15);S.A.c=M.C0;S.hand=null;say('Un peu de S₀ est versé dans le bécher : on ne pipette jamais directement dans le flacon.','ok')}});return}
+    if(o==='fiole')return err('On ne verse pas la solution mère « à l’œil » dans la fiole : il faut en prélever un volume précis avec une pipette jaugée.','flaconFiole');
+    if(o==='B')return err('Le bécher propre servira à la mesure du pH de S₁ : verse plutôt S₀ dans l’autre bécher.','flaconB');
+    return say('Le flacon ne s’utilise qu’avec un bécher.')}
+  /* propipette */
+  if(h==='prop'){if(o==='pip'||/^pip/.test(o)){if(!S.pip)return say('Prends d’abord une pipette.');S.prop='on';S.vac=0;S.hand=null;return say('Propipette fixée sur la pipette. Ses trois valves : A (chasser l’air), S (aspirer), E (vider).','ok')}
+    return say('La propipette se fixe en haut de la pipette jaugée.')}
+  /* pipette */
+  if(h==='pip'){const from=pipPos();
+    if(o==='flacon'){S.flags.flacon=true;return err('Jamais de pipette dans le flacon : tu risques de polluer toute la solution mère. Verse d’abord un peu de S₀ dans un bécher.','pipFlacon')}
+    if(o==='A'){if(S.A.v<5)return err('Le bécher est vide : verse d’abord un peu de solution mère dedans.','Avide');
+      const to=S.pipAt==='A-in'?'A-out':'A-in';S.pipAt=to;anim('move',.6,{from});S.hand=null;return say(to==='A-in'?'Pointe de la pipette dans la solution. Utilise la propipette pour aspirer.':'Pipette sortie du liquide, pointe contre la paroi du bécher : ajuste le niveau avec la valve E.')}
+    if(o==='fiole'){if(S.stop)return say('La fiole est bouchée.');S.pipAt='fiole';anim('move',.7,{from});S.hand=null;
+      if(S.pv>0){const d=S.pv-Vp();if(Math.abs(d)>tolP()&&!S.flags.trait){S.flags.trait=true;err(`Le bas du ménisque n’était pas sur le trait de jauge (écart ≈ ${fr(d,2)} mL) : le volume prélevé est faux.`,'trait')}}
+      return say('Pipette au-dessus de la fiole, pointe contre la paroi. Vide-la avec la valve E (sans souffler la dernière goutte).')}
+    if(o==='B')return err('Le bécher propre est réservé à la mesure du pH de la solution fille.','pipB');
+    return say('Amène la pipette au-dessus d’un récipient.')}
+  /* pissette */
+  if(h==='pis'){if(o==='fiole'){if(S.stop)return say('Débouche la fiole pour ajouter de l’eau.');S.fill='on';return say('Pissette au-dessus de la fiole. Maintiens « Verser » ou « Goutte à goutte ». Observe la loupe près du trait.')}
+    if(o==='A')return err('Ajouter de l’eau dans le bécher dilue la solution mère : C₀ ne serait plus connue !','eauA');
+    if(o==='pip'||/^pip/.test(o))return say('La pipette a déjà été rincée : on peut l’utiliser directement.');
+    return say('La pissette sert à compléter la fiole jaugée.')}
+  /* bouchon */
+  if(h==='bouchon'){if(o==='fiole'){if(S.pipAt==='fiole'){return say('Retire d’abord la pipette de la fiole.')}S.stop=true;S.fill='';S.hand=null;return say('Fiole bouchée. Tu peux l’agiter ou la retourner.','ok')}return say('Le bouchon va sur la fiole.')}
+  /* fiole */
+  if(h==='fiole'){if(o==='B'){if(S.stop)return say('Débouche d’abord la fiole.');if(S.fv<M.V1*.5)return say('La fiole ne contient pas encore la solution fille.');
+      if(!S.homog)err('La solution n’a pas été homogénéisée : la concentration n’est pas la même partout dans la fiole.','pasHomog');
+      if(Math.abs(S.fv-M.V1)>tolF())err('La fiole n’a pas été complétée exactement au trait de jauge.','pasTrait');
+      anim('pourB',2,{done:()=>{const v=Math.min(40,S.fv-1),c=fc();S.B.v=v;S.B.c=c*(S.homog?1:1+.35*(Math.random()-.3));S.fn=c*(S.fv-v);S.fv-=v;S.hand=null;say('Un peu de S₁ est versé dans le bécher propre. Plonge l’électrode du pH-mètre.','ok')}});return}
+    if(o==='A')return err('Ne mélange pas la solution fille avec la solution mère !','fioleA');
+    return say('Pour mesurer le pH, verse un peu de S₁ dans le bécher propre.')}
+  /* électrode */
+  if(h==='elec'){if(o==='B'){if(S.B.v<10)return say('Le bécher propre est vide.');S.elec='B';S.hand=null;S.read=7;S.readT=0;return say('Électrode plongée : attends que la valeur se stabilise.')}
+    if(o==='fiole')return err('On ne plonge pas l’électrode dans la fiole jaugée : verse un peu de S₁ dans un bécher.','elecFiole');
+    if(o==='A'){S.elec='A';S.hand=null;S.read=7;S.readT=0;return say('Tu mesures le pH de la solution mère S₀.')}
+    return say('L’électrode se plonge dans un bécher.')}
+  say('Cette action n’est pas possible.')}
+function pushAct(k){if(S.anim||S.done)return;
+  if(k==='A'){if(S.prop!=='on')return say('Fixe d’abord la propipette sur la pipette.');S.vac=1;return say('Tu appuies sur A en pressant la poire : l’air est chassé.','ok')}
+  if(k==='raise'){click('A');return}
+  if(k==='Vfull'){if(S.pipAt!=='fiole')return err('« Vider complètement » se fait au-dessus de la fiole jaugée.','videHors');if(!S.pv)return say('La pipette est vide.');S.hold='Vfull';return}
+  if(k==='rack'){if(!S.pip)return;if(S.pv>0&&S.pipAt!=='fiole')return err('Vide la pipette avant de la reposer.','reposePleine');S.pipAt='rack';S.pv=0;S.pip=S.pip;S.hand=null;S.prop=S.prop==='on'?'bench':S.prop;S.pip=null;return say('Pipette reposée sur son support.')}
+  if(k==='shake'){if(!S.stop)return say('Bouche d’abord la fiole !');anim('shake',1.2,{done:()=>{if(S.fv>M.V1*.4&&S.fv<M.V1-tolF())S.mixed1=true;say('Premier mélange effectué.','ok')}});return}
+  if(k==='flip'){if(!S.stop)return say('Bouche d’abord la fiole !');anim('flip',2.4,{n:3,done:()=>{if(Math.abs(S.fv-M.V1)<=tolF()||S.fv>M.V1){S.flips+=3;S.homog=S.flips>=3}else if(S.fv<M.V1-tolF())say('La fiole n’est pas encore complétée au trait : on homogénéise à la fin.');if(S.homog)say('Solution homogène : S₁ est prête.','ok')}});return}
+  if(k==='unstop'){if(!S.stop)return;S.stop=false;return say('Fiole débouchée.')}
+  if(k==='drop1'){if(S.fill!=='on')return;S.fv+=.05;checkFill();S.dirty=true;return}
+  if(k==='stopPis'){S.fill='';S.hand=null;return say('Tu reposes la pissette.')}
+  if(k==='reset'){if(S.stop)S.stop=false;S.fv=0;S.fn=0;S.mixed1=false;S.flips=0;S.homog=false;S.flags.over=false;return say('Fiole vidée et rincée : tu peux recommencer la préparation.')}
+  if(k==='end')return finish()}
+function checkFill(){if(S.fv>M.V1*.9&&!S.mixed1&&!S.flags.nomix){S.flags.nomix=true;err('Avant de compléter près du trait, bouche et agite une première fois (vers les trois quarts).','pasMelange')}
+  if(S.fv>M.V1+tolF()&&!S.flags.over){S.flags.over=true;S.hold=null;err('Trait de jauge dépassé : la solution est trop diluée. Vide et rince la fiole pour recommencer.','depasse')}}
+/* ----- boucle ----- */
+function tick(dt){if(!S)return;let ch=false;
+  if(S.anim){S.anim.t+=dt;ch=true;if(S.anim.t>=S.anim.d){const d=S.anim.done;S.anim=null;d&&d()}}
+  const h=S.hold;
+  if(h==='S'){if(S.prop!=='on'){S.hold=null;err('On n’aspire jamais à la bouche : fixe une propipette.','bouche')}
+    else if(S.pipAt!=='A-in'){S.hold=null;say('La pointe de la pipette doit plonger dans la solution du bécher.')}
+    else if(S.vac<=0){S.hold=null;say('La poire est pleine d’air : appuie d’abord sur A.')}
+    else{const r=Vp()*.32*dt;S.pv+=r;S.vac-=r/(Vp()*1.6);S.A.v=Math.max(0,S.A.v-r);S.pc=S.A.c;ch=true;
+      if(S.pv>Vp()*1.17){S.flags.accident++;S.pv=0;S.hold=null;S.prop='bench';err('Trop aspiré : le liquide est monté dans la propipette ! Elle est à rincer et sécher. Recommence le prélèvement.','propipette')}}}
+  if(h==='E'||h==='Vfull'){const b=.12*Math.max(1,Vp()/10),r=(h==='Vfull'?Math.max(4,Vp()*.45):b*(1+6*Math.min(1,Math.max(0,(S.pv/Vp()-1.012)/.08))))*dt;const out=Math.min(S.pv,r);S.pv-=out;ch=true;
+    if(S.pipAt==='fiole'){S.fv+=out;S.fn+=out*S.pc;if(S.delivered==null)S.delivered=0;S.delivered+=out;S.usedPip=Vp()}else if(S.pipAt==='A-out'||S.pipAt==='A-in')S.A.v+=out;
+    if(h==='E'&&S.pipAt==='A-in'){S.hold=null;say('Sors d’abord la pointe du liquide (clique la pipette puis le bécher) pour ajuster goutte à goutte.')}
+    if(S.pv<=0){S.pv=0;S.hold=null;if(S.pipAt==='fiole')say('Pipette vidée dans la fiole. La dernière goutte reste dans la pointe : c’est normal. Repose la pipette.','ok')}}
+  if(h==='pour'||h==='drip'){if(S.fill!=='on'||S.stop){S.hold=null}else{S.fv+=(h==='pour'?Math.max(4,M.V1*.06):.35)*dt;checkFill();ch=true}}
+  if(S.read!=null&&S.elec!=='support'){S.readT+=dt;const tgt=pHof(S.elec==='B'?S.B.c:S.A.c);const k=Math.exp(-S.readT*2.4);const nv=tgt+(7-tgt)*k+(S.readT<3?.02*Math.sin(S.readT*9):0);if(Math.abs(nv-S.read)>.004){S.read=nv;ch=true}}
+  if(ch||S.dirty){S.dirty=false;draw()}}
+const pHof=c=>c>0?Math.min(7,-Math.log10(c)+.004):7;
+/* ----- bilan ----- */
+function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk':'bad'}">${b?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`;
+  const codes=new Set(S.log.map(l=>l.code));
+  const items=[ok(S.usedPip===M.V0,'Bonne pipette jaugée',`V₀ = ${fr(M.V0,1)} mL`),ok(!codes.has('pipFlacon'),'Pas de pipette dans le flacon de solution mère'),ok(!codes.has('bouche')&&!codes.has('propipette'),'Propipette bien utilisée'),
+    ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée'),
+    ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')];
+  const Cth=M.C1,Cobt=S.B.c||fc();
+  S.done=true;S.hand=null;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} mol/L</b>, soit pH = ${fr(pHof(Cth),2)} pour un acide fort.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} mol/L</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  renderCtrl()}
+/* ----- interface ----- */
+P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
+<div class="side"><p class="kick">Paillasse virtuelle · à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+const q=x=>P.querySelector(x),svg=q('svg');
+svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
+function draw(){svg.innerHTML=scene()}
+function renderSide(){if(S.done)return;const sc=q('.bscroll');
+  sc.innerHTML=`<div class="mission"><p><b>Mission :</b> préparer <b>V₁ = ${fr(M.V1,1)} mL</b> de solution S₁ d’acide chlorhydrique à <b>C₁ = ${SCI(M.C1)} mol/L</b> à partir de la solution mère S₀ à <b>C₀ = ${SCI(M.C0)} mol/L</b>, puis mesurer son pH.</p></div>
+  <p class="small">Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.</p>
+  <p class="hand">En main : <b>${S.hand?NAMES[S.hand]:'rien'}</b></p>
+  <div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;renderCtrl()}
+function renderCtrl(){const c=q('.bctrl');let h='';
+  if(!S.done){
+    if(S.pip&&S.pipAt!=='rack'&&S.prop==='on')h+=`<div class="grp"><span>Propipette</span><button data-a="A">A : chasser l’air</button><button data-h="S">S : aspirer (maintenir)</button><button data-h="E">E : couler goutte à goutte (maintenir)</button>${S.pipAt==='fiole'?'<button data-a="Vfull">E : vider complètement</button>':''}</div>`;
+    else if(S.pip&&S.pipAt!=='rack')h+=`<div class="grp"><span>Pipette</span><button data-h="S">Aspirer</button></div>`;
+    if(S.pip&&S.pipAt!=='rack')h+=`<div class="grp"><span>Pipette</span><button data-a="rack">Reposer la pipette</button></div>`;
+    if(S.fill==='on')h+=`<div class="grp"><span>Pissette</span><button data-h="pour">Verser (maintenir)</button><button data-h="drip">Goutte à goutte (maintenir)</button><button data-a="drop1">1 goutte</button><button data-a="stopPis">Reposer</button></div>`;
+    if(S.fv>0)h+=`<div class="grp"><span>Fiole</span>${S.stop?'<button data-a="shake">Agiter</button><button data-a="flip">Retourner 3 fois</button><button data-a="unstop">Déboucher</button>':''}<button data-a="reset">Vider et rincer</button></div>`}
+  c.innerHTML=h;
+  c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>pushAct(b.dataset.a));
+  c.querySelectorAll('[data-h]').forEach(b=>{const on=e=>{e.preventDefault();if(S.anim||S.done)return;if(b.dataset.h==='pour'||b.dataset.h==='drip'){if(S.fill!=='on')return}
+      if(b.dataset.h==='E'&&S.pv<=0)return say('La pipette est vide.');S.hold=b.dataset.h;b.classList.add('held');try{b.setPointerCapture(e.pointerId)}catch(_){}},off=()=>{if(S.hold===b.dataset.h)S.hold=null;b.classList.remove('held');renderSide()};
+    b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);
+    b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)on(e)}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')off()})})}
+window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
+q('.b-new').onclick=()=>{mission();renderSide();draw()};
+q('.b-end').onclick=()=>pushAct('end');
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
+function nextHint(){const tp=tolP(),tf=tolF();
+  if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
+  if(S.delivered==null){
+    if(!S.pip||S.pipAt==='rack')return 'Calcule V₀ = V₁ / F, puis prends la pipette jaugée de ce volume sur le support.';
+    if(Vp()!==M.V0)return 'Vérifie ta pipette : il faut prélever V₀ = V₁ / F. Repose-la et prends la bonne.';
+    if(S.prop!=='on')return 'Fixe la propipette : clique sur la propipette, puis sur la pipette.';
+    if(S.pv<Vp()&&S.pipAt!=='A-in')return 'Plonge la pointe dans la solution : clique sur la pipette, puis sur le bécher.';
+    if(S.pv<Vp())return 'Appuie sur A pour chasser l’air, puis maintiens S pour aspirer un peu au-dessus du trait.';
+    if(S.pv>Vp()+tp&&S.pipAt==='A-in')return 'Sors la pointe du liquide : clique sur la pipette, puis sur le bécher.';
+    if(S.pv>Vp()+tp)return 'Maintiens E et relâche dès que le bas du ménisque touche le trait (regarde la loupe).';
+    return 'Le volume est ajusté : amène la pipette au-dessus de la fiole (clique la pipette, puis la fiole) et vide-la.'}
+  if(S.pip&&S.pv>.01)return 'Vide complètement la pipette dans la fiole avec la valve E.';
+  if(S.pip&&S.pipAt!=='rack')return 'Repose la pipette sur son support.';
+  if(S.fv<M.V1*.7)return 'Ajoute de l’eau distillée jusqu’aux trois quarts : clique sur la pissette, puis sur la fiole.';
+  if(!S.mixed1&&S.fv<M.V1-tf)return 'Bouche la fiole (bouchon, puis fiole) et agite pour un premier mélange.';
+  if(S.fv<M.V1-tf)return (S.stop?'Débouche la fiole, puis c':'C')+'omplète goutte à goutte jusqu’à ce que le bas du ménisque soit sur le trait (loupe).';
+  if(!S.homog)return 'Bouche la fiole et retourne-la plusieurs fois pour homogénéiser.';
+  if(S.B.v<10)return (S.stop?'Débouche la fiole, puis v':'V')+'erse un peu de S₁ dans le bécher propre : clique sur la fiole, puis sur le bécher propre.';
+  if(S.elec!=='B')return 'Plonge l’électrode : clique sur l’électrode, puis sur le bécher propre.';
+  return 'Attends que la valeur se stabilise, puis clique sur « Terminer : voir le bilan ».'}
+mission();renderSide();draw();
+window.__BENCH={get S(){return S},get M(){return M},click,pushAct,tick};
+return{enter(){S.dirty=true},tick}};
+
+/* Moteur de paillasse manipulable générique : Manip(P,def) → {enter,tick}
+   def : mission() → M ; init(M) → S ; objs(S,M) → [{id,name,box:[x,y,w,h],pick}] ; draw(S,M,E) → svg ;
+   use(h,o,S,M,E) ; click(o,S,M,E) (prioritaire, renvoie true si traité) ; act(a,S,M,E) ; tick(dt,S,M,E) → true si redessin ;
+   controls(S,M) → [{label,items:[{t,a}|{t,h}|{inp,ph,u}]}] ; hint(S,M) ; bilan(S,M,E) → {items:[[ok,txt,det]],html} ;
+   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d'aide) */
+window.Manip=(P,def)=>{
+const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
+const E={fr,SCI:window.SCI,G,
+  say(t,k='info'){S.msg=t;S.msgK=k;S.dirty=true;side()},
+  err(t,code){S.log.push({t,code});E.say('⚠ '+t,'err')},
+  ok(t){E.say(t,'ok')},
+  has(code){return S.log.some(l=>l.code===code)},
+  anim(k,d,o={}){S.anim={k,t:0,d,...o};S.dirty=true},
+  ap(k){return S.anim&&(!k||S.anim.k===k)?Math.min(1,S.anim.t/S.anim.d):0},
+  inp(k){const v=(S.inputs[k]||'').replace(',','.').replace(/\s/g,'');return v===''?NaN:parseFloat(v)},
+  redraw(){S.dirty=true},side:()=>side()};
+function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
+const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function setView(v){S.view=v;vtabs();side();draw()}
+const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
+function click(o){if(S.anim||S.done)return;
+  if(def.click&&def.click(o,S,M,E))return draw();
+  const N=NAMES(),ob=(def.objs(S,M)||[]).find(b=>b.id===o);
+  if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
+  if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
+  if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
+  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
+/* ----- dessin ----- */
+function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect width="600" height="420" style="fill:var(--card)"/>`+(o||`<text x="300" y="205" text-anchor="middle" style="font:15px Arial,sans-serif;fill:var(--mut)">${V.empty||'Pas encore de mesure : retourne sur la paillasse.'}</text>`);S.dirty=false;return}let s=def.draw(S,M,E);const ob=def.objs(S,M)||[];
+  if(S.hand){const b=ob.find(x=>x.id===S.hand);if(b&&b.box&&!b.nosel)s+=`<rect x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
+  s+='<g class="hits">'+ob.filter(b=>b.box).sort((a,b)=>b.box[2]*b.box[3]-a.box[2]*a.box[3]).map(b=>`<rect class="hit" data-o="${b.id}" x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="8"><title>${(b.name||b.id).replace(/<[^>]+>/g,'')}</title></rect>`).join('')+'</g>';
+  svg.innerHTML=s;S.dirty=false}
+/* ----- panneau latéral ----- */
+function side(){if(!S)return;vtabs();if(S.done)return;const N=NAMES();
+  q('.mscroll').innerHTML=`<div class="mission">${def.missionHTML(M,S)}</div><p class="small">${def.help||'Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.'}</p>
+  <p class="hand">En main : <b>${S.hand?(N[S.hand]||S.hand):'rien'}</b></p><div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;
+  const C=def.controls?def.controls(S,M,E):[];let h='';
+  for(const g of C){if(!g||!g.items||!g.items.length)continue;h+=`<div class="grp"><span>${g.label||''}</span>`+g.items.map(it=>it.inp?`<label class="minp">${it.ph||''} <input type="text" inputmode="decimal" data-i="${it.inp}" value="${(S.inputs[it.inp]||'').replace(/"/g,'')}" style="width:${it.w||90}px"> ${it.u||''}</label>`:it.h?`<button data-h="${it.h}">${it.t}</button>`:`<button data-a="${it.a}"${it.off?' disabled':''}>${it.t}</button>`).join('')+`</div>`}
+  const c=q('.mctrl');c.innerHTML=h;
+  c.querySelectorAll('[data-i]').forEach(i=>i.oninput=()=>{S.inputs[i.dataset.i]=i.value});
+  c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+  c.querySelectorAll('[data-h]').forEach(b=>{const on=e=>{e.preventDefault();if(S.anim||S.done)return;S.hold=b.dataset.h;b.classList.add('held');try{b.setPointerCapture(e.pointerId)}catch(_){}},off=()=>{if(S.hold===b.dataset.h){S.hold=null;side()}b.classList.remove('held')};
+    b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);
+    b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)on(e)});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')off()})})}
+/* ----- boucle ----- */
+function tick(dt){if(!S)return;let ch=false;
+  if(S.anim){S.anim.t+=dt;ch=true;if(S.anim.t>=S.anim.d){const d=S.anim.done;S.anim=null;d&&d();side()}}
+  if(def.tick&&def.tick(dt,S,M,E))ch=true;
+  if(ch||S.dirty)draw()}
+/* ----- interface ----- */
+P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
+<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle · à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+const q=x=>P.querySelector(x),svg=q('svg');
+if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
+svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
+  if(def.svgClick&&!S.done&&!S.anim){const pt=svg.createSVGPoint?svg.createSVGPoint():null;let x,y;if(pt&&svg.getScreenCTM&&svg.getScreenCTM()){pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());x=r.x;y=r.y}else{x=e.offsetX;y=e.offsetY}
+    if(def.svgClick(x,y,S,M,E)!==false){side();draw()}else if(t)click(t.dataset.o)}});
+window.addEventListener('pointerup',()=>{if(S&&S.hold){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));side()}});
+q('.m-tip').onclick=()=>act('__tip');q('.m-new').onclick=()=>start();q('.m-end').onclick=()=>act('__end');
+start();
+const api={get S(){return S},get M(){return M},click,act,tick,setView,svgClick:(x,y)=>{if(def.svgClick(x,y,S,M,E)!==false){side();draw()}},input:(k,v)=>{S.inputs[k]=String(v)},def};
+(window.__MANIP=window.__MANIP||[]).push(api);
+return{enter(){S&&(S.dirty=true)},tick}};
+
+{
+/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+const CW=.55;
+const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
+const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
+const esc=t=>t.replace(/&(?!\w+;)/g,'&amp;').replace(/</g,'&lt;');
+function spans(s,fs){let h='',dy=0;for(const t of tok(s)){let d=0;if(t.k==='^')d=-fs*.42;if(t.k==='_')d=fs*.28;const sh=d-dy;dy=d;h+=`<tspan dy="${sh.toFixed(1)}"${t.k?` style="font-size:${(fs*.72).toFixed(1)}px"`:''}>${esc(t.v)}</tspan>`}if(dy)h+=`<tspan dy="${(-dy).toFixed(1)}">\u200b</tspan>`;return h}
+const FONT=(fs,b)=>`font:${b?'700 ':''}${fs}px Arial,'Helvetica Neue',Helvetica,sans-serif;white-space:pre`;
+let cache={},MS=null;try{document.fonts&&document.fonts.ready.then(()=>{cache={}});document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{cache={}})}catch(e){}
+function wS(s,fs,b){const k=fs+'|'+(b?'b':'')+s;if(cache[k]!=null)return cache[k];let w=0;
+  try{if(!MS||!MS.isConnected){cache={};const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('style','position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden');sv.setAttribute('aria-hidden','true');MS=document.createElementNS(NS,'text');sv.appendChild(MS);document.body.appendChild(sv)}
+    MS.setAttribute('style',FONT(fs,b));MS.innerHTML=spans(s,fs);w=MS.getComputedTextLength();if(!(w>0)&&String(s).trim())throw 0}catch(e){w=est(s,fs)}
+  return cache[k]=w}
+function txt(x,y,s,fs,col,b){return`<text x="${x}" y="${y}" style="${FONT(fs,b)};fill:${col}">${spans(s,fs)}</text>`}
+/* nuclides écrits en exposants/indices Unicode : ¹³¹₅₃I */
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+const NUC=/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₋₊]?[₀₁₂₃₄₅₆₇₈₉]+)([A-Z][a-z]?|[a-zαβγνp](?![a-z]))/;
+const SPLIT=/(.\u20D7|[⁰¹²³⁴⁵⁶⁷⁸⁹]+[₋₊]?[₀₁₂₃₄₅₆₇₈₉]+(?:[A-Z][a-z]?|[a-zαβγνp](?![a-z])))/;
+const nucParts=t=>{const m=t.match(NUC);return{A:[...m[1]].map(c=>SUPD.indexOf(c)).join(''),Z:[...m[2]].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join(''),X:m[3]}};
+const isNuc=t=>NUC.test(t)&&t.match(NUC)[0]===t;
+function nucSVG(cx,y,t,fs,col,b){const {A,Z,X}=nucParts(t),f2=fs*.62,wn=Math.max(wS(A,f2),wS(Z,f2));
+  return{s:txt(cx+wn-wS(A,f2),y-fs*.42,A,f2,col,b)+txt(cx+wn-wS(Z,f2),y+fs*.24,Z,f2,col,b)+txt(cx+wn+fs*.06,y,X,fs,col,b),w:wn+fs*.06+wS(X,fs)}}
+/* écriture « à la main » : X_Y → X_{Y} */
+const norm=s=>String(s).replace(/([^\s_{(])_([^\s{}(),;:=+−/·]+)/g,'$1_{$2}');
+const rich=s=>/_|\^\{|\u20D7/.test(s)||NUC.test(s);
+/* morceau de texte pouvant contenir des vecteurs : lettre suivie de U+20D7 */
+function seg(x,y,s,fs,col,b){let out='',cx=x;for(const part of String(s).split(SPLIT)){if(!part)continue;
+  if(isNuc(part)){const g=nucSVG(cx,y,part,fs,col,b);out+=g.s;cx+=g.w;continue}
+  if(part.length===2&&part[1]==='\u20D7'){const L=part[0],w=wS(L,fs,b);out+=txt(cx,y,L,fs,col,b);const ay=y-fs*.86,x1=cx+w*.1,x2=cx+w*.95;out+=`<path d="M${x1.toFixed(1)} ${ay.toFixed(1)}H${x2.toFixed(1)}M${(x2-4).toFixed(1)} ${(ay-3).toFixed(1)}L${x2.toFixed(1)} ${ay.toFixed(1)}L${(x2-4).toFixed(1)} ${(ay+3).toFixed(1)}" style="fill:none;stroke:${col};stroke-width:1.5;stroke-linecap:round"/>`;cx+=w}
+  else{out+=txt(cx,y,part,fs,col,b);cx+=wS(part,fs,b)}}return{s:out,w:cx-x}}
+const wSeg=(s,fs,b)=>String(s).split(SPLIT).reduce((w,p)=>{if(!p)return w;if(isNuc(p)){const {A,Z,X}=nucParts(p);return w+Math.max(wS(A,fs*.62,b),wS(Z,fs*.62,b))+fs*.06+wS(X,fs,b)}return w+wS(p.length===2&&p[1]==='\u20D7'?p[0]:p,fs,b)},0);
+const FP=s=>window.FRAC&&(String(s).indexOf('/')+String(s).indexOf('\\frac')>-2||String(s).indexOf('√(')>=0)?FRAC.parts(s):null;
+const hasF=p=>JSON.stringify(p).includes('"f"');
+function W(parts,fs,b){return(Array.isArray(parts)?parts:[parts]).reduce((w,p)=>w+(typeof p==='string'?(FP(p)?W(FP(p),fs,b):wSeg(p,fs,b)):p.f?Math.max(W(p.f[0],fs*.85,b),W(p.f[1],fs*.85,b))+fs*.54:p.q?W(p.q,fs,b)+fs*.86:wSeg(p.t,fs,p.b||b)),0)}
+function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Array.isArray(parts)?parts:[parts])){
+  if(typeof p==='string'){const fp=FP(p);if(fp){s+=R(cx,y,fp,fs,col,b);cx+=W(fp,fs,b);continue}const g=seg(cx,y,p,fs,col,b);s+=g.s;cx+=g.w}
+  else if(p.f){cx+=fs*.12;const up=JSON.stringify(p.f[0]).includes('_{')?fs*.16:0;const f2=fs*.85,wn=W(p.f[0],f2,b),wd=W(p.f[1],f2,b),w=Math.max(wn,wd)+fs*.3;const c=p.c||col;
+    s+=R(cx+(w-wn)/2,y-fs*.5-up,p.f[0],f2,c,b)+R(cx+(w-wd)/2,y+fs*.75,p.f[1],f2,c,b)+`<line x1="${cx+2}" y1="${y-fs*.32}" x2="${cx+w-2}" y2="${y-fs*.32}" style="stroke:${c};stroke-width:1.8"/>`;cx+=w+fs*.12}
+  else if(p.q){const c=p.c||col,fr=hasF(p.q),t=y-(fr?fs*1.62:fs*1.02),bt=y+(fr?fs*1.0:fs*.28),wi=W(p.q,fs,b),x0=cx+fs*.06,xs=x0+fs*.56,h=bt-t;
+    s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
+  else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.c||col,p.b||b).s;cx+=w}}
+  return s}
+/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*2.7:j.includes('"f"')?fs*2.3:fs*1.75};
+function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
+  {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
+      const lim=av&&yy+fs*.5>av[1]&&yy-fs*1.1<av[3]?av[0]-12:590;let w=W(l.p,fs);if(l.n)w+=24+wSeg(norm((l.arrow===false?'':'← ')+l.n),fs*.6,1);
+      if(x+w>lim)worst=Math.min(worst,(lim-x)/w);yy+=hh});if(worst>=.995)break;fs*=Math.max(.5,worst*.99)}}
+  L.forEach((l,i)=>{const a=Math.max(0,Math.min(1,(k-i)*1.6));const hh=l.h||LH(l.p,fs);
+    if(a>0){const cur=i===Math.min(n-1,Math.floor(k));s+=`<g style="opacity:${a.toFixed(2)}" transform="translate(${(1-a)*16},0)">`;
+      if(cur&&o.mark!==false)s+=`<rect x="${x-14}" y="${y-fs*1.05}" width="6" height="${fs*1.4}" rx="3" style="fill:var(--acc)"/>`;
+      s+=R(x,y,l.p,fs);if(l.n)s+=txt(o.nx||x+W(l.p,fs)+24,y-2,(l.arrow===false?'':'← ')+l.n,fs*.6,'var(--acc-ink)',1);s+='</g>'}
+    y+=hh});return s}
+/* repère simple pour tracer une courbe */
+function axes(x,y,w,h,xl,yl){return`<line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" style="stroke:var(--ink);stroke-width:1.8"/><line x1="${x}" y1="${y+h}" x2="${x}" y2="${y}" style="stroke:var(--ink);stroke-width:1.8"/><path d="M${x+w} ${y+h}l-8 -4v8zM${x} ${y}l-4 8h8z" style="fill:var(--ink)"/>`+txt(x+w-10,y+h+22,xl,15,'var(--ink)')+txt(x+8,y+10,yl,15,'var(--ink)')}
+function curve(x,y,w,h,fn,p=1,c='var(--acc)',xr=[0,1],yr=[0,1],dash=false){let d='';const N=80;for(let i=0;i<=N*p;i++){const u=xr[0]+(xr[1]-xr[0])*i/N,v=fn(u);d+=(i?'L':'M')+(x+i/N*w).toFixed(1)+' '+(y+h-(v-yr[0])/(yr[1]-yr[0])*h).toFixed(1)}return`<path d="${d}" style="fill:none;stroke:${c};stroke-width:3;${dash?'stroke-dasharray:6 5':''}"/>`}
+const vec=(x1,y1,x2,y2,c='var(--acc)',lab='',lx=0,ly=0)=>{const a=Math.atan2(y2-y1,x2-x1),h=12;return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:3.5"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.4)} ${y2-h*Math.sin(a-.4)}L${x2-h*Math.cos(a+.4)} ${y2-h*Math.sin(a+.4)}z" style="fill:${c}"/>`+(lab?R(x2+lx,y2+ly,lab,18,c):'')};
+window.MK={R,W,deriv,axes,curve,vec,txt,norm,rich,wSeg};
+}
+
+{
+const {R,deriv,axes,curve,vec,txt}=MK,{ease,seg,lerp,bubble}=G;
+const A='var(--acc)',B='var(--mouvement)',O='#e89a1c';
+const D=(L,o)=>p=>deriv(L,p,o);
+const box=(t,c)=>({t,box:1,c});
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+/* ---------- graphes ---------- */
+const gExpLn=p=>{const x=330,y=60,w=240,h=240;let s=axes(x,y,w,h,'x','y');const X=u=>x+(u+1)/5*w,Y=v=>y+h-(v+1)/5*h;
+  s+=`<line x1="${X(-1)}" y1="${Y(-1)}" x2="${X(4)}" y2="${Y(4)}" style="stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 5"/>`;
+  let d1='',d2='';for(let i=0;i<=60*p;i++){const u=-1+i/60*2.4;d1+=(i?'L':'M')+X(u)+' '+Y(Math.exp(u))}for(let i=1;i<=60*p;i++){const u=.25+i/60*3.75;d2+=(i>1?'L':'M')+X(u)+' '+Y(Math.log(u))}
+  return s+`<path d="${d1}" style="fill:none;stroke:${A};stroke-width:3"/><path d="${d2}" style="fill:none;stroke:${B};stroke-width:3"/>`+R(X(1.3)+6,Y(3.6),'exp',17,A)+R(X(3.2),Y(1.4)-8,'ln',17,B)+R(X(3.1),Y(3.4),'y = x',14,'var(--mut)')};
+const gDecay=(p,lab='t_{1/2}')=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t','N');s+=curve(x,y,w,h,u=>Math.exp(-u),p,A,[0,4],[0,1.1]);
+  if(p>.6){const tx=x+Math.log(2)/4*w,ty=y+h-.5/1.1*h;s+=`<path d="M${x} ${ty}H${tx}V${y+h}" style="fill:none;stroke:${O};stroke-width:2;stroke-dasharray:5 4"/>`+R(x-34,ty+5,'N₀/2',14,O)+R(tx-14,y+h+20,lab,15,O)}return s};
+const gCharge=(p,y0=0,yl='u',lim='E',tau=true)=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t',yl);const Yl=y+h-1/1.2*h;
+  s+=`<line x1="${x}" y1="${Yl}" x2="${x+w}" y2="${Yl}" style="stroke:${O};stroke-width:2;stroke-dasharray:6 5"/>`+R(x+w-30,Yl-8,lim,15,O);
+  s+=curve(x,y,w,h,u=>y0+(1-y0)*(1-Math.exp(-u)),p,A,[0,5],[0,1.2]);if(tau&&p>.7){const tx=x+w/5;s+=`<line x1="${x}" y1="${y+h-(y0*1.2/1.2)*0}" x2="${tx}" y2="${Yl}" style="stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 4"/>`+R(tx-4,y+h+20,'τ',15,'var(--mut)')}return s};
+const gCool=p=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t','θ');const Y=v=>y+h-(v-10)/70*h;
+  s+=`<line x1="${x}" y1="${Y(20)}" x2="${x+w}" y2="${Y(20)}" style="stroke:${O};stroke-width:2;stroke-dasharray:6 5"/>`+R(x+w-44,Y(20)-8,'θ_{ext}',15,O);
+  return s+curve(x,y,w,h,u=>20+60*Math.exp(-u),p,A,[0,5],[10,80])+R(x+6,Y(80)+4,'θ₀',15,A)};
+/* ---------- schémas de mécanique ---------- */
+const ground=`<rect x="0" y="372" width="600" height="48" style="fill:var(--soft)"/>`;
+function projectile(p,show=0){let s=ground;const ox=60,oy=360,sc=26,v0=11,al=55*Math.PI/180,g=9.81;
+  s+=`<line x1="${ox}" y1="${oy}" x2="${ox+500}" y2="${oy}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-300}" style="stroke:var(--ink);stroke-width:1.5"/>`+R(ox+505,oy+5,'x',16)+R(ox-6,oy-306,'y',16)+R(ox-22,oy+20,'O',15);
+  const T=2*v0*Math.sin(al)/g,tt=T*p;let d='';for(let i=0;i<=60;i++){const t=tt*i/60;d+=(i?'L':'M')+(ox+v0*Math.cos(al)*t*sc).toFixed(1)+' '+(oy-(v0*Math.sin(al)*t-g*t*t/2)*sc).toFixed(1)}
+  if(show>=1)s+=`<path d="${d}" style="fill:none;stroke:${A};stroke-width:2.5;stroke-dasharray:6 5"/>`;
+  const bx=ox+v0*Math.cos(al)*tt*sc,by=oy-(v0*Math.sin(al)*tt-g*tt*tt/2)*sc;
+  if(show===0)s+=vec(ox,oy,ox+v0*Math.cos(al)*9,oy-v0*Math.sin(al)*9,B,'v⃗₀',6,0)+`<path d="M${ox+40} ${oy}A40 40 0 0 0 ${ox+40*Math.cos(al)} ${oy-40*Math.sin(al)}" style="fill:none;stroke:var(--mut);stroke-width:1.5"/>`+R(ox+44,oy-14,'α',16,'var(--mut)');
+  s+=`<circle cx="${bx}" cy="${by}" r="11" style="fill:#d7e85a;stroke:var(--ink);stroke-width:2"/>`+vec(bx,by,bx,by+60,'#e4572e','P⃗',8,0);
+  if(show===2){const vx=v0*Math.cos(al),vy=v0*Math.sin(al)-g*tt;s+=vec(bx,by,bx+vx*7,by,B,'',0,0)+vec(bx,by,bx,by-vy*7,B,'',0,0)}
+  return s}
+function slope(p,fric){let s=ground;const al=25*Math.PI/180,x0=60,y0=372,L=520;const ex=x0+L*Math.cos(al),ey=y0-L*Math.sin(al);
+  s+=`<path d="M${x0} ${y0}L${ex} ${y0}L${ex} ${ey}z" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/>`;
+  const d=lerp(400,140,ease(p)),cx=x0+d*Math.cos(al),cy=y0-d*Math.sin(al),nx=-Math.sin(al),ny=-Math.cos(al);
+  const bx=cx+nx*22,by=cy+ny*22;s+=`<g transform="rotate(${-25} ${bx} ${by})"><rect x="${bx-30}" y="${by-22}" width="60" height="44" rx="5" style="fill:#7aa6e8;stroke:var(--ink);stroke-width:2"/></g>`;
+  s+=vec(bx,by,bx,by+90,'#e4572e','P⃗',8,10)+vec(bx,by,bx+nx*75,by+ny*75,B,'R⃗_{N}',6,0);
+  if(fric)s+=vec(bx,by,bx+Math.cos(al)*70,by-Math.sin(al)*70,O,'f⃗',4,-6);
+  s+=`<path d="M${x0+70} ${y0}A70 70 0 0 0 ${x0+70*Math.cos(al)} ${y0-70*Math.sin(al)}" style="fill:none;stroke:var(--mut)"/>`+R(x0+76,y0-10,'α',16,'var(--mut)');
+  {const dx=-Math.cos(al),dy=Math.sin(al),ox=ex+nx*95,oy=ey+ny*95;const ax=(x2,y2,c,w)=>{const a=Math.atan2(y2-oy,x2-ox),h=8;return`<path d="M${ox} ${oy}L${x2} ${y2}M${x2-h*Math.cos(a-.42)} ${y2-h*Math.sin(a-.42)}L${x2} ${y2}L${x2-h*Math.cos(a+.42)} ${y2-h*Math.sin(a+.42)}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round"/>`};s+=ax(ox+dx*470,oy+dy*470,'var(--ink)',1.6)+ax(ox+nx*80,oy+ny*80,'var(--ink)',1.6)+ax(ox+dx*36,oy+dy*36,A,3)+ax(ox+nx*34,oy+ny*34,A,3)+R(ox+dx*470-4,oy+dy*470+20,'x',16)+R(ox+nx*80+8,oy+ny*80,'y',16)+R(ox+dx*16-4,oy+dy*16+20,'i⃗',15,A)+R(ox+nx*18+8,oy+ny*18,'j⃗',15,A)+R(ox+6,oy-6,'O',15)}
+  return s}
+function fall(p,fric){let s=ground+G.rep(60,40,{lx:0,ly:320,ydown:1,yl:'z',jl:'u⃗_z',jleft:1});const t=p*3;const v=fric?9.81*1*(1-Math.exp(-t/1)):9.81*t,y=fric?40+12*(9.81*(t-1+Math.exp(-t))):40+12*4.9*t*t;const by=Math.min(350,y);
+  s+=`<circle cx="120" cy="${by}" r="16" style="fill:#d7e85a;stroke:var(--ink);stroke-width:2"/>`+vec(120,by,120,by+70,'#e4572e','P⃗',8,0);if(fric)s+=vec(120,by,120,by-Math.min(70,7*v),O,'f⃗',8,4);return s}
+const mini=(svg,x=372,y=8,k=.37)=>`<g transform="translate(${x},${y}) scale(${k})"><rect x="0" y="0" width="600" height="420" rx="20" style="fill:var(--card);stroke:var(--line);stroke-width:3"/>${svg}</g>`;
+const rnd=(a,b,d=0)=>{const k=10**d;return Math.round((a+Math.random()*(b-a))*k)/k};const pick=a=>a[Math.floor(Math.random()*a.length)];
+const f=(x,d)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+const sci=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return f(m,n-1)+'×10<sup>'+String(e).replace('-','−')+'</sup>'};
+Object.assign(window,{MG:{D,box,fr,A,B,O,gExpLn,gDecay,gCharge,gCool,projectile,slope,fall,ground,mini,rnd,pick,f,sci}});
+}
+</script><script>{
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const num=s=>parseFloat(String(s).replace(',','.').replace(/\s/g,''));
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+const store=k=>({get(n,d){try{const v=localStorage.getItem(k+'.'+n);return v==null?d:JSON.parse(v)}catch(e){return d}},set(n,v){try{localStorage.setItem(k+'.'+n,JSON.stringify(v))}catch(e){}}});
+window.SCI=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=x/10**e;return (m.toFixed(n-1)).replace('.',',')+'×10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||(c==='-'?'⁻':c)).join('')};
+window.RND=(a,b,d=0)=>{const k=10**d;return Math.round((a+Math.random()*(b-a))*k)/k};window.PICK=a=>a[Math.floor(Math.random()*a.length)];window.FR=(x,d)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+window.Chap=function(CH){
+  document.documentElement.style.setProperty('--acc',`var(--${CH.theme})`);
+  const st=store('chap.'+CH.num);
+  document.body.innerHTML=`<div class="app"><header class="top"><a class="home" href="../index.html">← Chapitres</a><span class="chip num">${CH.chip||CH.num}</span><div class="ttl"><small>${CH.sub||CH.themeName+' · Chapitre '+CH.num}</small><b>${CH.title}</b></div>
+  <nav class="tabs" role="tablist">${CH.tabs.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}">${t.label}</button>`).join('')}</nav></header>
+  <main id="main">${CH.tabs.map((t,i)=>`<section class="panel${i===0?' on':''}" id="pan${i}" role="tabpanel"></section>`).join('')}</main></div>`;
+  let active=0;const players=[];
+  CH.tabs.forEach((t,i)=>{const P=document.getElementById('pan'+i);players[i]=t.type==='slides'?slides(P,t,i):t.type==='exo'?exo(P,t,i):t.type==='bench'?Bench(P,t):t.type==='manip'?Manip(P,t.def):labs(P,t)});
+  const go=i=>{active=i;CH.tabs.forEach((_,k)=>{document.getElementById('tab'+k).setAttribute('aria-selected',k===i);document.getElementById('pan'+k).classList.toggle('on',k===i)});players[i]&&players[i].enter&&players[i].enter();try{history.replaceState(null,'','#'+CH.tabs[i].id)}catch(e){}};
+  CH.tabs.forEach((_,i)=>document.getElementById('tab'+i).onclick=()=>go(i));
+  const h=location.hash.slice(1),hi=CH.tabs.findIndex(t=>t.id===h);if(hi>0)go(hi);
+  let last=performance.now();(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{players[active]&&players[active].tick&&players[active].tick(dt)}catch(e){console.error(e)}requestAnimationFrame(loop)})(last);
+
+  /* ---------- diaporama animé ---------- */
+  function slides(P,T,ti){
+    P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Animation"></svg></div><div class="side"><p class="kick"></p><h2></h2><div class="scroll"></div><div class="bar"><i></i></div>
+    <div class="ctrl"><div class="dots">${T.slides.map((_,k)=>`<i data-k="${k}" title="Étape ${k+1}"></i>`).join('')}</div><button class="b-prev" aria-label="Étape précédente">◀</button><button class="b-play">Pause</button><button class="b-next pri">Suivant ▶</button></div></div>`;
+    const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let k=0,p=0,play=true;
+    function show(n){k=Math.max(0,Math.min(T.slides.length-1,n));p=0;play=true;const S=T.slides[k];q('.kick').textContent=(T.kick||'')+' · étape '+(k+1)+' / '+T.slides.length;q('h2').innerHTML=S.title;q('.scroll').innerHTML=S.html;
+      P.querySelectorAll('.dots i').forEach((d,j)=>{d.className=j===k?'on':j<k?'done':''});q('.b-next').textContent=k===T.slides.length-1?'Revoir depuis le début':'Suivant ▶';q('.b-play').textContent='Pause'}
+    q('.b-prev').onclick=()=>show(k-1);q('.b-next').onclick=()=>show(k===T.slides.length-1?0:k+1);q('.b-play').onclick=()=>{if(p>=1){p=0;play=true}else play=!play;q('.b-play').textContent=play?'Pause':(p>=1?'Rejouer':'Lecture')};
+    P.querySelectorAll('.dots i').forEach(d=>d.onclick=()=>show(+d.dataset.k));
+    show(0);
+    return{enter(){},tick(dt){const S=T.slides[k];if(play){p=Math.min(1,p+dt/(S.dur||6));if(p>=1){play=false;q('.b-play').textContent='Rejouer'}}svg.innerHTML=S.frame(p);q('.bar i').style.width=(p*100)+'%'}}}
+
+  /* ---------- exercice de laboratoire guidé ---------- */
+  function exo(P,T,ti){
+    P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(st.get('exov'+ti,null)||T.vars()):{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
+    if(k>=T.stages.length)k=T.stages.length-1;
+    function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
+      q('.kick').textContent=(T.kick||'Exercice')+' · étape '+(k+1)+' / '+T.stages.length;q('h2').innerHTML=val(S.title);
+      P.querySelectorAll('.steps li').forEach((l,j)=>l.className=j<k?'done':j===k?'cur':'');
+      const H0=val(S.html)||'';let body=(k>0&&S.kind!=='end'&&T.consigne!==false&&!/rappel/.test(H0)?`<details class="rappel" open><summary>Rappel de la consigne</summary>${val(T.consigne)||val(T.stages[0].html)||''}</details>`:'')+`<div>${H0}</div>`;
+      if(S.kind==='num')body+=`<div class="q"><p class="lab">${val(S.q)}</p><div class="row"><input type="text" inputmode="decimal" class="ans" aria-label="Réponse"><span>${val(S.u)||''}</span></div></div>`;
+      if(S.kind==='choice')body+=`<div class="q"><p class="lab">${val(S.q)}</p>${val(S.opts).map((o,j)=>`<label class="opt"><input type="radio" name="c${ti}" value="${j}"><span>${o}</span></label>`).join('')}</div>`;
+      if(S.kind==='mat')body+=`<div class="q"><p class="lab">${val(S.q)}</p><div class="mat">${val(S.items).map((it,j)=>`<label><input type="checkbox" value="${j}">${it.icon?`<svg viewBox="0 0 70 70">${it.icon}</svg>`:''}<span>${it.name}</span></label>`).join('')}</div></div>`;
+      if(S.kind==='order'){ctx.order=val(S.steps).map((s,j)=>j).sort(()=>Math.random()-.5);body+=`<div class="q"><p class="lab">${val(S.q)}</p><div class="order">${ctx.order.map(j=>`<button data-j="${j}">${val(S.steps)[j]}</button>`).join('')}</div></div>`}
+      if(S.kind==='do')body+=`<div class="q"><p class="lab">${S.q||'Regarde la manipulation se dérouler.'}</p></div>`;
+      if(S.kind==='end')body+=val(S.end)||'';
+      body+=`<p class="fb" aria-live="polite"></p>${(val(S.hints)||[]).map((h,j)=>`<p class="hint" data-h="${j}"><b>Coup de pouce : </b>${h}</p>`).join('')}`;
+      q('.scroll').innerHTML=body;q('.scroll').scrollTop=0;
+      q('.b-hint').style.display=(val(S.hints)||[]).length?'':'none';q('.b-go').textContent=S.kind==='do'?'Lancer la manipulation':S.kind==='end'?'Terminer':S.kind==='order'?'Continuer':'Valider';q('.b-go').disabled=S.kind==='order';
+      if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
+      if(S.kind==='end'){win(true)}}
+    function fb(t,ok){const e=q('.fb');e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
+    q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
+    q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
+      if(S.kind==='num'){const v=num(q('.ans').value);if(!isFinite(v)){fb('Écris un nombre (la virgule est acceptée).',false);return}const A=val(S.a);const e=(v-A)/A;if(Math.abs(e)<=S.tol)win();else{fb((S.ko&&S.ko(v,V))||('Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+'.'),false);if(hints===0)q('.b-hint').onclick()}}
+      if(S.kind==='choice'){const r=P.querySelector(`input[name=c${ti}]:checked`);if(!r){fb('Choisis une réponse.',false);return}if(+r.value===val(S.a))win();else{fb((val(S.why)&&val(S.why)[+r.value])||'Non, relis bien la question.',false)}}
+      if(S.kind==='mat'){const sel=[...P.querySelectorAll('.mat input:checked')].map(i=>+i.value);const IT=val(S.items),bad=sel.filter(j=>!IT[j].good),miss=IT.map((it,j)=>it.good&&!sel.includes(j)?j:-1).filter(j=>j>=0);
+        if(!bad.length&&!miss.length)win();else fb(bad.length?IT[bad[0]].name+' : '+IT[bad[0]].why:'Il manque encore '+miss.length+' élément(s) indispensable(s).',false)}
+      if(S.kind==='do'){anim=true;ap=0;q('.b-go').disabled=true;fb('Manipulation en cours…',true)}
+      if(S.kind==='end'){k=0;st.set('exo'+ti,0);newV();render()}};
+    render();
+    return{enter(){},tick(dt){const S=T.stages[k];if(anim){ap=Math.min(1,ap+dt/(S.dur||6));if(ap>=1){anim=false;win()}}svg.innerHTML=S.frame?S.frame(S.kind==='do'?ap:(solved?1:0),ctx,V):''}}}
+
+  /* ---------- labos ---------- */
+  function labs(P,T){P.classList.add('labs');P.style.gridTemplateColumns='1fr';P.innerHTML=`<div class="side" style="overflow:auto"><p class="kick">${T.kick||''}</p><h2>${T.title||'Labos libres'}</h2><p>${T.html||''}</p><div class="cards">${T.items.map(it=>`<a class="lab-card" href="${it.href}"><b>${it.t}</b><small>${it.d}</small><span>Ouvrir le labo →</span></a>`).join('')}</div></div>`;return{}}
+};
+}
+
+{
+/* Exercices à valeurs aléatoires, un onglet par chapitre */
+const {rnd,pick,f,sci}=MG,box=(t)=>({t,box:1,c:'var(--acc)'});
+const sT=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(e>=-2&&e<=3)return f(x,Math.max(0,n-1-e));return f(m,n-1)+'×10^{'+String(e).replace('-','−')+'}'};
+const DR=L=>(p,c,v)=>{const l=L(v);return MK.deriv(p?l:l.slice(0,1),1,{fs:22,x:30,y:80})};
+const shuffle=(a,seed)=>{const o=a.map((x,i)=>[x,Math.sin(seed*(i+1)*91.7)]);o.sort((x,y)=>x[1]-y[1]);return o.map(x=>x[0])};
+const LN2=Math.LN2,g=9.81,h=6.63e-34,c=3.00e8,e=1.60e-19,G=6.67e-11,MT=5.97e24,RT=6.37e6,FA=96500;
+const D={
+1:{vars:()=>({C0:pick([.1,.2,.5,1]),F:pick([2,4,5,10,20,25,50]),V1:pick([50,100,200,250,500]),m:pick([1,2,2.5,5]),n:pick([1,2,3,4]),Cw:pick([.01,.05,.1]),pHw:rnd(2.4,3.4,2),Cb:pick([.001,.002,.005,.01,.05]),cp:Math.floor(Math.random()*4),s:Math.random()}),stages:[
+ {title:'Diluer',kind:'num',html:v=>`<p>On veut préparer V₁ = ${f(v.V1,1)} mL de solution diluée ${v.F} fois.</p>`,q:'Volume V₀ de solution mère à prélever ?',u:'mL',a:v=>v.V1/v.F,tol:.01,hints:['V₀ = V₁ / F.'],frame:DR(v=>[{p:['F = V₁ / V₀']},{p:[box(`V₀ = ${f(v.V1,1)} / ${v.F} = ${f(v.V1/v.F,2)} mL`)]}])},
+ {title:'pH d’un acide fort',kind:'num',html:v=>`<p>Solution d’acide chlorhydrique (acide fort) de concentration C = ${sci(v.m*10**-v.n)} mol/L.</p>`,q:'Quel est son pH ?',a:v=>-Math.log10(v.m*10**-v.n),tol:.01,hints:['Acide fort : [H₃O⁺] = C, donc pH = −log C.'],frame:DR(v=>[{p:['pH = −log [H₃O⁺] = −log C']},{p:[box(`pH = ${f(-Math.log10(v.m*10**-v.n),2)}`)]}])},
+ {title:'pH d’une base forte',kind:'num',html:v=>`<p>Solution d’hydroxyde de sodium (base forte) à C = ${sci(v.Cb)} mol/L, à 25 °C (K<sub>e</sub> = 1,0×10⁻¹⁴).</p>`,q:'Quel est son pH ?',a:v=>14+Math.log10(v.Cb),tol:.01,hints:['[HO⁻] = C et [H₃O⁺] = K<sub>e</sub> / [HO⁻].','pH = 14 + log C.'],frame:DR(v=>[{p:['[H₃O⁺] = K_{e} / C']},{p:[box(`pH = 14 + log C = ${f(14+Math.log10(v.Cb),2)}`)]}])},
+ {title:'Taux d’avancement',kind:'num',html:v=>`<p>Solution d’acide éthanoïque à C = ${sci(v.Cw)} mol/L : pH mesuré = ${f(v.pHw,2)}.</p>`,q:'Taux d’avancement final τ (en %) ?',u:'%',a:v=>10**-v.pHw/v.Cw*100,tol:.03,hints:['τ = x<sub>f</sub> / x<sub>max</sub> = [H₃O⁺] / C.','[H₃O⁺] = 10<sup>−pH</sup>.'],frame:DR(v=>[{p:['τ = [H₃O⁺] / C = 10^{−pH} / C']},{p:[box(`τ ≈ ${f(10**-v.pHw/v.Cw*100,1)} %`)]}])},
+ {title:'Couple acide-base',kind:'choice',html:v=>`<p>Acide : <b>${['NH₄⁺','CH₃COOH','HCOOH','H₂O'][v.cp]}</b>.</p>`,q:'Quelle est sa base conjuguée ?',opts:v=>shuffle([['NH₃','CH₃COO⁻','HCOO⁻','HO⁻'][v.cp],['NH₂⁻','CH₃COOH₂⁺','HCOOH₂⁺','H₃O⁺'][v.cp],['NH₄OH','CH₃CO⁻','HCO⁻','O²⁻'][v.cp]],v.s),a:v=>shuffle([0,1,2],v.s).indexOf(0),hints:['La base conjuguée a un proton H⁺ de moins que l’acide.'],frame:DR(v=>[{p:['acide = base + H⁺']}])}]},
+2:{vars:()=>({k:rnd(.08,.6,3),A:rnd(.15,1.2,2),M:pick([58.4,158,180,342]),C:pick([.01,.02,.05,.1,.2]),sg:rnd(20,250,0),lam:rnd(450,650,0),s:Math.random()}),stages:[
+ {title:'Beer-Lambert',kind:'num',html:v=>`<p>Droite d’étalonnage : A = k × C avec k = ${f(v.k,3)} L/µmol. Une solution a une absorbance A = ${f(v.A,2)}.</p>`,q:'Sa concentration ?',u:'µmol/L',a:v=>v.A/v.k,tol:.02,hints:['C = A / k.'],frame:DR(v=>[{p:['A = k × C ⇒ C = A / k']},{p:[box(`C = ${f(v.A,2)} / ${f(v.k,3)} ≈ ${f(v.A/v.k,2)} µmol/L`)]}])},
+ {title:'Concentration en masse',kind:'num',html:v=>`<p>Une solution a une concentration C = ${f(v.C,2)} mol/L ; M = ${f(v.M,1)} g/mol.</p>`,q:'Concentration en masse C<sub>m</sub> ?',u:'g/L',a:v=>v.C*v.M,tol:.01,hints:['C<sub>m</sub> = C × M.'],frame:DR(v=>[{p:['C_{m} = C × M']},{p:[box(`C_{m} = ${f(v.C*v.M,2)} g/L`)]}])},
+ {title:'Loi de Kohlrausch',kind:'num',html:v=>`<p>Solution de chlorure de sodium : σ = ${f(v.sg,0)} mS/m. λ(Na⁺) = 5,01 et λ(Cl⁻) = 7,63 mS·m²/mol.</p>`,q:'Concentration C (en mol/m³, soit mmol/L) ?',u:'mol/m³',a:v=>v.sg/12.64,tol:.02,hints:['σ = (λ(Na⁺) + λ(Cl⁻)) × C.','C = σ / 12,64.'],frame:DR(v=>[{p:['σ = (λ_{Na⁺} + λ_{Cl⁻}) C']},{p:[box(`C = ${f(v.sg,0)} / 12,64 ≈ ${f(v.sg/12.64,1)} mol/m³`)]}])},
+ {title:'Couleur d’une solution',kind:'choice',html:v=>`<p>Une solution absorbe surtout vers ${f(v.lam,0)} nm.</p><p class="small">Domaines : violet 400–450 nm ; bleu 450–500 ; vert 500–560 ; jaune 560–590 ; orange 590–620 ; rouge 620–750. Sur le cercle chromatique, la couleur perçue est diamétralement opposée à la couleur absorbée (complémentaire).</p>`,q:'Quelle couleur aura-t-elle (couleur complémentaire) ?',opts:v=>{const col=v.lam<480?'jaune-orangé':v.lam<500?'orange':v.lam<560?'magenta (rose-violet)':v.lam<600?'bleu-violet':'bleu-vert';const all=['jaune-orangé','orange','magenta (rose-violet)','bleu-violet','bleu-vert'];return shuffle([col,...all.filter(x=>x!==col).slice(0,2)],v.s)},a:v=>{const col=v.lam<480?'jaune-orangé':v.lam<500?'orange':v.lam<560?'magenta (rose-violet)':v.lam<600?'bleu-violet':'bleu-vert';return D[2].stages[3].opts(v).indexOf(col)},hints:['Couleur perçue = couleur complémentaire de la couleur absorbée (cercle chromatique).'],frame:DR(v=>[{p:['couleur perçue = complémentaire de l’absorbée']}])}]},
+3:{vars:()=>({Va:pick([10,20,25]),Cb:pick([.05,.1,.2]),Ve:rnd(8,20,1),Cm:pick([.01,.02,.05]),Vm:rnd(8,18,1),VF:pick([10,20]),M:pick([60,46.1,122]),Vs:pick([50,100])}),stages:[
+ {title:'Titrage 1 : 1',kind:'num',html:v=>`<p>On titre V<sub>A</sub> = ${f(v.Va,1)} mL d’acide par la soude à C<sub>B</sub> = ${f(v.Cb,3)} mol/L. Volume équivalent : V<sub>E</sub> = ${f(v.Ve,1)} mL.</p>`,q:'Concentration C<sub>A</sub> ?',u:'mol/L',a:v=>v.Cb*v.Ve/v.Va,tol:.02,hints:['À l’équivalence : C<sub>A</sub> V<sub>A</sub> = C<sub>B</sub> V<sub>E</sub>.'],frame:DR(v=>[{p:['C_{A} V_{A} = C_{B} V_{E}']},{p:[box(`C_{A} = ${f(v.Cb,3)} × ${f(v.Ve,1)} / ${f(v.Va,1)} ≈ ${sT(v.Cb*v.Ve/v.Va,3)} mol/L`)]}])},
+ {title:'Titrage avec stœchiométrie',kind:'num',html:v=>`<p>MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. On titre ${f(v.VF,1)} mL de Fe²⁺ par MnO₄⁻ à ${f(v.Cm,3)} mol/L : V<sub>E</sub> = ${f(v.Vm,1)} mL.</p>`,q:'Concentration en Fe²⁺ ?',u:'mol/L',a:v=>5*v.Cm*v.Vm/v.VF,tol:.02,hints:['À l’équivalence : n(Fe²⁺)/5 = n(MnO₄⁻).','C(Fe²⁺) = 5 × C × V<sub>E</sub> / V.'],frame:DR(v=>[{p:['n(Fe²⁺) / 5 = n(MnO₄⁻)']},{p:[box(`C = 5 × ${f(v.Cm,3)} × ${f(v.Vm,1)} / ${v.VF} ≈ ${sT(5*v.Cm*v.Vm/v.VF,3)} mol/L`)]}])},
+ {title:'Masse dissoute',kind:'num',html:v=>`<p>On titre V<sub>A</sub> = ${f(v.Va,1)} mL d’une solution d’acide par la soude à C<sub>B</sub> = ${f(v.Cb,3)} mol/L : V<sub>E</sub> = ${f(v.Ve,1)} mL. Le volume total de cette solution d’acide est de ${v.Vs} mL ; M(acide) = ${f(v.M,1)} g/mol.</p>`,q:'Masse d’acide dans ce volume ?',u:'g',a:v=>v.Cb*v.Ve/v.Va*v.Vs/1000*v.M,tol:.02,hints:['n = C × V puis m = n × M (V en L).'],frame:DR(v=>[{p:['m = C × V × M']},{p:[box(`m ≈ ${sT(v.Cb*v.Ve/v.Va*v.Vs/1000*v.M,3)} g`)]}])}]},
+4:{vars:()=>({th:pick([5.27,8.02,12.3,28.8,30.1,1600,5730]),n:pick([2,3,4,5]),N0:pick([1e18,2e18,5e19,3e20]),fr:pick([.1,.2,.3,.6,.7])}),stages:[
+ {title:'Constante radioactive',kind:'num',html:v=>`<p>Demi-vie t<sub>1/2</sub> = ${f(v.th,v.th<100?2:0)} ans.</p>`,q:'Constante radioactive λ (en an⁻¹) ?',u:'an⁻¹',a:v=>LN2/v.th,tol:.02,hints:['λ = ln 2 / t<sub>1/2</sub>.'],frame:DR(v=>[{p:['λ = ln 2 / t_{1/2}']},{p:[box(`λ ≈ ${sT(LN2/v.th,3)} an^{−1}`)]}])},
+ {title:'Après plusieurs demi-vies',kind:'num',html:v=>`<p>Un échantillon contient N₀ = ${sci(v.N0)} noyaux.</p>`,q:v=>`Combien en reste-t-il après ${v.n} demi-vies ?`,a:v=>v.N0/2**v.n,tol:.02,hints:['À chaque demi-vie, le nombre de noyaux est divisé par 2.'],frame:DR(v=>[{p:[`N = N₀ / 2^{${v.n}}`]},{p:[box(`N = ${sT(v.N0/2**v.n,3)}`)]}])},
+ {title:'Activité',kind:'num',html:v=>`<p>t<sub>1/2</sub> = ${f(v.th,v.th<100?2:0)} ans = ${sci(v.th*3.156e7)} s ; N = ${sci(v.N0)} noyaux.</p>`,q:'Activité A = λN (en Bq) ?',u:'Bq',a:v=>LN2/(v.th*3.156e7)*v.N0,tol:.03,hints:['λ en s⁻¹ = ln 2 / t<sub>1/2</sub> (en s).'],frame:DR(v=>[{p:['A = λ N = (ln 2 / t_{1/2}) N']},{p:[box(`A ≈ ${sT(LN2/(v.th*3.156e7)*v.N0,3)} Bq`)]}])},
+ {title:'Datation',kind:'num',html:v=>`<p>Il reste ${f(v.fr*100,0)} % des noyaux initiaux ; t<sub>1/2</sub> = ${f(v.th,v.th<100?2:0)} ans.</p>`,q:'Âge de l’échantillon ?',u:'ans',a:v=>Math.log(1/v.fr)/(LN2/v.th),tol:.02,hints:['N/N₀ = e<sup>−λt</sup> ⇒ t = ln(N₀/N) / λ.'],frame:DR(v=>[{p:['t = ln(N₀/N) / λ = t_{1/2} ln(N₀/N) / ln 2']},{p:[box(`t ≈ ${sT(Math.log(1/v.fr)/(LN2/v.th),3)} ans`)]}])}]},
+5:{vars:()=>({k:pick([.002,.005,.01,.02,.05]),A0:pick([.01,.02,.05,.1]),t:pick([30,60,100,200]),dc:rnd(.5,4,1),dt:pick([10,20,30,60])}),stages:[
+ {title:'Temps de demi-réaction',kind:'num',html:v=>`<p>Réaction d’ordre 1, constante k = ${f(v.k,3)} s⁻¹.</p>`,q:'Temps de demi-réaction t<sub>1/2</sub> ?',u:'s',a:v=>LN2/v.k,tol:.02,hints:['Ordre 1 : t<sub>1/2</sub> = ln 2 / k.'],frame:DR(v=>[{p:['[A] = [A]₀ e^{−kt}']},{p:[box(`t_{1/2} = ln 2 / k ≈ ${sT(LN2/v.k,3)} s`)]}])},
+ {title:'Concentration à une date',kind:'num',html:v=>`<p>Ordre 1 : [A]₀ = ${f(v.A0,2)} mol/L ; k = ${f(v.k,3)} s⁻¹.</p>`,q:v=>`[A] à t = ${v.t} s ?`,u:'mol/L',a:v=>v.A0*Math.exp(-v.k*v.t),tol:.02,hints:['[A] = [A]₀ e<sup>−kt</sup>.'],frame:DR(v=>[{p:['[A] = [A]₀ e^{−kt}']},{p:[box(`[A] ≈ ${sT(v.A0*Math.exp(-v.k*v.t),3)} mol/L`)]}])},
+ {title:'Vitesse de disparition',kind:'num',html:v=>`<p>Ordre 1 : k = ${f(v.k,3)} s⁻¹ ; [A] = ${f(v.A0,2)} mol/L.</p>`,q:'Vitesse volumique de disparition v = k[A] (mol·L⁻¹·s⁻¹) ?',a:v=>v.k*v.A0,tol:.02,hints:['v = k × [A].'],frame:DR(v=>[{p:['v = −d[A]/dt = k [A]']},{p:[box(`v = ${sT(v.k*v.A0,3)} mol·L^{−1}·s^{−1}`)]}])},
+ {title:'Vitesse moyenne',kind:'num',html:v=>`<p>La concentration d’un produit augmente de ${f(v.dc,1)} mmol/L en ${v.dt} s.</p>`,q:'Vitesse volumique moyenne d’apparition (mmol·L⁻¹·s⁻¹) ?',a:v=>v.dc/v.dt,tol:.02,hints:['v = Δ[P] / Δt.'],frame:DR(v=>[{p:['v = Δ[P] / Δt']},{p:[box(`v ≈ ${sT(v.dc/v.dt,3)} mmol·L^{−1}·s^{−1}`)]}])}]},
+6:{vars:()=>({tau:pick([.04,.05,.06,.1]),d:rnd(5,30,1),v1:rnd(1,3,2),v2:rnd(2,5,2),v:rnd(5,30,1),R:rnd(20,200,0)}),stages:[
+ {title:'Vitesse sur une chronophotographie',kind:'num',html:v=>`<p>Images prises toutes les τ = ${f(v.tau*1000,0)} ms. Distance M₅M₇ = ${f(v.d,1)} cm.</p>`,q:'Vitesse v₆ (en m/s) ?',u:'m/s',a:v=>v.d/100/(2*v.tau),tol:.02,hints:['v₆ = M₅M₇ / (2τ), distance en m.'],frame:DR(v=>[{p:['v₆ = M₅M₇ / (2τ)']},{p:[box(`v₆ ≈ ${f(v.d/100/(2*v.tau),2)} m/s`)]}])},
+ {title:'Accélération moyenne',kind:'num',html:v=>`<p>v₅ = ${f(v.v1,2)} m/s et v₇ = ${f(v.v1+v.v2,2)} m/s ; τ = ${f(v.tau*1000,0)} ms.</p>`,q:'Accélération a₆ ?',u:'m/s²',a:v=>v.v2/(2*v.tau),tol:.02,hints:['a₆ = (v₇ − v₅) / (2τ).'],frame:DR(v=>[{p:['a₆ = (v₇ − v₅) / (2τ)']},{p:[box(`a₆ ≈ ${f(v.v2/(2*v.tau),2)} m/s²`)]}])},
+ {title:'Mouvement circulaire uniforme',kind:'num',html:v=>`<p>Une voiture roule à ${f(v.v,1)} m/s dans un virage de rayon ${f(v.R,0)} m.</p>`,q:'Accélération (centripète) ?',u:'m/s²',a:v=>v.v**2/v.R,tol:.02,hints:['a = v² / R, dirigée vers le centre.'],frame:DR(v=>[{p:['a = v² / R']},{p:[box(`a ≈ ${f(v.v**2/v.R,2)} m/s²`)]}])}]},
+7:{vars:()=>({U:pick([100,200,500,1000]),d:pick([2,4,5,10]),v0:rnd(5,20,1),al:pick([30,40,45,50,60]),m:pick([.2,.5,1,2]),Fx:rnd(1,10,1)}),stages:[
+ {title:'Champ électrique uniforme',kind:'num',html:v=>`<p>Deux plaques distantes de d = ${v.d} cm, tension U = ${v.U} V.</p>`,q:'Valeur du champ E (V/m) ?',u:'V/m',a:v=>v.U/(v.d/100),tol:.01,hints:['E = U / d, d en m.'],frame:DR(v=>[{p:['E = U / d']},{p:[box(`E = ${sT(v.U/(v.d/100),3)} V/m`)]}])},
+ {title:'Accélération d’un électron',kind:'num',html:v=>`<p>Deux plaques distantes de d = ${v.d} cm, tension U = ${v.U} V. Électron : e = 1,60×10⁻¹⁹ C, m = 9,11×10⁻³¹ kg (poids négligeable).</p>`,q:'Valeur de l’accélération (m/s²) ?',a:v=>1.6e-19*v.U/(v.d/100)/9.11e-31,tol:.02,hints:['a = eE / m (poids négligeable).'],frame:DR(v=>[{p:['m a⃗ = q E⃗ ⇒ a = eE / m']},{p:[box(`a ≈ ${sT(1.6e-19*v.U/(v.d/100)/9.11e-31,3)} m/s²`)]}])},
+ {title:'Portée d’un tir',kind:'num',html:v=>`<p>v₀ = ${f(v.v0,1)} m/s, α = ${v.al}°, g = 9,81 m/s², sans frottement.</p>`,q:'Portée ?',u:'m',a:v=>v.v0**2*Math.sin(2*v.al*Math.PI/180)/g,tol:.02,hints:['x<sub>P</sub> = v₀² sin(2α) / g.'],frame:DR(v=>[{p:['x_{P} = v₀² sin(2α) / g']},{p:[box(`x_{P} ≈ ${f(v.v0**2*Math.sin(2*v.al*Math.PI/180)/g,2)} m`)]}])},
+ {title:'Deuxième loi de Newton',kind:'num',html:v=>`<p>Un palet de ${f(v.m,1)} kg glisse sans frottement sous l’action d’une force horizontale de ${f(v.Fx,1)} N.</p>`,q:'Accélération ?',u:'m/s²',a:v=>v.Fx/v.m,tol:.01,hints:['a = F / m (poids et réaction se compensent).'],frame:DR(v=>[{p:['ΣF⃗ = m a⃗ ⇒ a = F / m']},{p:[box(`a = ${f(v.Fx/v.m,2)} m/s²`)]}])}]},
+8:{vars:()=>({hk:pick([400,800,2000,20000,35786]),T:pick([1.5,12,24,88]),r:pick([7000,10000,26600,42164])}),stages:[
+ {title:'Vitesse d’un satellite',kind:'num',html:v=>`<p>Satellite en orbite circulaire à l’altitude h = ${v.hk} km. G = 6,67×10⁻¹¹ SI, M<sub>T</sub> = 5,97×10²⁴ kg, R<sub>T</sub> = 6 370 km.</p>`,q:'Vitesse (en km/s) ?',u:'km/s',a:v=>Math.sqrt(G*MT/(RT+v.hk*1e3))/1000,tol:.02,hints:['v = √(G M<sub>T</sub> / r) avec r = R<sub>T</sub> + h en m.'],frame:DR(v=>[{p:['v = √(G M_{T} / (R_{T} + h))']},{p:[box(`v ≈ ${f(Math.sqrt(G*MT/(RT+v.hk*1e3))/1000,2)} km/s`)]}])},
+ {title:'Période de révolution',kind:'num',html:v=>`<p>Satellite en orbite circulaire à l’altitude h = ${v.hk} km. G = 6,67×10⁻¹¹ SI, M<sub>T</sub> = 5,97×10²⁴ kg, R<sub>T</sub> = 6 370 km.</p>`,q:'Période (en h) ?',u:'h',a:v=>{const r=RT+v.hk*1e3;return 2*Math.PI*Math.sqrt(r**3/(G*MT))/3600},tol:.02,hints:['T = 2π r / v, ou 3ᵉ loi de Kepler : T² = 4π² r³ / (G M<sub>T</sub>).'],frame:DR(v=>[{p:['T² / r³ = 4π² / (G M_{T})']},{p:[box(`T ≈ ${f(2*Math.PI*Math.sqrt((RT+v.hk*1e3)**3/(G*MT))/3600,2)} h`)]}])},
+ {title:'Troisième loi de Kepler',kind:'num',html:v=>`<p>Rayon d’orbite r = ${v.r} km autour de la Terre. G = 6,67×10⁻¹¹ SI, M<sub>T</sub> = 5,97×10²⁴ kg.</p>`,q:'Rapport T²/r³ (en s²/m³) ?',a:v=>4*Math.PI**2/(G*MT),tol:.02,hints:['T²/r³ = 4π² / (G M<sub>T</sub>) : il ne dépend pas du satellite !'],frame:DR(v=>[{p:['T² / r³ = 4π² / (G M_{T})']},{p:[box(`≈ ${sT(4*Math.PI**2/(G*MT),3)} s²/m³`)]}])}]},
+9:{vars:()=>({I:rnd(.05,.5,2),t:pick([10,20,30,60]),Q:rnd(.01,100,2),K:pick([1e-5,1e-2,10,1e3,1e8]),M:pick([63.5,65.4,107.9]),z:2}),stages:[
+ {title:'Sens d’évolution',kind:'choice',html:v=>`<p>Q<sub>r,i</sub> = ${f(v.Q,2)} et K = ${sci(v.K)}.</p>`,q:'Dans quel sens le système évolue-t-il ?',opts:['Sens direct (→)','Sens inverse (←)','Il n’évolue pas : il est à l’équilibre'],a:v=>v.Q<v.K?0:v.Q>v.K?1:2,hints:['Si Q<sub>r</sub> &lt; K : sens direct ; si Q<sub>r</sub> &gt; K : sens inverse.'],frame:DR(v=>[{p:['Q_{r} < K ⇒ sens direct ; Q_{r} > K ⇒ sens inverse']}])},
+ {title:'Charge débitée par une pile',kind:'num',html:v=>`<p>Une pile débite I = ${f(v.I,2)} A pendant ${v.t} min.</p>`,q:'Charge électrique Q (en C) ?',u:'C',a:v=>v.I*v.t*60,tol:.01,hints:['Q = I × Δt, Δt en s.'],frame:DR(v=>[{p:['Q = I Δt']},{p:[box(`Q = ${f(v.I*v.t*60,1)} C`)]}])},
+ {title:'Masse de métal consommée',kind:'num',html:v=>`<p>Une pile débite I = ${f(v.I,2)} A pendant ${v.t} min ; l’électrode qui s’oxyde perd 2 électrons par atome (M = ${f(v.M,1)} g/mol, F = 96 500 C/mol).</p>`,q:'Masse de métal consommée (en mg) ?',u:'mg',a:v=>v.I*v.t*60/(2*FA)*v.M*1000,tol:.02,hints:['n(e⁻) = Q / F ; n(métal) = n(e⁻) / 2 ; m = n M.'],frame:DR(v=>[{p:['m = Q M / (2 F)']},{p:[box(`m ≈ ${f(v.I*v.t*60/(2*FA)*v.M*1000,1)} mg`)]}])}]},
+10:{vars:()=>({pKa:rnd(3,10,1),dp:rnd(-1.5,1.5,1),r:pick([.1,.5,2,5,10])}),stages:[
+ {title:'Constante d’acidité',kind:'num',html:v=>`<p>pK<sub>a</sub> = ${f(v.pKa,1)}.</p>`,q:'Valeur de K<sub>a</sub> ?',a:v=>10**-v.pKa,tol:.02,hints:['K<sub>a</sub> = 10<sup>−pKa</sup>.'],frame:DR(v=>[{p:['K_{a} = 10^{−pKa}']},{p:[box(`K_{a} ≈ ${sT(10**-v.pKa,3)}`)]}])},
+ {title:'Espèce prédominante',kind:'choice',html:v=>`<p>Couple AH/A⁻ de pK<sub>a</sub> = ${f(v.pKa,1)} ; la solution a un pH = ${f(v.pKa+v.dp,1)}.</p>`,q:'Quelle espèce prédomine ?',opts:['AH (forme acide)','A⁻ (forme basique)','Les deux en même quantité'],a:v=>v.dp<0?0:v.dp>0?1:2,hints:['pH &lt; pK<sub>a</sub> : AH prédomine ; pH &gt; pK<sub>a</sub> : A⁻ prédomine.'],frame:DR(v=>[{p:['pH < pK_{a} : AH ; pH > pK_{a} : A⁻']}])},
+ {title:'Relation de Henderson',kind:'num',html:v=>`<p>pK<sub>a</sub> = ${f(v.pKa,1)} ; [A⁻]/[AH] = ${f(v.r,1)}.</p>`,q:'pH de la solution ?',a:v=>v.pKa+Math.log10(v.r),tol:.01,hints:['pH = pK<sub>a</sub> + log([A⁻]/[AH]).'],frame:DR(v=>[{p:['pH = pK_{a} + log([A⁻]/[AH])']},{p:[box(`pH = ${f(v.pKa+Math.log10(v.r),2)}`)]}])}]},
+11:{vars:()=>{const sc=pick([[340,440],[340,40000],[1500,1000],[1500,2e6],[3e8,5e14],[3e8,1e9]]);return{v:sc[0],fq:sc[1],vs:rnd(10,40,0),a:pick([40,60,80,100,120]),lam:pick([532,633,650]),D:pick([1.5,2,2.5]),b:pick([.2,.3,.5]),I:pick([1e-6,1e-5,1e-4,1e-3])}},stages:[
+ {title:'Longueur d’onde',kind:'num',html:v=>`<p>Une onde de fréquence ${sci(v.fq)} Hz se propage à ${sci(v.v)} m/s.</p>`,q:'Longueur d’onde λ (en m) ?',u:'m',a:v=>v.v/v.fq,tol:.02,hints:['λ = v / f.'],frame:DR(v=>[{p:['λ = v T = v / f']},{p:[box(`λ ≈ ${sT(v.v/v.fq,3)} m`)]}])},
+ {title:'Effet Doppler',kind:'num',html:v=>`<p>Une ambulance émet 440 Hz et s’approche à ${f(v.vs,0)} m/s ; v<sub>son</sub> = 340 m/s.</p>`,q:'Fréquence perçue ?',u:'Hz',a:v=>440*340/(340-v.vs),tol:.005,hints:['Source qui s’approche : f′ = f × v / (v − v<sub>s</sub>).'],frame:DR(v=>[{p:['f′ = f v / (v − v_{s})']},{p:[box(`f′ ≈ ${f(440*340/(340-v.vs),0)} Hz`)]}])},
+ {title:'Diffraction',kind:'num',html:v=>`<p>Laser λ = ${v.lam} nm, fente de largeur a = ${v.a} µm, écran à D = ${f(v.D,1)} m.</p>`,q:'Largeur de la tache centrale L (en cm) ?',u:'cm',a:v=>2*v.lam*1e-9*v.D/(v.a*1e-6)*100,tol:.02,hints:['θ = λ/a et L = 2 D θ.'],frame:DR(v=>[{p:['L = 2 λ D / a']},{p:[box(`L ≈ ${f(2*v.lam*1e-9*v.D/(v.a*1e-6)*100,2)} cm`)]}])},
+ {title:'Interférences',kind:'num',html:v=>`<p>Fentes d’Young distantes de b = ${f(v.b,1)} mm, λ = ${v.lam} nm, D = ${f(v.D,1)} m.</p>`,q:'Interfrange i (en mm) ?',u:'mm',a:v=>v.lam*1e-9*v.D/(v.b*1e-3)*1000,tol:.02,hints:['i = λ D / b.'],frame:DR(v=>[{p:['i = λ D / b']},{p:[box(`i ≈ ${f(v.lam*1e-9*v.D/(v.b*1e-3)*1000,2)} mm`)]}])},
+ {title:'Niveau sonore',kind:'num',html:v=>`<p>Intensité sonore I = ${sci(v.I)} W/m² ; I₀ = 1,0×10⁻¹² W/m².</p>`,q:'Niveau sonore L ?',u:'dB',a:v=>10*Math.log10(v.I/1e-12),tol:.01,hints:['L = 10 log(I / I₀).'],frame:DR(v=>[{p:['L = 10 log(I / I₀)']},{p:[box(`L = ${f(10*Math.log10(v.I/1e-12),0)} dB`)]}])}]},
+12:{vars:()=>{const o={na:rnd(.1,.5,2),nb:rnd(.1,.5,2),M:pick([88.1,130.2,102.1]),eta:rnd(.4,.9,2)};o.mo=Math.round(o.eta*Math.min(o.na,o.nb)*o.M*10)/10;return o},stages:[
+ {title:'Réactif limitant',kind:'choice',html:v=>`<p>Acide + alcool → ester + eau (1 : 1). n(acide) = ${f(v.na,2)} mol ; n(alcool) = ${f(v.nb,2)} mol.</p>`,q:'Quel est le réactif limitant ?',opts:['L’acide','L’alcool','Aucun : mélange stœchiométrique'],a:v=>v.na<v.nb?0:v.na>v.nb?1:2,hints:['Stœchiométrie 1 : 1 : le limitant est celui en plus petite quantité.'],frame:DR(v=>[{p:['x_{max} = min(n_{acide} ; n_{alcool})']}])},
+ {title:'Rendement',kind:'num',html:v=>`<p>Acide + alcool → ester + eau (1 : 1) avec n(acide) = ${f(v.na,2)} mol et n(alcool) = ${f(v.nb,2)} mol. On obtient m = ${f(v.mo,1)} g d’ester (M = ${f(v.M,1)} g/mol).</p>`,q:'Rendement (en %) ?',u:'%',a:v=>Math.min(100,v.mo/v.M/Math.min(v.na,v.nb)*100),tol:.02,hints:['η = n<sub>obtenu</sub> / n<sub>max</sub> avec n<sub>max</sub> = x<sub>max</sub>.'],frame:DR(v=>[{p:['η = n_{exp} / n_{max} = (m / M) / x_{max}']},{p:[box(`η ≈ ${f(Math.min(100,v.mo/v.M/Math.min(v.na,v.nb)*100),1)} %`)]}])}]},
+13:{vars:()=>({m:pick([.2,.5,1,1.5]),c:pick([4180,900,450,2400]),dt:rnd(5,60,0),e:pick([.1,.2,.3]),S:pick([1,2,5,10]),lam:pick([.04,1,1.2,50]),d1:rnd(10,25,0)}),stages:[
+ {title:'Énergie thermique',kind:'num',html:v=>`<p>On chauffe ${f(v.m,1)} kg d’un corps (c = ${v.c} J·kg⁻¹·K⁻¹) de ${f(v.dt,0)} °C.</p>`,q:'Énergie reçue Q (en kJ) ?',u:'kJ',a:v=>v.m*v.c*v.dt/1000,tol:.01,hints:['Q = m c Δθ.'],frame:DR(v=>[{p:['Q = m c Δθ']},{p:[box(`Q ≈ ${f(v.m*v.c*v.dt/1000,1)} kJ`)]}])},
+ {title:'Résistance thermique',kind:'num',html:v=>`<p>Paroi d’épaisseur e = ${f(v.e,1)} m, surface S = ${v.S} m², conductivité λ = ${f(v.lam,2)} W·m⁻¹·K⁻¹.</p>`,q:'Résistance thermique R<sub>th</sub> (K/W) ?',u:'K/W',a:v=>v.e/(v.lam*v.S),tol:.02,hints:['R<sub>th</sub> = e / (λ S).'],frame:DR(v=>[{p:['R_{th} = e / (λ S)']},{p:[box(`R_{th} ≈ ${sT(v.e/(v.lam*v.S),3)} K/W`)]}])},
+ {title:'Flux thermique',kind:'num',html:v=>`<p>Paroi d’épaisseur e = ${f(v.e,1)} m, surface S = ${v.S} m², conductivité λ = ${f(v.lam,2)} W·m⁻¹·K⁻¹ ; écart de température de ${f(v.d1,0)} °C.</p>`,q:'Flux thermique Φ (en W) ?',u:'W',a:v=>v.d1*v.lam*v.S/v.e,tol:.02,hints:['Φ = Δθ / R<sub>th</sub>.'],frame:DR(v=>[{p:['Φ = Δθ / R_{th}']},{p:[box(`Φ ≈ ${sT(v.d1*v.lam*v.S/v.e,3)} W`)]}])}]},
+14:{vars:()=>({R:pick([1e3,2.2e3,4.7e3,10e3,47e3]),C:pick([1e-6,10e-6,47e-6,100e-6,470e-6]),E:pick([5,6,9,12])}),stages:[
+ {title:'Temps caractéristique',kind:'num',html:v=>`<p>R = ${f(v.R/1000,1)} kΩ ; C = ${f(v.C*1e6,0)} µF.</p>`,q:'τ (en s) ?',u:'s',a:v=>v.R*v.C,tol:.01,hints:['τ = R C (unités SI).'],frame:DR(v=>[{p:['τ = R C']},{p:[box(`τ = ${sT(v.R*v.C,3)} s`)]}])},
+ {title:'Intensité initiale',kind:'num',html:v=>`<p>Charge sous E = ${v.E} V à travers R = ${f(v.R/1000,1)} kΩ, condensateur déchargé.</p>`,q:'Intensité à t = 0 (en mA) ?',u:'mA',a:v=>v.E/v.R*1000,tol:.01,hints:['À t = 0, u<sub>C</sub> = 0 : i = E / R.'],frame:DR(v=>[{p:['i(0) = E / R']},{p:[box(`i(0) ≈ ${f(v.E/v.R*1000,2)} mA`)]}])},
+ {title:'Charge stockée',kind:'num',html:v=>`<p>Condensateur de ${f(v.C*1e6,0)} µF chargé sous ${v.E} V.</p>`,q:'Charge q (en mC) ?',u:'mC',a:v=>v.C*v.E*1000,tol:.01,hints:['q = C u<sub>C</sub>.'],frame:DR(v=>[{p:['q = C u_{C}']},{p:[box(`q = ${sT(v.C*v.E*1000,3)} mC`)]}])},
+ {title:'Énergie stockée',kind:'num',html:v=>`<p>Condensateur de capacité C = ${f(v.C*1e6,0)} µF chargé sous E = ${v.E} V.</p>`,q:'Énergie stockée (en mJ) ?',u:'mJ',a:v=>.5*v.C*v.E**2*1000,tol:.01,hints:['E = ½ C u².'],frame:DR(v=>[{p:['E_{C} = ½ C u_{C}²']},{p:[box(`E_{C} = ${sT(.5*v.C*v.E**2*1000,3)} mJ`)]}])},
+ {title:'Tension à t = τ',kind:'num',html:v=>`<p>Charge sous E = ${v.E} V.</p>`,q:'u<sub>C</sub> à t = τ (en V) ?',u:'V',a:v=>v.E*(1-Math.exp(-1)),tol:.01,hints:['u<sub>C</sub>(τ) = E(1 − e<sup>−1</sup>) ≈ 0,63 E.'],frame:DR(v=>[{p:['u_{C}(τ) = E(1 − e^{−1})']},{p:[box(`u_{C}(τ) ≈ ${f(v.E*.632,2)} V`)]}])}]},
+15:{vars:()=>({f1:pick([50,80,100,120,150]),f2:pick([5,8,10,12.5,20,25]),al:pick([.5,1,2,3])}),stages:[
+ {title:'Grossissement',kind:'num',html:v=>`<p>Lunette afocale : f′₁ = ${v.f1} cm et f′₂ = ${f(v.f2,1)} cm.</p>`,q:'Grossissement G ?',a:v=>v.f1/v.f2,tol:.01,hints:['G = f′₁ / f′₂.'],frame:DR(v=>[{p:['G = α′ / α = f′₁ / f′₂']},{p:[box(`G = ${f(v.f1/v.f2,1)}`)]}])},
+ {title:'Encombrement',kind:'num',html:v=>`<p>Lunette afocale : f′₁ = ${v.f1} cm et f′₂ = ${f(v.f2,1)} cm.</p>`,q:'Distance entre les deux lentilles (cm) ?',u:'cm',a:v=>v.f1+v.f2,tol:.005,hints:['Lunette afocale : F′₁ = F₂, donc L = f′₁ + f′₂.'],frame:DR(v=>[{p:['L = f′₁ + f′₂']},{p:[box(`L = ${f(v.f1+v.f2,1)} cm`)]}])},
+ {title:'Angle apparent',kind:'num',html:v=>`<p>Un astre est vu à l’œil nu sous α = ${f(v.al,1)} mrad.</p>`,q:'Sous quel angle α′ le voit-on dans la lunette (mrad) ?',u:'mrad',a:v=>v.al*v.f1/v.f2,tol:.01,hints:['α′ = G α.'],frame:DR(v=>[{p:['α′ = G α']},{p:[box(`α′ = ${f(v.al*v.f1/v.f2,1)} mrad`)]}])}]},
+16:{vars:()=>({lam:pick([400,420,450,480,500]),W:pick([1.9,2.1,2.3]),P:rnd(80,300,0),S:pick([.5,1,1.6]),E:pick([800,1000])}),stages:[
+ {title:'Énergie d’un photon',kind:'num',html:v=>`<p>λ = ${v.lam} nm ; h = 6,63×10⁻³⁴ J·s ; c = 3,00×10⁸ m/s ; 1 eV = 1,60×10⁻¹⁹ J.</p>`,q:'Énergie du photon (en eV) ?',u:'eV',a:v=>h*c/(v.lam*1e-9)/e,tol:.02,hints:['E = h c / λ, puis divise par 1,60×10⁻¹⁹.'],frame:DR(v=>[{p:['E = h c / λ']},{p:[box(`E ≈ ${f(h*c/(v.lam*1e-9)/e,2)} eV`)]}])},
+ {title:'Effet photoélectrique',kind:'num',html:v=>`<p>Photon de longueur d’onde λ = ${v.lam} nm ; h = 6,63×10⁻³⁴ J·s ; c = 3,00×10⁸ m/s ; 1 eV = 1,60×10⁻¹⁹ J. Travail d’extraction du métal W = ${f(v.W,1)} eV.</p>`,q:'Énergie cinétique maximale des électrons (eV) ?',u:'eV',a:v=>h*c/(v.lam*1e-9)/e-v.W,tol:.03,hints:['E<sub>c</sub> = E<sub>photon</sub> − W, si positif.'],frame:DR(v=>[{p:['E_{c,max} = h c / λ − W']},{p:[box(`E_{c} ≈ ${f(Math.max(0,h*c/(v.lam*1e-9)/e-v.W),2)} eV`)]}])},
+ {title:'Rendement d’un panneau',kind:'num',html:v=>`<p>Panneau de ${f(v.S,1)} m² éclairé par ${v.E} W/m² ; il fournit P = ${f(v.P,0)} W.</p>`,q:'Rendement (en %) ?',u:'%',a:v=>v.P/(v.E*v.S)*100,tol:.02,hints:['η = P<sub>électrique</sub> / (E × S).'],frame:DR(v=>[{p:['η = P / (E S)']},{p:[box(`η ≈ ${f(v.P/(v.E*v.S)*100,1)} %`)]}])}]},
+17:{vars:()=>({V:pick([.1,.5,1,2,5]),rho:pick([1000,1030,800]),h:rnd(.5,5,1),z:rnd(1,20,1),S:pick([1,2,5]),v:rnd(.5,3,1)}),stages:[
+ {title:'Poussée d’Archimède',kind:'num',html:v=>`<p>Un objet de volume ${f(v.V,1)} L est totalement immergé dans un liquide de masse volumique ${v.rho} kg/m³ ; g = 9,81 N/kg.</p>`,q:'Poussée d’Archimède (en N) ?',u:'N',a:v=>v.rho*v.V/1000*g,tol:.01,hints:['Π = ρ V g, V en m³.'],frame:DR(v=>[{p:['Π = ρ_{liquide} V g']},{p:[box(`Π ≈ ${f(v.rho*v.V/1000*g,2)} N`)]}])},
+ {title:'Vidange : Torricelli',kind:'num',html:v=>`<p>L’eau s’écoule par un orifice situé h = ${f(v.h,1)} m sous la surface libre ; g = 9,81 m/s².</p>`,q:'Vitesse d’écoulement (m/s) ?',u:'m/s',a:v=>Math.sqrt(2*g*v.h),tol:.01,hints:['Bernoulli : v = √(2 g h).'],frame:DR(v=>[{p:['v = √(2 g h)']},{p:[box(`v ≈ ${f(Math.sqrt(2*g*v.h),2)} m/s`)]}])},
+ {title:'Pression en profondeur',kind:'num',html:v=>`<p>Plongée à ${f(v.z,1)} m dans l’eau de mer (ρ = 1 030 kg/m³) ; P₀ = 1,013×10⁵ Pa.</p>`,q:'Pression (en bar, 1 bar = 10⁵ Pa) ?',u:'bar',a:v=>(1.013e5+1030*g*v.z)/1e5,tol:.01,hints:['P = P₀ + ρ g z.'],frame:DR(v=>[{p:['P = P₀ + ρ g z']},{p:[box(`P ≈ ${f((1.013e5+1030*g*v.z)/1e5,2)} bar`)]}])},
+ {title:'Débit volumique',kind:'num',html:v=>`<p>Un tuyau de section ${v.S} cm² transporte de l’eau à ${f(v.v,1)} m/s.</p>`,q:'Débit volumique (en L/s) ?',u:'L/s',a:v=>v.S*1e-4*v.v*1000,tol:.01,hints:['D<sub>v</sub> = S × v (S en m²), puis 1 m³ = 1 000 L.'],frame:DR(v=>[{p:['D_{v} = S v']},{p:[box(`D_{v} = ${f(v.S*1e-4*v.v*1000,2)} L/s`)]}])}]}};
+window.addDrills=CH=>{const d=D[+CH.num];if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+}
+</script><script>{
+const {t:T,arrow,bubble,ease,seg,lerp,plot,meter}=G;
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+const bench=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`;
+const PR='var(--matiere)',NE='var(--mut)';
+const NDEF=`<defs><radialGradient id="nucP" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffc4b3"/><stop offset=".45" stop-color="#e4572e"/><stop offset="1" stop-color="#8e2a10"/></radialGradient><radialGradient id="nucN" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#a9b4c6"/><stop offset="1" stop-color="#4d5668"/></radialGradient></defs>`;
+function nucleus(cx,cy,np,nn,r=11,seed=1){const n=np+nn,Rb=r*1.02*Math.cbrt(n),pts=[];
+  for(let i=0;i<n;i++){const k=n===1?0:Math.cbrt((i+.5)/n)*Rb,z0=1-2*((i*.61803+seed*.137)%1),th=Math.acos(Math.max(-1,Math.min(1,z0))),ph=i*2.39996+seed*1.7;pts.push({x:k*Math.sin(th)*Math.cos(ph),y:k*Math.sin(th)*Math.sin(ph),z:k*Math.cos(th),i})}
+  const ord=pts.map(p=>p.i).sort((a,b)=>Math.sin(a*12.9898+seed*7.1)-Math.sin(b*12.9898+seed*7.1)),pro=new Set(ord.slice(0,np));
+  pts.sort((a,b)=>a.z-b.z);let s=NDEF+`<ellipse cx="${cx}" cy="${cy+Rb+r*.9}" rx="${Rb*.9}" ry="${r*.45}" style="fill:var(--ink);opacity:.12"/>`;
+  for(const p of pts){const rr=r*(.94+.12*(Rb?p.z/Rb:0));s+=`<circle cx="${(cx+p.x).toFixed(1)}" cy="${(cy+p.y).toFixed(1)}" r="${rr.toFixed(1)}" style="fill:url(#${pro.has(p.i)?'nucP':'nucN'});stroke:rgba(0,0,0,.25);stroke-width:.8"/>`}return s}
+function slideNoyau(p){let s=nucleus(200,200,6,6,13);s+=T(200,330,'noyau de carbone 12',{b:1});s+=NDEF+`<circle cx="400" cy="140" r="13" style="fill:url(#nucP)"/>`+T(430,145,'proton : charge +e',{a:'start'})+`<circle cx="400" cy="190" r="13" style="fill:url(#nucN)"/>`+T(430,195,'neutron : neutre',{a:'start'});
+  if(p>.4)s+=T(385,290,'¹²₆C',{a:'start',s:44,b:1})+T(462,256,'← A : nucléons',{a:'start',s:12})+T(462,300,'← Z : protons',{a:'start',s:12});
+  if(p>.75)s+=bubble(60,30,480,'isotopes : même Z, A différent (¹²C, ¹⁴C)');return s}
+function emit(p,type){let s='';const k=ease(seg(p,.3,.8));s+=nucleus(200,210,8,9,12,2);const lab={a:'α : noyau d’hélium ⁴₂He',m:'β⁻ : électron ⁰₋₁e',p:'β⁺ : positon ⁰₊₁e'}[type];
+  const x=lerp(250,520,k),y=lerp(200,120,k);if(type==='a')s+=nucleus(x,y,2,2,10,4);else s+=`<circle cx="${x}" cy="${y}" r="9" style="fill:${type==='m'?'var(--mouvement)':'var(--energie)'}"/>`+T(x,y+5,type==='m'?'−':'+',{s:13,b:1,c:'#fff'});
+  if(k>0&&k<1)for(let i=0;i<3;i++)s+=`<path d="M${x-20-i*14} ${y+8+i*3}l-10 4" style="stroke:var(--mut);stroke-width:2"/>`;s+=T(300,360,lab,{b:1,s:18});if(p>.85)s+=bubble(330,40,240,'le noyau se transforme');return s}
+function soddy(p){let s=T(300,150,'¹³¹₅₃I  →  ¹³¹₅₄Xe  +  ⁰₋₁e',{s:34,b:1});
+  if(p>.3)s+=bubble(80,200,440,'conservation du nombre de nucléons : 131 = 131 + 0');if(p>.6)s+=bubble(80,250,440,'conservation de la charge : 53 = 54 + (−1)');if(p>.85)s+=T(300,340,'Lois de conservation de Soddy',{b:1,s:18,c:'var(--acc-ink)'});return s}
+function grid(p,seed=3){let s='';const N=100,th=1-Math.pow(.5,p*3);let alive=0;for(let i=0;i<N;i++){const r=((Math.sin(i*12.9898+seed)*43758.5453)%1+1)%1;const dead=r<th;if(!dead)alive++;s+=`<rect x="${60+(i%10)*28}" y="${50+Math.floor(i/10)*28}" width="22" height="22" rx="5" style="fill:${dead?'transparent':'var(--acc)'};stroke:var(--acc);stroke-width:2"/>`}
+  s+=T(500,150,'t = '+fr(p*3,1)+' t½',{b:1,s:20})+T(500,190,'N = '+alive,{b:1,s:20});if(p>.9)s+=T(450,350,'on ne sait pas QUEL noyau va se désintégrer',{s:14,b:1,c:'var(--acc-ink)'});return s}
+function decay(p){const pts=[];for(let t=0;t<=lerp(0,40,ease(seg(p,0,.6)));t+=.5)pts.push([t,1000*Math.pow(.5,t/8)]);const P=plot(80,40,460,290,[0,40],[0,1050],[{pts}],'t (jours)','N',{tx:[0,8,16,24,32,40],ty:[0,250,500,750,1000]});let s=P.svg;
+  if(p>.65)[[8,500],[16,250],[24,125]].forEach(([t,n],i)=>{if(p>.65+i*.1)s+=`<path d="M${P.X(0)} ${P.Y(n)}H${P.X(t)}V${P.Y(0)}" style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4"/>`+T(P.X(t),P.Y(0)-6,(i+1)+' t½',{s:12,b:1})});return s}
+function c14(p,fr0=25){const age=5730*Math.log(100/fr0)/Math.LN2;const pts=[];for(let t=0;t<=lerp(0,25000,ease(seg(p,0,.5)));t+=250)pts.push([t,100*Math.pow(.5,t/5730)]);const P=plot(80,40,460,290,[0,25000],[0,105],[{pts}],'âge (ans)','¹⁴C restant (%)',{tx:[0,5730,11460,17190],ty:[0,25,50,75,100]});let s=P.svg;
+  if(p>.6)s+=`<path d="M${P.X(0)} ${P.Y(fr0)}H${P.X(age)}V${P.Y(0)}" style="fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:6 4"/>`+bubble(Math.min(P.X(age)-40,330),P.Y(fr0)-60,200,fr(fr0,0)+' % → '+Math.round(age).toLocaleString('fr-FR')+' ans');return s}
+const SL_C=[
+ {title:'Le noyau atomique',dur:6,html:`<p>Le noyau est formé de <b>Z protons</b> et de <b>N neutrons</b>, les nucléons (A = Z + N).</p><p class="f" style="font-size:1.5em"><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span></p><p>Des <b>isotopes</b> ont le même Z mais pas le même A. Certains noyaux sont instables : ils sont <b>radioactifs</b>.</p>`,frame:slideNoyau},
+ {title:'La radioactivité α',dur:5,html:`<p>Un noyau lourd émet un noyau d’hélium ⁴₂He.</p><p class="f">²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He</p>`,frame:p=>emit(p,'a')},
+ {title:'Les radioactivités β⁻ et β⁺',dur:5,html:`<p>β⁻ : un neutron se transforme en proton, un électron est émis.</p><p>β⁺ : un proton se transforme en neutron, un positon est émis.</p><p class="small">L’émission s’accompagne souvent d’un rayonnement γ.</p>`,frame:p=>emit(p,'m')},
+ {title:'Les lois de conservation',dur:6,html:`<p>Lors d’une désintégration, il y a conservation du <b>nombre de nucléons A</b> et de la <b>charge électrique Z</b>.</p><p>On peut ainsi compléter une équation de désintégration.</p>`,frame:soddy},
+ {title:'Un phénomène aléatoire',dur:8,html:`<p>On ne peut pas prévoir quand un noyau donné va se désintégrer.</p><p>Mais sur un grand nombre de noyaux, la moitié des noyaux présents se désintègre pendant chaque durée t½, appelée <b>demi-vie</b>.</p>`,frame:grid},
+ {title:'La loi de décroissance',dur:8,html:`<p class="f">N(t) = N₀ e<sup>−λt</sup></p><p class="f">t½ = ln 2 / λ</p><p>Après n demi-vies, il reste N₀ / 2ⁿ noyaux. Activité : A = λN (en Bq).</p>`,frame:decay},
+ {title:'Application : la datation',dur:7,html:`<p>Un être vivant contient du ¹⁴C (t½ = 5 730 ans) en proportion constante. À sa mort, les échanges avec le milieu cessent et la quantité de ¹⁴C diminue.</p><p>En mesurant ce qu’il reste, on date l’échantillon.</p>`,frame:c14}];
+
+/* animation : mesurer une activité au compteur Geiger */
+function geiger(t){const ph=Math.min(3,Math.floor(t)),f=Math.min(1,t-ph);let s=bench;
+  s+=`<rect x="80" y="230" width="200" height="40" rx="18" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><rect x="60" y="238" width="24" height="24" rx="4" style="fill:var(--ink)"/>`+T(180,256,'tube Geiger',{s:13,c:'var(--mut)'});
+  const src=ph>=1;if(src)s+=`<rect x="20" y="300" width="60" height="40" rx="6" style="fill:var(--energie)"/>`+T(50,325,'source',{s:12,b:1,c:'#fff'});
+  const rate=ph===0?.6:ph===1?8:ph===2?8*Math.pow(.5,f*2):8;let n=0;const dur=ph===0?f*60:f*10;n=Math.floor(rate*dur*(ph===0?1:1));
+  for(let i=0;i<10;i++){const k=(f*rate*.8+i*.37)%1;if(src&&i<rate)s+=`<line x1="${80-k*0}" y1="${300}" x2="${lerp(80,70,k)}" y2="${lerp(300,262,k)}" style="stroke:var(--energie);stroke-width:2;opacity:${1-k}"/>`}
+  s+=meter(350,60,200,100,String(ph===3?'':n),'compteur (coups)');
+  if(ph===0)s+=bubble(330,190,240,'bruit de fond : '+fr(.6*60*f,0)+' coups / min');
+  if(ph===1)s+=bubble(330,190,240,'source : '+n+' coups en '+fr(dur,0)+' s');
+  if(ph===2)s+=bubble(330,190,240,'le comptage diminue avec le temps');
+  if(ph===3){const pts=[];for(let d=0;d<=lerp(0,40,ease(seg(f,0,.7)));d+=4)pts.push([d,480*Math.pow(.5,d/8)]);const P=plot(330,190,240,170,[0,40],[0,500],[{pts,dots:1}],'t (j)','A (coups/min)',{tx:[0,20,40],ty:[0,250,500]});s+=P.svg}
+  return s}
+const SL_G=[
+ {title:'Mesurer le bruit de fond',dur:6,html:`<p>Sans source, le compteur détecte déjà quelques désintégrations : c’est le <b>bruit de fond</b> (radioactivité naturelle, rayons cosmiques).</p><p>On le mesure pour le soustraire ensuite.</p>`,frame:p=>geiger(p)},
+ {title:'Compter les désintégrations',dur:6,html:`<p>On place la source devant le tube et on compte pendant une durée fixée Δt.</p><p class="f">activité ≈ (N − N<sub>fond</sub>) / Δt</p>`,frame:p=>geiger(1+p)},
+ {title:'Recommencer au cours du temps',dur:6,html:`<p>On refait la mesure à différentes dates. Le nombre de coups diminue : la source se désintègre.</p>`,frame:p=>geiger(2+p)},
+ {title:'Tracer A(t)',dur:6,html:`<p>On trace l’activité en fonction du temps : on retrouve une décroissance exponentielle, de même demi-vie que N(t).</p><p class="f">A(t) = A₀ e<sup>−λt</sup></p>`,frame:p=>geiger(3+p)}];
+
+const curveI=()=>{const pts=[];for(let t=0;t<=40;t+=.5)pts.push([t,1000*Math.pow(.5,t/8.02)]);return plot(80,40,460,290,[0,40],[0,1050],[{pts}],'t (jours)','N (noyaux d’iode 131)',{tx:[0,4,8,12,16,20,24,28,32,36,40],ty:[0,250,500,750,1000]}).svg};
+const EXO={kick:'Exercice',vars:()=>{const n=PICK([2,3,4]),bf=PICK([30,40,45,50,60]),src=PICK([300,420,520,640,800]);return{n,bf,src,c:PICK([50,40,30,25,20,15,12.5,10])}},stages:[
+ {title:'L’iode 131 en médecine',kind:'choice',html:`<p>L’iode 131 sert à soigner certaines maladies de la thyroïde. C’est un émetteur <b>β⁻</b> : ¹³¹₅₃I → ¹³¹Y + ⁰₋₁e, où le noyau Y a un numéro atomique Z inconnu.</p>`,q:'Que vaut Z ?',opts:['52','53','54'],a:2,why:['Vérifie la conservation de la charge : 53 = Z + (−1).','Le noyau a changé : un neutron est devenu un proton.',''],hints:['Conservation de la charge : 53 = Z − 1.'],ok:'Z = 54 : c’est du xénon.',frame:p=>soddy(1)},
+ {title:'Le hasard',kind:'choice',html:`<p>Un échantillon contient 1 000 noyaux d’iode 131.</p>`,q:'Peut-on prévoir quel noyau se désintégrera en premier ?',opts:['Oui, le plus ancien','Non : la désintégration d’un noyau est aléatoire','Oui, celui qui est au bord'],a:1,why:['Les noyaux ne vieillissent pas.','','La position ne joue aucun rôle.'],frame:p=>grid(.3)},
+ {title:'La demi-vie',kind:'num',html:`<p>Voici l’évolution du nombre de noyaux d’iode 131.</p>`,q:'Détermine graphiquement la demi-vie t½.',u:'jours',a:8.02,tol:.04,hints:['Cherche la date où N = 500, la moitié de N₀.'],frame:curveI},
+ {title:'La constante radioactive',kind:'num',html:`<p>t½ = 8,02 jours.</p>`,q:'Calcule λ.',u:'j⁻¹',a:.0864,tol:.03,hints:['λ = ln 2 / t½.'],frame:curveI},
+ {title:v=>'Après '+Math.round(v.n*8.02)+' jours',kind:'num',html:v=>`<p>${Math.round(v.n*8.02)} jours ≈ ${v.n} demi-vies.</p>`,q:'Quel pourcentage des noyaux initiaux reste-t-il ?',u:'%',a:v=>100/2**v.n,tol:.04,hints:['Après n demi-vies : N/N₀ = 1/2ⁿ.'],frame:curveI},
+ {title:'Mesurer une activité',kind:'num',html:v=>`<p>Un compteur relève ${v.src} coups en 1 min devant la source, et ${v.bf} coups en 1 min sans source.</p>`,q:'Quelle est l’activité détectée, en coups par minute ?',u:'coups/min',a:v=>v.src-v.bf,tol:.01,hints:['On retire le bruit de fond.'],frame:p=>geiger(1.99)},
+ {title:'Datation au carbone 14',kind:'num',html:v=>`<p>Un os ne contient plus que ${fr(v.c,v.c%1?1:0)} % du ¹⁴C qu’il contenait à la mort de l’animal. t½(¹⁴C) = 5 730 ans.</p>`,q:'Quel est l’âge de l’os ?',u:'ans',a:v=>5730*Math.log(100/v.c)/Math.LN2,tol:.02,hints:v=>['N/N₀ = e<sup>−λt</sup> avec λ = ln 2 / t½.','t = t½ × ln(N₀/N) / ln 2 = 5 730 × ln('+fr(100/v.c,2)+') / ln 2.'],frame:(p,c,v)=>c14(p?1:.5,v.c)},
+ {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Écrire une équation de désintégration avec les lois de conservation.</li><li>Expliquer le caractère aléatoire de la désintégration.</li><li>Lire une demi-vie et calculer λ.</li><li>Corriger une mesure du bruit de fond.</li><li>Dater un échantillon.</li></ul></div><p>Dans <b>Labo libre</b>, observe 400 noyaux se désintégrer et vérifie la loi exponentielle.</p>`,frame:p=>decay(1)}]};
+window.CHAP={num:4,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Radioactivité',tabs:[
+ {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
+ {id:'geiger',label:'Compteur Geiger',type:'slides',kick:'Animation',slides:SL_G},
+ {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
+ {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Simule la désintégration de 400 noyaux, mesure la demi-vie, compare avec des dés.',items:[{t:'Décroissance radioactive et demi-vie',d:'Iode 131, radon 222, carbone 14, dés.',href:'../labs/radioactivite.html'}]}]};
+}
+
+{/* Paillasse ch04 : compteur Geiger, bruit de fond, écrans */
+const {t:T}=G;
+const SRC={a:{n:'α',iso:'américium 241',att:{pap:0,al:0,pb:0},range:4},b:{n:'β⁻',iso:'strontium 90',att:{pap:.92,al:.03,pb:0},range:99},g:{n:'γ',iso:'cobalt 60',att:{pap:1,al:.93,pb:.32},range:99}};
+const SCR={pap:{n:'feuille de papier',c:'#f4f1e6'},al:{n:'plaque d’aluminium (3 mm)',c:'#c9ced6'},pb:{n:'plaque de plomb (2 cm)',c:'#6d7480'}};
+const poisson=m=>Math.max(0,Math.round(m+Math.sqrt(m)*((Math.random()+Math.random()+Math.random()+Math.random()-2)*1.22)));
+const DEF={views:[{id:'tab',t:S=>'📋 Mesures'+(S.tab.length?' ('+S.tab.length+')':''),empty:'Lance un comptage de 60 s pour remplir le tableau.',draw:S=>{if(!S.tab.length)return '';let s=`<rect x="60" y="30" width="480" height="${44+S.tab.length*34}" rx="12" style="fill:var(--card);stroke:var(--line)"/>`+T(80,60,'Mesure',{a:'start',s:15,b:1})+T(520,60,'N en 60 s',{a:'end',s:15,b:1});S.tab.forEach((r,i)=>{s+=`<line x1="74" x2="526" y1="${70+i*34}" y2="${70+i*34}" style="stroke:var(--line)"/>`+T(80,94+i*34,r[0],{a:'start',s:15})+T(520,94+i*34,String(r[1]),{a:'end',s:15,b:1})});return s}}],title:'Identifier un rayonnement',kick:'Paillasse virtuelle · compteur Geiger',
+mission(){const k=PICK(['a','b','g']);return{k,R0:Math.round(40+Math.random()*40),bg:.3+Math.random()*.4}},
+init(){return{src:'chat',held:false,d:2,scr:null,N:null,run:0,tab:[],ans:{}}},
+missionHTML:M=>`<p><b>Mission :</b> une source radioactive inconnue est rangée dans le château de plomb. Mesure le bruit de fond, puis le comptage de la source avec et sans écrans pour <b>identifier le rayonnement émis</b> (α, β⁻ ou γ) et déterminer le <b>taux de comptage net</b> à 2 cm.</p>`,
+objs(S,M){const o=[{id:'chat',name:'le château de plomb',box:[30,290,110,94]},{id:'pin',name:'la pince',box:[150,350,70,34],pick:!S.held},{id:'sup',name:'le support de source',box:[230,290,60,94]}];
+  if(S.src==='sup')o.push({id:'src',name:'la source',box:[244,300,32,30]});if(S.src==='chat'&&!S.held)o.push({id:'src',name:'la source',box:[70,300,30,24]});
+  for(const k in SCR)if(S.scr!==k)o.push({id:k,name:'la '+SCR[k].n,box:[380+Object.keys(SCR).indexOf(k)*62,320,50,64],pick:true});
+  if(S.scr)o.push({id:'slot',name:'l’écran en place',box:[292,286,22,98]});return o},
+draw(S,M,E){let s=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`;
+  s+=`<rect x="30" y="300" width="110" height="84" rx="6" style="fill:#5d636c;stroke:var(--ink);stroke-width:2"/><rect x="62" y="292" width="46" height="12" rx="3" style="fill:#4a4f57"/>`+T(85,350,'château',{s:12,b:1,c:'#fff'})+T(85,365,'de plomb',{s:12,b:1,c:'#fff'});
+  if(S.src==='chat'&&!S.held)s+=`<circle cx="85" cy="300" r="9" style="fill:#e8c34a;stroke:var(--ink);stroke-width:1.5"/>`;
+  /* pince */
+  const px=S.held?260:185,py=S.held?240:368;s+=`<path d="M${px-35} ${py}L${px} ${py-6}M${px-35} ${py}L${px} ${py+6}" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/>`;if(S.held)s+=`<circle cx="${px+6}" cy="${py}" r="9" style="fill:#e8c34a;stroke:var(--ink);stroke-width:1.5"/>`;
+  s+=T(185,404,'pince',{s:10,c:'var(--mut)'});
+  /* banc : support, écran, tube GM */
+  s+=`<rect x="230" y="376" width="300" height="8" rx="3" style="fill:var(--line)"/>`;for(let d=2;d<=8;d+=2){const x=330-d*14;s+=`<line x1="${x}" y1="376" x2="${x}" y2="384" style="stroke:var(--ink)"/>`+T(x,398,d+' cm',{s:9,c:'var(--mut)'})}
+  const sx=330-S.d*14;s+=`<rect x="${sx-8}" y="318" width="16" height="58" style="fill:var(--soft);stroke:var(--ink);stroke-width:1.5"/>`;if(S.src==='sup')s+=`<circle cx="${sx}" cy="312" r="9" style="fill:#e8c34a;stroke:var(--ink);stroke-width:1.5"/>`+T(sx,292,M?'':'',{s:10});
+  if(S.scr)s+=`<rect x="${(sx+330)/2-5}" y="290" width="10" height="86" style="fill:${SCR[S.scr].c};stroke:var(--ink);stroke-width:1.2"/>`;
+  s+=`<rect x="330" y="300" width="120" height="24" rx="12" style="fill:#d5dae2;stroke:var(--ink);stroke-width:1.6"/><rect x="326" y="302" width="8" height="20" rx="2" style="fill:#8c939d"/><line x1="450" y1="312" x2="500" y2="200" style="stroke:var(--ink);stroke-width:1.6"/>`+T(390,292,'tube Geiger-Müller',{s:10,c:'var(--mut)'});
+  if(S.run&&S.src==='sup'&&Math.random()<.7)s+=`<circle cx="${sx+8+Math.random()*60}" cy="${312+(Math.random()-.5)*10}" r="2" style="fill:var(--energie)"/>`;
+  /* compteur */
+  s+=`<rect x="400" y="110" width="180" height="100" rx="12" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><rect x="412" y="122" width="156" height="50" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>`+T(560,156,S.N==null?'—':String(S.N),{s:24,b:1,a:'end'})+T(490,190,S.run?'comptage… '+Math.min(60,Math.round(S.run))+' s':'compteur · durée 60 s',{s:11,c:'var(--mut)'});
+  /* écrans */
+  Object.keys(SCR).forEach((k,i)=>{if(S.scr===k)return;const x=385+i*62;s+=`<rect x="${x}" y="330" width="40" height="54" style="fill:${SCR[k].c};stroke:var(--ink);stroke-width:1.2"/>`+T(x+20,398,{pap:'papier',al:'alu',pb:'plomb'}[k],{s:10,c:'var(--mut)'})});
+  /* tableau */
+  return s},
+click(o,S,M,E){if(o==='src'&&S.hand!=='pin'&&!S.held){E.err('On ne touche jamais une source radioactive à la main : utilise la pince.','main');return true}
+  if(o==='slot'&&!S.hand){const k=S.scr;S.scr=null;E.say('Tu retires la '+SCR[k].n+'.');return true}return false},
+use(h,o,S,M,E){if(h===null)return false;
+  if(h==='pin'){if(o==='src'){S.held=true;if(S.src==='sup')S.src=null;else S.src=null;return E.say('La source est tenue par la pince. Pose-la sur le support ou range-la dans le château.')}
+    if(S.held&&o==='sup'){S.src='sup';S.held=false;S.hand=null;return E.ok('Source posée sur le support, face au tube Geiger.')}
+    if(S.held&&o==='chat'){S.src='chat';S.held=false;S.hand=null;return E.ok('Source rangée dans le château de plomb.')}return E.say('La pince sert à manipuler la source.')}
+  if(SCR[h]){if(o==='sup'||o==='slot'){if(S.scr)return E.say('Retire d’abord l’écran déjà en place.');S.scr=h;S.hand=null;return E.say('Écran ('+SCR[h].n+') placé entre la source et le tube.')}return E.say('L’écran se place entre la source et le tube (clique le support).')}
+  return false},
+controls(S,M){const C=[{label:'Distance source–tube',items:[{t:'− 2 cm',a:'d-'},{t:'+ 2 cm',a:'d+'}]},{label:'Compteur',items:[{t:'Compter pendant 60 s',a:'count'}]}];
+  if(S.tab.length>=3)C.push({label:'Conclusion',items:[{t:'α',a:'ta'},{t:'β⁻',a:'tb'},{t:'γ',a:'tg'},{inp:'n',ph:'taux net n =',u:'coups/s'},{t:'Vérifier n',a:'check'}]});return C},
+act(a,S,M,E){if(a==='d-'||a==='d+'){S.d=Math.max(2,Math.min(8,S.d+(a==='d+'?2:-2)));return E.say('Distance source–tube : '+S.d+' cm.')}
+  if(a==='count'){if(S.held)return E.say('Pose d’abord la source.');let rate=M.bg;if(S.src==='sup'){const sc=SRC[M.k];let r=sc.range<S.d?0:M.R0*4/(S.d*S.d);if(S.scr)r*=sc.att[S.scr];rate+=r}
+    S.N=null;S.run=.01;E.anim('count',3,{done:()=>{S.N=poisson(rate*60);S.run=0;const lab=S.src==='sup'?'source à '+S.d+' cm'+(S.scr?' + '+SCR[S.scr].n:''):'bruit de fond (source rangée)';S.tab.push([lab,S.N]);if(S.tab.length>8)S.tab.shift();if(S.src!=='sup')S.bgN=S.N;else if(!S.scr&&S.d===2)S.N2=S.N;if(S.scr)(S.scrs=S.scrs||{})[S.scr]=1;E.say('Comptage terminé : N = '+S.N+' coups en 60 s.')}});return}
+  if(a[0]==='t'&&a.length===2){S.ans.t=a[1];return a[1]===M.k?E.ok('Exact : c’est un rayonnement '+SRC[M.k].n+'.'):E.err('Regarde quels écrans arrêtent le rayonnement : α est arrêté par le papier, β⁻ par l’aluminium, γ seulement atténué par le plomb.','type')}
+  if(a==='check'){const v=E.inp('n');if(S.bgN==null||S.N2==null)return E.say('Il te faut le bruit de fond et le comptage à 2 cm sans écran.');const ref=(S.N2-S.bgN)/60;S.ans.n=v;return Math.abs(v-ref)<=Math.max(.05*ref,.3)?E.ok('Bon : n = (N − N_bruit)/Δt ≈ '+E.fr(ref,1)+' coups/s.'):E.err('Taux net : n = (N − N_bruit) / Δt, avec Δt = 60 s.','n')}},
+tick(dt,S){if(S.run){S.run+=dt*20;return true}return false},
+hint(S,M){if(S.bgN==null)return 'Commence par le bruit de fond : source rangée, clique « Compter pendant 60 s ».';if(S.src!=='sup'&&!S.held)return 'Prends la pince, puis la source, puis pose-la sur le support.';
+  if(S.N2==null)return 'Compte à 2 cm sans écran.';if(!S.scrs||Object.keys(S.scrs).length<3)return 'Place successivement chaque écran (papier, aluminium, plomb) et compte à chaque fois.';if(!S.ans.t)return 'Conclus : quel écran arrête le rayonnement ?';if(S.src!=='chat')return 'Range la source dans le château de plomb avec la pince.';return 'Calcule n = (N − N_bruit)/60 et clique « Terminer ».'},
+bilan(S,M,E){const ref=S.N2!=null&&S.bgN!=null?(S.N2-S.bgN)/60:null;
+  return{items:[[S.bgN!=null,'Bruit de fond mesuré'],[!E.has('main'),'Source manipulée uniquement avec la pince'],[S.N2!=null,'Comptage à 2 cm sans écran'],[S.scrs&&Object.keys(S.scrs).length>=3,'Effet des trois écrans testé'],[S.ans.t===M.k,'Rayonnement identifié','source : '+SRC[M.k].iso+' ('+SRC[M.k].n+')'],[ref!=null&&S.ans.n!=null&&Math.abs(S.ans.n-ref)<=Math.max(.05*ref,.3),'Taux de comptage net',ref!=null?'n ≈ '+E.fr(ref,1)+' coups/s':''],[S.src==='chat'&&!S.held,'Source rangée dans le château en fin de séance']],
+    html:'<p class="small">Le comptage est aléatoire : deux mesures identiques ne donnent jamais exactement le même nombre.</p>'}},
+demo:[['a','count'],['c','pin'],['c','src'],['c','sup'],['a','count'],['c','pap'],['c','sup'],['a','count'],['c','slot'],['c','al'],['c','sup'],['a','count'],['c','slot'],['c','pb'],['c','sup'],['a','count'],['c','slot'],['f',(S,M,B)=>B.act('t'+M.k)],['i','n',(S)=>String(((S.N2-S.bgN)/60).toFixed(2)).replace('.',',')],['a','check'],['c','pin'],['c','src'],['c','chat']]};
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+}
+</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
+   Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
+   Écriture explicite possible : \frac{a}{b}. */
+window.FRAC=window.FRAC||(()=>{
+const OPC=/^[A-Za-z0-9À-ÖØ-öø-ÿΑ-Ωα-ωϑϕϵ′″°½¼¾²³¹⁰-⁹⁺⁻ⁿⁱᵃ-ᶻ₀-₉₊₋ₐ-ₜΔ∞πℓ√ħ∑∫⃗]$/;
+const FUN=/^(ln|log|lg|exp|sin|cos|tan)$/;
+/* --- découpage en atomes --- */
+function atomsHTML(s){const A=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c==='<'){
+      const m=s.slice(i).match(/^<(sub|sup)\b[^>]*>[\s\S]*?<\/\1>/);
+      if(m){A.push({s:m[0],k:m[1],t:m[0].replace(/<[^>]+>/g,'')});i+=m[0].length;continue}
+      const o=s.slice(i).match(/^<span class="(v|nuc|fr|sq)"[^>]*>/);
+      if(o){let d=0,j=i;const re=/<span\b[^>]*>|<\/span>/g;re.lastIndex=i;let mm;while((mm=re.exec(s))){d+=mm[0][1]==='/'?-1:1;if(!d){j=re.lastIndex;break}}
+        if(j>i){const w=s.slice(i,j);A.push({s:w,k:o[1],t:w.replace(/<[^>]+>/g,'')});i=j;continue}}
+      const t=s.slice(i).match(/^<[^>]*>/);if(t){A.push({s:t[0],k:'tag',t:''});i+=t[0].length;continue}}
+    if(c==='&'){const e=s.slice(i).match(/^&(#?\w+);/);if(e){const n=e[1];A.push({s:e[0],k:'ch',c:n==='nbsp'||n==='#160'?' ':n==='lt'?'<':n==='gt'?'>':'&',t:n==='nbsp'?' ':''});i+=e[0].length;continue}}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;
+    if(s[i+cp.length]==='⃗')w+='⃗';
+    A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+function groupQ(A){for(let i=A.length-2;i>=0;i--){const a=A[i],b=A[i+1];if(a.k==='ch'&&a.c==='√'&&b&&b.k==='ch'&&b.c==='('){const m=matchFwd(A,i+1);if(m<0)continue;const inner=A.slice(i+2,m);A.splice(i,m-i+1,{k:'Q',a:inner,s:'',t:'√'})}}return A}
+function atomsTXT(s){const A=[];let i=0;
+  while(i<s.length){const m=s.slice(i).match(/^[_^]\{[^}]*\}/);if(m){A.push({s:m[0],k:m[0][0]==='_'?'sub':'sup',t:m[0].slice(2,-1)});i+=m[0].length;continue}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;if(s[i+cp.length]==='⃗')w+='⃗';A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+const isSp=a=>a&&a.k==='ch'&&(a.c===' '||a.c===' '||a.c===' ');
+const isDig=a=>a&&a.k==='ch'&&/[0-9]/.test(a.c);
+function opnd(A,j){const a=A[j];if(!a)return false;if(a.k==='sub'||a.k==='sup'||a.k==='v'||a.k==='nuc'||a.k==='fr'||a.k==='sq'||a.k==='F'||a.k==='Q')return true;if(a.k!=='ch')return false;
+  if(a.c===',')return isDig(A[j-1])&&isDig(A[j+1]);if(a.c==='\u202F'||a.c==='\u00A0'||a.c===' ')return isDig(A[j-1])&&isDig(A[j+1])&&isDig(A[j+2])&&isDig(A[j+3])&&!isDig(A[j+4])&&!(A[j+4]&&A[j+4].k==='ch'&&A[j+4].c===',');return OPC.test(a.c)}
+const OPEN='([',CLOSE=')]';
+function matchBack(A,j){let d=0;for(let k=j;k>=0;k--){const a=A[k];if(a.k!=='ch')continue;if(CLOSE.includes(a.c))d++;else if(OPEN.includes(a.c)){d--;if(!d)return k}}return -1}
+function matchFwd(A,j){let d=0;for(let k=j;k<A.length;k++){const a=A[k];if(a.k!=='ch')continue;if(OPEN.includes(a.c))d++;else if(CLOSE.includes(a.c)){d--;if(!d)return k}}return -1}
+const txt=L=>L.map(a=>a.k==='F'?'#':a.t).join('');
+const UNIT=/^\(?(?:(?:k|m|µ|μ|n|M|G|c|d|h)?(?:mol|g|m|s|J|W|L|V|K|Pa|N|C|A|Hz|eV|Wh|S|Ω|h|min|an|ans|j|jour|Bq|°C|T|t|lm|lx|cd|div|ua|UA|tr)(?:[²³23]|⁻¹|-1)?[·.]?)+\)?$/;
+const EL=/^(?:\((?:[A-Z][a-z]{0,2}[₀-₉0-9]*)+\)[₀-₉0-9]*|[A-Z][a-z]{0,2}[₀-₉0-9]*)+(?:[⁰¹²³⁴-⁹0-9]*[⁺⁻+−-])?$/;
+const SIMPLE=new Set(['O₂','H₂','I₂','Cl₂','Br₂','F₂','N₂','S','Fe','Cu','Zn','Ag','Al','Pb','Mg','Ni','Sn','Au','Pt','Na','Mn','Cr','Hg','Li','Ca','Co','O2','H2','I2','Cl2','Br2']);
+function species(t){if(!EL.test(t))return false;if(/[⁺⁻+−-]$/.test(t))return true;if(SIMPLE.has(t))return true;return(t.match(/[A-Z]/g)||[]).length>=2||/^H?Ind$/.test(t)}
+const WORDS=new Set(['et/ou','ou/et','oui/non','vrai/faux','and/or','acide/base','base/acide','Ox/Red','ox/red']);
+function skip(L,R,spaced){const l=txt(L),r=txt(R);
+  if(!spaced&&UNIT.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&!/[\[\]()]/.test(l+r)&&species(l)&&species(r))return true;
+  if(WORDS.has(l+'/'+r))return true;
+  if(/^(labs|outils|chapitres|ece|fonts|\.\.)$/.test(l))return true;
+  if(!spaced&&/^[a-zà-ÿ]{3,}$/.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(l)&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(r))return true;
+  if(/^[a-z]1$/.test(l)&&r==='2')return true;
+  return false}
+/* remplace chaque « / » de premier niveau par un atome fraction {k:'F',n:[...],d:[...]} */
+function fold(A){
+  for(let i=0;i<A.length;i++){const a=A[i];if(a.k!=='ch'||a.c!=='/')continue;
+    let j=i-1,spaced=false;while(isSp(A[j])){j--;spaced=true}
+    let e=j;while(j>=0){const b=A[j];if(b.k==='ch'&&b.c==='|'&&j===e){let k=j-1;while(k>=0&&!(A[k].k==='ch'&&A[k].c==='|'))k--;if(k<0)break;j=k-1;continue}if(b.k==='ch'&&CLOSE.includes(b.c)){const k=matchBack(A,j);if(k<0)break;j=k-1;continue}if(opnd(A,j)){j--;continue}break}
+    let ls=j+1;if(ls>e)continue;
+    /* fonction devant : ln 2 / t½ */
+    {let q=ls-1;if(isSp(A[q])){let w='',r=q-1;while(r>=0&&A[r].k==='ch'&&/[a-z]/.test(A[r].c)){w=A[r].c+w;r--}if(FUN.test(w)&&!(r>=0&&opnd(A,r)))ls=r+1}}
+    let k=i+1;while(isSp(A[k])){k++;spaced=true}const rs=k;
+    while(k<A.length){const b=A[k];if(b.k==='ch'&&OPEN.includes(b.c)){const m=matchFwd(A,k);if(m<0)break;k=m+1;continue}if(opnd(A,k)){k++;continue}break}
+    if(FUN.test(txt(A.slice(rs,k)))&&isSp(A[k])&&opnd(A,k+1)){k++;while(k<A.length&&opnd(A,k))k++}
+    const re=k-1;if(re<rs)continue;
+    const L=A.slice(ls,e+1),R=A.slice(rs,re+1);
+    if(skip(L,R,spaced))continue;
+    {let q=ls-1;while(isSp(A[q])||A[q]&&A[q].k==='tag')q--;let w='';while(q>=0&&A[q].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[q].c)){w=A[q].c+w;q--}
+     let r2=re+1;while(isSp(A[r2]))r2++;let w2='';while(r2<A.length&&A[r2].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[r2].c)){w2+=A[r2].c;r2++}
+     if(/^\d+$/.test(txt(L).trim())&&/^(image|Image|images|vue|Vue|tir|Tir|tirs|essai|étape|Étape|etape|Etape|défis|Défis|défi|Défi|question|Question|mission|Mission|page|Page|essai|Essai|score|Score|note|Note|niveau|Niveau|série|Série)$/.test(w)||/^(critères|critère|défis|défi|points|point|bonnes|questions|réussis|réussies|étapes)$/.test(w2))continue}
+    const strip=X=>{if(X.length>=2&&X[0].k==='ch'&&X[0].c==='('&&matchFwd(X,0)===X.length-1)return X.slice(1,-1);return X};
+    A.splice(ls,re-ls+1,{k:'F',n:strip(L),d:strip(R)});i=ls}
+  return A}
+/* ---- sortie HTML ---- */
+function outH(A){return A.map(a=>a.k==='F'?`<span class="fr"><span class="nu">${outH(a.n)}</span><span class="de">${outH(a.d)}</span></span>`:a.s).join('')}
+const EXPL=/\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+function html(s){if(s.indexOf('√(')>=0)s=sqH(s);if(s.indexOf('/')<0&&s.indexOf('\\frac')<0)return s;
+  let o=s.replace(EXPL,(m,a,b)=>`<span class="fr"><span class="nu">${html(a)}</span><span class="de">${html(b)}</span></span>`);
+  if(o.indexOf('/')<0)return o;
+  return outH(fold(atomsHTML(o)))}
+/* ---- sortie « parts » pour MK.R (SVG) ---- */
+function outP(A){const P=[];let buf='';for(const a of A){if(a.k==='F'){if(buf)P.push(buf);buf='';P.push({f:[outP(a.n),outP(a.d)]})}else if(a.k==='Q'){if(buf)P.push(buf);buf='';P.push({q:outP(fold(a.a))})}else buf+=a.s}if(buf)P.push(buf);return P}
+const SQS='<span class="sqs"><svg viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 14.5L3.6 12.6L7 23L11.6 .8"/></svg></span>';
+function sqH(s){let i;while((i=s.lastIndexOf('√('))>=0){let d=0,j=-1;for(let k=i+1;k<s.length;k++){if(s[k]==='(')d++;else if(s[k]===')'){d--;if(!d){j=k;break}}}if(j<0)break;const inner=s.slice(i+2,j);const ih=html(inner);s=s.slice(0,i)+`<span class="sq${ih.indexOf('class="fr"')>=0?' sqf':''}">${SQS}<span class="sqc">${ih}</span></span>`+s.slice(j+1)}return s}
+function parts(s){s=String(s);if(s.indexOf('<')>=0||(s.indexOf('/')<0&&s.indexOf('\\frac')<0&&s.indexOf('√(')<0))return null;
+  let A;const ex=[];let o=s.replace(EXPL,(m,a,b)=>{ex.push({k:'F',n:atomsTXT(a),d:atomsTXT(b)});return''});
+  A=groupQ(atomsTXT(o).map(a=>a.c===''?ex.shift():a));A.forEach(a=>{if(a.k==='F'){a.n=fold(a.n);a.d=fold(a.d)}});
+  A=fold(A);if(!A.some(a=>a.k==='F'||a.k==='Q'))return null;return outP(A)}
+return{html,parts,_fold:fold,_atomsTXT:atomsTXT}})();
+
+/* Typographie « comme à la main » : indices, exposants, vecteurs et nuclides dans le HTML et le SVG */
+(()=>{
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+const NUC=/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₋₊]?[₀₁₂₃₄₅₆₇₈₉]+)([A-Z][a-z]?|[a-zαβγνp](?![a-z]))/g;
+const SUB=/([^\s_{(<>])_(\{[^}]*\}|[^\s{}(),;:=+−/·<>'"]+)/g,SUP=/\^\{([^}]*)\}/g,VEC=/(.)⃗/g;
+const need=s=>s.indexOf('_')>=0||s.indexOf('⃗')>=0||s.indexOf('^{')>=0||/[⁰¹²³⁴⁵⁶⁷⁸⁹][₋₊₀₁₂₃₄₅₆₇₈₉]/.test(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const nucH=(m,a,z,x)=>`<span class="nuc"><span class="az"><span>${[...a].map(c=>SUPD.indexOf(c)).join('')}</span><span>${[...z].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join('')}</span></span>${x}</span>`;
+const htmlify=s=>esc(s).replace(NUC,nucH).replace(VEC,'<span class="v">$1</span>').replace(SUB,(m,b,t)=>b+'<sub>'+t.replace(/^\{|\}$/g,'')+'</sub>').replace(SUP,'<sup>$1</sup>');
+const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','CODE','PRE','OPTION']);
+function fixHTML(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg'))return NodeFilter.FILTER_REJECT;return need(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  const L=[];while(w.nextNode())L.push(w.currentNode);
+  for(const n of L){const t=document.createElement('template');t.innerHTML=htmlify(n.nodeValue);n.parentNode.replaceChild(t.content,n)}}
+/* SVG : reconstruit les <text> simples avec des tspans et dessine les flèches de vecteurs */
+const NS='http://www.w3.org/2000/svg';
+function fixText(el){const src=el.textContent;if(el.__typo===src||!need(src)||el.querySelector('tspan'))return;
+  const fs=parseFloat(getComputedStyle(el).fontSize)||15;let s=src.replace(SUB,(m,b,t)=>b+'\u0001'+t.replace(/^\{|\}$/g,'')+'\u0002').replace(SUP,'\u0003$1\u0002');
+  s=s.replace(NUC,(m,a,z,x)=>'\u0003'+[...a].map(c=>SUPD.indexOf(c)).join('')+'\u0002'+'\u0001'+[...z].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join('')+'\u0002'+x);
+  while(el.firstChild)el.removeChild(el.firstChild);let mode=0,dy=0,idx=0;const vec=[];let buf='';
+  const flush=()=>{if(!buf)return;const t=document.createElementNS(NS,'tspan');const target=mode===1?fs*.3:mode===2?-fs*.42:0;t.setAttribute('dy',(target-dy).toFixed(1));dy=target;if(mode)t.style.fontSize=(fs*.7).toFixed(1)+'px';t.textContent=buf;el.appendChild(t);buf=''};
+  for(let i=0;i<s.length;i++){const c=s[i];if(c==='\u0001'||c==='\u0003'){flush();mode=c==='\u0001'?1:2;continue}if(c==='\u0002'){flush();mode=0;continue}
+    if(s[i+1]==='⃗'){vec.push(idx);buf+=c;idx++;i++;continue}buf+=c;idx++}
+  flush();if(dy){const t=document.createElementNS(NS,'tspan');t.setAttribute('dy',(-dy).toFixed(1));t.textContent='​';el.appendChild(t)}
+  el.__typo=el.textContent;
+  if(vec.length&&el.parentNode){const old=el.__arrows||[];old.forEach(a=>a.remove());el.__arrows=[];const col=getComputedStyle(el).fill;
+    for(const i of vec){try{const r=el.getExtentOfChar(i);const y=r.y-1,x1=r.x+r.width*.1,x2=r.x+r.width*.95;const p=document.createElementNS(NS,'path');
+      p.setAttribute('d',`M${x1} ${y}H${x2}M${x2-4} ${y-3}L${x2} ${y}L${x2-4} ${y+3}`);p.setAttribute('style',`fill:none;stroke:${col};stroke-width:1.4;stroke-linecap:round`);if(el.getAttribute('transform'))p.setAttribute('transform',el.getAttribute('transform'));
+      el.parentNode.insertBefore(p,el.nextSibling);el.__arrows.push(p)}catch(e){}}}}
+function fitText(el){if(!IS_LAB)return;const key=el.textContent;if(el.__fit===key)return;el.__fit=key;const svg=el.ownerSVGElement;if(!svg||!svg.viewBox||!svg.viewBox.baseVal||!svg.viewBox.baseVal.width||el.getAttribute('transform'))return;
+  try{const vb=svg.viewBox.baseVal,b=el.getBBox();if(!b.width)return;const L=vb.x+3,Rr=vb.x+vb.width-3;if(b.x>=L&&b.x+b.width<=Rr)return;
+    const an=getComputedStyle(el).textAnchor||'start';const avail=an==='middle'?2*Math.min(b.x+b.width/2-L,Rr-b.x-b.width/2):an==='end'?b.x+b.width-L:Rr-b.x;
+    if(avail<=10)return;const k=Math.max(.55,avail/b.width);const fs=parseFloat(getComputedStyle(el).fontSize)||14;el.style.fontSize=(fs*k).toFixed(1)+'px'}catch(e){}}
+const IS_LAB=!!document.querySelector('.lab3')||/\/labs\//.test(location.pathname);
+function fixSVG(root){(root.nodeName==='text'?[root]:root.querySelectorAll?[...root.querySelectorAll('text')]:[]).forEach(t=>{if(t.closest('g[data-mk]'))return;if(fracSVG(t))return;fixText(t);fitText(t)})}
+const BAD='input,button,select,textarea,svg,canvas,video,iframe';
+function fixFrac(root){if(!window.FRAC)return;const set=new Set();const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.has(p.nodeName)||p.closest&&(p.closest('svg')||p.closest('.fr')||p.closest('.sq')))return NodeFilter.FILTER_REJECT;const v=n.nodeValue;return v.indexOf('/')>=0||v.indexOf('\\frac')>=0||v.indexOf('√(')>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  while(w.nextNode()){let p=w.currentNode.parentNode;if(p.nodeName==='SUB'||p.nodeName==='SUP')continue;if(/^(B|I|EM|STRONG|SPAN)$/.test(p.nodeName)&&p.parentNode&&p.parentNode.nodeType===1&&!p.parentNode.querySelector(BAD))p=p.parentNode;set.add(p)}
+  for(const p of set){if(!p.isConnected||p===document.body||p.querySelector(BAD))continue;const o=p.innerHTML,n=FRAC.html(o);if(n!==o)p.innerHTML=n}}
+function fracSVG(el){if(!window.FRAC||!window.MK||el.__frac||el.querySelector('tspan'))return false;const src=el.textContent;if(src.indexOf('/')<0&&src.indexOf('\\frac')<0&&src.indexOf('√(')<0)return false;
+  const P=FRAC.parts(MK.norm(src));if(!P)return false;el.__frac=1;
+  try{const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize)||15,b=+cs.fontWeight>=600,an=cs.textAnchor||'start',col=cs.fill&&cs.fill!=='none'?cs.fill:'currentColor';
+    const x=parseFloat(el.getAttribute('x'))||0,y=parseFloat(el.getAttribute('y'))||0,w=MK.W(P,fs);const x0=an==='middle'?x-w/2:an==='end'?x-w:x;
+    const g=document.createElementNS(NS,'g');if(el.getAttribute('transform'))g.setAttribute('transform',el.getAttribute('transform'));if(b)g.setAttribute('font-weight','700');g.innerHTML=MK.R(x0,y,P,fs,col);el.replaceWith(g);return true}catch(e){return false}}
+let pending=false;const queue=new Set();
+const run=()=>{pending=false;for(const n of queue){if(!n.isConnected)continue;if(n.closest&&n.closest('svg')||n.nodeName==='svg')fixSVG(n);else{fixHTML(n);fixFrac(n);if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSVG)}}queue.clear()};
+const mo=new MutationObserver(ms=>{for(const m of ms){const t=m.type==='characterData'?m.target.parentNode:m.target;if(t)queue.add(t)}if(!pending){pending=true;Promise.resolve().then(run)}});
+const start=()=>{queue.add(document.body);run();mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+window.TYPO={htmlify,fixHTML,fixSVG,fixFrac};
+})();
+
+/* Confort sur téléphone et tablette : figure collée en haut, navigation toujours visible,
+   mise en page côte à côte en paysage, bouton pour agrandir la figure. */
+(function(){
+if(window.__MOB)return;window.__MOB=1;
+const PORT='(max-width:900px) and (orientation:portrait), (max-width:600px)';
+const LAND='(orientation:landscape) and (max-height:520px)';
+const st=document.createElement('style');
+st.textContent=`
+@media ${PORT}{
+ .top{gap:8px;padding:8px 10px}.top .ttl b{font-size:17px}
+ .tabs,.wins{flex-wrap:wrap;overflow:visible;gap:4px}
+ .tabs button{padding:7px 10px;font-size:13.5px}
+ .panel.on{padding:8px;gap:8px}
+ .panel.on>.stagebox:not(:has(.shelf:not([hidden]))){position:sticky;top:0;z-index:6;align-self:start;max-height:46vh;border-radius:12px;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
+ .side{padding:12px 14px}
+ .side .ctrl:has(.b-next,.b-go){position:sticky;bottom:0;z-index:4;background:var(--card);margin:0 -14px -12px;padding:10px 14px;border-radius:0 0 18px 18px;box-shadow:0 -8px 12px -10px rgb(0 0 0/.35)}
+ .lab3{padding:8px;gap:8px}
+ .lab3 .col1{position:sticky;top:0;z-index:6;background:var(--bg);padding-bottom:4px}
+ .lab3 .col1 .fig{max-height:44vh;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
+ .lab3 .col1 .legend{display:none}
+}
+@media ${LAND}{
+ .app{height:auto;min-height:100vh}
+ .top{padding:3px 8px;gap:6px;flex-wrap:nowrap}.top .home{font-size:0!important;padding:4px 8px}.top .home::before{content:'←';font-size:20px}.top .ttl small{display:none}.top .ttl b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+ .top .chip{min-width:32px;height:32px;font-size:17px}.top .home{padding:4px 6px;font-size:14px}
+ .tabs,.wins{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar,.wins::-webkit-scrollbar{display:none}.tabs button,.wins button{padding:5px 9px;font-size:13px;min-height:34px}
+ .panel.on{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);height:auto;padding:6px;gap:6px}
+ .panel.on>.stagebox:not(:has(.shelf:not([hidden]))){aspect-ratio:auto;position:sticky;top:4px;align-self:start;height:calc(100vh - 58px);height:calc(100dvh - 58px)}
+ .side .ctrl:has(.b-next,.b-go){position:sticky;bottom:0;z-index:4;background:var(--card);margin:0 -12px -8px;padding:8px 12px;box-shadow:0 -8px 12px -10px rgb(0 0 0/.35)}
+ .side .scroll{overflow:visible}
+ .side{padding:8px 12px;border-radius:12px}.side h2{font-size:19px}
+ .lab3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+ .lab3 .col1{grid-column:1;grid-row:1;position:sticky;top:0;align-self:start;z-index:6;background:var(--bg)}
+ .lab3 .col1 .fig{aspect-ratio:540/400!important;max-height:calc(100dvh - 60px)}
+ .lab3 .col1 .legend{display:none}
+ .lab3 .col2{grid-column:1;grid-row:2}
+ .lab3 .col3{grid-column:2;grid-row:1/span 2}
+}
+.mob-zoom{display:none;position:fixed;right:10px;top:10px;z-index:60;border:0;border-radius:22px;padding:8px 12px;min-height:40px;font:700 13px Arial,'Helvetica Neue',Helvetica,sans-serif;opacity:.92;background:var(--acc,#0f7f81);color:#fff;box-shadow:0 6px 18px rgb(0 0 0/.3);cursor:pointer}
+@media ${PORT}{.mob-zoom.has{display:block}}
+@media ${LAND}{.mob-zoom.has{display:block;top:auto;bottom:10px;right:auto;left:10px}}
+.mob-big{position:fixed!important;inset:0!important;z-index:55!important;max-height:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:var(--card,#fff)!important}
+.mob-big.mob-rot{inset:auto!important;top:50%!important;left:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)}
+.mob-big>svg,.mob-big svg.figsvg{position:absolute;inset:0;width:100%!important;height:100%!important}
+body.mob-lock{overflow:hidden}
+.mob-tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:61;background:rgba(20,24,30,.85);color:#fff;font:13px Arial,sans-serif;padding:6px 12px;border-radius:16px;pointer-events:none}
+`;
+document.head.appendChild(st);
+const btn=document.createElement('button');btn.className='mob-zoom';btn.type='button';btn.textContent='⤢ Agrandir';btn.setAttribute('aria-label','Agrandir la figure');
+let big=null,tip=null;
+const visible=e=>e&&e.offsetParent!==null&&e.getClientRects().length>0;
+function target(){const c=[...document.querySelectorAll('.panel.on>.stagebox, .lab3 .col1 .fig, .stagebox')];return c.find(visible)}
+function close(){if(!big)return;big.classList.remove('mob-big','mob-rot');big=null;document.body.classList.remove('mob-lock');btn.textContent='⤢ Agrandir';if(tip){tip.remove();tip=null}dispatchEvent(new Event('resize'))}
+function open(){const t=target();if(!t)return;big=t;t.classList.add('mob-big');if(innerHeight>innerWidth)t.classList.add('mob-rot');document.body.classList.add('mob-lock');btn.textContent='✕ Réduire';
+ if(t.classList.contains('mob-rot')){tip=document.createElement('div');tip.className='mob-tip';tip.textContent='Tourne ton téléphone pour lire la figure';document.body.appendChild(tip);setTimeout(()=>{if(tip){tip.remove();tip=null}},3500)}
+ dispatchEvent(new Event('resize'))}
+btn.addEventListener('click',()=>big?close():open());
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('orientationchange',()=>{if(big){const t=big;close();setTimeout(()=>{big=null;open()},250)}});
+document.addEventListener('click',e=>{if(e.target.closest('.tabs button,.wins button'))close()},true);
+function check(){btn.classList.toggle('has',!!target()||!!big)}
+function init(){document.body.appendChild(btn);check();new MutationObserver(()=>{clearTimeout(init.t);init.t=setTimeout(check,150)}).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
+</script></body></html>

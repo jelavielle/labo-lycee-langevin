@@ -1,0 +1,45 @@
+{
+const {t:T,plot,bubble,arrow}=G,{sig,fr}=ECE,{bench}=ANIM;
+let V0X=1.20,V0Y=3.00;const GV=9.81;
+const nz=t=>((Math.sin(t*313.7+2)*43758.5)%1)*.05;
+const pos=t=>[V0X*t,V0Y*t-GV*t*t/2];
+function chrono(n,show){let s=`<rect x="0" y="0" width="600" height="420" style="fill:var(--card)"/><rect x="40" y="380" width="520" height="6" style="fill:var(--line)"/>`;
+ s+=`<rect x="50" y="90" width="8" height="290" style="fill:#e89a1c"/>`+T(66,240,'0,50 m',{a:'start',s:13,b:1,c:'#e89a1c'});
+ const X=x=>90+x*580,Y=y=>360-y*580;for(let i=0;i<=n;i++){const t=i*.04,[x,y]=pos(t);if(y<-.02)break;s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${i===n?9:6}" style="fill:${i===n?'var(--acc)':'none'};stroke:var(--acc);stroke-width:2"/>`}
+ if(show)s+=T(300,40,'Chronophotographie : une image toutes les 40 ms',{s:13,c:'var(--mut)'});return s}
+function graph(ctx){const Dd=ctx.data.vy||[],f=ctx.fit.vy;const ser=[{pts:Dd,dots:1}];if(f)ser.push({pts:[[0,f.b],[.6,f.a*.6+f.b]],w:2,dash:1});
+ return plot(80,40,470,300,[0,.6],[-3.5,3.5],ser,'t (s)','v_y (m/s)',{tx:[0,.1,.2,.3,.4,.5,.6],ty:[-3,-2,-1,0,1,2,3]}).svg}
+window.SUJET={rand:()=>({vx:Math.round((0.9+Math.random()*.6)*100)/100,vy:Math.round((2.9+Math.random()*.5)*100)/100}),setup:P=>{V0X=P.vx;V0Y=P.vy},id:'chute',n:'5',theme:'Mouvement dans le champ de pesanteur',title:'Vérifier la deuxième loi de Newton',dur:60,
+contexte:`<p>On lance une balle de tennis vers le haut et on la filme. On souhaite savoir si son mouvement est bien décrit par la deuxième loi de Newton en ne tenant compte que du <b>poids</b>.</p><p><b>Problème :</b> à partir d’une vidéo du lancer, déterminer l’accélération verticale de la balle et la comparer à l’intensité de la pesanteur g = 9,81 m/s².</p>`,
+docs:[{t:'Doc 1 · Deuxième loi de Newton',html:`<p>Dans un référentiel galiléen : <b>m a⃗ = Σ F⃗</b>.</p><p>Si le poids est la seule force, a⃗ = g⃗ : a<sub>x</sub> = 0 et a<sub>y</sub> = −g (axe y vers le haut).</p>`},
+ {t:'Doc 2 · Pointage vidéo',html:`<p>Le logiciel de pointage donne, pour chaque image, les coordonnées x et y de la balle, puis calcule les vitesses v<sub>x</sub> et v<sub>y</sub>.</p><p>Il faut définir une <b>échelle</b> grâce à un objet de longueur connue, placé <b>dans le plan du mouvement</b>.</p>`},
+ {t:'Doc 3 · Incertitude',html:`<p>Pour ce type de pointage, on estime u(g<sub>mes</sub>) = 0,15 m/s².</p><p>z = |g<sub>mes</sub> − 9,81| / u ; compatible si z ≤ 2.</p>`}],
+materiel:[
+ {id:'cam',name:'Caméra (webcam ou smartphone)',icon:'webcam',good:1,hint:'il faut filmer le mouvement.'},
+ {id:'potence',name:'Support pour la caméra',icon:'potence',good:1,hint:'la caméra doit rester immobile pendant le film.'},
+ {id:'etalon',name:'Règle étalon',icon:'regle',good:1,hint:'il faut une échelle pour convertir les pixels en mètres.'},
+ {id:'balle',name:'Balle de tennis',icon:'balle',good:1,hint:'c’est le système étudié !'},
+ {id:'ordi',name:'Ordinateur avec logiciel de pointage',icon:'ordi',good:1,hint:'il faut exploiter la vidéo image par image.'},
+ {id:'chrono',name:'Chronomètre',icon:'chrono',why:'la vidéo donne déjà les dates de chaque image, bien plus précisément.'},
+ {id:'balance',name:'Balance',icon:'balance',why:'si le poids est la seule force, a = g ne dépend pas de la masse.'},
+ {id:'multi',name:'Multimètre',icon:'multimetre',why:'aucune grandeur électrique à mesurer.'},
+ {id:'thermo',name:'Thermomètre',icon:'thermo',why:'inutile ici.'},
+ {id:'laser',name:'Laser',icon:'laser',why:'inutile pour filmer un mouvement.'},
+ {id:'metre',name:'Mètre ruban',icon:'metre',why:'l’étalon de 1 m suffit pour l’échelle de la vidéo.'}],
+parts:[
+ {comp:'APP',kind:'choice',title:'Prévoir le mouvement',html:`<p>On étudie la balle dans le référentiel terrestre, supposé galiléen, et on néglige l’action de l’air.</p>`,q:'Que prévoit la deuxième loi de Newton pour v<sub>y</sub>(t) ?',opts:['v<sub>y</sub> est constante.','v<sub>y</sub> est une fonction affine du temps, de coefficient directeur −g.','v<sub>y</sub> est proportionnelle à t².','v<sub>y</sub> reste toujours positive.'],a:1,why:['C’est v<sub>x</sub> qui est constante.',,'C’est la position y(t) qui contient un terme en t².','La balle redescend : v<sub>y</sub> devient négative.'],hints:['a<sub>y</sub> = dv<sub>y</sub>/dt = −g : quelle fonction a une dérivée constante ?'],aide:'v<sub>y</sub>(t) = −g t + v<sub>0y</sub> : droite de pente −g.',frame:()=>chrono(14,true)},
+ {comp:'ANA',kind:'mat',title:'Choisir le matériel',html:`<p>Pose sur ta paillasse le matériel nécessaire pour filmer puis exploiter le lancer.</p>`,aide:'Caméra sur son support, règle étalon de 1 m, balle, ordinateur avec logiciel de pointage.'},
+ {comp:'ANA',kind:'order',title:'Le protocole',q:'Clique sur les étapes dans l’ordre.',steps:['Fixer la caméra sur son support, objectif perpendiculaire au plan du mouvement.','Placer la règle étalon de 1 m dans le plan du mouvement.','Lancer la balle et filmer.','Dans le logiciel, définir l’échelle avec la règle et placer l’origine du repère.','Pointer la balle image par image.','Exporter v<sub>y</sub> en fonction de t.'],wrong:(n,j)=>j===3&&n<3?'On définit l’échelle dans le logiciel, après avoir filmé.':'Pas encore cette étape.',aide:'Caméra → étalon → film → échelle → pointage → exportation.',frame:()=>chrono(14,true)},
+ {comp:'ANA',kind:'choice',title:'Une erreur fréquente',q:'Pourquoi la règle étalon doit-elle être dans le plan du mouvement ?',opts:['Pour qu’elle soit bien visible.','Sinon, l’échelle serait fausse : un objet plus proche de la caméra paraît plus grand.','Pour mesurer la hauteur maximale.','Ce n’est pas obligatoire.'],a:1,why:['Ce n’est pas la raison principale.',,'Ce n’est pas son rôle.','C’est une source d’erreur importante.'],hints:['Pense à un objet que tu approches de ton œil.'],aide:'Hors du plan du mouvement, l’échelle (m par pixel) serait fausse.',frame:()=>chrono(14,true)},
+ {comp:'ANA',kind:'appel',title:'APPEL n°1',ask:'Présente ton dispositif et ton protocole.',check:['La caméra est fixe et perpendiculaire au plan.','L’étalon est dans le plan du mouvement.','Je sais ce que je vais tracer.'],resp:'Dispositif correct. La vidéo a été enregistrée : tu peux faire le pointage.',frame:()=>chrono(14,true)},
+ {comp:'REA',kind:'do',title:'Pointer la vidéo',q:'Lance le pointage image par image.',dur:6,frame:p=>chrono(Math.round(p*15),true)},
+ {comp:'REA',kind:'measure',key:'vy',title:'Relever v_y(t)',html:`<p>Choisis des dates dans le tableau du logiciel et relève v<sub>y</sub>, puis modélise.</p>`,param:{label:'Date de l’image',unit:'s',min:.04,max:.56,step:.04,value:.04,show:v=>fr(v,2)},btn:'Relever v_y',cols:['t (s)','v<sub>y</sub> (m/s)'],showY:y=>fr(y,2),min:6,testVals:[.04,.12,.2,.28,.36,.44,.52],
+  run:t=>V0Y-GV*t+nz(t),fit:'lin',need:D=>D[D.length-1][0]-D[0][0]>=.3,needMsg:'Choisis des dates réparties sur au moins 0,3 s.',fitText:f=>`Modèle : v<sub>y</sub> = a × t + b avec a = ${sig(f.a,3)} m/s² et b = ${sig(f.b,3)} m/s · R² = ${fr(f.r2,4)}`,hints:['Répartis tes dates sur toute la durée du mouvement.'],
+  frame:(p,ctx)=>graph(ctx)},
+ {comp:'VAL',kind:'num',title:'Accélération verticale',docs:[1],q:'Quelle valeur de g<sub>mes</sub> = −a<sub>y</sub> obtiens-tu ?',u:'m/s²',a:ctx=>ctx.fit.vy?-ctx.fit.vy.a:GV,tol:.03,hints:['a<sub>y</sub> est le coefficient directeur de v<sub>y</sub>(t).'],aide:'g<sub>mes</sub> = −a ≈ 9,8 m/s².',frame:(p,ctx)=>graph(ctx)},
+ {comp:'VAL',kind:'choice',title:'Comparer à g',docs:[3],html:`<p>u(g<sub>mes</sub>) = 0,15 m/s².</p>`,q:'Que conclure ?',opts:['z ≤ 2 : le mouvement est compatible avec la deuxième loi de Newton (poids seul).','z > 2 : les frottements de l’air sont prépondérants.','On ne peut pas conclure sans connaître la masse.'],a:0,why:[,'Calcule z avec ta valeur : il est inférieur à 2.','a = g ne dépend pas de la masse.'],hints:['z = |g<sub>mes</sub> − 9,81| / 0,15.'],aide:'z < 2 : modèle validé.',frame:(p,ctx)=>graph(ctx)},
+ {comp:'VAL',kind:'appel',title:'APPEL n°2',ask:'Présente ta courbe v<sub>y</sub>(t) et ta valeur de g.',check:['Mes points sont alignés.','J’ai interprété le coefficient directeur.','J’ai calculé z.'],resp:(log,ctx)=>{const f=ctx.fit.vy;return f?'g<sub>mes</sub> = '+fr(-f.a,2)+' m/s², z = '+fr(Math.abs(-f.a-9.81)/.15,1)+'. Bonne exploitation : passe à la conclusion.':'Passe à la conclusion.'},frame:(p,ctx)=>graph(ctx)},
+ {comp:'COM',kind:'text',title:'Conclure',q:'Réponds au problème posé.',model:`<p>Le pointage de la vidéo montre que v<sub>y</sub> est une fonction affine du temps : l’accélération verticale est constante, a<sub>y</sub> ≈ −9,8 m/s². On obtient g<sub>mes</sub> ≈ 9,8 m/s², et z = |g<sub>mes</sub> − 9,81| / 0,15 &lt; 2 : la valeur est compatible avec g. Le mouvement de la balle est bien décrit par la deuxième loi de Newton avec le poids comme seule force ; l’action de l’air est négligeable ici.</p>`,crit:['La forme de v_y(t) (droite)','La valeur de g_mes avec son unité','Le calcul de z','Une réponse claire sur la deuxième loi de Newton'],frame:(p,ctx)=>graph(ctx)},
+ {kind:'end',title:'Bilan',html:`<p>Le sujet est terminé.</p>`,frame:(p,ctx)=>graph(ctx)}],
+bareme:{APP:3,ANA:6,REA:4,VAL:5,COM:2}};
+}

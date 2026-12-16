@@ -1,0 +1,104 @@
+/*
+VOICE: cahier de TP sobre, précis, lisible par un élève de terminale
+IDEA: une paillasse de labo — montage + oscilloscope + multimètre, comme en TP 18
+PICTURE: le circuit vivant (électrons, charges sur les armatures) et l'écran d'oscilloscope
+COLOUR and TYPE: noir et blanc strict, gris pour les repères ; Atkinson Hyperlegible
+LAYOUT: poste de labo en premier écran, puis l'idée, les défis, le compte rendu
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#ececec);--mut:light-dark(#555,#a8a8a8);--line:light-dark(#c8c8c8,#3a3a3a);--soft:light-dark(#f2f2f2,#1d1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,"Helvetica Neue",Helvetica,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:.1em 0 .25em;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;margin:0 0 .5em}
+h3{font-size:19px;margin:0 0 .4em}
+section+section{border-top:1px solid var(--line)}
+.kick{color:var(--mut);margin:0;font-size:15px}
+.lead{margin:0;max-width:68ch;color:var(--mut)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+nav.scroll a:hover{border-color:var(--ink)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.viewwrap{position:relative}
+.fig{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legend{font-size:13px;color:var(--mut);margin:6px 2px 0}
+.side{display:grid;gap:10px}
+.scopebox{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--soft)}
+#scope{display:block;width:100%;aspect-ratio:10/8;border-radius:6px;cursor:crosshair;touch-action:none}
+.scopebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:13px;color:var(--mut);padding:6px 2px 0}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.m{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.m b{display:block;font-size:clamp(17px,2vw,22px);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.m span{font-size:13px;color:var(--mut)}
+.readout{font-size:15px;min-height:1.5em;font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:0}
+legend{font-weight:700;padding:0 6px}
+.seg{display:grid;gap:6px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:center}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+button.ghost{border-color:var(--line)}
+:focus-visible{outline:3px solid var(--mut);outline-offset:2px}
+.sl{display:grid;grid-template-columns:auto 1fr;gap:0 10px;margin:6px 0}
+.sl label{font-weight:700}.sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--ink);height:32px;margin:0}
+.chk{display:flex;gap:10px;align-items:center;min-height:38px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.tau{font-weight:700;font-variant-numeric:tabular-nums;min-height:1.5em;margin:4px 0 0}
+.notes{margin-top:16px;overflow-x:auto}.notes table{font-size:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td button{min-height:32px;padding:2px 10px;font-size:14px;border-color:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px}
+.f{font-size:18px;margin:.35em 0;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card ul,.obs{margin:.4em 0 0;padding-left:1.2em}
+.obs{columns:2;column-gap:32px;max-width:1000px}
+.defis{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:900px}
+.defi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.defi.ok{box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--ink)}
+.defi .q{margin:0 0 8px}
+.defi .q b{margin-right:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch{display:grid;gap:4px;margin-bottom:6px}
+input[type=text],textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}
+input.num{width:9em;min-height:44px}
+textarea{width:100%;min-height:96px;resize:vertical;line-height:1.5}
+.fb{min-height:1.5em;margin:.4em 0 0;font-weight:700}
+details summary{cursor:pointer;color:var(--mut);margin-top:8px;min-height:28px}
+details p{margin:.3em 0 0}
+.score{font-weight:700;margin:0 0 12px}
+.cr{display:grid;gap:14px;max-width:860px}
+.cr label{font-weight:700;display:block;margin-bottom:4px}
+.cr input[type=text]{width:100%;max-width:420px}
+#crOut{display:none;margin-top:8px;min-height:220px}
+.small{font-size:13px;color:var(--mut)}
+sub,sup{line-height:0}
+.w{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ct{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.dot{fill:var(--ink)}
+.lb{fill:var(--ink);font:700 20px Arial,"Helvetica Neue",Helvetica,sans-serif}
+.sm{fill:var(--ink);font:700 14px Arial,"Helvetica Neue",Helvetica,sans-serif}
+.mu{fill:var(--mut);font:13px Arial,"Helvetica Neue",Helvetica,sans-serif}
+@media(max-width:960px){.labgrid,.controls,.cards{grid-template-columns:minmax(0,1fr)}.obs{columns:1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.back{margin:0 0 10px}.back a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.back a:hover{border-color:var(--ink)}
+.gbox{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--soft)}
+#graph{display:block;width:100%;aspect-ratio:10/7.5;border-radius:6px;cursor:crosshair;touch-action:none}
+.gtools{display:flex;flex-wrap:wrap;gap:0 16px;padding:4px 2px 0}
+.gtools .chk{min-height:34px;font-size:15px}
+.fitinfo{font-size:15px;font-variant-numeric:tabular-nums;min-height:1.4em;margin:4px 2px 0;font-weight:700}
+.info{font-size:15px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.btnrow button{flex:1 1 auto;min-width:0}
+.radios{display:grid;gap:0;margin:4px 0}
+.radios .chk{min-height:34px}
+fieldset .lab{font-weight:700;margin:8px 0 2px}

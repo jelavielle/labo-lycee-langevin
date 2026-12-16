@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo Lycée Langevin · physique-chimie</title><meta name="description" content="Labo Lycée Langevin (Beauvais) : labos virtuels, cours animés, exercices et entraînement aux ECE de physique-chimie pour la Terminale spécialité.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>/*
+VOICE: labo de classe vivant, clair, encourageant — pour des élèves de terminale
+IDEA: un classeur de TP à intercalaires colorés, un par grand thème du programme
+PICTURE: la paillasse animée (verrerie, appareils) au centre de chaque écran
+COLOUR and TYPE: blanc + quatre couleurs de thème (corail matière, bleu mouvement, ambre énergie, sarcelle ondes) ; Atkinson Hyperlegible + Fredoka pour les numéros
+LAYOUT: accueil en grille de 17 intercalaires numérotés ; chapitres et labos tiennent dans un écran, avec onglets et fenêtres
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#141416);--card:light-dark(#ffffff,#1d1d21);--ink:light-dark(#1b1b1f,#ededf0);--mut:light-dark(#5d5d66,#a6a6b0);--line:light-dark(#dedbd3,#33333a);--soft:light-dark(#f1efe9,#24242a);
+--matiere:#e4572e;--mouvement:#2e6fdb;--energie:#e89a1c;--ondes:#139f94;--ece:#6b4fbb;--maths:#c2417d;
+--acc:var(--matiere);--acc-soft:light-dark(color-mix(in srgb,var(--acc) 12%,#fff),color-mix(in srgb,var(--acc) 22%,#141416));--acc-ink:light-dark(color-mix(in srgb,var(--acc) 80%,#000),color-mix(in srgb,var(--acc) 70%,#fff))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,"Helvetica Neue",Helvetica,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1.5px solid var(--acc);border-radius:12px;background:var(--card);color:var(--acc-ink);cursor:pointer;font-weight:700}
+button:hover{background:var(--acc-soft)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.pri:hover{filter:brightness(1.08)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{font-family:"Fredoka",Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.v{position:relative;display:inline-block}.v::after{content:"";position:absolute;left:10%;right:5%;top:-.05em;border-top:1.5px solid currentColor}.v::before{content:"";position:absolute;right:4%;top:-.22em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nuc{display:inline-flex;align-items:center;white-space:nowrap}.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.62em;line-height:1.05;margin-right:.08em}
+sub,sup{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.25;white-space:nowrap}.fr>.nu{display:block;padding:0 .25em .08em}.fr>.de{display:block;padding:.1em .25em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}
+.sq{display:inline-flex;align-items:stretch;vertical-align:-.3em;white-space:nowrap;margin:0 .08em}.sq.sqf{vertical-align:middle}.sq>.sqs{display:flex;width:.6em;flex:none;padding-top:.02em}.sq>.sqs>svg{width:100%;height:100%;overflow:visible;display:block}.sq>.sqs path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.sq>.sqc{display:inline-flex;align-items:center;border-top:1.5px solid currentColor;padding:.12em .12em .05em .1em;line-height:1.15}
+
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px)}
+header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:.1em 0 .25em;text-wrap:balance}
+.kick{color:var(--mut);margin:0;font-weight:700}
+.lead{color:var(--mut);margin:0;max-width:60ch;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.legend i{width:14px;height:14px;border-radius:50%}
+.hero{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:28px}
+.tile{--acc:var(--matiere);position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;min-height:170px;border-radius:20px;border:0;background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line);cursor:pointer;font-weight:400;transition:transform .15s}
+.tile:hover{transform:translateY(-3px);background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc)}
+.tile .n{width:56px;height:56px;border-radius:16px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+.tile b{font-size:18px;line-height:1.2}
+.tile small{color:var(--mut);margin-top:auto;font-size:13px}
+.tile .new{position:absolute;top:14px;right:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tile.ece{--acc:var(--ece);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.sec{grid-column:1/-1;margin:18px 2px 0;font-size:22px}
+.ov{position:fixed;inset:0;background:rgba(10,10,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.on{display:flex}
+.win{--acc:var(--matiere);width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.win .head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.win .n{width:56px;height:56px;border-radius:16px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.win h2{margin:0;font-size:22px;line-height:1.15}.win .th{color:var(--mut);font-size:13px}
+.win a.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);text-decoration:none;margin:8px 0;font-weight:700}
+.win a.item:hover{background:var(--acc-soft)}
+.win a.big{background:var(--acc);color:#fff}
+.win a.big:hover{filter:brightness(1.08);background:var(--acc)}
+.win .x{margin-left:auto}
+.soon{color:var(--mut);font-size:14px;margin:10px 2px}
+footer{color:var(--mut);font-size:14px;margin-top:36px}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr)}.hero{aspect-ratio:16/9}}
+</style></head><body>
+<div class="wrap">
+<header><div><p class="kick">Physique-chimie · Terminale spécialité · Lycée Paul Langevin</p><h1>Labo Lycée Langevin</h1>
+<p class="lead">Choisis ton chapitre : cours animé, gestes de laboratoire en animation, exercice de labo guidé et labos libres pour t’entraîner. Sans compte, sur ordinateur, tablette ou téléphone.</p>
+<div class="legend"><span><i style="background:var(--matiere)"></i>Constitution et transformations de la matière</span><span><i style="background:var(--mouvement)"></i>Mouvement et interactions</span><span><i style="background:var(--energie)"></i>L’énergie : conversions et transferts</span><span><i style="background:var(--ondes)"></i>Ondes et signaux</span></div></div>
+<div class="hero" aria-hidden="true"><svg viewBox="0 0 500 400" id="heroSvg"></svg></div></header>
+<div class="grid" id="grid"></div>
+<footer>Labo Lycée Langevin : site de physique-chimie réalisé par M. Lavielle, professeur au lycée Paul Langevin de Beauvais. Simulations idéalisées, à confronter aux vraies mesures de TP.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT.</footer></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="win" id="win"></div></div>
+<script>
+{
+const D=[{"n": 1, "th": "matiere", "t": "Réactions acide-base", "labs": [["Mesurer un pH, diluer une solution", "labs/ph-dilution.html"]], "page": "chapitres/ch01.html", "ece": []}, {"n": 2, "th": "matiere", "t": "Méthodes d’analyse physique", "labs": [["Spectrophotométrie (Beer-Lambert)", "labs/spectrophotometrie.html"], ["Conductimétrie (Kohlrausch)", "labs/conductimetrie.html"]], "page": "chapitres/ch02.html", "ece": [["ECE 1 · La solution de Dakin est-elle conforme ?", "ece/ece01-dakin.html"]]}, {"n": 3, "th": "matiere", "t": "Méthodes d’analyse chimique", "labs": [["Titrage pH-métrique", "labs/titrage-ph.html"], ["Titrage conductimétrique", "labs/titrage-conductimetrique.html"], ["Titrage colorimétrique : choisir son indicateur", "labs/titrage-colorimetrique.html"], ["Titrage d’oxydoréduction", "labs/titrage-redox.html"]], "page": "chapitres/ch03.html", "ece": [["ECE 1 · La solution de Dakin est-elle conforme ?", "ece/ece01-dakin.html"], ["ECE 2 · Le degré d’acidité d’un vinaigre", "ece/ece02-vinaigre.html"]]}, {"n": 4, "th": "matiere", "t": "Radioactivité", "labs": [["Décroissance radioactive et demi-vie", "labs/radioactivite.html"]], "page": "chapitres/ch04.html", "ece": []}, {"n": 5, "th": "matiere", "t": "Évolution temporelle d’une transformation", "labs": [["Suivi cinétique et t½", "labs/cinetique-suivi.html"], ["Facteurs cinétiques", "labs/cinetique-facteurs.html"]], "page": "chapitres/ch05.html", "ece": []}, {"n": 6, "th": "mouvement", "t": "Cinématique du point", "labs": [["Chronophotographie : vitesse et accélération", "labs/chronophotographie.html"]], "page": "chapitres/ch06.html", "ece": [["ECE 5 · Vérifier la deuxième loi de Newton", "ece/ece05-chute.html"]]}, {"n": 7, "th": "mouvement", "t": "Forces et champ uniforme", "labs": [["Plan incliné : deuxième loi de Newton", "labs/plan-incline.html"], ["Tir parabolique", "labs/tir-parabolique.html"], ["Particule chargée dans un champ électrique", "labs/particule-chargee.html"]], "page": "chapitres/ch07.html", "ece": [["ECE 5 · Vérifier la deuxième loi de Newton", "ece/ece05-chute.html"]]}, {"n": 8, "th": "mouvement", "t": "Lois de Kepler", "labs": [["Orbites et lois de Kepler", "labs/kepler.html"]], "page": "chapitres/ch08.html", "ece": []}, {"n": 9, "th": "matiere", "t": "Évolution spontanée d’un système", "labs": [["Pile Daniell", "labs/pile-daniell.html"], ["Électrolyse", "labs/electrolyse.html"]], "page": "chapitres/ch09.html", "ece": []}, {"n": 10, "th": "matiere", "t": "Force des acides et des bases", "labs": [["Diagramme de distribution et pKi", "labs/diagramme-distribution.html"]], "page": "chapitres/ch10.html", "ece": [["ECE 2 · Le degré d’acidité d’un vinaigre", "ece/ece02-vinaigre.html"]]}, {"n": 11, "th": "ondes", "t": "Ondes mécaniques et lumineuses", "labs": [["Effet Doppler", "labs/doppler.html"], ["Diffraction", "labs/diffraction.html"], ["Interférences", "labs/interferences.html"]], "page": "chapitres/ch11.html", "ece": [["ECE 4 · Mesurer le diamètre d’un cheveu", "ece/ece04-cheveu.html"]]}, {"n": 12, "th": "matiere", "t": "Structure et optimisation en chimie organique", "labs": [["Optimiser une synthèse", "labs/synthese-ester.html"]], "page": "chapitres/ch12.html", "ece": []}, {"n": 13, "th": "energie", "t": "Thermodynamique", "labs": [["Calorimétrie", "labs/calorimetrie.html"], ["Loi de Newton : refroidissement", "labs/loi-newton.html"]], "page": "chapitres/ch13.html", "ece": [["ECE 6 · La capacité thermique massique de l’eau", "ece/ece06-calorimetrie.html"]]}, {"n": 14, "th": "ondes", "t": "Dynamique d’un système électrique", "labs": [["Charge d’un condensateur", "labs/rc.html#charge"], ["Décharge d’un condensateur", "labs/rc.html#decharge"], ["Charge et décharge en 3D", "labs/rc-3d.html#charge"], ["Capteur capacitif", "labs/capteur-capacitif.html"]], "page": "chapitres/ch14.html", "ece": [["ECE 3 · Le condensateur est-il dans la tolérance ?", "ece/ece03-condensateur.html"]]}, {"n": 15, "th": "ondes", "t": "Lunette astronomique", "labs": [["Lunette afocale et grossissement", "labs/lunette.html"]], "page": "chapitres/ch15.html", "ece": []}, {"n": 16, "th": "ondes", "t": "La lumière : un flux de photons", "labs": [["Effet photoélectrique", "labs/photoelectrique.html"], ["Panneau photovoltaïque", "labs/panneau-pv.html"]], "page": "chapitres/ch16.html", "ece": []}, {"n": 17, "th": "mouvement", "t": "Mécanique des fluides", "labs": [["Poussée d’Archimède", "labs/archimede.html"], ["Vidange : relation de Bernoulli", "labs/vidange-bernoulli.html"]], "page": "chapitres/ch17.html", "ece": []}],TH={"matiere": "Constitution et transformations de la matière", "mouvement": "Mouvement et interactions", "energie": "L’énergie : conversions et transferts", "ondes": "Ondes et signaux"};
+const g=document.getElementById('grid');
+g.innerHTML=D.map(c=>`<button class="tile" data-n="${c.n}" style="--acc:var(--${c.th})"><span class="n num">${c.n}</span><b>${c.t}</b>${c.page?'<span class="new">cours + exercice</span>':''}<small>${c.labs.length} labo${c.labs.length>1?'s':''}${c.page?' · cours animé · exercice guidé':''}</small></button>`).join('')+
+ `<h2 class="sec">Boîte à outils</h2>`+
+ `<a class="tile ece" href="ece/index.html" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE</b><small>6 sujets : matériel à choisir, appels, grille de compétences</small></a>`+
+ `<a class="tile ece" href="outils/gestes.html" style="text-decoration:none"><span class="n num">⚗</span><b>Les gestes du labo en vidéo</b><small>Dissolution, dilution, burette, pH-mètre</small></a>`+
+ `<a class="tile ece" href="outils/atelier.html" style="text-decoration:none"><span class="n num">✓</span><b>Atelier verrerie</b><small>Choisis exactement ta pipette et ta fiole : missions au hasard</small></a>`+
+ `<a class="tile ece" href="outils/maths.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>ln, exp, dérivées, primitives, linéarisation, équations différentielles, mécanique</small></a>`;
+const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
+function open(n){const c=D.find(x=>x.n===n);win.style.setProperty('--acc',`var(--${c.th})`);
+ win.innerHTML=`<div class="head"><span class="n num">${c.n}</span><div><div class="th">${TH[c.th]} · Chapitre ${c.n}</div><h2 id="wt">${c.t}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
+ (c.page?`<a class="item big" href="${c.page}">Cours animé, animations et exercice de labo <span>→</span></a>`:`<p class="soon">Cours animé et exercice de labo guidé : bientôt disponibles.</p>`)+
+ `<p class="th" style="margin:14px 2px 4px">Labos libres</p>`+c.labs.map(l=>`<a class="item" href="${l[1]}">${l[0]} <span>→</span></a>`).join('')+(c.ece.length?`<p class="th" style="margin:14px 2px 4px">S’entraîner à l’ECE</p>`+c.ece.map(l=>`<a class="item" href="${l[1]}" style="--acc:var(--ece)">${l[0]} <span>→</span></a>`).join(''):'');
+ win.querySelector('.x').onclick=close;ov.classList.add('on');win.querySelector('a,button').focus()}
+function close(){ov.classList.remove('on');last&&last.focus()}
+g.querySelectorAll('button.tile').forEach(b=>b.onclick=()=>{last=b;open(+b.dataset.n)});
+ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+/* illustration : une scène animée par thème */
+const svg=document.getElementById('heroSvg');let t0=performance.now();
+const P=(x,y,w,h,c,lab)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" style="fill:color-mix(in srgb,var(${c}) 12%,var(--card));stroke:color-mix(in srgb,var(${c}) 35%,var(--line));stroke-width:1.5"/><text x="${x+14}" y="${y+h-12}" style="font:700 12px Arial,'Helvetica Neue',Helvetica,sans-serif;fill:var(${c})">${lab}</text>`;
+function matiere(t){/* erlenmeyer qui bouillonne + molécule */
+ let s=P(4,4,242,192,'--matiere','Matière');const x=80,b=160;
+ s+=`<clipPath id="hm"><path d="M${x-12} 58v32l-40 62q-4 8 6 8h92q10 0 6-8l-40-62V58z"/></clipPath><g clip-path="url(#hm)"><rect x="${x-60}" y="${118+4*Math.sin(t*2)}" width="120" height="60" style="fill:var(--matiere);opacity:.75"/>`;
+ for(let k=0;k<5;k++){const yy=160-((t*40+k*23)%55);s+=`<circle cx="${x-28+k*14}" cy="${yy}" r="${2+k%3}" style="fill:#fff;opacity:.7"/>`}
+ s+=`</g><path d="M${x-12} 58v32l-40 62q-4 8 6 8h92q10 0 6-8l-40-62V58M${x-18} 58h36" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round"/>`;
+ const cx=180,cy=90,a=t*.8;const at=(r,ang)=>[cx+r*Math.cos(ang),cy+r*Math.sin(ang)*.6];
+ const H=[at(34,a),at(34,a+2.1),at(34,a+4.2)];
+ H.forEach(([hx,hy])=>{s+=`<line x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" style="stroke:var(--ink);stroke-width:3"/>`});
+ s+=`<circle cx="${cx}" cy="${cy}" r="16" style="fill:var(--matiere)"/>`;H.forEach(([hx,hy])=>{s+=`<circle cx="${hx}" cy="${hy}" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`});
+ return s}
+function mouvement(t){/* soleil, planète sur ellipse (Kepler), lune */
+ let s=P(254,4,242,192,'--mouvement','Mouvement');const cx=360,cy=96,A=90,B=58,c=Math.sqrt(A*A-B*B);
+ s+=`<ellipse cx="${cx}" cy="${cy}" rx="${A}" ry="${B}" style="fill:none;stroke:var(--mouvement);stroke-width:1.5;stroke-dasharray:4 5;opacity:.6"/>`;
+ const sx=cx+c,sy=cy;for(let k=0;k<8;k++){const g=k*Math.PI/4+t*.3;s+=`<line x1="${sx+20*Math.cos(g)}" y1="${sy+20*Math.sin(g)}" x2="${sx+27*Math.cos(g)}" y2="${sy+27*Math.sin(g)}" style="stroke:#e89a1c;stroke-width:3;stroke-linecap:round"/>`}
+ s+=`<circle cx="${sx}" cy="${sy}" r="15" style="fill:#f2b632"/>`;
+ /* anomalie excentrique approchée : plus rapide près du Soleil */
+ let M=t*.9,E=M;for(let i=0;i<12;i++)E=M+(c/A)*Math.sin(E); const ex=cx+A*Math.cos(E),ey=cy+B*Math.sin(E);
+ s+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" style="stroke:var(--mouvement);stroke-width:1;opacity:.4"/><circle cx="${ex}" cy="${ey}" r="10" style="fill:var(--mouvement)"/>`;
+ const mx=ex+18*Math.cos(t*4),my=ey+18*Math.sin(t*4)*.7;s+=`<circle cx="${mx}" cy="${my}" r="4" style="fill:var(--mut)"/>`;
+ for(let k=0;k<14;k++){const xx=270+((k*67)%220),yy=18+((k*41)%150);s+=`<circle cx="${xx}" cy="${yy}" r="1.3" style="fill:var(--mut);opacity:${.3+.3*Math.sin(t*2+k)}"/>`}
+ return s}
+function energie(t){/* pile, ampoule qui s’allume, électrons qui circulent, éclairs de lumière */
+ let s=P(4,204,242,192,'--energie','Énergie');const on=.6+.4*Math.sin(t*1.5);
+
+ s+=`<path d="M40 350V250h170v100z" style="fill:none;stroke:var(--ink);stroke-width:2.5"/>`;
+ s+=`<rect x="26" y="285" width="28" height="40" rx="4" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/><rect x="34" y="279" width="12" height="6" style="fill:var(--ink)"/><text x="40" y="310" text-anchor="middle" style="font:700 13px sans-serif;fill:var(--ink)">+</text>`;
+ s+=`<circle cx="125" cy="236" r="${24+on*8}" style="fill:#f2b632;opacity:${on*.25}"/>`;
+ for(let k=0;k<10;k++){const g=k*Math.PI/5;s+=`<line x1="${125+27*Math.cos(g)}" y1="${232+27*Math.sin(g)}" x2="${125+(33+on*4)*Math.cos(g)}" y2="${232+(33+on*4)*Math.sin(g)}" style="stroke:#e89a1c;stroke-width:2.5;stroke-linecap:round;opacity:${on}"/>`}
+ s+=`<path d="M112 250v-6a18 18 0 1 1 26 0v6z" style="fill:color-mix(in srgb,#f2b632 ${Math.round(on*100)}%,var(--card));stroke:var(--ink);stroke-width:2.5"/><rect x="113" y="250" width="24" height="10" rx="2" style="fill:var(--mut)"/>`;
+ const L=440;for(let k=0;k<12;k++){let d=((k/12)*L+t*45)%L;const seg=[[40,350,40,250,100],[40,250,210,250,170],[210,250,210,350,100],[210,350,40,350,170]];for(const[a,b,c2,e,l]of seg){if(d<=l){const f=d/l;s+=`<circle cx="${a+(c2-a)*f}" cy="${b+(e-b)*f}" r="3.5" style="fill:var(--energie)"/>`;break}d-=l}}
+ return s}
+function ondes(t){/* onde progressive + ronds dans l’eau */
+ let s=P(254,204,242,192,'--ondes','Ondes');let d='';
+ for(let x=0;x<=200;x+=4){const y=260+18*Math.sin(x/16-t*3);d+=(x?'L':'M')+(274+x)+' '+y}
+ s+=`<path d="${d}" style="fill:none;stroke:var(--ondes);stroke-width:3"/>`;
+s+=`<circle cx="${274+100}" cy="${260+18*Math.sin(100/16-t*3)}" r="5" style="fill:var(--ink)"/>`;
+ for(let k=0;k<4;k++){const r=((t*22+k*22)%88);s+=`<ellipse cx="375" cy="335" rx="${r}" ry="${r*.32}" style="fill:none;stroke:var(--ondes);stroke-width:2;opacity:${Math.max(0,1-r/88)}"/>`}
+ s+=`<circle cx="375" cy="${335-6*Math.abs(Math.sin(t*2))}" r="4" style="fill:var(--ondes)"/>`;
+ return s}
+function draw(now){const t=(now-t0)/1000;svg.innerHTML=matiere(t)+mouvement(t)+energie(t)+ondes(t);
+ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+
+}
+</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
+   Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
+   Écriture explicite possible : \frac{a}{b}. */
+window.FRAC=window.FRAC||(()=>{
+const OPC=/^[A-Za-z0-9À-ÖØ-öø-ÿΑ-Ωα-ωϑϕϵ′″°½¼¾²³¹⁰-⁹⁺⁻ⁿⁱᵃ-ᶻ₀-₉₊₋ₐ-ₜΔ∞πℓ√ħ∑∫⃗]$/;
+const FUN=/^(ln|log|lg|exp|sin|cos|tan)$/;
+/* --- découpage en atomes --- */
+function atomsHTML(s){const A=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c==='<'){
+      const m=s.slice(i).match(/^<(sub|sup)\b[^>]*>[\s\S]*?<\/\1>/);
+      if(m){A.push({s:m[0],k:m[1],t:m[0].replace(/<[^>]+>/g,'')});i+=m[0].length;continue}
+      const o=s.slice(i).match(/^<span class="(v|nuc|fr|sq)"[^>]*>/);
+      if(o){let d=0,j=i;const re=/<span\b[^>]*>|<\/span>/g;re.lastIndex=i;let mm;while((mm=re.exec(s))){d+=mm[0][1]==='/'?-1:1;if(!d){j=re.lastIndex;break}}
+        if(j>i){const w=s.slice(i,j);A.push({s:w,k:o[1],t:w.replace(/<[^>]+>/g,'')});i=j;continue}}
+      const t=s.slice(i).match(/^<[^>]*>/);if(t){A.push({s:t[0],k:'tag',t:''});i+=t[0].length;continue}}
+    if(c==='&'){const e=s.slice(i).match(/^&(#?\w+);/);if(e){const n=e[1];A.push({s:e[0],k:'ch',c:n==='nbsp'||n==='#160'?' ':n==='lt'?'<':n==='gt'?'>':'&',t:n==='nbsp'?' ':''});i+=e[0].length;continue}}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;
+    if(s[i+cp.length]==='⃗')w+='⃗';
+    A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+function groupQ(A){for(let i=A.length-2;i>=0;i--){const a=A[i],b=A[i+1];if(a.k==='ch'&&a.c==='√'&&b&&b.k==='ch'&&b.c==='('){const m=matchFwd(A,i+1);if(m<0)continue;const inner=A.slice(i+2,m);A.splice(i,m-i+1,{k:'Q',a:inner,s:'',t:'√'})}}return A}
+function atomsTXT(s){const A=[];let i=0;
+  while(i<s.length){const m=s.slice(i).match(/^[_^]\{[^}]*\}/);if(m){A.push({s:m[0],k:m[0][0]==='_'?'sub':'sup',t:m[0].slice(2,-1)});i+=m[0].length;continue}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;if(s[i+cp.length]==='⃗')w+='⃗';A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+const isSp=a=>a&&a.k==='ch'&&(a.c===' '||a.c===' '||a.c===' ');
+const isDig=a=>a&&a.k==='ch'&&/[0-9]/.test(a.c);
+function opnd(A,j){const a=A[j];if(!a)return false;if(a.k==='sub'||a.k==='sup'||a.k==='v'||a.k==='nuc'||a.k==='fr'||a.k==='sq'||a.k==='F'||a.k==='Q')return true;if(a.k!=='ch')return false;
+  if(a.c===',')return isDig(A[j-1])&&isDig(A[j+1]);if(a.c==='\u202F'||a.c==='\u00A0'||a.c===' ')return isDig(A[j-1])&&isDig(A[j+1])&&isDig(A[j+2])&&isDig(A[j+3])&&!isDig(A[j+4])&&!(A[j+4]&&A[j+4].k==='ch'&&A[j+4].c===',');return OPC.test(a.c)}
+const OPEN='([',CLOSE=')]';
+function matchBack(A,j){let d=0;for(let k=j;k>=0;k--){const a=A[k];if(a.k!=='ch')continue;if(CLOSE.includes(a.c))d++;else if(OPEN.includes(a.c)){d--;if(!d)return k}}return -1}
+function matchFwd(A,j){let d=0;for(let k=j;k<A.length;k++){const a=A[k];if(a.k!=='ch')continue;if(OPEN.includes(a.c))d++;else if(CLOSE.includes(a.c)){d--;if(!d)return k}}return -1}
+const txt=L=>L.map(a=>a.k==='F'?'#':a.t).join('');
+const UNIT=/^\(?(?:(?:k|m|µ|μ|n|M|G|c|d|h)?(?:mol|g|m|s|J|W|L|V|K|Pa|N|C|A|Hz|eV|Wh|S|Ω|h|min|an|ans|j|jour|Bq|°C|T|t|lm|lx|cd|div|ua|UA|tr)(?:[²³23]|⁻¹|-1)?[·.]?)+\)?$/;
+const EL=/^(?:\((?:[A-Z][a-z]{0,2}[₀-₉0-9]*)+\)[₀-₉0-9]*|[A-Z][a-z]{0,2}[₀-₉0-9]*)+(?:[⁰¹²³⁴-⁹0-9]*[⁺⁻+−-])?$/;
+const SIMPLE=new Set(['O₂','H₂','I₂','Cl₂','Br₂','F₂','N₂','S','Fe','Cu','Zn','Ag','Al','Pb','Mg','Ni','Sn','Au','Pt','Na','Mn','Cr','Hg','Li','Ca','Co','O2','H2','I2','Cl2','Br2']);
+function species(t){if(!EL.test(t))return false;if(/[⁺⁻+−-]$/.test(t))return true;if(SIMPLE.has(t))return true;return(t.match(/[A-Z]/g)||[]).length>=2||/^H?Ind$/.test(t)}
+const WORDS=new Set(['et/ou','ou/et','oui/non','vrai/faux','and/or','acide/base','base/acide','Ox/Red','ox/red']);
+function skip(L,R,spaced){const l=txt(L),r=txt(R);
+  if(!spaced&&UNIT.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&!/[\[\]()]/.test(l+r)&&species(l)&&species(r))return true;
+  if(WORDS.has(l+'/'+r))return true;
+  if(/^(labs|outils|chapitres|ece|fonts|\.\.)$/.test(l))return true;
+  if(!spaced&&/^[a-zà-ÿ]{3,}$/.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(l)&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(r))return true;
+  if(/^[a-z]1$/.test(l)&&r==='2')return true;
+  return false}
+/* remplace chaque « / » de premier niveau par un atome fraction {k:'F',n:[...],d:[...]} */
+function fold(A){
+  for(let i=0;i<A.length;i++){const a=A[i];if(a.k!=='ch'||a.c!=='/')continue;
+    let j=i-1,spaced=false;while(isSp(A[j])){j--;spaced=true}
+    let e=j;while(j>=0){const b=A[j];if(b.k==='ch'&&b.c==='|'&&j===e){let k=j-1;while(k>=0&&!(A[k].k==='ch'&&A[k].c==='|'))k--;if(k<0)break;j=k-1;continue}if(b.k==='ch'&&CLOSE.includes(b.c)){const k=matchBack(A,j);if(k<0)break;j=k-1;continue}if(opnd(A,j)){j--;continue}break}
+    let ls=j+1;if(ls>e)continue;
+    /* fonction devant : ln 2 / t½ */
+    {let q=ls-1;if(isSp(A[q])){let w='',r=q-1;while(r>=0&&A[r].k==='ch'&&/[a-z]/.test(A[r].c)){w=A[r].c+w;r--}if(FUN.test(w)&&!(r>=0&&opnd(A,r)))ls=r+1}}
+    let k=i+1;while(isSp(A[k])){k++;spaced=true}const rs=k;
+    while(k<A.length){const b=A[k];if(b.k==='ch'&&OPEN.includes(b.c)){const m=matchFwd(A,k);if(m<0)break;k=m+1;continue}if(opnd(A,k)){k++;continue}break}
+    if(FUN.test(txt(A.slice(rs,k)))&&isSp(A[k])&&opnd(A,k+1)){k++;while(k<A.length&&opnd(A,k))k++}
+    const re=k-1;if(re<rs)continue;
+    const L=A.slice(ls,e+1),R=A.slice(rs,re+1);
+    if(skip(L,R,spaced))continue;
+    {let q=ls-1;while(isSp(A[q])||A[q]&&A[q].k==='tag')q--;let w='';while(q>=0&&A[q].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[q].c)){w=A[q].c+w;q--}
+     let r2=re+1;while(isSp(A[r2]))r2++;let w2='';while(r2<A.length&&A[r2].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[r2].c)){w2+=A[r2].c;r2++}
+     if(/^\d+$/.test(txt(L).trim())&&/^(image|Image|images|vue|Vue|tir|Tir|tirs|essai|étape|Étape|etape|Etape|défis|Défis|défi|Défi|question|Question|mission|Mission|page|Page|essai|Essai|score|Score|note|Note|niveau|Niveau|série|Série)$/.test(w)||/^(critères|critère|défis|défi|points|point|bonnes|questions|réussis|réussies|étapes)$/.test(w2))continue}
+    const strip=X=>{if(X.length>=2&&X[0].k==='ch'&&X[0].c==='('&&matchFwd(X,0)===X.length-1)return X.slice(1,-1);return X};
+    A.splice(ls,re-ls+1,{k:'F',n:strip(L),d:strip(R)});i=ls}
+  return A}
+/* ---- sortie HTML ---- */
+function outH(A){return A.map(a=>a.k==='F'?`<span class="fr"><span class="nu">${outH(a.n)}</span><span class="de">${outH(a.d)}</span></span>`:a.s).join('')}
+const EXPL=/\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+function html(s){if(s.indexOf('√(')>=0)s=sqH(s);if(s.indexOf('/')<0&&s.indexOf('\\frac')<0)return s;
+  let o=s.replace(EXPL,(m,a,b)=>`<span class="fr"><span class="nu">${html(a)}</span><span class="de">${html(b)}</span></span>`);
+  if(o.indexOf('/')<0)return o;
+  return outH(fold(atomsHTML(o)))}
+/* ---- sortie « parts » pour MK.R (SVG) ---- */
+function outP(A){const P=[];let buf='';for(const a of A){if(a.k==='F'){if(buf)P.push(buf);buf='';P.push({f:[outP(a.n),outP(a.d)]})}else if(a.k==='Q'){if(buf)P.push(buf);buf='';P.push({q:outP(fold(a.a))})}else buf+=a.s}if(buf)P.push(buf);return P}
+const SQS='<span class="sqs"><svg viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 14.5L3.6 12.6L7 23L11.6 .8"/></svg></span>';
+function sqH(s){let i;while((i=s.lastIndexOf('√('))>=0){let d=0,j=-1;for(let k=i+1;k<s.length;k++){if(s[k]==='(')d++;else if(s[k]===')'){d--;if(!d){j=k;break}}}if(j<0)break;const inner=s.slice(i+2,j);const ih=html(inner);s=s.slice(0,i)+`<span class="sq${ih.indexOf('class="fr"')>=0?' sqf':''}">${SQS}<span class="sqc">${ih}</span></span>`+s.slice(j+1)}return s}
+function parts(s){s=String(s);if(s.indexOf('<')>=0||(s.indexOf('/')<0&&s.indexOf('\\frac')<0&&s.indexOf('√(')<0))return null;
+  let A;const ex=[];let o=s.replace(EXPL,(m,a,b)=>{ex.push({k:'F',n:atomsTXT(a),d:atomsTXT(b)});return''});
+  A=groupQ(atomsTXT(o).map(a=>a.c===''?ex.shift():a));A.forEach(a=>{if(a.k==='F'){a.n=fold(a.n);a.d=fold(a.d)}});
+  A=fold(A);if(!A.some(a=>a.k==='F'||a.k==='Q'))return null;return outP(A)}
+return{html,parts,_fold:fold,_atomsTXT:atomsTXT}})();
+
+/* Typographie « comme à la main » : indices, exposants, vecteurs et nuclides dans le HTML et le SVG */
+(()=>{
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+const NUC=/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₋₊]?[₀₁₂₃₄₅₆₇₈₉]+)([A-Z][a-z]?|[a-zαβγνp](?![a-z]))/g;
+const SUB=/([^\s_{(<>])_(\{[^}]*\}|[^\s{}(),;:=+−/·<>'"]+)/g,SUP=/\^\{([^}]*)\}/g,VEC=/(.)⃗/g;
+const need=s=>s.indexOf('_')>=0||s.indexOf('⃗')>=0||s.indexOf('^{')>=0||/[⁰¹²³⁴⁵⁶⁷⁸⁹][₋₊₀₁₂₃₄₅₆₇₈₉]/.test(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const nucH=(m,a,z,x)=>`<span class="nuc"><span class="az"><span>${[...a].map(c=>SUPD.indexOf(c)).join('')}</span><span>${[...z].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join('')}</span></span>${x}</span>`;
+const htmlify=s=>esc(s).replace(NUC,nucH).replace(VEC,'<span class="v">$1</span>').replace(SUB,(m,b,t)=>b+'<sub>'+t.replace(/^\{|\}$/g,'')+'</sub>').replace(SUP,'<sup>$1</sup>');
+const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','CODE','PRE','OPTION']);
+function fixHTML(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg'))return NodeFilter.FILTER_REJECT;return need(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  const L=[];while(w.nextNode())L.push(w.currentNode);
+  for(const n of L){const t=document.createElement('template');t.innerHTML=htmlify(n.nodeValue);n.parentNode.replaceChild(t.content,n)}}
+/* SVG : reconstruit les <text> simples avec des tspans et dessine les flèches de vecteurs */
+const NS='http://www.w3.org/2000/svg';
+function fixText(el){const src=el.textContent;if(el.__typo===src||!need(src)||el.querySelector('tspan'))return;
+  const fs=parseFloat(getComputedStyle(el).fontSize)||15;let s=src.replace(SUB,(m,b,t)=>b+'\u0001'+t.replace(/^\{|\}$/g,'')+'\u0002').replace(SUP,'\u0003$1\u0002');
+  s=s.replace(NUC,(m,a,z,x)=>'\u0003'+[...a].map(c=>SUPD.indexOf(c)).join('')+'\u0002'+'\u0001'+[...z].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join('')+'\u0002'+x);
+  while(el.firstChild)el.removeChild(el.firstChild);let mode=0,dy=0,idx=0;const vec=[];let buf='';
+  const flush=()=>{if(!buf)return;const t=document.createElementNS(NS,'tspan');const target=mode===1?fs*.3:mode===2?-fs*.42:0;t.setAttribute('dy',(target-dy).toFixed(1));dy=target;if(mode)t.style.fontSize=(fs*.7).toFixed(1)+'px';t.textContent=buf;el.appendChild(t);buf=''};
+  for(let i=0;i<s.length;i++){const c=s[i];if(c==='\u0001'||c==='\u0003'){flush();mode=c==='\u0001'?1:2;continue}if(c==='\u0002'){flush();mode=0;continue}
+    if(s[i+1]==='⃗'){vec.push(idx);buf+=c;idx++;i++;continue}buf+=c;idx++}
+  flush();if(dy){const t=document.createElementNS(NS,'tspan');t.setAttribute('dy',(-dy).toFixed(1));t.textContent='​';el.appendChild(t)}
+  el.__typo=el.textContent;
+  if(vec.length&&el.parentNode){const old=el.__arrows||[];old.forEach(a=>a.remove());el.__arrows=[];const col=getComputedStyle(el).fill;
+    for(const i of vec){try{const r=el.getExtentOfChar(i);const y=r.y-1,x1=r.x+r.width*.1,x2=r.x+r.width*.95;const p=document.createElementNS(NS,'path');
+      p.setAttribute('d',`M${x1} ${y}H${x2}M${x2-4} ${y-3}L${x2} ${y}L${x2-4} ${y+3}`);p.setAttribute('style',`fill:none;stroke:${col};stroke-width:1.4;stroke-linecap:round`);if(el.getAttribute('transform'))p.setAttribute('transform',el.getAttribute('transform'));
+      el.parentNode.insertBefore(p,el.nextSibling);el.__arrows.push(p)}catch(e){}}}}
+function fitText(el){if(!IS_LAB)return;const key=el.textContent;if(el.__fit===key)return;el.__fit=key;const svg=el.ownerSVGElement;if(!svg||!svg.viewBox||!svg.viewBox.baseVal||!svg.viewBox.baseVal.width||el.getAttribute('transform'))return;
+  try{const vb=svg.viewBox.baseVal,b=el.getBBox();if(!b.width)return;const L=vb.x+3,Rr=vb.x+vb.width-3;if(b.x>=L&&b.x+b.width<=Rr)return;
+    const an=getComputedStyle(el).textAnchor||'start';const avail=an==='middle'?2*Math.min(b.x+b.width/2-L,Rr-b.x-b.width/2):an==='end'?b.x+b.width-L:Rr-b.x;
+    if(avail<=10)return;const k=Math.max(.55,avail/b.width);const fs=parseFloat(getComputedStyle(el).fontSize)||14;el.style.fontSize=(fs*k).toFixed(1)+'px'}catch(e){}}
+const IS_LAB=!!document.querySelector('.lab3')||/\/labs\//.test(location.pathname);
+function fixSVG(root){(root.nodeName==='text'?[root]:root.querySelectorAll?[...root.querySelectorAll('text')]:[]).forEach(t=>{if(t.closest('g[data-mk]'))return;if(fracSVG(t))return;fixText(t);fitText(t)})}
+const BAD='input,button,select,textarea,svg,canvas,video,iframe';
+function fixFrac(root){if(!window.FRAC)return;const set=new Set();const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.has(p.nodeName)||p.closest&&(p.closest('svg')||p.closest('.fr')||p.closest('.sq')))return NodeFilter.FILTER_REJECT;const v=n.nodeValue;return v.indexOf('/')>=0||v.indexOf('\\frac')>=0||v.indexOf('√(')>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  while(w.nextNode()){let p=w.currentNode.parentNode;if(p.nodeName==='SUB'||p.nodeName==='SUP')continue;if(/^(B|I|EM|STRONG|SPAN)$/.test(p.nodeName)&&p.parentNode&&p.parentNode.nodeType===1&&!p.parentNode.querySelector(BAD))p=p.parentNode;set.add(p)}
+  for(const p of set){if(!p.isConnected||p===document.body||p.querySelector(BAD))continue;const o=p.innerHTML,n=FRAC.html(o);if(n!==o)p.innerHTML=n}}
+function fracSVG(el){if(!window.FRAC||!window.MK||el.__frac||el.querySelector('tspan'))return false;const src=el.textContent;if(src.indexOf('/')<0&&src.indexOf('\\frac')<0&&src.indexOf('√(')<0)return false;
+  const P=FRAC.parts(MK.norm(src));if(!P)return false;el.__frac=1;
+  try{const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize)||15,b=+cs.fontWeight>=600,an=cs.textAnchor||'start',col=cs.fill&&cs.fill!=='none'?cs.fill:'currentColor';
+    const x=parseFloat(el.getAttribute('x'))||0,y=parseFloat(el.getAttribute('y'))||0,w=MK.W(P,fs);const x0=an==='middle'?x-w/2:an==='end'?x-w:x;
+    const g=document.createElementNS(NS,'g');if(el.getAttribute('transform'))g.setAttribute('transform',el.getAttribute('transform'));if(b)g.setAttribute('font-weight','700');g.innerHTML=MK.R(x0,y,P,fs,col);el.replaceWith(g);return true}catch(e){return false}}
+let pending=false;const queue=new Set();
+const run=()=>{pending=false;for(const n of queue){if(!n.isConnected)continue;if(n.closest&&n.closest('svg')||n.nodeName==='svg')fixSVG(n);else{fixHTML(n);fixFrac(n);if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSVG)}}queue.clear()};
+const mo=new MutationObserver(ms=>{for(const m of ms){const t=m.type==='characterData'?m.target.parentNode:m.target;if(t)queue.add(t)}if(!pending){pending=true;Promise.resolve().then(run)}});
+const start=()=>{queue.add(document.body);run();mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+window.TYPO={htmlify,fixHTML,fixSVG,fixFrac};
+})();
+
+/* Confort sur téléphone et tablette : figure collée en haut, navigation toujours visible,
+   mise en page côte à côte en paysage, bouton pour agrandir la figure. */
+(function(){
+if(window.__MOB)return;window.__MOB=1;
+const PORT='(max-width:900px) and (orientation:portrait), (max-width:600px)';
+const LAND='(orientation:landscape) and (max-height:520px)';
+const st=document.createElement('style');
+st.textContent=`
+@media ${PORT}{
+ .top{gap:8px;padding:8px 10px}.top .ttl b{font-size:17px}
+ .tabs,.wins{flex-wrap:wrap;overflow:visible;gap:4px}
+ .tabs button{padding:7px 10px;font-size:13.5px}
+ .panel.on{padding:8px;gap:8px}
+ .panel.on>.stagebox:not(:has(.shelf:not([hidden]))){position:sticky;top:0;z-index:6;align-self:start;max-height:46vh;border-radius:12px;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
+ .side{padding:12px 14px}
+ .side .ctrl:has(.b-next,.b-go){position:sticky;bottom:0;z-index:4;background:var(--card);margin:0 -14px -12px;padding:10px 14px;border-radius:0 0 18px 18px;box-shadow:0 -8px 12px -10px rgb(0 0 0/.35)}
+ .lab3{padding:8px;gap:8px}
+ .lab3 .col1{position:sticky;top:0;z-index:6;background:var(--bg);padding-bottom:4px}
+ .lab3 .col1 .fig{max-height:44vh;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
+ .lab3 .col1 .legend{display:none}
+}
+@media ${LAND}{
+ .app{height:auto;min-height:100vh}
+ .top{padding:3px 8px;gap:6px;flex-wrap:nowrap}.top .home{font-size:0!important;padding:4px 8px}.top .home::before{content:'←';font-size:20px}.top .ttl small{display:none}.top .ttl b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+ .top .chip{min-width:32px;height:32px;font-size:17px}.top .home{padding:4px 6px;font-size:14px}
+ .tabs,.wins{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar,.wins::-webkit-scrollbar{display:none}.tabs button,.wins button{padding:5px 9px;font-size:13px;min-height:34px}
+ .panel.on{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);height:auto;padding:6px;gap:6px}
+ .panel.on>.stagebox:not(:has(.shelf:not([hidden]))){aspect-ratio:auto;position:sticky;top:4px;align-self:start;height:calc(100vh - 58px);height:calc(100dvh - 58px)}
+ .side .ctrl:has(.b-next,.b-go){position:sticky;bottom:0;z-index:4;background:var(--card);margin:0 -12px -8px;padding:8px 12px;box-shadow:0 -8px 12px -10px rgb(0 0 0/.35)}
+ .side .scroll{overflow:visible}
+ .side{padding:8px 12px;border-radius:12px}.side h2{font-size:19px}
+ .lab3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+ .lab3 .col1{grid-column:1;grid-row:1;position:sticky;top:0;align-self:start;z-index:6;background:var(--bg)}
+ .lab3 .col1 .fig{aspect-ratio:540/400!important;max-height:calc(100dvh - 60px)}
+ .lab3 .col1 .legend{display:none}
+ .lab3 .col2{grid-column:1;grid-row:2}
+ .lab3 .col3{grid-column:2;grid-row:1/span 2}
+}
+.mob-zoom{display:none;position:fixed;right:10px;top:10px;z-index:60;border:0;border-radius:22px;padding:8px 12px;min-height:40px;font:700 13px Arial,'Helvetica Neue',Helvetica,sans-serif;opacity:.92;background:var(--acc,#0f7f81);color:#fff;box-shadow:0 6px 18px rgb(0 0 0/.3);cursor:pointer}
+@media ${PORT}{.mob-zoom.has{display:block}}
+@media ${LAND}{.mob-zoom.has{display:block;top:auto;bottom:10px;right:auto;left:10px}}
+.mob-big{position:fixed!important;inset:0!important;z-index:55!important;max-height:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:var(--card,#fff)!important}
+.mob-big.mob-rot{inset:auto!important;top:50%!important;left:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)}
+.mob-big>svg,.mob-big svg.figsvg{position:absolute;inset:0;width:100%!important;height:100%!important}
+body.mob-lock{overflow:hidden}
+.mob-tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:61;background:rgba(20,24,30,.85);color:#fff;font:13px Arial,sans-serif;padding:6px 12px;border-radius:16px;pointer-events:none}
+`;
+document.head.appendChild(st);
+const btn=document.createElement('button');btn.className='mob-zoom';btn.type='button';btn.textContent='⤢ Agrandir';btn.setAttribute('aria-label','Agrandir la figure');
+let big=null,tip=null;
+const visible=e=>e&&e.offsetParent!==null&&e.getClientRects().length>0;
+function target(){const c=[...document.querySelectorAll('.panel.on>.stagebox, .lab3 .col1 .fig, .stagebox')];return c.find(visible)}
+function close(){if(!big)return;big.classList.remove('mob-big','mob-rot');big=null;document.body.classList.remove('mob-lock');btn.textContent='⤢ Agrandir';if(tip){tip.remove();tip=null}dispatchEvent(new Event('resize'))}
+function open(){const t=target();if(!t)return;big=t;t.classList.add('mob-big');if(innerHeight>innerWidth)t.classList.add('mob-rot');document.body.classList.add('mob-lock');btn.textContent='✕ Réduire';
+ if(t.classList.contains('mob-rot')){tip=document.createElement('div');tip.className='mob-tip';tip.textContent='Tourne ton téléphone pour lire la figure';document.body.appendChild(tip);setTimeout(()=>{if(tip){tip.remove();tip=null}},3500)}
+ dispatchEvent(new Event('resize'))}
+btn.addEventListener('click',()=>big?close():open());
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('orientationchange',()=>{if(big){const t=big;close();setTimeout(()=>{big=null;open()},250)}});
+document.addEventListener('click',e=>{if(e.target.closest('.tabs button,.wins button'))close()},true);
+function check(){btn.classList.toggle('has',!!target()||!!big)}
+function init(){document.body.appendChild(btn);check();new MutationObserver(()=>{clearTimeout(init.t);init.t=setTimeout(check,150)}).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
+</script></body></html>

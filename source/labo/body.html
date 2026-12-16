@@ -1,0 +1,96 @@
+<header class="band"><div class="wrap">
+<p class="back"><a href="../index.html">← Tous les labos</a></p>
+<p class="kick">Terminale spécialité · Chapitre 14 · Dynamique d’un système électrique · {{VERSION}}</p>
+<h1>Labo : charge et décharge d’un condensateur</h1>
+<p class="lead">Bascule l’interrupteur, observe les électrons et la courbe de u<sub>C</sub>(t), mesure τ au curseur, puis relève les défis et rédige ton compte rendu.</p>
+<nav class="scroll"><a href="#labo">Le poste de labo</a><a href="#idee">L’idée en bref</a><a href="#defis">Défis</a><a href="#cr">Compte rendu</a></nav>
+</div></header>
+<i id="probe" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;color:var(--ink);background:var(--bg);border:1px solid var(--line);outline:1px solid var(--mut)"></i>
+
+<section id="labo" class="band"><div class="wrap">
+<div class="labgrid">
+  <div class="viewwrap"><div id="view" class="fig"></div>{{OVERLAY}}<p class="legend">{{LEGEND}}</p>
+  <div class="notes"><h3>Mes mesures</h3>
+  <table class="stack"><thead><tr><th>Position K</th><th>E (V)</th><th>R (kΩ)</th><th>C (µF)</th><th>t</th><th>u<sub>C</sub> (V)</th><th></th></tr></thead><tbody id="notesBody"></tbody></table></div></div>
+  <div class="side">
+    <div class="scopebox"><canvas id="scope" aria-label="Écran de l’oscilloscope : tension uC en fonction du temps. Cliquer pour placer un curseur."></canvas>
+      <div class="scopebar"><span>Voie 1 : u<sub>C</sub></span><span id="scState"></span><span id="scSlow"></span></div></div>
+    <div class="meters">
+      <div class="m"><span>Voltmètre u<sub>C</sub></span><b id="mU">0,00 V</b></div>
+      <div class="m"><span>Ampèremètre i</span><b id="mI">0,000 mA</b></div>
+      <div class="m"><span>Charge q de l’armature +</span><b id="mQ">0,0 µC</b></div>
+      <div class="m"><span>Temps depuis la bascule</span><b id="mT">0 ms</b></div>
+    </div>
+    <p id="readout" class="readout">Clique sur l’écran de l’oscilloscope pour placer un curseur.</p>
+    <button id="bNote">Noter la mesure du curseur</button>
+  </div>
+</div>
+<div class="controls">
+  <fieldset><legend>Interrupteur K</legend><div class="seg">
+    <button data-k="charge">Position 1 : charge</button>
+    <button data-k="decharge">Position 2 : décharge</button>
+    <button data-k="ouvert">Ouvert</button>
+    <button id="bZero" class="ghost">Remettre à zéro (condensateur vidé)</button></div></fieldset>
+  <fieldset><legend>Composants</legend>
+    <div class="sl"><label for="sE">Tension E</label><output id="lE"></output><input id="sE" type="range" min="1" max="12" step="0.5" value="6"></div>
+    <div class="sl"><label for="sR">Résistance R</label><output id="lR"></output><input id="sR" type="range" min="0" max="6" step="1" value="3"></div>
+    <div class="sl"><label for="sC">Capacité C</label><output id="lC"></output><input id="sC" type="range" min="0" max="9" step="1" value="6"></div>
+    <button id="bMys" class="ghost" aria-pressed="false">Condensateur mystère</button></fieldset>
+  <fieldset><legend>Oscilloscope</legend>
+    <div class="sl"><label for="sB">Base de temps</label><output id="lB"></output><input id="sB" type="range" min="0" max="10" step="1" value="8"></div>
+    <div class="sl"><label for="sV">Sensibilité</label><output id="lV"></output><input id="sV" type="range" min="0" max="3" step="1" value="1"></div>
+    <label class="chk"><input type="checkbox" id="a_tan">Tangente à l’origine</label>
+    <label class="chk"><input type="checkbox" id="a_lev">Niveaux 63 % et valeur finale</label>
+    <label class="chk"><input type="checkbox" id="a_tau">Afficher τ = RC calculé</label>
+    <p class="tau" id="lTau"></p></fieldset>
+</div>
+
+</div></section>
+
+<section id="idee" class="band"><div class="wrap">
+<h2>L’idée en bref</h2>
+<div class="cards">
+  <div class="card"><h3>Le condensateur</h3>
+    <p>Deux armatures conductrices séparées par un isolant. L’armature reliée au pôle − se charge négativement, l’autre positivement.</p>
+    <p class="f">q = C × u<sub>C</sub></p><p class="f">i = dq/dt = C × du<sub>C</sub>/dt</p>
+    <p class="small">C en farads (F) ; valeurs usuelles : µF, nF, pF.</p></div>
+  <div class="card"><h3>La charge (K en 1)</h3>
+    <p>Loi des mailles : E = R × i + u<sub>C</sub>, d’où</p>
+    <p class="f">du<sub>C</sub>/dt = −u<sub>C</sub>/τ + E/τ</p><p class="f">u<sub>C</sub>(t) = E (1 − e<sup>−t/τ</sup>)</p>
+    <p class="small">τ = R × C, en secondes.</p></div>
+  <div class="card"><h3>La décharge (K en 2)</h3>
+    <p>Loi des mailles : 0 = R × i + u<sub>C</sub>, d’où</p>
+    <p class="f">du<sub>C</sub>/dt = −u<sub>C</sub>/τ</p><p class="f">u<sub>C</sub>(t) = U<sub>0</sub> e<sup>−t/τ</sup></p>
+    <p class="small">À t = τ : 63 % du chemin parcouru. Au-delà de 5τ : régime permanent.</p></div>
+</div>
+<h3 style="margin-top:20px">À observer sur le poste</h3>
+<ul class="obs">
+  <li>Juste après la bascule, l’ampèremètre affiche sa valeur maximale E/R, puis l’intensité décroît vers 0.</li>
+  <li>Les électrons ne traversent pas l’isolant : ils s’accumulent sur une armature et quittent l’autre.</li>
+  <li>En décharge, le courant change de sens : l’ampèremètre affiche une valeur négative.</li>
+  <li>Doubler R ou doubler C double τ : la courbe s’étire, sa forme ne change pas.</li>
+  <li>La valeur finale de u<sub>C</sub> ne dépend que de E, pas de R ni de C.</li>
+  <li>La tangente à l’origine coupe la valeur finale à la date t = τ.</li>
+</ul>
+</div></section>
+
+<section id="defis" class="band"><div class="wrap">
+<h2>Défis</h2>
+<p class="score" id="score"></p>
+<ol class="defis" id="defList"></ol>
+</div></section>
+
+<section id="cr" class="band"><div class="wrap">
+<h2>Compte rendu</h2>
+<p class="lead" style="margin-bottom:16px">Tes réponses restent dans ce navigateur. Les mesures notées au poste de labo sont ajoutées automatiquement. Copie le tout pour le rendre.</p>
+<div class="cr">
+  <div><label for="crNom">Nom et classe</label><input type="text" id="crNom" autocomplete="name"></div>
+  <div><label for="crObj">Objectif</label><textarea id="crObj" placeholder="Ex. : déterminer le temps caractéristique τ d’un circuit RC et vérifier la relation τ = RC."></textarea></div>
+  <div><label for="crProt">Protocole</label><textarea id="crProt" placeholder="Décris le montage, les réglages de l’oscilloscope (base de temps, sensibilité) et ta méthode pour mesurer τ."></textarea></div>
+  <div><label for="crExp">Exploitation des mesures</label><textarea id="crExp" placeholder="Compare τ mesuré et τ = RC calculé ; calcule l’écart relatif. Que se passe-t-il quand R double ?"></textarea></div>
+  <div><label for="crConc">Conclusion</label><textarea id="crConc" placeholder="La relation τ = RC est-elle vérifiée ? Quelles sont les sources d’erreur de ta mesure ?"></textarea></div>
+  <div class="row"><button id="bCopy">Copier le compte rendu</button><button id="bClear" class="ghost">Tout effacer</button><span id="copyMsg" class="small" aria-live="polite"></span></div>
+  <textarea id="crOut" readonly aria-label="Texte du compte rendu à copier"></textarea>
+</div>
+</div></section>
+<footer class="band small"><div class="wrap">Simulation d’un circuit RC idéal (source de tension idéale, composants parfaits). Lycée Paul Langevin, Beauvais.</div></footer>
