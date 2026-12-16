@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://jelavielle.github.io/labo-lycee-langevin/sitemap.xml
+Sitemap: https://jerlav.forge.apps.education.fr/labo-lycee-langevin/sitemap.xml

@@ -63,7 +63,7 @@ footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 </style></head><body>
 <div class="wrap">
 <header><div><p class="kick">Physique-chimie · Terminale spécialité · Lycée Paul Langevin</p><h1>Labo Lycée Langevin</h1>
-<p class="lead">Choisis ton chapitre : cours animé, gestes de laboratoire en animation, exercice de labo guidé et labos libres pour t’entraîner. Sans compte, sur ordinateur, tablette ou téléphone.</p>
+
 <div class="legend">{''.join(f'<span><i style="background:var(--{k})"></i>{v}</span>' for k,v in TH.items())}</div></div>
 <div class="hero" aria-hidden="true"><svg viewBox="0 0 500 400" id="heroSvg"></svg></div></header>
 <div class="grid" id="grid"></div>

@@ -1,11 +1,17 @@
-# Publication sur GitLab Pages (par exemple sur La Forge des communs numériques éducatifs).
+# Publication sur La Forge des communs numériques éducatifs (GitLab Pages).
+# La dernière version du site est récupérée depuis le dépôt source à chaque exécution.
 pages:
-  image: alpine:latest
+  image:
+    name: alpine/git:latest
+    entrypoint: [""]
   script:
+    - git clone --depth 1 https://github.com/jelavielle/labo-lycee-langevin.git src
     - mkdir -p public
-    - cp -r index.html chapitres labs ece outils assets robots.txt sitemap.xml qr-code.png public/
+    - cp -r src/index.html src/chapitres src/labs src/ece src/outils src/assets src/robots.txt src/sitemap.xml src/qr-code.png public/
   artifacts:
     paths:
       - public
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"

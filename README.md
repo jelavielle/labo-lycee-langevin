@@ -2,7 +2,7 @@
 
 Labos virtuels et cours animés de physique-chimie pour la **Terminale spécialité**, Lycée Paul Langevin (Beauvais).
 
-Site en ligne : https://jelavielle.github.io/labo-lycee-langevin/
+Site en ligne : https://jerlav.forge.apps.education.fr/labo-lycee-langevin/
 
 Le site est fait de pages HTML autonomes, sans serveur, sans compte et sans collecte de données : on l'ouvre dans n'importe quel navigateur, sur ordinateur ou téléphone.
 
