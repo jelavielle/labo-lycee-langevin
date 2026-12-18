@@ -145,7 +145,7 @@ const ov=document.getElementById('ov'),win=document.getElementById('win');let la
 function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`);
  win.innerHTML=`<div class="head"><span class="n num">${{c.n}}</span><div><div class="th">${{LN[LV]}}${{c.fam?' · '+c.fam.toUpperCase():''}} · ${{TH[c.th]}} · Chapitre ${{c.n}}</div><h2 id="wt">${{c.t}}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
  (c.page?`<a class="item big" href="${{c.page}}">Cours animé <span>→</span></a>`:`<p class="soon">Cours animé et exercice de labo guidé : bientôt disponibles.</p>`)+
- ((c.docs||[]).length?`<p class="th" style="margin:14px 2px 4px">Documents (PDF)</p>`+c.docs.map(d=>`<a class="item" href="${{d[1]}}" target="_blank" rel="noopener">${{d[0]}} <span>PDF ↗</span></a>`).join(''):'')+
+ ((c.docs||[]).length?`<p class="th" style="margin:14px 2px 4px">Documents (PDF)</p>`+c.docs.map(d=>`<a class="item" href="docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent((d[0]==='Cours'?'Cours · chapitre '+c.n+' · '+c.t:d[0]))}}">${{d[0]}} <span>PDF →</span></a>`).join(''):'')+
  ((c.acts||[]).filter(x=>x[0]==='manip').length?`<p class="th" style="margin:14px 2px 4px">Manipuler</p>`+c.acts.filter(x=>x[0]==='manip').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Paillasse : ','')}} <span>→</span></a>`).join(''):'')+
  ((c.acts||[]).filter(x=>x[0]==='anim').length?`<p class="th" style="margin:14px 2px 4px">Animations</p>`+c.acts.filter(x=>x[0]==='anim').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Animation : ','')}} <span>→</span></a>`).join(''):'')+
  ((c.acts||[]).filter(x=>x[0]==='exo').length?`<p class="th" style="margin:14px 2px 4px">S’exercer</p>`+c.acts.filter(x=>x[0]==='exo').map(x=>`<a class="item" href="${{x[2]}}">${{x[1]}} <span>→</span></a>`).join(''):'')+
@@ -164,3 +164,6 @@ for n,th,t,l in CH:
     for name,href in l:
         f=href.split('/')[-1].split('#')[0][:-5];m.setdefault(f,[n,th])
 json.dump(m,open('../labkit/chapmap.json','w'),ensure_ascii=False)
+
+_L=open('../chapkit/lire.tpl.html').read().replace('__THEME__',open('../chapkit/theme.css').read().replace('__FONTS__','../fonts')).replace('__TY__',open('../chapkit/mobile.js').read())
+os.makedirs('../site/docs',exist_ok=True);open('../site/docs/lire.html','w').write(_L);print('lire ok')

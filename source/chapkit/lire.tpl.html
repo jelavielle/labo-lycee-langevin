@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document · Labo Lycée Langevin</title>
+<style>__THEME__
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{flex:1;font-size:17px;margin:0 6px;min-width:160px}
+.bar a.btn,.bar button{display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;font-size:15px}
+.pages{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 8px 80px}
+.pages canvas{background:#fff;box-shadow:0 4px 18px -6px rgb(0 0 0/.35);border-radius:4px;max-width:none}
+.msg{padding:40px 20px;text-align:center;color:var(--mut);font-size:16px}
+</style></head><body>
+<div class="bar"><a class="btn" href="../index.html#terminale" id="back">← Retour</a><h1 id="ttl">Document</h1>
+<button type="button" id="zm" aria-label="Réduire">−</button><button type="button" id="zp" aria-label="Agrandir">+</button><a class="btn" id="dl" href="#" download>Télécharger</a></div>
+<div class="pages" id="pages"><p class="msg" id="msg">Chargement du document…</p></div>
+<script type="module">
+const q=new URLSearchParams(location.search),f=q.get('f')||'',t=q.get('t')||'Document';
+const msg=document.getElementById('msg'),box=document.getElementById('pages');
+document.getElementById('ttl').textContent=t;document.title=t+' · Labo Lycée Langevin';
+if(document.referrer&&new URL(document.referrer).origin===location.origin)document.getElementById('back').onclick=e=>{e.preventDefault();history.back()};
+if(!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\.pdf$/.test(f)){msg.textContent='Document introuvable.'}
+else{
+ document.getElementById('dl').href=f;
+ let pdf=null,zoom=1;
+ try{
+  const lib=await import('../assets/pdfjs/pdf.min.mjs');
+  lib.GlobalWorkerOptions.workerSrc=new URL('../assets/pdfjs/pdf.worker.min.mjs',location.href).href;
+  pdf=await lib.getDocument({url:f,isEvalSupported:false}).promise;
+  const draw=async()=>{box.innerHTML='';const W=Math.min(box.clientWidth-16,1100)*zoom,dpr=Math.min(window.devicePixelRatio||1,2.5);
+   for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const v0=pg.getViewport({scale:1}),s=W/v0.width,v=pg.getViewport({scale:s*dpr});
+    const c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.width=Math.floor(v.width/dpr)+'px';c.style.height=Math.floor(v.height/dpr)+'px';c.setAttribute('aria-label','Page '+i);box.appendChild(c);
+    await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise}};
+  await draw();
+  document.getElementById('zp').onclick=()=>{zoom=Math.min(2.5,zoom*1.25);draw()};
+  document.getElementById('zm').onclick=()=>{zoom=Math.max(.5,zoom/1.25);draw()};
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,300)});
+ }catch(e){msg.innerHTML='Impossible d’afficher le document ici. <a href="'+f+'">Ouvrir le PDF</a>';if(!msg.isConnected){box.innerHTML='';box.appendChild(msg)}}
+}
+</script><script>__TY__</script></body></html>
