@@ -148,9 +148,18 @@ sub,sup{font-size:.7em;line-height:0}
  --matiere:#cf4a7a;--mouvement:#6556c9;--energie:#dd8a32;--ondes:#259a8c;--ece:#8a4fbf;--maths:#b8408a}
 :root[data-pal=contraste]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#000000;--mut:#1f1f1f;--line:#000000;--soft:#efefef;
  --matiere:#b3261e;--mouvement:#0b4fbf;--energie:#8a5300;--ondes:#00695c;--ece:#5b2fa8;--maths:#a1155f}
+:root[data-pal=dalto]{color-scheme:light;--bg:#fbfaf6;--card:#ffffff;--ink:#141414;--mut:#4f4f4f;--line:#d6d3cb;--soft:#efede6;
+ --matiere:#0072b2;--mouvement:#c26a00;--energie:#b8508f;--ondes:#00805c;--ece:#5a4b8a;--maths:#c24400;--c1:#e69f00;--c2:#0072b2;--c3:#cc79a7}
+:root[data-pal=daltonuit]{color-scheme:dark;--bg:#101317;--card:#1a1f26;--ink:#f2f2f2;--mut:#b4b8bf;--line:#353c47;--soft:#232a33;
+ --matiere:#3d9fe0;--mouvement:#e69f00;--energie:#d38ab8;--ondes:#19b386;--ece:#9a8ad1;--maths:#e07a3a;--c1:#e69f00;--c2:#56b4e9;--c3:#cc79a7}
+:root[data-pal=tritan]{color-scheme:light;--bg:#fbf8f8;--card:#ffffff;--ink:#161214;--mut:#55494e;--line:#dccfd3;--soft:#f1e9eb;
+ --matiere:#b2182b;--mouvement:#00706a;--energie:#8c510a;--ondes:#c51b7d;--ece:#4d4d4d;--maths:#7a2a86;--c1:#c51b7d;--c2:#00706a;--c3:#b2182b}
+:root[data-pal=mono] svg image,:root[data-pal=mono] img{filter:grayscale(1)}
+:root[data-pal=mono]{color-scheme:light;--bg:#fafafa;--card:#ffffff;--ink:#000000;--mut:#444444;--line:#cfcfcf;--soft:#ececec;
+ --matiere:#1f1f1f;--mouvement:#4a4a4a;--energie:#6b6b6b;--ondes:#333333;--ece:#575757;--maths:#262626;--c1:#000000;--c2:#555555;--c3:#8a8a8a}
 :root[data-pal]:not([data-pal=classique]){--acc-soft:color-mix(in srgb,var(--acc) 16%,var(--card))}
-:root[data-pal=peche],:root[data-pal=ocean],:root[data-pal=tableau]{--acc-ink:color-mix(in srgb,var(--acc) 62%,#fff)}
-:root[data-pal=foret],:root[data-pal=lavande],:root[data-pal=contraste]{--acc-ink:color-mix(in srgb,var(--acc) 78%,#000)}
+:root[data-pal=peche],:root[data-pal=ocean],:root[data-pal=tableau],:root[data-pal=daltonuit]{--acc-ink:color-mix(in srgb,var(--acc) 62%,#fff)}
+:root[data-pal=foret],:root[data-pal=lavande],:root[data-pal=contraste],:root[data-pal=dalto],:root[data-pal=tritan],:root[data-pal=mono]{--acc-ink:color-mix(in srgb,var(--acc) 78%,#000)}
 .palbtn{position:fixed;left:12px;bottom:12px;z-index:60;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 14px -4px rgb(0 0 0/.35);display:grid;place-items:center}
 .palbtn svg{width:24px;height:24px}
 .palbox{position:fixed;left:12px;bottom:68px;z-index:61;width:min(300px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 12px 30px -8px rgb(0 0 0/.45)}
@@ -826,7 +835,11 @@ const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','
  ['foret','Forêt et bois','bois clair et verts',['#ede4d0','#a4552c','#2f7a4c','#4c7d2c']],
  ['tableau','Tableau et craie','vert de tableau, craies de couleur',['#1b3128','#f4f2e8','#d9606f','#c79a1d']],
  ['lavande','Lavande','pastel doux',['#f5f2fb','#cf4a7a','#6556c9','#259a8c']],
- ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']]];
+ ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']],
+ ['dalto','Daltonisme rouge-vert','deutéranopie, protanopie : bleu, orange, rose',['#fbfaf6','#0072b2','#e69f00','#cc79a7']],
+ ['daltonuit','Daltonisme rouge-vert, sombre','mêmes couleurs sur fond sombre',['#101317','#56b4e9','#e69f00','#d38ab8']],
+ ['tritan','Daltonisme bleu-jaune','tritanopie : rouge, sarcelle, magenta',['#fbf8f8','#b2182b','#00706a','#c51b7d']],
+ ['mono','Sans couleur','nuances de gris (achromatopsie)',['#fafafa','#000000','#6b6b6b','#cfcfcf']]];
 const KEY='llPalette';let cur='auto';try{cur=localStorage.getItem(KEY)||'auto'}catch(e){}
 const apply=k=>{cur=k;if(k==='auto')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=k;try{localStorage.setItem(KEY,k)}catch(e){}};
 apply(P.some(p=>p[0]===cur)?cur:'auto');

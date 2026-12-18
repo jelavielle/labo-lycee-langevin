@@ -9,5 +9,9 @@ TY=r('chapkit/frac.js')+'\n'+r('chapkit/typo.js')+'\n'+r('chapkit/mobile.js')
 os.makedirs(B+'site/outils',exist_ok=True)
 for name,src,title in [('gestes','gestes','Les gestes du laboratoire'),('maths','maths-outils','Maths : les outils'),('maths-meca','maths-meca','Maths : équations et mécanique'),('maths-premiere','maths-premiere','Les maths du physicien · Première spé'),('maths-seconde','maths-seconde','Les maths du physicien · Seconde')]:
     open(B+f'site/outils/{name}.html','w').write(HEAD(title)+f'<script>{base}</script><script>{r("chapkit/diag.js")}{r("chapkit/chapkit.js")}</script><script>{r("outils/pages/"+src+".js")}</script><script>Chap(window.CHAP);</script><script>{TY}</script></body></html>');print('built',name)
+
+def wrap(var,src):return f"const {var}=(()=>{{const SAVE=window.CHAP;\n{r('outils/pages/'+src+'.js')}\nconst R=window.CHAP;window.CHAP=SAVE;return R}})();\n"
+mb=wrap('P2S','maths-seconde')+wrap('P1S','maths-premiere')+wrap('PT1','maths-outils')+wrap('PT2','maths-meca')+r('outils/pages/maths-bts.js')
+open(B+'site/outils/maths-bts.html','w').write(HEAD('Les maths du technicien · BTS Ciel')+f'<script>{base}</script><script>{r("chapkit/diag.js")}{r("chapkit/chapkit.js")}</script><script>{mb}</script><script>Chap(window.CHAP);</script><script>{TY}</script></body></html>');print('built maths-bts')
 icons=r('ecekit/ecekit.js')
 open(B+'site/outils/atelier.html','w').write(HEAD('Atelier verrerie')+f'<script>{base}</script><script>{icons}</script><script>{r("outils/atelier.js")}</script><script>{TY}</script></body></html>');print('built atelier')

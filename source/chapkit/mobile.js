@@ -73,7 +73,11 @@ const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','
  ['foret','Forêt et bois','bois clair et verts',['#ede4d0','#a4552c','#2f7a4c','#4c7d2c']],
  ['tableau','Tableau et craie','vert de tableau, craies de couleur',['#1b3128','#f4f2e8','#d9606f','#c79a1d']],
  ['lavande','Lavande','pastel doux',['#f5f2fb','#cf4a7a','#6556c9','#259a8c']],
- ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']]];
+ ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']],
+ ['dalto','Daltonisme rouge-vert','deutéranopie, protanopie : bleu, orange, rose',['#fbfaf6','#0072b2','#e69f00','#cc79a7']],
+ ['daltonuit','Daltonisme rouge-vert, sombre','mêmes couleurs sur fond sombre',['#101317','#56b4e9','#e69f00','#d38ab8']],
+ ['tritan','Daltonisme bleu-jaune','tritanopie : rouge, sarcelle, magenta',['#fbf8f8','#b2182b','#00706a','#c51b7d']],
+ ['mono','Sans couleur','nuances de gris (achromatopsie)',['#fafafa','#000000','#6b6b6b','#cfcfcf']]];
 const KEY='llPalette';let cur='auto';try{cur=localStorage.getItem(KEY)||'auto'}catch(e){}
 const apply=k=>{cur=k;if(k==='auto')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=k;try{localStorage.setItem(KEY,k)}catch(e){}};
 apply(P.some(p=>p[0]===cur)?cur:'auto');

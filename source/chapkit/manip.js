@@ -36,8 +36,8 @@ function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect 
   svg.innerHTML=s;S.dirty=false}
 /* ----- panneau latéral ----- */
 function side(){if(!S)return;vtabs();if(S.done)return;const N=NAMES();
-  q('.mscroll').innerHTML=`<div class="mission">${def.missionHTML(M,S)}</div><p class="small">${def.help||'Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.'}</p>
-  <p class="hand">En main : <b>${S.hand?(N[S.hand]||S.hand):'rien'}</b></p><div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;
+  q('.mscroll').innerHTML=`<div class="mission">${def.missionHTML(M,S)}</div>${(def.objs(S,M,E)||[]).length?`<p class="small">${def.help||'Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.'}</p>
+  <p class="hand">En main : <b>${S.hand?(N[S.hand]||S.hand):'rien'}</b></p>`:`<p class="small">${def.help||'Utilise les commandes sous la mission.'}</p>`}<div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;
   const C=def.controls?def.controls(S,M,E):[];let h='';
   for(const g of C){if(!g||!g.items||!g.items.length)continue;h+=`<div class="grp"><span>${g.label||''}</span>`+g.items.map(it=>it.inp?`<label class="minp">${it.ph||''} <input type="text" inputmode="decimal" data-i="${it.inp}" value="${(S.inputs[it.inp]||'').replace(/"/g,'')}" style="width:${it.w||90}px"> ${it.u||''}</label>`:it.h?`<button data-h="${it.h}">${it.t}</button>`:`<button data-a="${it.a}"${it.off?' disabled':''}>${it.t}</button>`).join('')+`</div>`}
   const c=q('.mctrl');c.innerHTML=h;

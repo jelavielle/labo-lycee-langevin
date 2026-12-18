@@ -1,1 +1,1114 @@
-{"premiere": {"1": [["puissances", "Puissances de 10 et unités"], ["proportions", "Proportions stœchiométriques"], ["isoler", "Isoler une grandeur"]], "2": [["proportions", "Proportions stœchiométriques"], ["affines", "Fonctions affines et droites"], ["isoler", "Isoler une grandeur"]], "3": [["proportions", "Proportions stœchiométriques"], ["isoler", "Isoler une grandeur"]], "4": [["puissances", "Puissances de 10 et unités"]], "5": [["puissances", "Puissances de 10 et unités"], ["isoler", "Isoler une grandeur"]], "6": [["inverses", "1/d², racines, inverses"], ["isoler", "Isoler une grandeur"]], "7": [["vecteurs", "Vecteurs"]], "8": [], "9": [["isoler", "Isoler une grandeur"], ["puissances", "Puissances de 10 et unités"], ["affines", "Fonctions affines et droites"]], "10": [["vecteurs", "Vecteurs"], ["projections", "Projections et travail"], ["mesures", "Mesures et incertitudes"]], "11": [["projections", "Projections et travail"], ["inverses", "1/d², racines, inverses"], ["isoler", "Isoler une grandeur"]], "12": [["proportions", "Proportions stœchiométriques"], ["puissances", "Puissances de 10 et unités"], ["isoler", "Isoler une grandeur"]], "13": [["proportions", "Proportions stœchiométriques"], ["isoler", "Isoler une grandeur"]], "14": [["proportions", "Proportions stœchiométriques"], ["mesures", "Mesures et incertitudes"]], "15": [["inverses", "1/d², racines, inverses"], ["puissances", "Puissances de 10 et unités"], ["vecteurs", "Vecteurs"]], "16": [["affines", "Fonctions affines et droites"], ["isoler", "Isoler une grandeur"]], "17": [["isoler", "Isoler une grandeur"], ["puissances", "Puissances de 10 et unités"], ["affines", "Fonctions affines et droites"]]}, "seconde": {"1": [["proportionnalite", "Proportionnalité"], ["conversions", "Conversions"], ["mesures", "Mesures"]], "2": [["proportionnalite", "Proportionnalité"], ["isoler", "Isoler une grandeur"], ["conversions", "Conversions"], ["graphiques", "Graphiques et étalonnage"]], "3": [["conversions", "Conversions"], ["vecteurs", "Vecteurs et échelle"], ["isoler", "Isoler une grandeur"]], "4": [["vecteurs", "Vecteurs et échelle"], ["puissances", "Puissances de 10"], ["isoler", "Isoler une grandeur"], ["graphiques", "Graphiques et étalonnage"]], "5": [["puissances", "Puissances de 10"]], "6": [["puissances", "Puissances de 10"]], "7": [["puissances", "Puissances de 10"], ["isoler", "Isoler une grandeur"], ["conversions", "Conversions"]], "8": [["conversions", "Conversions"], ["graphiques", "Graphiques et étalonnage"], ["isoler", "Isoler une grandeur"]], "9": [["sinus", "Trigonométrie (cos, sin, arcsin)"], ["isoler", "Isoler une grandeur"], ["graphiques", "Graphiques et étalonnage"]], "10": [["proportionnalite", "Proportionnalité"], ["graphiques", "Graphiques et étalonnage"], ["isoler", "Isoler une grandeur"]]}, "chapitres": {"1": [["maths", "ln", "ln, exp, log"], ["maths-premiere", "puissances", "Puissances de 10 et unités"]], "2": [["maths-premiere", "affines", "Fonctions affines et droites"], ["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "mesures", "Mesures et incertitudes"]], "3": [["maths", "derivees", "Dérivées"], ["maths-premiere", "affines", "Fonctions affines et droites"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "4": [["maths", "ln", "ln, exp, log"], ["maths", "lineariser", "Prouver une loi exponentielle"], ["maths-meca", "resoudre", "Résoudre y′ = a y + b"]], "5": [["maths", "derivees", "Dérivées"], ["maths", "ln", "ln, exp, log"], ["maths", "lineariser", "Prouver une loi exponentielle"], ["maths-meca", "resoudre", "Résoudre y′ = a y + b"]], "6": [["maths", "derivees", "Dérivées"], ["maths", "primitives", "Primitives"], ["maths-premiere", "vecteurs", "Vecteurs (rappel de Première)"]], "7": [["maths", "primitives", "Primitives"], ["maths-meca", "sans", "Mécanique sans frottement"], ["maths-premiere", "projections", "Projections, triangle rectangle"]], "8": [["maths-premiere", "inverses", "1/d², racines, inverses"], ["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "vecteurs", "Vecteurs (rappel de Première)"]], "9": [["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "10": [["maths", "ln", "ln, exp, log"], ["maths-premiere", "puissances", "Puissances de 10 et unités"]], "11": [["maths", "ln", "ln, exp, log"], ["maths-premiere", "projections", "Projections, triangle rectangle"], ["maths-premiere", "inverses", "1/d², racines, inverses"]], "12": [["maths-premiere", "mesures", "Mesures et incertitudes"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "13": [["maths-meca", "resoudre", "Résoudre y′ = a y + b"], ["maths-meca", "verifier", "Vérifier une solution d’équation différentielle"], ["maths", "ln", "ln, exp, log"]], "14": [["maths-meca", "resoudre", "Résoudre y′ = a y + b"], ["maths-meca", "verifier", "Vérifier une solution d’équation différentielle"], ["maths", "derivees", "Dérivées"]], "15": [["maths-premiere", "projections", "Projections, triangle rectangle"], ["maths-premiere", "inverses", "1/d², racines, inverses"]], "16": [["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "isoler", "Isoler une grandeur"], ["maths-premiere", "affines", "Fonctions affines et droites"]], "17": [["maths-premiere", "isoler", "Isoler une grandeur"], ["maths-premiere", "inverses", "1/d², racines, inverses"], ["maths-premiere", "puissances", "Puissances de 10 et unités"]]}, "stl1": {"pcm01": [["maths-premiere", "mesures", "Mesures et incertitudes"]], "pcm02": [["maths-premiere", "vecteurs", "Vecteurs"]], "pcm03": [], "pcm04": [["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "isoler", "Isoler une grandeur"], ["maths-premiere", "proportions", "Proportions stœchiométriques"]], "pcm05": [["maths", "ln", "ln, exp, log"], ["maths-premiere", "puissances", "Puissances de 10 et unités"]], "pcm06": [["maths-premiere", "affines", "Fonctions affines et droites"], ["maths", "derivees", "Dérivées"]], "pcm07": [["maths-premiere", "vecteurs", "Vecteurs"], ["maths-premiere", "projections", "Projections, triangle rectangle"], ["maths", "derivees", "Dérivées"]], "pcm08": [["maths-premiere", "vecteurs", "Vecteurs"], ["maths-premiere", "projections", "Projections, triangle rectangle"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "pcm09": [["maths-premiere", "projections", "Projections, triangle rectangle"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "pcm10": [["maths", "ln", "ln, exp, log"], ["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "pcm11": [["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "spcl01": [["maths-premiere", "isoler", "Isoler une grandeur"]], "spcl02": [["maths-premiere", "proportions", "Proportions stœchiométriques"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "spcl03": [], "spcl04": [["maths-premiere", "isoler", "Isoler une grandeur"], ["maths-premiere", "mesures", "Mesures et incertitudes"]], "spcl05": [["maths-premiere", "affines", "Fonctions affines et droites"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "spcl06": [["maths-premiere", "proportions", "Proportions stœchiométriques"], ["maths-premiere", "isoler", "Isoler une grandeur"], ["maths", "ln", "ln, exp, log"]], "spcl07": [], "spcl08": [["maths-premiere", "inverses", "1/d², racines, inverses"], ["maths-premiere", "isoler", "Isoler une grandeur"], ["maths-premiere", "mesures", "Mesures et incertitudes"]], "spcl09": [["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "isoler", "Isoler une grandeur"]], "spcl10": [["maths-premiere", "affines", "Fonctions affines et droites"], ["maths-premiere", "puissances", "Puissances de 10 et unités"], ["maths-premiere", "mesures", "Mesures et incertitudes"]], "spcl11": [["maths-premiere", "affines", "Fonctions affines et droites"]]}}
+{
+ "premiere": {
+  "1": [
+   [
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "2": [
+   [
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "affines",
+    "Fonctions affines et droites"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "3": [
+   [
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "4": [
+   [
+    "puissances",
+    "Puissances de 10 et unités"
+   ]
+  ],
+  "5": [
+   [
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "6": [
+   [
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "7": [
+   [
+    "vecteurs",
+    "Vecteurs"
+   ]
+  ],
+  "8": [],
+  "9": [
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "affines",
+    "Fonctions affines et droites"
+   ]
+  ],
+  "10": [
+   [
+    "vecteurs",
+    "Vecteurs"
+   ],
+   [
+    "projections",
+    "Projections et travail"
+   ],
+   [
+    "mesures",
+    "Mesures et incertitudes"
+   ]
+  ],
+  "11": [
+   [
+    "projections",
+    "Projections et travail"
+   ],
+   [
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "12": [
+   [
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "13": [
+   [
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "14": [
+   [
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "mesures",
+    "Mesures et incertitudes"
+   ]
+  ],
+  "15": [
+   [
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "vecteurs",
+    "Vecteurs"
+   ]
+  ],
+  "16": [
+   [
+    "affines",
+    "Fonctions affines et droites"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "17": [
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "affines",
+    "Fonctions affines et droites"
+   ]
+  ]
+ },
+ "seconde": {
+  "1": [
+   [
+    "proportionnalite",
+    "Proportionnalité"
+   ],
+   [
+    "conversions",
+    "Conversions"
+   ],
+   [
+    "mesures",
+    "Mesures"
+   ]
+  ],
+  "2": [
+   [
+    "proportionnalite",
+    "Proportionnalité"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "conversions",
+    "Conversions"
+   ],
+   [
+    "graphiques",
+    "Graphiques et étalonnage"
+   ]
+  ],
+  "3": [
+   [
+    "conversions",
+    "Conversions"
+   ],
+   [
+    "vecteurs",
+    "Vecteurs et échelle"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "4": [
+   [
+    "vecteurs",
+    "Vecteurs et échelle"
+   ],
+   [
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "graphiques",
+    "Graphiques et étalonnage"
+   ]
+  ],
+  "5": [
+   [
+    "puissances",
+    "Puissances de 10"
+   ]
+  ],
+  "6": [
+   [
+    "puissances",
+    "Puissances de 10"
+   ]
+  ],
+  "7": [
+   [
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "conversions",
+    "Conversions"
+   ]
+  ],
+  "8": [
+   [
+    "conversions",
+    "Conversions"
+   ],
+   [
+    "graphiques",
+    "Graphiques et étalonnage"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "9": [
+   [
+    "sinus",
+    "Trigonométrie (cos, sin, arcsin)"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "graphiques",
+    "Graphiques et étalonnage"
+   ]
+  ],
+  "10": [
+   [
+    "proportionnalite",
+    "Proportionnalité"
+   ],
+   [
+    "graphiques",
+    "Graphiques et étalonnage"
+   ],
+   [
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ]
+ },
+ "chapitres": {
+  "1": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ]
+  ],
+  "2": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines et droites"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "mesures",
+    "Mesures et incertitudes"
+   ]
+  ],
+  "3": [
+   [
+    "maths",
+    "derivees",
+    "Dérivées"
+   ],
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines et droites"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "4": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths",
+    "lineariser",
+    "Prouver une loi exponentielle"
+   ],
+   [
+    "maths-meca",
+    "resoudre",
+    "Résoudre y′ = a y + b"
+   ]
+  ],
+  "5": [
+   [
+    "maths",
+    "derivees",
+    "Dérivées"
+   ],
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths",
+    "lineariser",
+    "Prouver une loi exponentielle"
+   ],
+   [
+    "maths-meca",
+    "resoudre",
+    "Résoudre y′ = a y + b"
+   ]
+  ],
+  "6": [
+   [
+    "maths",
+    "derivees",
+    "Dérivées"
+   ],
+   [
+    "maths",
+    "primitives",
+    "Primitives"
+   ],
+   [
+    "maths-premiere",
+    "vecteurs",
+    "Vecteurs (rappel de Première)"
+   ]
+  ],
+  "7": [
+   [
+    "maths",
+    "primitives",
+    "Primitives"
+   ],
+   [
+    "maths-meca",
+    "sans",
+    "Mécanique sans frottement"
+   ],
+   [
+    "maths-premiere",
+    "projections",
+    "Projections, triangle rectangle"
+   ]
+  ],
+  "8": [
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "vecteurs",
+    "Vecteurs (rappel de Première)"
+   ]
+  ],
+  "9": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "10": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ]
+  ],
+  "11": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "projections",
+    "Projections, triangle rectangle"
+   ],
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ]
+  ],
+  "12": [
+   [
+    "maths-premiere",
+    "mesures",
+    "Mesures et incertitudes"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "13": [
+   [
+    "maths-meca",
+    "resoudre",
+    "Résoudre y′ = a y + b"
+   ],
+   [
+    "maths-meca",
+    "verifier",
+    "Vérifier une solution d’équation différentielle"
+   ],
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ]
+  ],
+  "14": [
+   [
+    "maths-meca",
+    "resoudre",
+    "Résoudre y′ = a y + b"
+   ],
+   [
+    "maths-meca",
+    "verifier",
+    "Vérifier une solution d’équation différentielle"
+   ],
+   [
+    "maths",
+    "derivees",
+    "Dérivées"
+   ]
+  ],
+  "15": [
+   [
+    "maths-premiere",
+    "projections",
+    "Projections, triangle rectangle"
+   ],
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ]
+  ],
+  "16": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines et droites"
+   ]
+  ],
+  "17": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ]
+  ]
+ },
+ "stl1": {
+  "pcm01": [
+   [
+    "maths-premiere",
+    "mesures",
+    "Mesures et incertitudes"
+   ]
+  ],
+  "pcm02": [
+   [
+    "maths-premiere",
+    "vecteurs",
+    "Vecteurs"
+   ]
+  ],
+  "pcm03": [],
+  "pcm04": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions stœchiométriques"
+   ]
+  ],
+  "pcm05": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ]
+  ],
+  "pcm06": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines et droites"
+   ],
+   [
+    "maths",
+    "derivees",
+    "Dérivées"
+   ]
+  ],
+  "pcm07": [
+   [
+    "maths-premiere",
+    "vecteurs",
+    "Vecteurs"
+   ],
+   [
+    "maths-premiere",
+    "projections",
+    "Projections, triangle rectangle"
+   ],
+   [
+    "maths",
+    "derivees",
+    "Dérivées"
+   ]
+  ],
+  "pcm08": [
+   [
+    "maths-premiere",
+    "vecteurs",
+    "Vecteurs"
+   ],
+   [
+    "maths-premiere",
+    "projections",
+    "Projections, triangle rectangle"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "pcm09": [
+   [
+    "maths-premiere",
+    "projections",
+    "Projections, triangle rectangle"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "pcm10": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "pcm11": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl01": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl02": [
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl03": [],
+  "spcl04": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "mesures",
+    "Mesures et incertitudes"
+   ]
+  ],
+  "spcl05": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines et droites"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl06": [
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions stœchiométriques"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ]
+  ],
+  "spcl07": [],
+  "spcl08": [
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "mesures",
+    "Mesures et incertitudes"
+   ]
+  ],
+  "spcl09": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl10": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines et droites"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10 et unités"
+   ],
+   [
+    "maths-premiere",
+    "mesures",
+    "Mesures et incertitudes"
+   ]
+  ],
+  "spcl11": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines et droites"
+   ]
+  ]
+ },
+ "bts": {
+  "elec01": [
+   [
+    "maths-bts",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-bts",
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "elec02": [
+   [
+    "maths-bts",
+    "affines",
+    "Fonctions affines"
+   ],
+   [
+    "maths-bts",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "elec03": [
+   [
+    "maths-bts",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-bts",
+    "derivees",
+    "Dérivées"
+   ],
+   [
+    "maths-bts",
+    "resoudre",
+    "Équations différentielles"
+   ],
+   [
+    "maths-bts",
+    "limites",
+    "Limites"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "elec04": [
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ],
+   [
+    "maths-bts",
+    "complexes",
+    "Nombres complexes"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "elec05": [
+   [
+    "maths-bts",
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "maths-bts",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "elec06": [
+   [
+    "maths-bts",
+    "integrales",
+    "Intégrales"
+   ],
+   [
+    "maths-bts",
+    "affines",
+    "Fonctions affines"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "elec07": [
+   [
+    "maths-bts",
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "maths-bts",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig01": [
+   [
+    "maths-bts",
+    "integrales",
+    "Intégrales"
+   ],
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig02": [
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ],
+   [
+    "maths-bts",
+    "suites",
+    "Suites"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig03": [
+   [
+    "maths-bts",
+    "complexes",
+    "Nombres complexes"
+   ],
+   [
+    "maths-bts",
+    "decibels",
+    "Décibels"
+   ],
+   [
+    "maths-bts",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig04": [
+   [
+    "maths-bts",
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "maths-bts",
+    "suites",
+    "Suites"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig05": [
+   [
+    "maths-bts",
+    "affines",
+    "Fonctions affines"
+   ],
+   [
+    "maths-bts",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig06": [
+   [
+    "maths-bts",
+    "decibels",
+    "Décibels"
+   ],
+   [
+    "maths-bts",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig07": [
+   [
+    "maths-bts",
+    "decibels",
+    "Décibels"
+   ],
+   [
+    "maths-bts",
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "sig08": [
+   [
+    "maths-bts",
+    "resoudre",
+    "Équations différentielles"
+   ],
+   [
+    "maths-bts",
+    "limites",
+    "Limites"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ]
+ }
+}

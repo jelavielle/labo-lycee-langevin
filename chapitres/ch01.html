@@ -44,9 +44,18 @@ sub,sup{font-size:.7em;line-height:0}
  --matiere:#cf4a7a;--mouvement:#6556c9;--energie:#dd8a32;--ondes:#259a8c;--ece:#8a4fbf;--maths:#b8408a}
 :root[data-pal=contraste]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#000000;--mut:#1f1f1f;--line:#000000;--soft:#efefef;
  --matiere:#b3261e;--mouvement:#0b4fbf;--energie:#8a5300;--ondes:#00695c;--ece:#5b2fa8;--maths:#a1155f}
+:root[data-pal=dalto]{color-scheme:light;--bg:#fbfaf6;--card:#ffffff;--ink:#141414;--mut:#4f4f4f;--line:#d6d3cb;--soft:#efede6;
+ --matiere:#0072b2;--mouvement:#c26a00;--energie:#b8508f;--ondes:#00805c;--ece:#5a4b8a;--maths:#c24400;--c1:#e69f00;--c2:#0072b2;--c3:#cc79a7}
+:root[data-pal=daltonuit]{color-scheme:dark;--bg:#101317;--card:#1a1f26;--ink:#f2f2f2;--mut:#b4b8bf;--line:#353c47;--soft:#232a33;
+ --matiere:#3d9fe0;--mouvement:#e69f00;--energie:#d38ab8;--ondes:#19b386;--ece:#9a8ad1;--maths:#e07a3a;--c1:#e69f00;--c2:#56b4e9;--c3:#cc79a7}
+:root[data-pal=tritan]{color-scheme:light;--bg:#fbf8f8;--card:#ffffff;--ink:#161214;--mut:#55494e;--line:#dccfd3;--soft:#f1e9eb;
+ --matiere:#b2182b;--mouvement:#00706a;--energie:#8c510a;--ondes:#c51b7d;--ece:#4d4d4d;--maths:#7a2a86;--c1:#c51b7d;--c2:#00706a;--c3:#b2182b}
+:root[data-pal=mono] svg image,:root[data-pal=mono] img{filter:grayscale(1)}
+:root[data-pal=mono]{color-scheme:light;--bg:#fafafa;--card:#ffffff;--ink:#000000;--mut:#444444;--line:#cfcfcf;--soft:#ececec;
+ --matiere:#1f1f1f;--mouvement:#4a4a4a;--energie:#6b6b6b;--ondes:#333333;--ece:#575757;--maths:#262626;--c1:#000000;--c2:#555555;--c3:#8a8a8a}
 :root[data-pal]:not([data-pal=classique]){--acc-soft:color-mix(in srgb,var(--acc) 16%,var(--card))}
-:root[data-pal=peche],:root[data-pal=ocean],:root[data-pal=tableau]{--acc-ink:color-mix(in srgb,var(--acc) 62%,#fff)}
-:root[data-pal=foret],:root[data-pal=lavande],:root[data-pal=contraste]{--acc-ink:color-mix(in srgb,var(--acc) 78%,#000)}
+:root[data-pal=peche],:root[data-pal=ocean],:root[data-pal=tableau],:root[data-pal=daltonuit]{--acc-ink:color-mix(in srgb,var(--acc) 62%,#fff)}
+:root[data-pal=foret],:root[data-pal=lavande],:root[data-pal=contraste],:root[data-pal=dalto],:root[data-pal=tritan],:root[data-pal=mono]{--acc-ink:color-mix(in srgb,var(--acc) 78%,#000)}
 .palbtn{position:fixed;left:12px;bottom:12px;z-index:60;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 14px -4px rgb(0 0 0/.35);display:grid;place-items:center}
 .palbtn svg{width:24px;height:24px}
 .palbox{position:fixed;left:12px;bottom:68px;z-index:61;width:min(300px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 12px 30px -8px rgb(0 0 0/.45)}
@@ -579,8 +588,8 @@ function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect 
   svg.innerHTML=s;S.dirty=false}
 /* ----- panneau latéral ----- */
 function side(){if(!S)return;vtabs();if(S.done)return;const N=NAMES();
-  q('.mscroll').innerHTML=`<div class="mission">${def.missionHTML(M,S)}</div><p class="small">${def.help||'Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.'}</p>
-  <p class="hand">En main : <b>${S.hand?(N[S.hand]||S.hand):'rien'}</b></p><div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;
+  q('.mscroll').innerHTML=`<div class="mission">${def.missionHTML(M,S)}</div>${(def.objs(S,M,E)||[]).length?`<p class="small">${def.help||'Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.'}</p>
+  <p class="hand">En main : <b>${S.hand?(N[S.hand]||S.hand):'rien'}</b></p>`:`<p class="small">${def.help||'Utilise les commandes sous la mission.'}</p>`}<div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;
   const C=def.controls?def.controls(S,M,E):[];let h='';
   for(const g of C){if(!g||!g.items||!g.items.length)continue;h+=`<div class="grp"><span>${g.label||''}</span>`+g.items.map(it=>it.inp?`<label class="minp">${it.ph||''} <input type="text" inputmode="decimal" data-i="${it.inp}" value="${(S.inputs[it.inp]||'').replace(/"/g,'')}" style="width:${it.w||90}px"> ${it.u||''}</label>`:it.h?`<button data-h="${it.h}">${it.t}</button>`:`<button data-a="${it.a}"${it.off?' disabled':''}>${it.t}</button>`).join('')+`</div>`}
   const c=q('.mctrl');c.innerHTML=h;
@@ -1143,6 +1152,71 @@ const DSTL={
 'stl1-pcm2':()=>D1[7],'stl1-pcm3':()=>D1[8],'stl1-pcm4':()=>D1[1],'stl1-pcm5':()=>D[1],'stl1-pcm6':()=>D[5],'stl1-pcm7':()=>D1[10],'stl1-pcm8':()=>D[7],'stl1-pcm9':()=>D1[11],'stl1-pcm10':()=>D1[9],'stl1-pcm11':()=>D1[5],
 'stl1-spcl2':()=>D1[14],'stl1-spcl5':()=>D[2],'stl1-spcl6':()=>D[3],'stl1-spcl7':()=>D1[4],'stl1-spcl8':()=>D1[6]};
 
+/* Exercices à valeurs aléatoires · BTS Ciel (inséré dans drills.js, après drills_stl.js) */
+Object.assign(DSTL,{
+'bts-elec01':{vars:()=>({I:rnd(.2,.9,2),I1:rnd(.05,.15,2),E:pick([5,9,12]),U1:rnd(1,3,1),R:pick([100,220,470,1000]),I2:pick([5,10,20,50])}),stages:[
+ {title:'Loi des nœuds',kind:'num',html:v=>`<p>Un courant de ${f(v.I,2)} A arrive sur un nœud ; il en part deux courants : ${f(v.I1,2)} A et I₂.</p>`,q:'I₂ (en A) ?',u:'A',a:v=>v.I-v.I1,tol:.01,hints:['Somme des courants entrants = somme des courants sortants.'],frame:DR(v=>[{p:['I = I₁ + I₂']},{p:[box(`I₂ = ${f(v.I,2)} − ${f(v.I1,2)} = ${f(v.I-v.I1,2)} A`)]}])},
+ {title:'Loi des mailles',kind:'num',html:v=>`<p>Une maille contient un générateur E = ${v.E} V et deux résistances en série ; U₁ = ${f(v.U1,1)} V.</p>`,q:'U₂ (en V) ?',u:'V',a:v=>v.E-v.U1,tol:.01,hints:['E − U₁ − U₂ = 0.'],frame:DR(v=>[{p:['U₂ = E − U₁']},{p:[box(`U₂ = ${f(v.E-v.U1,1)} V`)]}])},
+ {title:'Loi d’Ohm',kind:'num',html:v=>`<p>Une résistance de ${v.R} Ω est parcourue par ${v.I2} mA.</p>`,q:'Tension (en V) ?',u:'V',a:v=>v.R*v.I2/1000,tol:.01,hints:['U = R × I, I en ampères.'],frame:DR(v=>[{p:['U = R × I']},{p:[box(`U = ${v.R} × ${f(v.I2/1000,3)} = ${f(v.R*v.I2/1000,2)} V`)]}])},
+ {title:'Puissance dissipée',kind:'num',html:v=>`<p>Même résistance : ${v.R} Ω, ${v.I2} mA.</p>`,q:'Puissance (en mW) ?',u:'mW',a:v=>v.R*(v.I2/1000)**2*1000,tol:.01,hints:['P = R I².'],frame:DR(v=>[{p:['P = R × I²']},{p:[box(`P = ${f(v.R*(v.I2/1000)**2*1000,1)} mW`)]}])}]},
+'bts-elec02':{vars:()=>({E:pick([4.5,9,12]),r:pick([.5,1,2]),U:0,I:pick([.5,1,1.5])}),stages:[
+ {title:'Tension sous charge',kind:'num',html:v=>`<p>Source : E = ${f(v.E,1)} V, r = ${f(v.r,1)} Ω, courant débité I = ${f(v.I,1)} A.</p>`,q:'U (en V) ?',u:'V',a:v=>v.E-v.r*v.I,tol:.01,hints:['U = E − r I.'],frame:DR(v=>[{p:['U = E − r I']},{p:[box(`U = ${f(v.E-v.r*v.I,2)} V`)]}])},
+ {title:'Résistance interne',kind:'num',html:v=>`<p>À vide, U = ${f(v.E,1)} V. Sous ${f(v.I,1)} A, U = ${f(v.E-v.r*v.I,2)} V.</p>`,q:'r (en Ω) ?',u:'Ω',a:v=>v.r,tol:.02,hints:['r = (E − U) / I.'],frame:DR(v=>[{p:['r = (E − U) ÷ I']},{p:[box(`r = ${f(v.r,2)} Ω`)]}])},
+ {title:'Court-circuit',kind:'num',html:v=>`<p>E = ${f(v.E,1)} V ; r = ${f(v.r,1)} Ω.</p>`,q:'I<sub>CC</sub> (en A) ?',u:'A',a:v=>v.E/v.r,tol:.01,hints:['I_CC = E / r.'],frame:DR(v=>[{p:['I_{CC} = E ÷ r']},{p:[box(`I_{CC} = ${f(v.E/v.r,1)} A`)]}])}]},
+'bts-elec03':{vars:()=>({R:pick([1,4.7,10,47]),C:pick([1,10,100,470]),E:pick([5,12]),t:pick([1,2,3])}),stages:[
+ {title:'Constante de temps',kind:'num',html:v=>`<p>R = ${f(v.R,1)} kΩ ; C = ${v.C} µF.</p>`,q:'τ (en ms) ?',u:'ms',a:v=>v.R*v.C,tol:.01,hints:['τ = RC ; kΩ × µF = ms.'],frame:DR(v=>[{p:['τ = R × C']},{p:[box(`τ = ${f(v.R*v.C,1)} ms`)]}])},
+ {title:'Charge',kind:'num',html:v=>`<p>Charge sous ${v.E} V. Que vaut u<sub>C</sub> à t = ${v.t} τ ?</p>`,q:'u<sub>C</sub> (en V) ?',u:'V',a:v=>v.E*(1-Math.exp(-v.t)),tol:.01,hints:['u_C = E(1 − e^{−t/τ}).'],frame:DR(v=>[{p:['u_{C} = E(1 − e^{−t/τ})']},{p:[box(`u_{C} = ${f(v.E*(1-Math.exp(-v.t)),2)} V`)]}])},
+ {title:'Décharge',kind:'num',html:v=>`<p>Décharge depuis ${v.E} V. Que vaut u<sub>C</sub> à t = ${v.t} τ ?</p>`,q:'u<sub>C</sub> (en V) ?',u:'V',a:v=>v.E*Math.exp(-v.t),tol:.01,hints:['u_C = E e^{−t/τ}.'],frame:DR(v=>[{p:['u_{C} = E e^{−t/τ}']},{p:[box(`u_{C} = ${f(v.E*Math.exp(-v.t),2)} V`)]}])}]},
+'bts-elec04':{vars:()=>({Ue:pick([5,12,230]),T:pick([2,4,5,20]),k:pick([.1,.125,.25]),L:pick([1,10,47]),fr:pick([1,10,100])}),stages:[
+ {title:'Amplitude',kind:'num',html:v=>`<p>Une tension sinusoïdale a une valeur efficace de ${v.Ue} V.</p>`,q:'U<sub>max</sub> (en V) ?',u:'V',a:v=>v.Ue*Math.SQRT2,tol:.01,hints:['U_max = U_eff × √2.'],frame:DR(v=>[{p:['U_{max} = √2 × U_{eff}']},{p:[box(`U_{max} = ${f(v.Ue*Math.SQRT2,1)} V`)]}])},
+ {title:'Déphasage',kind:'num',html:v=>`<p>T = ${v.T} ms ; décalage Δt = ${f(v.k*v.T,2)} ms.</p>`,q:'Déphasage (en rad) ?',u:'rad',a:v=>2*Math.PI*v.k,tol:.01,hints:['φ = 2π Δt / T.'],frame:DR(v=>[{p:['φ = 2π × Δt ÷ T']},{p:[box(`φ = ${f(2*Math.PI*v.k,2)} rad`)]}])},
+ {title:'Impédance d’une bobine',kind:'num',html:v=>`<p>L = ${v.L} mH ; f = ${v.fr} kHz.</p>`,q:'|Z<sub>L</sub>| (en Ω) ?',u:'Ω',a:v=>2*Math.PI*v.fr*1e3*v.L*1e-3,tol:.01,hints:['Z_L = L ω = 2π f L.'],frame:DR(v=>[{p:['Z_{L} = 2π f L']},{p:[box(`Z_{L} = ${f(2*Math.PI*v.fr*v.L,0)} Ω`)]}])}]},
+'bts-elec05':{vars:()=>({Q:pick([1000,2000,3000]),I:pick([5,20,50,100]),U:pick([3.7,7.4]),Pu:pick([1,2,5]),eta:pick([.6,.8,.9])}),stages:[
+ {title:'Autonomie',kind:'num',html:v=>`<p>Batterie ${v.Q} mAh ; consommation moyenne ${v.I} mA.</p>`,q:'Autonomie (en h) ?',u:'h',a:v=>v.Q/v.I,tol:.01,hints:['Δt = Q / I.'],frame:DR(v=>[{p:['Δt = Q ÷ I']},{p:[box(`Δt = ${f(v.Q/v.I,0)} h`)]}])},
+ {title:'Énergie stockée',kind:'num',html:v=>`<p>Batterie ${v.Q} mAh sous ${f(v.U,1)} V.</p>`,q:'Énergie (en Wh) ?',u:'Wh',a:v=>v.Q/1000*v.U,tol:.01,hints:['W = U × Q, Q en Ah.'],frame:DR(v=>[{p:['W = U × Q']},{p:[box(`W = ${f(v.Q/1000*v.U,1)} Wh`)]}])},
+ {title:'Rendement',kind:'num',html:v=>`<p>Un convertisseur fournit ${v.Pu} W avec un rendement de ${f(v.eta*100,0)} %.</p>`,q:'Puissance perdue (en W) ?',u:'W',a:v=>v.Pu/v.eta-v.Pu,tol:.02,hints:['P_a = P_u / η ; pertes = P_a − P_u.'],frame:DR(v=>[{p:['P_{a} = P_{u} ÷ η']},{p:[box(`pertes = ${f(v.Pu/v.eta-v.Pu,2)} W`)]}])}]},
+'bts-elec06':{vars:()=>({V:pick([5,12,24]),a:pick([.1,.3,.5,.7,.9]),m:pick([3,6,9]),n:pick([8,10,12])}),stages:[
+ {title:'Valeur moyenne',kind:'num',html:v=>`<p>MLI 0 V – ${v.V} V, α = ${f(v.a*100,0)} %.</p>`,q:'⟨u⟩ (en V) ?',u:'V',a:v=>v.a*v.V,tol:.01,hints:['⟨u⟩ = α V.'],frame:DR(v=>[{p:['⟨u⟩ = α × V']},{p:[box(`⟨u⟩ = ${f(v.a*v.V,1)} V`)]}])},
+ {title:'Rapport cyclique',kind:'num',html:v=>`<p>On veut ${v.m} V en moyenne à partir de 12 V.</p>`,q:'α (en %) ?',u:'%',a:v=>v.m/12*100,tol:.01,hints:['α = ⟨u⟩ / V.'],frame:DR(v=>[{p:['α = ⟨u⟩ ÷ V']},{p:[box(`α = ${f(v.m/12*100,0)} %`)]}])},
+ {title:'Registre MLI',kind:'num',html:v=>`<p>MLI sur ${v.n} bits ; α = ${f(v.a*100,0)} %.</p>`,q:'Valeur du registre ?',a:v=>Math.round(v.a*(2**v.n-1)),tol:.005,hints:['valeur = α × (2ⁿ − 1).'],frame:DR(v=>[{p:['valeur = α × (2ⁿ − 1)']},{p:[box(`valeur = ${Math.round(v.a*(2**v.n-1))}`)]}])}]},
+'bts-elec07':{vars:()=>({a:pick([.05,.1,.2]),g:pick([.1,.5,1]),m:rnd(4.8,5.2,2),u:pick([.02,.05]),r:5}),stages:[
+ {title:'Type B (notice)',kind:'num',html:v=>`<p>Tolérance de la notice : ± ${f(v.a,2)} V.</p>`,q:'u (en V) ?',u:'V',a:v=>v.a/Math.sqrt(3),tol:.02,hints:['u = a / √3.'],frame:DR(v=>[{p:['u = a ÷ √3']},{p:[box(`u = ${f(v.a/Math.sqrt(3),3)} V`)]}])},
+ {title:'Lecture graduée',kind:'num',html:v=>`<p>Une graduation vaut ${f(v.g,1)} V.</p>`,q:'u de lecture (en V) ?',u:'V',a:v=>v.g/Math.sqrt(12),tol:.02,hints:['u = graduation / √12.'],frame:DR(v=>[{p:['u = graduation ÷ √12']},{p:[box(`u = ${f(v.g/Math.sqrt(12),3)} V`)]}])},
+ {title:'Écart normalisé',kind:'num',html:v=>`<p>Mesure ${f(v.m,2)} V ; u = ${f(v.u,2)} V ; référence 5,00 V.</p>`,q:'z ?',a:v=>Math.abs(v.m-5)/v.u,tol:.02,hints:['z = |x − x_réf| / u.'],frame:DR(v=>[{p:['z = |x − x_{réf}| ÷ u']},{p:[box(`z = ${f(Math.abs(v.m-5)/v.u,2)}`)]}])}]},
+'bts-sig01':{vars:()=>({T:pick([.2,.5,2,20]),U:pick([3.3,5]),a:pick([.1,.25,.5,.8]),A:pick([1,2.5,4])}),stages:[
+ {title:'Fréquence',kind:'num',html:v=>`<p>Période mesurée : ${f(v.T,1)} ms.</p>`,q:'f (en Hz) ?',u:'Hz',a:v=>1000/v.T,tol:.01,hints:['f = 1 / T.'],frame:DR(v=>[{p:['f = 1 ÷ T']},{p:[box(`f = ${f(1000/v.T,0)} Hz`)]}])},
+ {title:'Valeur efficace',kind:'num',html:v=>`<p>Signal rectangulaire 0 V – ${f(v.U,1)} V, α = ${f(v.a*100,0)} %.</p>`,q:'U<sub>eff</sub> (en V) ?',u:'V',a:v=>v.U*Math.sqrt(v.a),tol:.01,hints:['U_eff = U_max √α.'],frame:DR(v=>[{p:['U_{eff} = U_{max} √α']},{p:[box(`U_{eff} = ${f(v.U*Math.sqrt(v.a),2)} V`)]}])},
+ {title:'Crête à crête',kind:'num',html:v=>`<p>Sinusoïde d’amplitude ${f(v.A,1)} V.</p>`,q:'U<sub>cc</sub> (en V) ?',u:'V',a:v=>2*v.A,tol:.01,hints:['U_cc = 2 × amplitude.'],frame:DR(v=>[{p:['U_{cc} = 2 U_{max}']},{p:[box(`U_{cc} = ${f(2*v.A,1)} V`)]}])}]},
+'bts-sig02':{vars:()=>({f0:pick([100,500,1000]),n:pick([5,7,9]),A:pick([1,3,5])}),stages:[
+ {title:'Rang d’un harmonique',kind:'num',html:v=>`<p>Fondamental à ${v.f0} Hz ; on observe une raie à ${v.n*v.f0} Hz.</p>`,q:'Rang de l’harmonique ?',a:v=>v.n,tol:.001,hints:['n = f / f₀.'],frame:DR(v=>[{p:['n = f ÷ f₀']},{p:[box(`n = ${v.n}`)]}])},
+ {title:'Amplitude (carré)',kind:'num',html:v=>`<p>Carré symétrique d’amplitude ${v.A} V.</p>`,q:'Amplitude du fondamental (en V) ?',u:'V',a:v=>4*v.A/Math.PI,tol:.01,hints:['A₁ = 4A / π.'],frame:DR(v=>[{p:['A₁ = 4A ÷ π']},{p:[box(`A₁ = ${f(4*v.A/Math.PI,2)} V`)]}])},
+ {title:'Rapport d’amplitudes',kind:'num',html:v=>`<p>Toujours pour un carré : rapport A<sub>${v.n}</sub> ÷ A₁ ?</p>`,q:'Rapport ?',a:v=>1/v.n,tol:.01,hints:['A_n = A₁ / n.'],frame:DR(v=>[{p:['A_{n} ÷ A₁ = 1 ÷ n']},{p:[box(`= ${f(1/v.n,3)}`)]}])}]},
+'bts-sig03':{vars:()=>({R:pick([1,10,100]),C:pick([1,10,100]),G:pick([-3,-6,-20,-40]),fc:pick([100,1000,5000])}),stages:[
+ {title:'Fréquence de coupure',kind:'num',html:v=>`<p>R = ${v.R} kΩ ; C = ${v.C} nF.</p>`,q:'f<sub>c</sub> (en Hz) ?',u:'Hz',a:v=>1/(2*Math.PI*v.R*1e3*v.C*1e-9),tol:.02,hints:['f_c = 1 / (2πRC).'],frame:DR(v=>[{p:['f_{c} = 1 ÷ (2πRC)']},{p:[box(`f_{c} = ${f(1/(2*Math.PI*v.R*1e3*v.C*1e-9),0)} Hz`)]}])},
+ {title:'Du gain à la transmittance',kind:'num',html:v=>`<p>Le gain vaut ${v.G} dB.</p>`,q:'H ?',a:v=>10**(v.G/20),tol:.02,hints:['H = 10^(G/20).'],frame:DR(v=>[{p:['H = 10^{G ÷ 20}']},{p:[box(`H = ${f(10**(v.G/20),3)}`)]}])},
+ {title:'Une décade plus loin',kind:'num',html:v=>`<p>Passe-bas du 1er ordre, f<sub>c</sub> = ${v.fc} Hz.</p>`,q:'Gain à 100 f<sub>c</sub> (en dB) ?',u:'dB',a:v=>-10*Math.log10(1+1e4),tol:.02,hints:['−20 dB par décade ; 100 f_c = 2 décades.'],frame:DR(v=>[{p:['G ≈ −20 × 2']},{p:[box('G ≈ −40 dB')]}])}]},
+'bts-sig04':{vars:()=>({fm:pick([4,10,22]),n:pick([8,12,16]),E:pick([3.3,5]),fe:pick([8,44.1,96])}),stages:[
+ {title:'Shannon',kind:'num',html:v=>`<p>f<sub>max</sub> = ${v.fm} kHz.</p>`,q:'f<sub>e</sub> minimale (en kHz) ?',u:'kHz',a:v=>2*v.fm,tol:.01,hints:['f_e > 2 f_max.'],frame:DR(v=>[{p:['f_{e} > 2 f_{max}']},{p:[box(`f_{e} > ${2*v.fm} kHz`)]}])},
+ {title:'Quantum',kind:'num',html:v=>`<p>CAN ${v.n} bits sur ${f(v.E,1)} V.</p>`,q:'q (en mV) ?',u:'mV',a:v=>v.E/2**v.n*1000,tol:.01,hints:['q = E / 2ⁿ.'],frame:DR(v=>[{p:['q = E ÷ 2ⁿ']},{p:[box(`q = ${f(v.E/2**v.n*1000,3)} mV`)]}])},
+ {title:'Taille d’un fichier',kind:'num',html:v=>`<p>Enregistrement mono : f<sub>e</sub> = ${f(v.fe,1)} kHz, ${v.n} bits, durée 60 s.</p>`,q:'Taille (en ko, 1 ko = 1 000 octets) ?',u:'ko',a:v=>v.fe*1000*v.n*60/8/1000,tol:.01,hints:['bits = f_e × n × durée ; 1 octet = 8 bits.'],frame:DR(v=>[{p:['taille = f_{e} × n × Δt ÷ 8']},{p:[box(`taille = ${f(v.fe*v.n*60/8,0)} ko`)]}])}]},
+'bts-sig05':{vars:()=>({R1:pick([1,10]),R2:pick([47,100,220]),ue:pick([.01,.02,.05]),s:pick([10,20]),dt:pick([5,15,30])}),stages:[
+ {title:'Gain non inverseur',kind:'num',html:v=>`<p>R₁ = ${v.R1} kΩ ; R₂ = ${v.R2} kΩ.</p>`,q:'Gain ?',a:v=>1+v.R2/v.R1,tol:.01,hints:['G = 1 + R₂ / R₁.'],frame:DR(v=>[{p:['G = 1 + R₂ ÷ R₁']},{p:[box(`G = ${f(1+v.R2/v.R1,1)}`)]}])},
+ {title:'Tension de sortie',kind:'num',html:v=>`<p>Même montage ; u<sub>e</sub> = ${f(v.ue,2)} V.</p>`,q:'u<sub>s</sub> (en V) ?',u:'V',a:v=>(1+v.R2/v.R1)*v.ue,tol:.01,hints:['u_s = G u_e.'],frame:DR(v=>[{p:['u_{s} = G × u_{e}']},{p:[box(`u_{s} = ${f((1+v.R2/v.R1)*v.ue,2)} V`)]}])},
+ {title:'Variation mesurée',kind:'num',html:v=>`<p>Capteur de sensibilité ${v.s} mV/°C ; la température varie de ${v.dt} °C.</p>`,q:'Variation de tension (en mV) ?',u:'mV',a:v=>v.s*v.dt,tol:.01,hints:['Δu = s × Δθ.'],frame:DR(v=>[{p:['Δu = s × Δθ']},{p:[box(`Δu = ${v.s*v.dt} mV`)]}])}]},
+'bts-sig06':{vars:()=>({P:pick([-10,0,10,20]),A:pick([3,10,13,20]),a:pick([.35,3]),L:pick([2,5,10])}),stages:[
+ {title:'dBm vers mW',kind:'num',html:v=>`<p>Puissance : ${v.P} dBm.</p>`,q:'P (en mW) ?',u:'mW',a:v=>10**(v.P/10),tol:.01,hints:['P = 10^(P_dBm/10) mW.'],frame:DR(v=>[{p:['P = 10^{P_{dBm} ÷ 10}']},{p:[box(`P = ${f(10**(v.P/10),3)} mW`)]}])},
+ {title:'Puissance reçue',kind:'num',html:v=>`<p>P<sub>e</sub> = ${v.P} dBm ; atténuation ${v.A} dB.</p>`,q:'P<sub>r</sub> (en dBm) ?',u:'dBm',a:v=>v.P-v.A,tol:.01,hints:['P_r = P_e − A.'],frame:DR(v=>[{p:['P_{r} = P_{e} − A']},{p:[box(`P_{r} = ${v.P-v.A} dBm`)]}])},
+ {title:'Fibre',kind:'num',html:v=>`<p>Fibre de ${v.L} km, α = ${f(v.a,2)} dB/km.</p>`,q:'Atténuation (en dB) ?',u:'dB',a:v=>v.a*v.L,tol:.01,hints:['A = α × L.'],frame:DR(v=>[{p:['A = α × L']},{p:[box(`A = ${f(v.a*v.L,2)} dB`)]}])}]},
+'bts-sig07':{vars:()=>({f:pick([433,868,2400]),d:pick([100,1000,3000]),Pe:pick([10,14,20])}),stages:[
+ {title:'Longueur d’onde',kind:'num',html:v=>`<p>Porteuse à ${v.f} MHz.</p>`,q:'λ (en cm) ?',u:'cm',a:v=>3e8/(v.f*1e6)*100,tol:.01,hints:['λ = c / f.'],frame:DR(v=>[{p:['λ = c ÷ f']},{p:[box(`λ = ${f(3e8/(v.f*1e6)*100,1)} cm`)]}])},
+ {title:'Affaiblissement',kind:'num',html:v=>`<p>d = ${v.d} m ; f = ${v.f} MHz.</p>`,q:'A<sub>EL</sub> (en dB) ?',u:'dB',a:v=>20*Math.log10(4*Math.PI*v.d/(3e8/(v.f*1e6))),tol:.01,hints:['A = 20 log(4πd / λ).'],frame:DR(v=>[{p:['A = 20 log(4πd ÷ λ)']},{p:[box(`A = ${f(20*Math.log10(4*Math.PI*v.d/(3e8/(v.f*1e6))),1)} dB`)]}])},
+ {title:'Puissance en mW',kind:'num',html:v=>`<p>L’émetteur fournit ${v.Pe} dBm.</p>`,q:'P (en mW) ?',u:'mW',a:v=>10**(v.Pe/10),tol:.01,hints:['P = 10^(P_dBm/10) mW.'],frame:DR(v=>[{p:['P = 10^{P_{dBm} ÷ 10}']},{p:[box(`P = ${f(10**(v.Pe/10),1)} mW`)]}])}]},
+'bts-sig08':{vars:()=>({K:pick([2,4,9,19,49]),e:pick([2,4,10]),yf:pick([20,40]),ym:pick([2,4,6])}),stages:[
+ {title:'Erreur statique',kind:'num',html:v=>`<p>Correcteur P, K = ${v.K}.</p>`,q:'Erreur statique (en %) ?',u:'%',a:v=>100/(1+v.K),tol:.01,hints:['ε = 1 / (1 + K).'],frame:DR(v=>[{p:['ε = 1 ÷ (1 + K)']},{p:[box(`ε = ${f(100/(1+v.K),1)} %`)]}])},
+ {title:'Gain nécessaire',kind:'num',html:v=>`<p>On veut ε = ${v.e} %.</p>`,q:'K ?',a:v=>100/v.e-1,tol:.01,hints:['K = 1 / ε − 1.'],frame:DR(v=>[{p:['K = 1 ÷ ε − 1']},{p:[box(`K = ${f(100/v.e-1,0)}`)]}])},
+ {title:'Dépassement',kind:'num',html:v=>`<p>Valeur finale ${v.yf} ; valeur maximale atteinte ${v.yf+v.ym}.</p>`,q:'Dépassement (en %) ?',u:'%',a:v=>v.ym/v.yf*100,tol:.01,hints:['D = (y_max − y_f) / y_f.'],frame:DR(v=>[{p:['D = (y_{max} − y_{f}) ÷ y_{f}']},{p:[box(`D = ${f(v.ym/v.yf*100,0)} %`)]}])}]}
+});
+
 
 window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
   const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
@@ -1522,7 +1596,11 @@ const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','
  ['foret','Forêt et bois','bois clair et verts',['#ede4d0','#a4552c','#2f7a4c','#4c7d2c']],
  ['tableau','Tableau et craie','vert de tableau, craies de couleur',['#1b3128','#f4f2e8','#d9606f','#c79a1d']],
  ['lavande','Lavande','pastel doux',['#f5f2fb','#cf4a7a','#6556c9','#259a8c']],
- ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']]];
+ ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']],
+ ['dalto','Daltonisme rouge-vert','deutéranopie, protanopie : bleu, orange, rose',['#fbfaf6','#0072b2','#e69f00','#cc79a7']],
+ ['daltonuit','Daltonisme rouge-vert, sombre','mêmes couleurs sur fond sombre',['#101317','#56b4e9','#e69f00','#d38ab8']],
+ ['tritan','Daltonisme bleu-jaune','tritanopie : rouge, sarcelle, magenta',['#fbf8f8','#b2182b','#00706a','#c51b7d']],
+ ['mono','Sans couleur','nuances de gris (achromatopsie)',['#fafafa','#000000','#6b6b6b','#cfcfcf']]];
 const KEY='llPalette';let cur='auto';try{cur=localStorage.getItem(KEY)||'auto'}catch(e){}
 const apply=k=>{cur=k;if(k==='auto')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=k;try{localStorage.setItem(KEY,k)}catch(e){}};
 apply(P.some(p=>p[0]===cur)?cur:'auto');

@@ -1,6 +1,6 @@
 import glob,os,re,json
 theme=open('theme.css').read().replace('__FONTS__','../fonts');TY=open('frac.js').read()+'\n'+open('typo.js').read()+'\n'+open('mobile.js').read();css=open('chapkit.css').read();g=open('frac.js').read()+'\n'+open('glass.js').read()+'\n'+open('bench.js').read()+'\n'+open('manip.js').read()+'\n'+open('../outils/mathkit.js').read()+'\n'+open('../outils/mathgraph.js').read();import os
-LD=''.join(open(p).read()+'\n' for p in ['drills_premiere.js','drills_seconde.js','drills_stl.js'] if os.path.exists(p))
+LD=''.join(open(p).read()+'\n' for p in ['drills_premiere.js','drills_seconde.js','drills_stl.js','drills_bts.js'] if os.path.exists(p))
 k=open('diag.js').read()+'\n'+open('orgakit.js').read()+'\n'+open('chapkit.js').read()+'\n'+open('drills.js').read().replace('/*LEVELDRILLS*/',LD)
 FONT='<link href="../assets/fonts.css" rel="stylesheet">'
 def inc(t):return re.sub(r'^//@include (\S+)\s*$',lambda m:inc(open(m.group(1)).read()),t,flags=re.M)
@@ -30,7 +30,7 @@ for f,out,md in [(f,'chapitres','manips') for f in sorted(glob.glob('chapters/ch
 <script>{g}</script><script>{k}</script><script>{src}</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>{TY}</script></body></html>'''
     os.makedirs(f'../site/{out}',exist_ok=True);open(f'../site/{out}/{n}.html','w').write(html);print('built',out,n)
 
-STLN={'stl1':('premiere-stl','1re STL'),'stl2':('terminale-stl','Tle STL')}
+STLN={'stl1':('premiere-stl','1re STL'),'stl2':('terminale-stl','Tle STL'),'bts':('bts','BTS Ciel')}
 MMS=json.load(open('mathsmap.json'))
 for lv,(out,lab) in STLN.items():
     for f in sorted(glob.glob(f'chapters_{lv}/*.js')):
@@ -40,7 +40,7 @@ for lv,(out,lab) in STLN.items():
             items=[{'t':l,'d':'Fiche animée','href':f'../outils/{pg}.html#{i}','cta':'Ouvrir la fiche'} for pg,i,l in MM]
             src+='\nwindow.CHAP.tabs.push('+json.dumps({'id':'maths','label':'Outils maths ∫','type':'labs','kick':'Boîte à outils','title':'Les outils mathématiques de ce chapitre','html':'Ces fiches rappellent les outils de maths utilisés dans ce chapitre.','items':items},ensure_ascii=False)+');'
         title=re.search(r"title:'([^']*)',tabs",src.split('window.CHAP={')[-1] if 'window.CHAP={' in src else src).group(1)
-        fam='PCM' if n.startswith('pcm') else 'SPCL';num=int(re.sub(r'\D','',n))
+        fam={'pcm':'PCM','spcl':'SPCL','elec':'Électricité','sig':'Signaux'}[re.sub(r'\d','',n)];num=int(re.sub(r'\D','',n))
         html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{lab} {fam} · Chapitre {num} · {title}</title>{FONT}<style>{theme}{css}</style></head><body>
