@@ -1,6 +1,6 @@
 # Labo Lycée Langevin
 
-Labos virtuels et cours animés de physique-chimie pour la **Terminale spécialité**, Lycée Paul Langevin (Beauvais).
+Labos virtuels et cours animés de physique-chimie, Lycée Paul Langevin (Beauvais).
 
 Site en ligne : https://jerlav.forge.apps.education.fr/labo-lycee-langevin/
 
