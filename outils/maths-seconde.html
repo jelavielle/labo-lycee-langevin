@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les maths du physicien · Seconde</title><link href="../assets/fonts.css" rel="stylesheet"><style>/*
+VOICE: labo de classe vivant, clair, encourageant — pour des élèves de terminale
+IDEA: un classeur de TP à intercalaires colorés, un par grand thème du programme
+PICTURE: la paillasse animée (verrerie, appareils) au centre de chaque écran
+COLOUR and TYPE: blanc + quatre couleurs de thème (corail matière, bleu mouvement, ambre énergie, sarcelle ondes) ; Atkinson Hyperlegible + Fredoka pour les numéros
+LAYOUT: accueil en grille de 17 intercalaires numérotés ; chapitres et labos tiennent dans un écran, avec onglets et fenêtres
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#141416);--card:light-dark(#ffffff,#1d1d21);--ink:light-dark(#1b1b1f,#ededf0);--mut:light-dark(#5d5d66,#a6a6b0);--line:light-dark(#dedbd3,#33333a);--soft:light-dark(#f1efe9,#24242a);
+--matiere:#e4572e;--mouvement:#2e6fdb;--energie:#e89a1c;--ondes:#139f94;--ece:#6b4fbb;--maths:#c2417d;
+--acc:var(--matiere);--acc-soft:light-dark(color-mix(in srgb,var(--acc) 12%,#fff),color-mix(in srgb,var(--acc) 22%,#141416));--acc-ink:light-dark(color-mix(in srgb,var(--acc) 80%,#000),color-mix(in srgb,var(--acc) 70%,#fff))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,"Helvetica Neue",Helvetica,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1.5px solid var(--acc);border-radius:12px;background:var(--card);color:var(--acc-ink);cursor:pointer;font-weight:700}
+button:hover{background:var(--acc-soft)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.pri:hover{filter:brightness(1.08)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{font-family:"Fredoka",Arial,"Helvetica Neue",Helvetica,sans-serif;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.v{position:relative;display:inline-block}.v::after{content:"";position:absolute;left:10%;right:5%;top:-.05em;border-top:1.5px solid currentColor}.v::before{content:"";position:absolute;right:4%;top:-.22em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nuc{display:inline-flex;align-items:center;white-space:nowrap}.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.62em;line-height:1.05;margin-right:.08em}
+sub,sup{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.25;white-space:nowrap}.fr>.nu{display:block;padding:0 .25em .08em}.fr>.de{display:block;padding:.1em .25em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}
+.sq{display:inline-flex;align-items:stretch;vertical-align:-.3em;white-space:nowrap;margin:0 .08em}.sq.sqf{vertical-align:middle}.sq>.sqs{display:flex;width:.6em;flex:none;padding-top:.02em}.sq>.sqs>svg{width:100%;height:100%;overflow:visible;display:block}.sq>.sqs path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.sq>.sqc{display:inline-flex;align-items:center;border-top:1.5px solid currentColor;padding:.12em .12em .05em .1em;line-height:1.15}
+html,body{height:100%}
+.app{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
+.top{display:flex;align-items:center;gap:14px;padding:10px max(2vw,12px);background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top .home{text-decoration:none;font-weight:700;color:var(--mut);padding:6px 10px;border-radius:10px}
+.top .home:hover{background:var(--soft)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:24px}
+.ttl{display:flex;flex-direction:column;line-height:1.15}
+.ttl small{color:var(--mut);font-size:13px}.ttl b{font-size:19px}
+.tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;padding:2px}
+.tabs button{flex:none;border:0;background:transparent;color:var(--mut);border-radius:10px;padding:8px 11px;font-size:14px;white-space:nowrap;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+.tabs button:not([aria-selected=true]):hover{background:var(--acc-soft);color:var(--acc-ink)}
+.panel{display:none;min-height:0}
+.panel.on{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:14px;padding:14px max(2vw,12px);min-height:0;height:100%}
+.stagebox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:0}
+.stagebox>svg{position:absolute;inset:0;width:100%;height:100%}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.side .scroll{flex:1;overflow:auto;min-height:0;padding-right:4px}
+.kick{font-size:13px;font-weight:700;color:var(--acc-ink);text-transform:none;margin:0}
+.side h2{font-size:24px;line-height:1.15;margin:.15em 0 .4em;text-wrap:balance}
+.side p{margin:.4em 0}
+.f{font-size:18px;background:var(--acc-soft);border-radius:10px;padding:8px 12px;margin:.6em 0;font-variant-numeric:tabular-nums;overflow-x:auto}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--acc)}.dots i.done{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+/* exercice */
+.q{background:var(--acc-soft);border-radius:14px;padding:12px 14px;margin:8px 0}
+.q .lab{font-weight:700;margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:8em;min-height:44px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;margin:6px 0}
+.opt:hover{border-color:var(--acc)}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:2px}
+.fb{font-weight:700;min-height:1.4em;margin:6px 0}
+.fb.ok{color:#178a4c}.fb.ko{color:#c0392b}
+.hint{border-left:4px solid var(--acc);padding:6px 10px;background:var(--soft);border-radius:0 10px 10px 0;margin:6px 0;display:none}
+.hint.on{display:block}
+.steps{list-style:none;padding:0;margin:0;display:flex;gap:4px}
+.steps li{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.steps li.done{background:var(--acc)}.steps li.cur{background:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.mat label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:center;font-size:14px}
+.mat label:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.mat input{position:absolute;opacity:0;pointer-events:none}
+.mat svg{width:70px;height:70px}
+.order button{display:block;width:100%;text-align:left;margin:6px 0;font-weight:400;color:var(--ink);border-color:var(--line)}
+.order button.done{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.small{font-size:13px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start;padding:4px}
+.lab-card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--acc-soft);text-decoration:none}
+.lab-card b{font-size:17px}.lab-card span{color:var(--acc-ink);font-weight:700}
+@media(max-width:900px){.app{height:auto;min-height:100vh}.panel.on{grid-template-columns:minmax(0,1fr);height:auto}.stagebox{aspect-ratio:600/420}.tabs{margin-left:0;width:100%}}
+.rappel{border-left:4px solid var(--acc);background:var(--soft);padding:8px 12px;border-radius:8px;font-size:14px}
+
+/* paillasse manipulable */
+.bench svg .hit{fill:transparent;cursor:pointer;stroke:transparent;stroke-width:2}
+.bench svg .hit:hover{stroke:var(--acc);stroke-dasharray:4 4;fill:color-mix(in srgb,var(--acc) 6%,transparent)}
+.mission{background:var(--soft);border-radius:10px;padding:8px 12px}
+.hand{margin:6px 0}
+.msg{border-radius:10px;padding:8px 12px;border:1.5px solid var(--line);font-size:14px}
+.msg.ok{border-color:#2e9d5b;background:color-mix(in srgb,#2e9d5b 10%,transparent)}
+.msg.err{border-color:#d14b3a;background:color-mix(in srgb,#d14b3a 10%,transparent)}
+.bctrl{display:flex;flex-direction:column;gap:6px}
+.bctrl .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bctrl .grp>span{font-size:12px;font-weight:700;color:var(--mut);width:100%}
+.bctrl button{min-height:40px;padding:6px 10px;font-size:13.5px;touch-action:none;user-select:none;-webkit-user-select:none}
+.bctrl button.held{background:var(--acc);color:#fff}
+.bil{list-style:none;padding:0;margin:6px 0}.bil li{padding:4px 0}.bil .okk{color:#1f7a45}.bil .bad{color:#b23a2b}.bil small{color:var(--mut);margin-left:4px}
+
+details.rappel{border-left:4px solid var(--acc);background:var(--soft);padding:6px 12px;border-radius:8px;font-size:13.5px;margin-bottom:8px}
+details.rappel summary{cursor:pointer;font-weight:700;color:var(--acc-ink)}
+details.rappel p{margin:.35em 0}
+
+.stagebox.hasv>svg{top:46px;height:calc(100% - 46px)}
+.vtabs{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto;scrollbar-width:none;z-index:2}
+.vtabs::-webkit-scrollbar{display:none}
+.vtabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:34px;font:700 13.5px Arial,'Helvetica Neue',Helvetica,sans-serif;cursor:pointer}
+.vtabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.vtabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wins{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.wins button{min-height:42px;padding:6px 12px;border-radius:10px;font-size:15px}
+.timer{font-family:"Fredoka",Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:20px!important;min-width:96px;background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;font-variant-numeric:tabular-nums}
+.timer.soon{background:#e89a1c!important;border-color:#e89a1c!important}.timer.late{background:#c0392b!important;border-color:#c0392b!important}.timer.pause{opacity:.7}
+button.ghost{border-color:var(--line);color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(10,10,20,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+.ov.on{display:flex}
+.win{width:min(980px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.win .wh{display:flex;align-items:center;gap:10px;margin-bottom:8px;position:sticky;top:-20px;background:var(--card);padding:10px 0;z-index:1}
+.win .wh h2{margin:0;font-size:22px}.win .wh button{margin-left:auto}
+.ctx{background:var(--acc-soft);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.doc{border:1px solid var(--line);border-radius:14px;padding:10px 14px}.doc h3{margin:.2em 0 .4em;font-size:17px;color:var(--acc-ink)}
+.doc table,.mt,.gt{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.doc td,.doc th,.mt td,.mt th,.gt td,.gt th{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.doc svg{width:100%;height:auto}
+.hd{display:flex;flex-direction:column}
+.comp{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 10px;margin-top:4px}
+.side h2{font-size:22px}
+/* étagère */
+.shelf{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto}
+.shelf[hidden]{display:none}
+.shh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:10px;border-radius:14px;background:var(--soft);border-bottom:8px solid color-mix(in srgb,var(--acc) 35%,var(--line))}
+.it{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-height:96px;border:2px solid transparent;border-radius:12px;background:var(--card);color:var(--ink);font-weight:400;font-size:13px;line-height:1.15}
+.it svg{width:46px;height:46px;color:var(--ink);flex:none}
+.it.on{border-color:var(--acc);background:var(--acc-soft);font-weight:700}
+.it.bad{border-color:#c0392b}
+.bench{border-radius:14px;padding:8px 10px;background:color-mix(in srgb,#b08a5a 18%,var(--card));border:1px solid var(--line);min-height:76px}
+.bl{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.tag svg{width:26px;height:26px}
+.why{display:block;font-weight:400;margin:4px 0}
+/* appel */
+.appel{border:2px dashed var(--acc);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--acc-soft)}
+.appel .lab{font-size:18px;font-weight:700;color:var(--acc-ink);margin:0}
+.exam{border-left:5px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:8px 12px}
+.aide{margin:8px 0}
+/* mesures */
+.mt{margin:6px 0;font-size:15px}.mt th{background:var(--soft)}
+.mini{min-height:30px;padding:0 8px;font-size:13px;border-color:var(--line);color:var(--mut)}
+select.pv{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:4px 8px}
+input.pv[type=range]{flex:1;accent-color:var(--acc)}
+.po{font-weight:700;min-width:6em}
+textarea.txt{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)}
+.model{border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+/* grille */
+.gt th{text-align:left}.gt th small{display:block;font-weight:400;color:var(--mut)}
+.lv{display:inline-flex;width:30px;height:30px;border-radius:8px;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.lvA{background:#178a4c}.lvB{background:#7aa83a}.lvC{background:#e89a1c}.lvD{background:#c0392b}
+.note{font-size:20px;margin:12px 0 4px}
+/* index ECE */
+.eidx{max-width:1100px;margin:0 auto;padding:18px max(2vw,12px) 40px}
+.eidx h1{font-size:30px;margin:.2em 0}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.ec{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;border-top:6px solid var(--c)}
+.ec:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.ec .n{font-family:"Fredoka",sans-serif;font-size:14px;color:var(--c);font-weight:600}
+.ec b{font-size:18px;line-height:1.2}.ec p{margin:0;color:var(--mut);font-size:14px}
+.ec .st{font-size:13px;font-weight:700;color:var(--acc-ink)}
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.how div{background:var(--acc-soft);border-radius:14px;padding:10px 14px;font-size:14px}
+.how b{display:block;font-size:15px}
+@media(max-width:900px){.wins{margin-left:0;width:100%}.stagebox:has(.shelf:not([hidden])){aspect-ratio:auto;min-height:520px}}
+
+details.docin{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:0 0 8px;background:var(--card);font-size:13.5px}details.docin summary{cursor:pointer;font-weight:700}details.docin svg{width:100%;max-width:270px;display:block;margin:4px auto}details.docin table{font-size:13px}
+.score{font-size:14px;color:var(--mut);margin-right:6px}.score b{color:var(--acc-ink)}.v{position:relative;display:inline-block}.v::after{content:"";position:absolute;left:10%;right:5%;top:-.05em;border-top:1.5px solid currentColor}.v::before{content:"";position:absolute;right:4%;top:-.22em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}</style></head><body><noscript>Cette page nécessite JavaScript.</noscript><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
+   Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
+   Écriture explicite possible : \frac{a}{b}. */
+window.FRAC=window.FRAC||(()=>{
+const OPC=/^[A-Za-z0-9À-ÖØ-öø-ÿΑ-Ωα-ωϑϕϵ′″°½¼¾²³¹⁰-⁹⁺⁻ⁿⁱᵃ-ᶻ₀-₉₊₋ₐ-ₜΔ∞πℓ√ħ∑∫⃗]$/;
+const FUN=/^(ln|log|lg|exp|sin|cos|tan)$/;
+/* --- découpage en atomes --- */
+function atomsHTML(s){const A=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c==='<'){
+      const m=s.slice(i).match(/^<(sub|sup)\b[^>]*>[\s\S]*?<\/\1>/);
+      if(m){A.push({s:m[0],k:m[1],t:m[0].replace(/<[^>]+>/g,'')});i+=m[0].length;continue}
+      const o=s.slice(i).match(/^<span class="(v|nuc|fr|sq)"[^>]*>/);
+      if(o){let d=0,j=i;const re=/<span\b[^>]*>|<\/span>/g;re.lastIndex=i;let mm;while((mm=re.exec(s))){d+=mm[0][1]==='/'?-1:1;if(!d){j=re.lastIndex;break}}
+        if(j>i){const w=s.slice(i,j);A.push({s:w,k:o[1],t:w.replace(/<[^>]+>/g,'')});i=j;continue}}
+      const t=s.slice(i).match(/^<[^>]*>/);if(t){A.push({s:t[0],k:'tag',t:''});i+=t[0].length;continue}}
+    if(c==='&'){const e=s.slice(i).match(/^&(#?\w+);/);if(e){const n=e[1];A.push({s:e[0],k:'ch',c:n==='nbsp'||n==='#160'?' ':n==='lt'?'<':n==='gt'?'>':'&',t:n==='nbsp'?' ':''});i+=e[0].length;continue}}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;
+    if(s[i+cp.length]==='⃗')w+='⃗';
+    A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+function groupQ(A){for(let i=A.length-2;i>=0;i--){const a=A[i],b=A[i+1];if(a.k==='ch'&&a.c==='√'&&b&&b.k==='ch'&&b.c==='('){const m=matchFwd(A,i+1);if(m<0)continue;const inner=A.slice(i+2,m);A.splice(i,m-i+1,{k:'Q',a:inner,s:'',t:'√'})}}return A}
+function atomsTXT(s){const A=[];let i=0;
+  while(i<s.length){const m=s.slice(i).match(/^[_^]\{[^}]*\}/);if(m){A.push({s:m[0],k:m[0][0]==='_'?'sub':'sup',t:m[0].slice(2,-1)});i+=m[0].length;continue}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;if(s[i+cp.length]==='⃗')w+='⃗';A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+const isSp=a=>a&&a.k==='ch'&&(a.c===' '||a.c===' '||a.c===' ');
+const isDig=a=>a&&a.k==='ch'&&/[0-9]/.test(a.c);
+function opnd(A,j){const a=A[j];if(!a)return false;if(a.k==='sub'||a.k==='sup'||a.k==='v'||a.k==='nuc'||a.k==='fr'||a.k==='sq'||a.k==='F'||a.k==='Q')return true;if(a.k!=='ch')return false;
+  if(a.c===',')return isDig(A[j-1])&&isDig(A[j+1]);if(a.c==='\u202F'||a.c==='\u00A0'||a.c===' ')return isDig(A[j-1])&&isDig(A[j+1])&&isDig(A[j+2])&&isDig(A[j+3])&&!isDig(A[j+4])&&!(A[j+4]&&A[j+4].k==='ch'&&A[j+4].c===',');return OPC.test(a.c)}
+const OPEN='([',CLOSE=')]';
+function matchBack(A,j){let d=0;for(let k=j;k>=0;k--){const a=A[k];if(a.k!=='ch')continue;if(CLOSE.includes(a.c))d++;else if(OPEN.includes(a.c)){d--;if(!d)return k}}return -1}
+function matchFwd(A,j){let d=0;for(let k=j;k<A.length;k++){const a=A[k];if(a.k!=='ch')continue;if(OPEN.includes(a.c))d++;else if(CLOSE.includes(a.c)){d--;if(!d)return k}}return -1}
+const txt=L=>L.map(a=>a.k==='F'?'#':a.t).join('');
+const UNIT=/^\(?(?:(?:k|m|µ|μ|n|M|G|c|d|h)?(?:mol|g|m|s|J|W|L|V|K|Pa|N|C|A|Hz|eV|Wh|S|Ω|h|min|an|ans|j|jour|Bq|°C|T|t|lm|lx|cd|div|ua|UA|tr)(?:[²³23]|⁻¹|-1)?[·.]?)+\)?$/;
+const EL=/^(?:\((?:[A-Z][a-z]{0,2}[₀-₉0-9]*)+\)[₀-₉0-9]*|[A-Z][a-z]{0,2}[₀-₉0-9]*)+(?:[⁰¹²³⁴-⁹0-9]*[⁺⁻+−-])?$/;
+const SIMPLE=new Set(['O₂','H₂','I₂','Cl₂','Br₂','F₂','N₂','S','Fe','Cu','Zn','Ag','Al','Pb','Mg','Ni','Sn','Au','Pt','Na','Mn','Cr','Hg','Li','Ca','Co','O2','H2','I2','Cl2','Br2']);
+function species(t){if(!EL.test(t))return false;if(/[⁺⁻+−-]$/.test(t))return true;if(SIMPLE.has(t))return true;return(t.match(/[A-Z]/g)||[]).length>=2||/^H?Ind$/.test(t)}
+const WORDS=new Set(['et/ou','ou/et','oui/non','vrai/faux','and/or','acide/base','base/acide','Ox/Red','ox/red']);
+function skip(L,R,spaced){const l=txt(L),r=txt(R);
+  if(!spaced&&UNIT.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&!/[\[\]()]/.test(l+r)&&species(l)&&species(r))return true;
+  if(WORDS.has(l+'/'+r))return true;
+  if(/^(labs|outils|chapitres|ece|fonts|\.\.)$/.test(l))return true;
+  if(!spaced&&/^[a-zà-ÿ]{3,}$/.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(l)&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(r))return true;
+  if(/^[a-z]1$/.test(l)&&r==='2')return true;
+  return false}
+/* remplace chaque « / » de premier niveau par un atome fraction {k:'F',n:[...],d:[...]} */
+function fold(A){
+  for(let i=0;i<A.length;i++){const a=A[i];if(a.k!=='ch'||a.c!=='/')continue;
+    let j=i-1,spaced=false;while(isSp(A[j])){j--;spaced=true}
+    let e=j;while(j>=0){const b=A[j];if(b.k==='ch'&&b.c==='|'&&j===e){let k=j-1;while(k>=0&&!(A[k].k==='ch'&&A[k].c==='|'))k--;if(k<0)break;j=k-1;continue}if(b.k==='ch'&&CLOSE.includes(b.c)){const k=matchBack(A,j);if(k<0)break;j=k-1;continue}if(opnd(A,j)){j--;continue}break}
+    let ls=j+1;if(ls>e)continue;
+    /* fonction devant : ln 2 / t½ */
+    {let q=ls-1;if(isSp(A[q])){let w='',r=q-1;while(r>=0&&A[r].k==='ch'&&/[a-z]/.test(A[r].c)){w=A[r].c+w;r--}if(FUN.test(w)&&!(r>=0&&opnd(A,r)))ls=r+1}}
+    let k=i+1;while(isSp(A[k])){k++;spaced=true}const rs=k;
+    while(k<A.length){const b=A[k];if(b.k==='ch'&&OPEN.includes(b.c)){const m=matchFwd(A,k);if(m<0)break;k=m+1;continue}if(opnd(A,k)){k++;continue}break}
+    if(FUN.test(txt(A.slice(rs,k)))&&isSp(A[k])&&opnd(A,k+1)){k++;while(k<A.length&&opnd(A,k))k++}
+    const re=k-1;if(re<rs)continue;
+    const L=A.slice(ls,e+1),R=A.slice(rs,re+1);
+    if(skip(L,R,spaced))continue;
+    {let q=ls-1;while(isSp(A[q])||A[q]&&A[q].k==='tag')q--;let w='';while(q>=0&&A[q].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[q].c)){w=A[q].c+w;q--}
+     let r2=re+1;while(isSp(A[r2]))r2++;let w2='';while(r2<A.length&&A[r2].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[r2].c)){w2+=A[r2].c;r2++}
+     if(/^\d+$/.test(txt(L).trim())&&/^(image|Image|images|vue|Vue|tir|Tir|tirs|essai|étape|Étape|etape|Etape|défis|Défis|défi|Défi|question|Question|mission|Mission|page|Page|essai|Essai|score|Score|note|Note|niveau|Niveau|série|Série)$/.test(w)||/^(critères|critère|défis|défi|points|point|bonnes|questions|réussis|réussies|étapes)$/.test(w2))continue}
+    const strip=X=>{if(X.length>=2&&X[0].k==='ch'&&X[0].c==='('&&matchFwd(X,0)===X.length-1)return X.slice(1,-1);return X};
+    A.splice(ls,re-ls+1,{k:'F',n:strip(L),d:strip(R)});i=ls}
+  return A}
+/* ---- sortie HTML ---- */
+function outH(A){return A.map(a=>a.k==='F'?`<span class="fr"><span class="nu">${outH(a.n)}</span><span class="de">${outH(a.d)}</span></span>`:a.s).join('')}
+const EXPL=/\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+function html(s){if(s.indexOf('√(')>=0)s=sqH(s);if(s.indexOf('/')<0&&s.indexOf('\\frac')<0)return s;
+  let o=s.replace(EXPL,(m,a,b)=>`<span class="fr"><span class="nu">${html(a)}</span><span class="de">${html(b)}</span></span>`);
+  if(o.indexOf('/')<0)return o;
+  return outH(fold(atomsHTML(o)))}
+/* ---- sortie « parts » pour MK.R (SVG) ---- */
+function outP(A){const P=[];let buf='';for(const a of A){if(a.k==='F'){if(buf)P.push(buf);buf='';P.push({f:[outP(a.n),outP(a.d)]})}else if(a.k==='Q'){if(buf)P.push(buf);buf='';P.push({q:outP(fold(a.a))})}else buf+=a.s}if(buf)P.push(buf);return P}
+const SQS='<span class="sqs"><svg viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 14.5L3.6 12.6L7 23L11.6 .8"/></svg></span>';
+function sqH(s){let i;while((i=s.lastIndexOf('√('))>=0){let d=0,j=-1;for(let k=i+1;k<s.length;k++){if(s[k]==='(')d++;else if(s[k]===')'){d--;if(!d){j=k;break}}}if(j<0)break;const inner=s.slice(i+2,j);const ih=html(inner);s=s.slice(0,i)+`<span class="sq${ih.indexOf('class="fr"')>=0?' sqf':''}">${SQS}<span class="sqc">${ih}</span></span>`+s.slice(j+1)}return s}
+function parts(s){s=String(s);if(s.indexOf('<')>=0||(s.indexOf('/')<0&&s.indexOf('\\frac')<0&&s.indexOf('√(')<0))return null;
+  let A;const ex=[];let o=s.replace(EXPL,(m,a,b)=>{ex.push({k:'F',n:atomsTXT(a),d:atomsTXT(b)});return''});
+  A=groupQ(atomsTXT(o).map(a=>a.c===''?ex.shift():a));A.forEach(a=>{if(a.k==='F'){a.n=fold(a.n);a.d=fold(a.d)}});
+  A=fold(A);if(!A.some(a=>a.k==='F'||a.k==='Q'))return null;return outP(A)}
+return{html,parts,_fold:fold,_atomsTXT:atomsTXT}})();
+
+{
+let uid=0;
+const G={};
+G.LIQ='rgba(70,140,230,.38)';G.LIQ2='rgba(70,140,230,.18)';G.WATER='rgba(120,180,240,.22)';
+const W='stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linejoin:round;stroke-linecap:round';
+G.W=W;
+G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';s=String(s);
+  if(window.MK&&window.FRAC&&s.indexOf('<')<0){const fp=FRAC.parts(MK.norm(s));if(fp){let w=MK.W(fp,fs,o.b);const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail){fs*=avail/w;w=MK.W(fp,fs,o.b)}
+    const x0=a==='middle'?x-w/2:a==='end'?x-w:x;return MK.R(x0,y,fp,fs,col,o.b)}}
+  if(window.MK){const rich=MK.rich(s),n=rich?MK.norm(s):s.replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,'x');const w=MK.wSeg(n,fs,o.b);
+    const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
+    if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
+  return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
+/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
+  const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
+  const nx=o.nx||0,ny=o.ny||0;
+  if(lx)s+=ax(ox-nx,oy,ox+lx,oy)+G.t(ox+lx-2,oy+(yd<0?18:-8),o.xl||'x',{s:14,b:1,c,a:'end'});
+  if(ly)s+=ax(ox,oy-yd*ny,ox,oy+yd*ly)+G.t(ox-8,oy+yd*ly+(yd<0?6:12),o.yl||'y',{s:14,b:1,c,a:'end'});
+  if(!o.noO)s+=G.t(ox-7,oy+(yd<0?16:-6),'O',{s:14,b:1,c,a:'end'})+`<circle cx="${ox}" cy="${oy}" r="2.6" style="fill:${c}"/>`;
+  if(!o.nou){const A=(x2,y2)=>{const a=Math.atan2(y2-oy,x2-ox),h=7;return`<path d="M${ox} ${oy}L${x2} ${y2}M${(x2-h*Math.cos(a-.45)).toFixed(1)} ${(y2-h*Math.sin(a-.45)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.45)).toFixed(1)} ${(y2-h*Math.sin(a+.45)).toFixed(1)}" style="fill:none;stroke:${cu};stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>`};
+    if(lx)s+=A(ox+u,oy)+G.t(ox+u/2,oy+(yd<0?18:-8),o.il||'i⃗',{s:13,b:1,c:cu});
+    if(ly)s+=A(ox,oy+yd*u)+G.t(ox+(o.jleft?-12:12),oy+yd*u/2+5,o.jl||'j⃗',{s:13,b:1,c:cu,a:o.jleft?'end':'start'})}
+  return s};
+/* repère de Frenet en M : u⃗_t tangent (angle ang, en radians, sens du mouvement), u⃗_n vers le centre (cx,cy) */
+G.frenet=(x,y,ang,cx,cy,o={})=>{const L=o.L||42,c=o.c||'var(--acc)';const tx=Math.cos(ang),ty=Math.sin(ang),d=Math.hypot(cx-x,cy-y)||1,nx=(cx-x)/d,ny=(cy-y)/d;
+  const A=(x2,y2)=>{const a=Math.atan2(y2-y,x2-x),h=7;return`<path d="M${x} ${y}L${x2} ${y2}M${(x2-h*Math.cos(a-.45)).toFixed(1)} ${(y2-h*Math.sin(a-.45)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.45)).toFixed(1)} ${(y2-h*Math.sin(a+.45)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:3;stroke-linecap:round"/>`};
+  return A(x+tx*L,y+ty*L)+G.t(x+tx*(L+16),y+ty*(L+16)+5,'u⃗_t',{s:13,b:1,c})+A(x+nx*L,y+ny*L)+G.t(x+nx*(L+16),y+ny*(L+16)+5,'u⃗_n',{s:13,b:1,c})};
+G.clip=(path,inner)=>{const id='c'+(uid++);return`<clipPath id="${id}"><path d="${path}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`};
+/* bécher : coin haut-gauche (x,y), largeur w, hauteur h, niveau 0..1 */
+G.beaker=(x,y,w,h,lev=0,col=G.LIQ,lab='')=>{const p=`M${x} ${y}V${y+h-8}q0 8 8 8h${w-16}q8 0 8-8V${y}`;const ly=y+h-lev*(h-6);
+  return G.clip(`M${x} ${y}V${y+h-8}q0 8 8 8h${w-16}q8 0 8-8V${y}z`,`<rect x="${x}" y="${ly}" width="${w}" height="${h}" style="fill:${col}"/>`)+`<path d="${p}" style="${W}"/><path d="M${x-6} ${y}h8" style="${W}"/>`+(lab?G.t(x+w/2,y+h+20,lab,{s:13,c:'var(--mut)'}):'')};
+/* fiole jaugée : centre du fond (cx,by), échelle s, niveau : 0..1 remplit le ballon, 1..1.3 monte dans le col (1.2 = trait) */
+G.fiole=(cx,by,s=1,lev=0,col=G.LIQ,lab='',stop=false)=>{const r=42*s,nw=8*s,nh=120*s,top=by-2*r-nh;
+  const path=`M${cx-nw} ${top}V${by-2*r+6*s}C${cx-nw} ${by-2*r+18*s} ${cx-r} ${by-r*1.25} ${cx-r} ${by-r*.55}Q${cx-r} ${by} ${cx} ${by}Q${cx+r} ${by} ${cx+r} ${by-r*.55}C${cx+r} ${by-r*1.25} ${cx+nw} ${by-2*r+18*s} ${cx+nw} ${by-2*r+6*s}V${top}`;
+  const trait=by-2*r-nh*.55;let ly=lev<=1?by-lev*(2*r-4*s):by-2*r-(lev-1)/.2*(nh*.55);
+  return G.clip(path+'z',`<rect x="${cx-r}" y="${ly}" width="${2*r}" height="${by-ly+2}" style="fill:${col}"/>`)+`<path d="${path}" style="${W}"/><line x1="${cx-nw-5}" y1="${trait}" x2="${cx+nw+5}" y2="${trait}" style="stroke:var(--ink);stroke-width:2"/>`+
+   (stop?`<rect x="${cx-nw-3}" y="${top-14*s}" width="${2*nw+6}" height="${16*s}" rx="3" style="fill:var(--acc)"/>`:'')+(lab?G.t(cx,by+20,lab,{s:13,c:'var(--mut)'}):'')};
+G.fioleTrait=(cx,by,s=1)=>by-84*s-120*s*.55;
+/* pipette jaugée : pointe en (cx,tip), longueur L, niveau 0..1 (1 = trait) */
+G.pipette=(cx,tip,L=220,lev=0,col=G.LIQ,prop=true)=>{const top=tip-L,b0=tip-L*.62,b1=tip-L*.38,tr=top+L*.15,a=5,B=15;
+  const path=`M${cx-a} ${top}V${b0}C${cx-a} ${b0+10} ${cx-B} ${b0+14} ${cx-B} ${b0+26}V${b1-26}C${cx-B} ${b1-14} ${cx-a} ${b1-10} ${cx-a} ${b1}V${tip-18}L${cx-1.5} ${tip}h3L${cx+a} ${tip-18}V${b1}C${cx+a} ${b1-10} ${cx+B} ${b1-14} ${cx+B} ${b1-26}V${b0+26}C${cx+B} ${b0+14} ${cx+a} ${b0+10} ${cx+a} ${b0}V${top}`;
+  const ly=tip-lev*(tip-tr);const c2=col.replace(/[\d.]+\)$/,'0.75)');
+  return G.clip(path+'z',`<rect x="${cx-16}" y="${ly}" width="32" height="${tip-ly+2}" style="fill:${c2}"/>`)+`<path d="${path}" style="${W};stroke-width:1.8"/><line x1="${cx-11}" y1="${tr}" x2="${cx+11}" y2="${tr}" style="stroke:var(--ink);stroke-width:2.2"/>`+
+   (prop?`<ellipse cx="${cx}" cy="${top-18}" rx="15" ry="20" style="fill:var(--acc);opacity:.9"/><rect x="${cx-6}" y="${top-4}" width="12" height="10" style="fill:var(--acc)"/>`:'')};
+G.pipTrait=(tip,L=220)=>tip-L+L*.15;
+/* flacon : centre du fond, inclinaison en degrés */
+G.bottle=(cx,by,lab,col=G.LIQ,tilt=0,lev=.7)=>`<g transform="rotate(${tilt} ${cx} ${by-60})">`+G.clip(`M${cx-34} ${by-90}h68v84q0 6-6 6h-56q-6 0-6-6z`,`<rect x="${cx-40}" y="${by-90+(1-lev)*90}" width="80" height="100" style="fill:${col}"/>`)+
+  `<path d="M${cx-34} ${by-90}q0-14 14-20v-16h40v16q14 6 14 20v84q0 6-6 6h-56q-6 0-6-6z" style="${W}"/><rect x="${cx-24}" y="${by-62}" width="48" height="30" rx="3" style="fill:var(--card);stroke:var(--line)"/>${G.t(cx,by-42,lab,{s:11,b:1})}</g>`;
+G.pissette=(cx,by,ang=0)=>`<g transform="rotate(${ang} ${cx} ${by-50})"><path d="M${cx-26} ${by-80}h52l6 74q0 6-6 6h-52q-6 0-6-6z" style="${W};fill:${G.WATER}"/><path d="M${cx-6} ${by-80}v-12h12v12M${cx} ${by-92}q0-22 34-30l10-2" style="${W};stroke-width:2"/>${G.t(cx,by-36,'eau',{s:11,c:'var(--mut)'})}</g>`;
+G.meter=(x,y,w,h,txt,name)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><rect x="${x+10}" y="${y+10}" width="${w-20}" height="${h-38}" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>${G.t(x+w-18,y+10+(h-38)/2+9,txt,{a:'end',s:26,b:1})}${G.t(x+w/2,y+h-10,name,{s:12,c:'var(--mut)'})}`;
+G.electrode=(cx,ty,L=150)=>`<rect x="${cx-6}" y="${ty}" width="12" height="${L}" rx="5" style="fill:var(--ink)"/><circle cx="${cx}" cy="${ty+L}" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
+G.drop=(x,y,col=G.LIQ)=>`<path d="M${x} ${y-7}q6 8 0 12q-6-4 0-12z" style="fill:${col};stroke:var(--ink);stroke-width:1"/>`;
+G.arrow=(x1,y1,x2,y2,c='var(--acc)')=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:${c};stroke-width:3;fill:none"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}z" style="fill:${c}"/>`};
+G.bubble=(x,y,w,txt)=>{let fs=14,fr=false;if(window.MK){const n=MK.norm(txt),P=window.FRAC&&txt.indexOf('<')<0?FRAC.parts(n):null;fr=!!P&&JSON.stringify(P).indexOf('"f":')>=0;const tw=P?MK.W(P,14,true):MK.wSeg(n,14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}
+  const h=fr?Math.round(2.2*fs+14):34,y0=y+17-h/2,by=fr?y+17+fs*.32:y+17+fs*.36;return`<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="${h/2}" style="fill:var(--acc)"/>${G.t(x+w/2,by,txt,{s:fs,b:1,c:'#fff'})}`};
+G.zoom=(cx,cy,r,inner)=>{const id='z'+(uid++);return`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--card)"/><g clip-path="url(#${id})">${inner}</g><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`};
+G.ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+G.seg=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
+G.lerp=(a,b,t)=>a+(b-a)*t;
+window.G=G;
+}
+{
+const G=window.G,W=G.W,T=G.t;
+/* graphique SVG : boîte (x,y,w,h), plages xr/yr, séries [{pts,c,dots,dash,w}], étiquettes */
+G.plot=(x,y,w,h,xr,yr,series,xl='',yl='',o={})=>{const X=v=>x+(v-xr[0])/(xr[1]-xr[0])*w,Y=v=>y+h-(v-yr[0])/(yr[1]-yr[0])*h;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--card);stroke:var(--line)"/>`;
+  const tx=o.tx||[],ty=o.ty||[];tx.forEach(v=>{s+=`<line x1="${X(v)}" y1="${y}" x2="${X(v)}" y2="${y+h}" style="stroke:var(--line)"/>`+T(X(v),y+h+16,String(v).replace('.',','),{s:12,c:'var(--mut)'})});
+  ty.forEach(v=>{s+=`<line x1="${x}" y1="${Y(v)}" x2="${x+w}" y2="${Y(v)}" style="stroke:var(--line)"/>`+T(x-6,Y(v)+4,String(v).replace('.',','),{s:12,c:'var(--mut)',a:'end'})});
+  s+=T(x+w,y+h+34,xl,{a:'end',b:1,s:13})+T(x,y-8,yl,{a:'start',b:1,s:13});
+  series.forEach(se=>{const c=se.c||'var(--acc)';if(!se.dots&&se.pts.length>1)s+=`<path d="M${se.pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" style="fill:none;stroke:${c};stroke-width:${se.w||3};${se.dash?'stroke-dasharray:7 5':''}"/>`;
+    if(se.dots)se.pts.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" style="fill:${c}"/>`});if(se.label&&se.pts.length){const p=se.pts[se.pts.length-1];s+=T(X(p[0])-4,Y(p[1])-10,se.label,{a:'end',s:13,b:1,c})}});
+  return{svg:s,X,Y}};
+G.spectro=(x,y,disp,lam,cuveCol)=>`<rect x="${x}" y="${y}" width="250" height="130" rx="14" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><rect x="${x+14}" y="${y+14}" width="130" height="58" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>`+T(x+136,y+50,disp,{a:'end',s:24,b:1})+T(x+136,y+66,lam,{a:'end',s:12,c:'var(--mut)'})+
+  `<rect x="${x+170}" y="${y+18}" width="60" height="96" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><rect x="${x+188}" y="${y+34}" width="24" height="62" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><rect x="${x+190}" y="${y+48}" width="20" height="46" style="fill:${cuveCol||'transparent'}"/>`+T(x+70,y+112,'spectrophotomètre',{s:12,c:'var(--mut)'});
+G.tube=(cx,by,lev,col,lab)=>`<path d="M${cx-11} ${by-110}v96q0 13 11 13t11-13v-96" style="${W};stroke-width:2"/>`+G.clip(`M${cx-11} ${by-110}v96q0 13 11 13t11-13v-96z`,`<rect x="${cx-12}" y="${by-lev*100}" width="24" height="120" style="fill:${col}"/>`)+(lab?T(cx,by+20,lab,{s:12,b:1}):'');
+G.burette=(cx,ty,lev,col=G.LIQ,L=230)=>{const by=ty+L;let s=`<rect x="${cx-9}" y="${ty}" width="18" height="${L}" rx="3" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;const ly=ty+8+(1-lev)*(L-16);s+=`<rect x="${cx-7}" y="${ly}" width="14" height="${by-ly-2}" style="fill:${col}"/>`;
+  for(let i=0;i<=25;i++){const yy=ty+8+i*(L-16)/25;s+=`<line x1="${cx-9}" y1="${yy}" x2="${cx-(i%5?4:1)}" y2="${yy}" style="stroke:var(--ink);stroke-width:1"/>`}
+  s+=`<rect x="${cx-16}" y="${by+2}" width="32" height="7" rx="3" style="fill:var(--ink)"/><path d="M${cx-3} ${by}v22l3 8l3-8v-22" style="${W};stroke-width:1.6"/>`;return s};
+G.stand=(x,top,arm)=>`<rect x="${x-40}" y="378" width="120" height="8" rx="3" style="fill:var(--ink)"/><line x1="${x}" y1="378" x2="${x}" y2="${top}" style="stroke:var(--ink);stroke-width:5"/><line x1="${x}" y1="${top+40}" x2="${arm}" y2="${top+40}" style="stroke:var(--ink);stroke-width:3"/>`;
+G.stirrer=(x,y,w=150)=>`<rect x="${x}" y="${y}" width="${w}" height="20" rx="5" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><circle cx="${x+w-16}" cy="${y+10}" r="4" style="fill:var(--acc)"/>`;
+G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+seed*31)%360,r=((i*97+seed*13)%100)/100;const px=x+((i*53+seed*17)%w),py=y+((i*71+t*40*(i%2?1:-1)+h*4)%h+h)%h;
+  s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
+}
+
+{
+const {t:T,beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,arrow,bubble,zoom,ease,seg,lerp}=G;
+const L1=G.LIQ,L2=G.LIQ2;
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+const bench=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`;
+/* ===== scène de dilution : t de 0 à 8 ===== */
+function dil(t,o={}){const V0=o.V0||'10,0 mL',V1=o.V1||'100,0 mL',ph=Math.min(7,Math.floor(t)),f=Math.min(1,t-ph);let s=bench;
+  /* flacon */
+  const tilt=ph===1?75*ease(seg(f,0,.25))*(1-ease(seg(f,.75,1))):0,lift=ph===1?-90*ease(seg(f,0,.2))*(1-ease(seg(f,.8,1))):0;
+  s+=`<g transform="translate(0,${lift})">`+bottle(80,384,'S₀ mère',L1,tilt,ph>=2?.55:.7)+`</g>`;
+  if(ph===1&&f>.25&&f<.78)s+=`<path d="M147 ${302+lift+0}Q170 ${270} 205 300" style="stroke:${L1};stroke-width:6;fill:none;opacity:.9"/>`;
+  /* bécher */
+  let bl=ph<1?0:ph===1?.55*seg(f,.25,.75):ph===2?.55-.1*seg(f,.4,.95):ph===3?.45+.02*seg(f,.1,.9):.47;
+  s+=beaker(170,250,90,110,bl,L1,'bécher de S₀');
+  /* fiole */
+  let fl=ph<4?0:ph===4?.12*seg(f,.65,.95):ph===5?lerp(.12,.75,seg(f,.2,.9)):ph===6?(f<.4?.75:lerp(.75,1.2,seg(f,.45,.92))):1.2;
+  const stop=(ph===6&&f<.38)||ph===7,rot=ph===7?180*(1-Math.cos(4*Math.PI*seg(f,.05,.95)))/2:ph===6&&f<.38?8*Math.sin(f*60):0;
+  s+=`<g transform="rotate(${rot} 470 300)">`+fiole(470,390,1,fl,ph>=5?L2:L1,'fiole jaugée '+V1,stop)+`</g>`;
+  /* pipette */
+  if(ph>=2&&ph<=4){let x=215,tip=150,lev=0;
+    if(ph===2){tip=lerp(150,345,ease(seg(f,0,.35)));lev=1.06*seg(f,.42,.95)}
+    if(ph===3){tip=345;lev=lerp(1.06,1,seg(f,.15,.85))}
+    if(ph===4){tip=345-95*ease(seg(f,0,.22));x=lerp(215,470,ease(seg(f,.22,.48)));if(f>.48)tip=lerp(250,290,ease(seg(f,.48,.6)));lev=1-seg(f,.65,.95)}
+    s+=pipette(x,tip,220,lev,L1,true);if(ph===3&&f>.2&&f<.85&&(f*20%2)<1)s+=drop(x,tip+14);
+    if(ph===3){const tr=G.pipTrait(tip,220),my=lerp(-24,-5,seg(f,.15,.85));s+=zoom(330,120,72,`<rect x="300" y="40" width="60" height="170" style="fill:var(--card)"/><rect x="312" y="${120+my}" width="36" height="120" style="fill:${L1}"/><path d="M312 ${120+my}q18 10 36 0" style="fill:var(--card)"/><path d="M312 ${120+my}q18 10 36 0" style="fill:none;stroke:color-mix(in srgb,${L1} 60%,#000);stroke-width:1.6"/><line x1="296" y1="120" x2="364" y2="120" style="stroke:var(--ink);stroke-width:3"/><line x1="312" y1="40" x2="312" y2="210" style="stroke:var(--ink);stroke-width:2.5"/><line x1="348" y1="40" x2="348" y2="210" style="stroke:var(--ink);stroke-width:2.5"/>`)+T(330,212,'bas du ménisque sur le trait',{s:13,b:1,c:'var(--acc-ink)'})}}
+  /* pissette */
+  if(ph===5||(ph===6&&f>=.4)){s+=pissette(380,150,0);const k=ph===5?seg(f,.1,.9):seg(f,.45,.92);if(k>0&&k<1)s+=ph===5?`<path d="M424 26Q460 60 470 180" style="stroke:${G.WATER};stroke-width:5;fill:none;stroke-dasharray:2 0"/>`:drop(470,lerp(180,230,(f*8)%1),G.WATER)}
+  if(ph===6&&f>.6){const my=lerp(14,-4.5,seg(f,.6,.92));s+=zoom(330,110,70,`<rect x="314" y="${110+my}" width="32" height="120" style="fill:${L2}"/><path d="M314 ${110+my}q16 9 32 0" style="fill:var(--card)"/><path d="M314 ${110+my}q16 9 32 0" style="fill:none;stroke:color-mix(in srgb,${L2} 60%,#000);stroke-width:1.6"/><line x1="296" y1="110" x2="364" y2="110" style="stroke:var(--ink);stroke-width:3"/><line x1="314" y1="40" x2="314" y2="180" style="stroke:var(--ink);stroke-width:2.5"/><line x1="346" y1="40" x2="346" y2="180" style="stroke:var(--ink);stroke-width:2.5"/>`)}
+  /* calcul */
+  if(ph===0){s+=bubble(150,60,300,'Solution mère : C₀ = '+(o.C0||'0,10 mol/L'));if(f>.3)s+=bubble(150,104,300,'Solution fille : C₁ = '+(o.C1||'0,010 mol/L'));if(f>.55)s+=bubble(150,148,300,'F = C₀ / C₁ = '+(o.F||'10'));if(f>.75)s+=bubble(150,192,300,'V₀ = V₁ / F = '+V0)}
+  if(ph===7&&f>.9)s+=bubble(330,40,250,'Solution fille prête !');
+  return s}
+
+/* ===== scène pH : t de 0 à 6 ===== */
+const SOLS=[['tampon 7',60,'7,00'],['tampon 4',150,'4,00'],['eau de rinçage',240,'']];
+function phs(t,o={}){const ph=Math.min(5,Math.floor(t)),f=Math.min(1,t-ph);let s=bench;
+  if(ph===5){/* graphique */const X=v=>90+v*120,Y=v=>360-v*75;s='<rect x="0" y="0" width="600" height="420" style="fill:var(--card)"/>';
+    for(let i=0;i<=4;i++)s+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(4.4)}" style="stroke:var(--line)"/>`+T(X(i),Y(0)+22,String(i),{s:13,c:'var(--mut)'});
+    for(let i=0;i<=4;i++)s+=`<line x1="${X(0)}" y1="${Y(i)}" x2="${X(4)}" y2="${Y(i)}" style="stroke:var(--line)"/>`+T(X(0)-14,Y(i)+5,String(i),{s:13,c:'var(--mut)'});
+    s+=T(X(4)+10,Y(0)+40,'−log C',{a:'end',b:1})+T(X(0),Y(4.4)-10,'pH',{a:'start',b:1});
+    const A=[[1,1],[2,2],[3,3]],B=[[1,2.88],[2,3.39],[3,3.91]];A.forEach((p,i)=>{if(f>.1+i*.08)s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7" style="fill:var(--acc)"/>`});
+    if(f>.38)s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(lerp(0,4,seg(f,.38,.55)))}" y2="${Y(lerp(0,4,seg(f,.38,.55)))}" style="stroke:var(--acc);stroke-width:3"/>`+T(X(3.6),Y(3.9),'acide fort : pH = −log C',{a:'end',b:1,c:'var(--acc-ink)'});
+    B.forEach((p,i)=>{if(f>.6+i*.06)s+=`<rect x="${X(p[0])-6}" y="${Y(p[1])-6}" width="12" height="12" style="fill:var(--ink)"/>`});
+    if(f>.82)s+=`<line x1="${X(1)}" y1="${Y(2.88)}" x2="${X(3.6)}" y2="${Y(2.88+.515*2.6)}" style="stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 5"/>`+T(X(3.9),Y(4.25),'acide faible : pente ≈ 0,5',{a:'end',b:1});
+    return s}
+  s+=meter(390,30,190,104,o.disp||'—','pH-mètre');
+  /* positions de l’électrode */
+  let ex=250,ey=100,disp='—',rinse=false,paper=false;
+  const down=(x,a,b)=>{ex=x;ey=lerp(80,255,ease(seg(f,a,b)))};
+  if(ph===0){rinse=f<.3;if(f>=.3){down(60,.3,.55);if(f>.6)disp=fr(lerp(6.6,7.0,seg(f,.6,.85)),2)}}
+  if(ph===1){rinse=f<.3;if(f>=.3){down(150,.3,.55);if(f>.6)disp=fr(lerp(4.6,4.0,seg(f,.6,.85)),2)}}
+  if(ph===2){ex=240;ey=110;rinse=f<.5;paper=f>=.5}
+  if(ph===3){down(440,0,.3);disp=f>.35?fr(1.0+0.6*Math.exp(-6*seg(f,.35,1))+(f<.95?0.02*Math.sin(f*40):0),2):'—'}
+  if(ph===4){const k=Math.min(2,Math.floor(f*3)),g=f*3-k;ex=[380,470,560][k];ey=lerp(80,255,ease(seg(g,0,.4)))*1;disp=g>.45?fr(k+1,2):'—'}
+  /* béchers */
+  SOLS.forEach(([n,x])=>{s+=beaker(x-35,280,70,90,.6,n==='eau de rinçage'?G.WATER:'rgba(230,180,60,.3)',n)});
+  if(ph>=3&&ph!==4)s+=beaker(400,280,80,90,.6,L1,'HCl 0,10 mol/L');
+  if(ph===4)[['10⁻¹',380],['10⁻²',470],['10⁻³',560]].forEach(([c,x],i)=>{s+=beaker(x-32,280,64,90,.6,`rgba(70,140,230,${.38-i*.1})`,'C = '+c)});
+  if(ph===4){const k=Math.min(2,Math.floor(f*3));s+=`<rect x="20" y="40" width="200" height="${30+28*(k+1)}" rx="10" style="fill:var(--card);stroke:var(--line)"/>`+T(120,64,'C (mol/L)    pH',{b:1,s:14});for(let i=0;i<=k;i++)if(i<k||f*3-k>.45)s+=T(120,92+28*i,['1,0×10⁻¹','1,0×10⁻²','1,0×10⁻³'][i]+'    '+fr(i+1,2),{s:14})}
+  s+=`<path d="M${ex} ${ey}Q${ex} 40 390 70" style="stroke:var(--ink);stroke-width:2;fill:none"/>`+electrode(ex,ey,90);
+  if(rinse){s+=pissette(ex+80,ey+40,-20);for(let i=0;i<3;i++)s+=drop(ex+4,ey+100+((f*300+i*20)%60),G.WATER)}
+  if(paper)s+=`<rect x="${ex+8}" y="${ey+60}" width="40" height="34" rx="4" style="fill:var(--card);stroke:var(--mut)"/>`+T(ex+70,ey+82,'papier doux',{s:12,c:'var(--mut)',a:'start'});
+  s=s.replace(meter(390,30,190,104,o.disp||'—','pH-mètre'),meter(390,30,190,104,disp,'pH-mètre'));
+  if(ph<=1&&f>.88)s+=bubble(380,150,210,'Étalonnage '+(ph+1)+'/2 validé');
+  return s}
+
+window.ANIM={dil,phs,bench};
+}
+
+{
+const {t:T,beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,arrow,bubble,zoom,ease,seg,lerp,burette,stand}=G;
+const BL='rgba(40,120,220,.85)',BL2='rgba(60,140,230,.4)',WT=G.WATER;
+const bench=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`;
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+function balance(x,disp){return`<rect x="${x}" y="330" width="170" height="54" rx="8" style="fill:var(--soft);stroke:var(--ink);stroke-width:2.4"/><rect x="${x+20}" y="318" width="130" height="12" rx="3" style="fill:var(--ink)"/><rect x="${x+12}" y="342" width="90" height="30" rx="4" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>`+T(x+96,364,disp,{a:'end',s:18,b:1})+`<rect x="${x+112}" y="346" width="46" height="22" rx="5" style="fill:var(--acc)"/>`+T(x+135,361,'TARE',{s:11,b:1,c:'#fff'})}
+function coupelle(cx,y,heap,tilt=0,c=BL){let s=`<g transform="rotate(${tilt} ${cx} ${y})"><path d="M${cx-38} ${y-8}q38 26 76 0q-38 8 -76 0z" style="fill:var(--soft);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>`;if(heap>0)s+=`<path d="M${cx-24*heap} ${y-2}q${24*heap} ${-22*heap} ${48*heap} 0z" style="fill:${c}"/>`;return s+'</g>'}
+const funnel=(cx,ty)=>`<path d="M${cx-34} ${ty}h68l-28 30v22h-12v-22z" style="fill:var(--card);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>`;
+const spatula=(x,y,load,c=BL)=>`<path d="M${x} ${y}l70 -50" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/><ellipse cx="${x}" cy="${y}" rx="12" ry="6" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/>`+(load?`<ellipse cx="${x}" cy="${y-3}" rx="8" ry="4" style="fill:${c}"/>`:'');
+const menisque=(cx,cy,my,col)=>zoom(cx,cy,70,`<rect x="${cx-16}" y="${cy+my-4.5}" width="32" height="120" style="fill:${col}"/><path d="M${cx-16} ${cy+my-4.5}q16 9 32 0" style="fill:var(--card)"/><path d="M${cx-16} ${cy+my-4.5}q16 9 32 0" style="fill:none;stroke:#555;stroke-width:1.4"/><line x1="${cx-34}" y1="${cy}" x2="${cx+34}" y2="${cy}" style="stroke:var(--ink);stroke-width:3"/><line x1="${cx-16}" y1="${cy-70}" x2="${cx-16}" y2="${cy+70}" style="stroke:var(--ink);stroke-width:2.5"/><line x1="${cx+16}" y1="${cy-70}" x2="${cx+16}" y2="${cy+70}" style="stroke:var(--ink);stroke-width:2.5"/>`);
+
+/* ===== dissolution : t de 0 à 8 ===== */
+function diss(t,o={}){const m=o.m||'2,50 g',V=o.V||'100,0 mL',ph=Math.min(7,Math.floor(t)),f=Math.min(1,t-ph);let s=bench;const SB=o.col||BL,SS=o.sol||BL2,rgb=o.rgb||'60,140,230';
+  const mv=parseFloat(m.replace(',','.'));
+  /* balance */
+  let disp='—';if(ph===1)disp=f<.5?'31,47 g':'0,00 g';if(ph===2)disp=fr(mv*ease(seg(f,.1,.9)),2)+' g';if(ph>=3)disp=ph===3&&f<.3?fr(mv,2)+' g':'0,00 g';
+  s+=balance(40,ph===0?'0,00 g':disp);
+  /* coupelle */
+  const heap=ph<2?0:ph===2?ease(seg(f,.1,.9)):ph===3?1-seg(f,.35,.8):0;
+  let cx=125,cy=316,tilt=0;
+  if(ph===3){cx=lerp(125,415,ease(seg(f,0,.3)));cy=lerp(316,128,ease(seg(f,0,.3)));tilt=-55*ease(seg(f,.3,.45))*(1-ease(seg(f,.85,1)))}
+  if(ph===4){cx=415;cy=128;tilt=-55}
+  if(ph<5)s+=coupelle(cx,cy,heap,tilt,SB);
+  if(ph===3&&f>.38&&f<.82)for(let k=0;k<6;k++)s+=`<circle cx="${452+((k*7)%10)}" cy="${150+((f*200+k*12)%40)}" r="3" style="fill:${SB}"/>`;
+  if(ph===2)s+=spatula(lerp(260,135,ease(seg(f,0,.25)))-0,lerp(250,300,ease(seg(f,0,.25))),f<.85,SB);
+  /* fiole */
+  let lev=ph<4?0:ph===4?.08*seg(f,.3,.9):ph===5?lerp(.08,.72,seg(f,.15,.9)):ph===6?(f<.45?.72:lerp(.72,1.2,seg(f,.5,.92))):1.2;
+  const dissolved=ph>6||(ph===6&&f>.4)||(ph===5&&false);const col=ph<6?WT:ph===6?(f<.45?`rgba(${rgb},${.15+.25*seg(f,0,.4)})`:SS):SS;
+  const stop=(ph===6&&f<.4)||ph===7,rot=ph===7?180*(1-Math.cos(4*Math.PI*seg(f,.05,.95)))/2:ph===6&&f<.4?10*Math.sin(f*70):0;
+  s+=`<g transform="rotate(${rot} 460 300)">`+fiole(460,390,1,lev,col,'fiole jaugée '+V,stop);
+  if(ph>=3&&ph<=5&&!(ph===6))s+=`<g style="opacity:${ph===5?1-seg(f,0,.15):1}">${funnel(460,150)}</g>`;
+  if((ph===4||ph===5)&&ph<6)s+=`<ellipse cx="460" cy="372" rx="${ph===4?26:18*(1-seg(f,.2,.9))+4}" ry="5" style="fill:${BL};opacity:${ph===5?1-seg(f,.2,.9):1}"/>`;
+  if(ph===3&&f>.5)s+=`<ellipse cx="460" cy="372" rx="${26*seg(f,.5,.85)}" ry="5" style="fill:${SB}"/>`;
+  s+='</g>';
+  /* pissette */
+  if(ph===4){s+=pissette(330,170,-20);if(f>.2&&f<.85)s+=`<path d="M368 72Q410 80 430 132" style="stroke:${WT};stroke-width:5;fill:none"/>`}
+  if(ph===5){s+=pissette(340,150,0);if(f>.15&&f<.9)s+=`<path d="M384 26Q440 40 460 180" style="stroke:${WT};stroke-width:5;fill:none"/>`;if(f>.85)s+=bubble(30,40,240,'environ 2/3 de la fiole')}
+  if(ph===6&&f<.4)s+=bubble(30,40,280,'boucher et agiter : le solide se dissout');
+  if(ph===6&&f>=.45){s+=pissette(360,150,0);if(f<.92)s+=drop(460,lerp(180,226,(f*8)%1),WT);if(f>.6)s+=menisque(300,110,lerp(14,0,seg(f,.6,.92)),SS)+T(300,200,'bas du ménisque sur le trait',{s:13,b:1,c:'var(--acc-ink)'})}
+  if(ph===0){s+=bubble(150,60,320,'Préparer V = '+V+' à C = '+(o.C||'0,100 mol/L'));if(f>.3)s+=bubble(150,104,320,'n = C × V = '+(o.n||'1,00×10⁻² mol'));if(f>.6)s+=bubble(150,148,320,(o.M?'m = n × M = '+m:'m = n × M = '+m))}
+  if(ph===1)s+=bubble(30,40,300,f<.5?'poser la coupelle sur la balance':'appuyer sur TARE : 0,00 g');
+  if(ph===2)s+=bubble(30,40,300,'prélever le solide à la spatule');
+  if(ph===3)s+=bubble(30,40,300,'verser dans la fiole par l’entonnoir');
+  if(ph===4)s+=bubble(30,40,330,'rincer coupelle et entonnoir à l’eau');
+  if(ph===7&&f>.9)s+=bubble(330,40,250,'Solution prête !');
+  return s}
+
+/* ===== remplir une burette : t de 0 à 6 ===== */
+function bur(t){const ph=Math.min(5,Math.floor(t)),f=Math.min(1,t-ph);let s=bench+stand(170,30,280);
+  let lev=0,col=WT;
+  if(ph===0){lev=f<.6?.5*seg(f,.1,.4):.5*(1-seg(f,.6,.95));col=WT}
+  if(ph===1){lev=f<.6?.5*seg(f,.1,.4):.5*(1-seg(f,.6,.95));col='rgba(230,170,60,.45)'}
+  if(ph>=2){col='rgba(230,170,60,.45)';lev=ph===2?1.04*ease(seg(f,.15,.85)):ph===3?1.04-.02*seg(f,.3,.7):ph===4?lerp(1.02,1,seg(f,.2,.8)):1}
+  s+=burette(280,30,lev,col,280);
+  if(ph<=2)s+=funnel(280,8);
+  if(ph===0){s+=pissette(400,140,-30);if(f>.1&&f<.45)s+=`<path d="M392 44Q330 10 290 14" style="stroke:${WT};stroke-width:5;fill:none"/>`;s+=bubble(330,180,250,'rincer à l’eau distillée')}
+  if(ph===1){s+=bottle(450,384,'solution titrante','rgba(230,170,60,.5)',f>.1&&f<.45?-60:0,.7);s+=bubble(300,180,290,'rincer avec la solution titrante')}
+  if(ph===0||ph===1){if(f>.6)for(let k=0;k<4;k++)s+=drop(280,330+((f*300+k*20)%40),ph?'rgba(230,170,60,.7)':WT)}
+  s+=beaker(240,320,80,64,ph<=1?.3*f+(ph===1?.3:0):ph===3?.2+.1*f:.3,'rgba(200,200,200,.35)','déchets');
+  if(ph===2){s+=bottle(450,384,'solution titrante','rgba(230,170,60,.5)',f>.1&&f<.85?-62:0,.7-.3*f);s+=bubble(300,180,290,'remplir au-dessus du zéro')}
+  if(ph===3){s+=zoom(470,250,70,`<rect x="455" y="180" width="30" height="140" style="fill:rgba(230,170,60,.45)"/><circle cx="470" cy="${lerp(300,200,seg(f,.3,.8))}" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5;opacity:${1-seg(f,.7,.85)}"/><line x1="452" y1="180" x2="452" y2="320" style="stroke:var(--ink);stroke-width:2.5"/><line x1="488" y1="180" x2="488" y2="320" style="stroke:var(--ink);stroke-width:2.5"/>`)+bubble(330,40,250,'chasser la bulle d’air');if(f>.2&&f<.7)s+=drop(280,lerp(320,350,(f*10)%1),'rgba(230,170,60,.7)')}
+  if(ph===4){s+=menisque(470,120,lerp(-16,0,seg(f,.2,.8)),'rgba(230,170,60,.45)')+T(470,212,'zéro : bas du ménisque',{s:13,b:1,c:'var(--acc-ink)'})+`<circle cx="400" cy="38" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><circle cx="404" cy="38" r="4" style="fill:var(--ink)"/>`+T(400,70,'œil à hauteur',{s:12,c:'var(--mut)'});if(f>.2&&f<.8)s+=drop(280,lerp(320,350,(f*10)%1),'rgba(230,170,60,.7)')}
+  if(ph===5)s+=bubble(330,60,240,'Burette prête !');
+  return s}
+window.GESTES={diss,bur,bench,balance,coupelle,funnel};
+}
+
+{
+/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+const CW=.55;
+const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
+const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
+const esc=t=>t.replace(/&(?!\w+;)/g,'&amp;').replace(/</g,'&lt;');
+function spans(s,fs){let h='',dy=0;for(const t of tok(s)){let d=0;if(t.k==='^')d=-fs*.42;if(t.k==='_')d=fs*.28;const sh=d-dy;dy=d;h+=`<tspan dy="${sh.toFixed(1)}"${t.k?` style="font-size:${(fs*.72).toFixed(1)}px"`:''}>${esc(t.v)}</tspan>`}if(dy)h+=`<tspan dy="${(-dy).toFixed(1)}">\u200b</tspan>`;return h}
+const FONT=(fs,b)=>`font:${b?'700 ':''}${fs}px Arial,'Helvetica Neue',Helvetica,sans-serif;white-space:pre`;
+let cache={},MS=null;try{document.fonts&&document.fonts.ready.then(()=>{cache={}});document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{cache={}})}catch(e){}
+function wS(s,fs,b){const k=fs+'|'+(b?'b':'')+s;if(cache[k]!=null)return cache[k];let w=0;
+  try{if(!MS||!MS.isConnected){cache={};const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('style','position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden');sv.setAttribute('aria-hidden','true');MS=document.createElementNS(NS,'text');sv.appendChild(MS);document.body.appendChild(sv)}
+    MS.setAttribute('style',FONT(fs,b));MS.innerHTML=spans(s,fs);w=MS.getComputedTextLength();if(!(w>0)&&String(s).trim())throw 0}catch(e){w=est(s,fs)}
+  return cache[k]=w}
+function txt(x,y,s,fs,col,b){return`<text x="${x}" y="${y}" style="${FONT(fs,b)};fill:${col}">${spans(s,fs)}</text>`}
+/* nuclides écrits en exposants/indices Unicode : ¹³¹₅₃I */
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+const NUC=/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₋₊]?[₀₁₂₃₄₅₆₇₈₉]+)([A-Z][a-z]?|[a-zαβγνp](?![a-z]))/;
+const SPLIT=/(.\u20D7|[⁰¹²³⁴⁵⁶⁷⁸⁹]+[₋₊]?[₀₁₂₃₄₅₆₇₈₉]+(?:[A-Z][a-z]?|[a-zαβγνp](?![a-z])))/;
+const nucParts=t=>{const m=t.match(NUC);return{A:[...m[1]].map(c=>SUPD.indexOf(c)).join(''),Z:[...m[2]].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join(''),X:m[3]}};
+const isNuc=t=>NUC.test(t)&&t.match(NUC)[0]===t;
+function nucSVG(cx,y,t,fs,col,b){const {A,Z,X}=nucParts(t),f2=fs*.62,wn=Math.max(wS(A,f2),wS(Z,f2));
+  return{s:txt(cx+wn-wS(A,f2),y-fs*.42,A,f2,col,b)+txt(cx+wn-wS(Z,f2),y+fs*.24,Z,f2,col,b)+txt(cx+wn+fs*.06,y,X,fs,col,b),w:wn+fs*.06+wS(X,fs)}}
+/* écriture « à la main » : X_Y → X_{Y} */
+const norm=s=>String(s).replace(/([^\s_{(])_([^\s{}(),;:=+−/·]+)/g,'$1_{$2}');
+const rich=s=>/_|\^\{|\u20D7/.test(s)||NUC.test(s);
+/* morceau de texte pouvant contenir des vecteurs : lettre suivie de U+20D7 */
+function seg(x,y,s,fs,col,b){let out='',cx=x;for(const part of String(s).split(SPLIT)){if(!part)continue;
+  if(isNuc(part)){const g=nucSVG(cx,y,part,fs,col,b);out+=g.s;cx+=g.w;continue}
+  if(part.length===2&&part[1]==='\u20D7'){const L=part[0],w=wS(L,fs,b);out+=txt(cx,y,L,fs,col,b);const ay=y-fs*.86,x1=cx+w*.1,x2=cx+w*.95;out+=`<path d="M${x1.toFixed(1)} ${ay.toFixed(1)}H${x2.toFixed(1)}M${(x2-4).toFixed(1)} ${(ay-3).toFixed(1)}L${x2.toFixed(1)} ${ay.toFixed(1)}L${(x2-4).toFixed(1)} ${(ay+3).toFixed(1)}" style="fill:none;stroke:${col};stroke-width:1.5;stroke-linecap:round"/>`;cx+=w}
+  else{out+=txt(cx,y,part,fs,col,b);cx+=wS(part,fs,b)}}return{s:out,w:cx-x}}
+const wSeg=(s,fs,b)=>String(s).split(SPLIT).reduce((w,p)=>{if(!p)return w;if(isNuc(p)){const {A,Z,X}=nucParts(p);return w+Math.max(wS(A,fs*.62,b),wS(Z,fs*.62,b))+fs*.06+wS(X,fs,b)}return w+wS(p.length===2&&p[1]==='\u20D7'?p[0]:p,fs,b)},0);
+const FP=s=>window.FRAC&&(String(s).indexOf('/')+String(s).indexOf('\\frac')>-2||String(s).indexOf('√(')>=0)?FRAC.parts(s):null;
+const hasF=p=>JSON.stringify(p).includes('"f"');
+function W(parts,fs,b){return(Array.isArray(parts)?parts:[parts]).reduce((w,p)=>w+(typeof p==='string'?(FP(p)?W(FP(p),fs,b):wSeg(p,fs,b)):p.f?Math.max(W(p.f[0],fs*.85,b),W(p.f[1],fs*.85,b))+fs*.54:p.q?W(p.q,fs,b)+fs*.86:wSeg(p.t,fs,p.b||b)),0)}
+function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Array.isArray(parts)?parts:[parts])){
+  if(typeof p==='string'){const fp=FP(p);if(fp){s+=R(cx,y,fp,fs,col,b);cx+=W(fp,fs,b);continue}const g=seg(cx,y,p,fs,col,b);s+=g.s;cx+=g.w}
+  else if(p.f){cx+=fs*.12;const up=JSON.stringify(p.f[0]).includes('_{')?fs*.16:0;const f2=fs*.85,wn=W(p.f[0],f2,b),wd=W(p.f[1],f2,b),w=Math.max(wn,wd)+fs*.3;const c=p.c||col;
+    s+=R(cx+(w-wn)/2,y-fs*.5-up,p.f[0],f2,c,b)+R(cx+(w-wd)/2,y+fs*.75,p.f[1],f2,c,b)+`<line x1="${cx+2}" y1="${y-fs*.32}" x2="${cx+w-2}" y2="${y-fs*.32}" style="stroke:${c};stroke-width:1.8"/>`;cx+=w+fs*.12}
+  else if(p.q){const c=p.c||col,fr=hasF(p.q),t=y-(fr?fs*1.62:fs*1.02),bt=y+(fr?fs*1.0:fs*.28),wi=W(p.q,fs,b),x0=cx+fs*.06,xs=x0+fs*.56,h=bt-t;
+    s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
+  else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.c||col,p.b||b).s;cx+=w}}
+  return s}
+/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*2.7:j.includes('"f"')?fs*2.3:fs*1.75};
+function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
+  {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
+      const lim=av&&yy+fs*.5>av[1]&&yy-fs*1.1<av[3]?av[0]-12:590;let w=W(l.p,fs);if(l.n)w+=24+wSeg(norm((l.arrow===false?'':'← ')+l.n),fs*.6,1);
+      if(x+w>lim)worst=Math.min(worst,(lim-x)/w);yy+=hh});if(worst>=.995)break;fs*=Math.max(.5,worst*.99)}}
+  L.forEach((l,i)=>{const a=Math.max(0,Math.min(1,(k-i)*1.6));const hh=l.h||LH(l.p,fs);
+    if(a>0){const cur=i===Math.min(n-1,Math.floor(k));s+=`<g style="opacity:${a.toFixed(2)}" transform="translate(${(1-a)*16},0)">`;
+      if(cur&&o.mark!==false)s+=`<rect x="${x-14}" y="${y-fs*1.05}" width="6" height="${fs*1.4}" rx="3" style="fill:var(--acc)"/>`;
+      s+=R(x,y,l.p,fs);if(l.n)s+=txt(o.nx||x+W(l.p,fs)+24,y-2,(l.arrow===false?'':'← ')+l.n,fs*.6,'var(--acc-ink)',1);s+='</g>'}
+    y+=hh});return s}
+/* repère simple pour tracer une courbe */
+function axes(x,y,w,h,xl,yl){return`<line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" style="stroke:var(--ink);stroke-width:1.8"/><line x1="${x}" y1="${y+h}" x2="${x}" y2="${y}" style="stroke:var(--ink);stroke-width:1.8"/><path d="M${x+w} ${y+h}l-8 -4v8zM${x} ${y}l-4 8h8z" style="fill:var(--ink)"/>`+txt(x+w-10,y+h+22,xl,15,'var(--ink)')+txt(x+8,y+10,yl,15,'var(--ink)')}
+function curve(x,y,w,h,fn,p=1,c='var(--acc)',xr=[0,1],yr=[0,1],dash=false){let d='';const N=80;for(let i=0;i<=N*p;i++){const u=xr[0]+(xr[1]-xr[0])*i/N,v=fn(u);d+=(i?'L':'M')+(x+i/N*w).toFixed(1)+' '+(y+h-(v-yr[0])/(yr[1]-yr[0])*h).toFixed(1)}return`<path d="${d}" style="fill:none;stroke:${c};stroke-width:3;${dash?'stroke-dasharray:6 5':''}"/>`}
+const vec=(x1,y1,x2,y2,c='var(--acc)',lab='',lx=0,ly=0)=>{const a=Math.atan2(y2-y1,x2-x1),h=12;return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:3.5"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.4)} ${y2-h*Math.sin(a-.4)}L${x2-h*Math.cos(a+.4)} ${y2-h*Math.sin(a+.4)}z" style="fill:${c}"/>`+(lab?R(x2+lx,y2+ly,lab,18,c):'')};
+window.MK={R,W,deriv,axes,curve,vec,txt,norm,rich,wSeg};
+}
+
+{
+const {R,deriv,axes,curve,vec,txt}=MK,{ease,seg,lerp,bubble}=G;
+const A='var(--acc)',B='var(--mouvement)',O='#e89a1c';
+const D=(L,o)=>p=>deriv(L,p,o);
+const box=(t,c)=>({t,box:1,c});
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+/* ---------- graphes ---------- */
+const gExpLn=p=>{const x=330,y=60,w=240,h=240;let s=axes(x,y,w,h,'x','y');const X=u=>x+(u+1)/5*w,Y=v=>y+h-(v+1)/5*h;
+  s+=`<line x1="${X(-1)}" y1="${Y(-1)}" x2="${X(4)}" y2="${Y(4)}" style="stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 5"/>`;
+  let d1='',d2='';for(let i=0;i<=60*p;i++){const u=-1+i/60*2.4;d1+=(i?'L':'M')+X(u)+' '+Y(Math.exp(u))}for(let i=1;i<=60*p;i++){const u=.25+i/60*3.75;d2+=(i>1?'L':'M')+X(u)+' '+Y(Math.log(u))}
+  return s+`<path d="${d1}" style="fill:none;stroke:${A};stroke-width:3"/><path d="${d2}" style="fill:none;stroke:${B};stroke-width:3"/>`+R(X(1.3)+6,Y(3.6),'exp',17,A)+R(X(3.2),Y(1.4)-8,'ln',17,B)+R(X(3.1),Y(3.4),'y = x',14,'var(--mut)')};
+const gDecay=(p,lab='t_{1/2}')=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t','N');s+=curve(x,y,w,h,u=>Math.exp(-u),p,A,[0,4],[0,1.1]);
+  if(p>.6){const tx=x+Math.log(2)/4*w,ty=y+h-.5/1.1*h;s+=`<path d="M${x} ${ty}H${tx}V${y+h}" style="fill:none;stroke:${O};stroke-width:2;stroke-dasharray:5 4"/>`+R(x-34,ty+5,'N₀/2',14,O)+R(tx-14,y+h+20,lab,15,O)}return s};
+const gCharge=(p,y0=0,yl='u',lim='E',tau=true)=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t',yl);const Yl=y+h-1/1.2*h;
+  s+=`<line x1="${x}" y1="${Yl}" x2="${x+w}" y2="${Yl}" style="stroke:${O};stroke-width:2;stroke-dasharray:6 5"/>`+R(x+w-30,Yl-8,lim,15,O);
+  s+=curve(x,y,w,h,u=>y0+(1-y0)*(1-Math.exp(-u)),p,A,[0,5],[0,1.2]);if(tau&&p>.7){const tx=x+w/5;s+=`<line x1="${x}" y1="${y+h-(y0*1.2/1.2)*0}" x2="${tx}" y2="${Yl}" style="stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 4"/>`+R(tx-4,y+h+20,'τ',15,'var(--mut)')}return s};
+const gCool=p=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t','θ');const Y=v=>y+h-(v-10)/70*h;
+  s+=`<line x1="${x}" y1="${Y(20)}" x2="${x+w}" y2="${Y(20)}" style="stroke:${O};stroke-width:2;stroke-dasharray:6 5"/>`+R(x+w-44,Y(20)-8,'θ_{ext}',15,O);
+  return s+curve(x,y,w,h,u=>20+60*Math.exp(-u),p,A,[0,5],[10,80])+R(x+6,Y(80)+4,'θ₀',15,A)};
+/* ---------- schémas de mécanique ---------- */
+const ground=`<rect x="0" y="372" width="600" height="48" style="fill:var(--soft)"/>`;
+function projectile(p,show=0){let s=ground;const ox=60,oy=360,sc=26,v0=11,al=55*Math.PI/180,g=9.81;
+  s+=`<line x1="${ox}" y1="${oy}" x2="${ox+500}" y2="${oy}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-300}" style="stroke:var(--ink);stroke-width:1.5"/>`+R(ox+505,oy+5,'x',16)+R(ox-6,oy-306,'y',16)+R(ox-22,oy+20,'O',15);
+  const T=2*v0*Math.sin(al)/g,tt=T*p;let d='';for(let i=0;i<=60;i++){const t=tt*i/60;d+=(i?'L':'M')+(ox+v0*Math.cos(al)*t*sc).toFixed(1)+' '+(oy-(v0*Math.sin(al)*t-g*t*t/2)*sc).toFixed(1)}
+  if(show>=1)s+=`<path d="${d}" style="fill:none;stroke:${A};stroke-width:2.5;stroke-dasharray:6 5"/>`;
+  const bx=ox+v0*Math.cos(al)*tt*sc,by=oy-(v0*Math.sin(al)*tt-g*tt*tt/2)*sc;
+  if(show===0)s+=vec(ox,oy,ox+v0*Math.cos(al)*9,oy-v0*Math.sin(al)*9,B,'v⃗₀',6,0)+`<path d="M${ox+40} ${oy}A40 40 0 0 0 ${ox+40*Math.cos(al)} ${oy-40*Math.sin(al)}" style="fill:none;stroke:var(--mut);stroke-width:1.5"/>`+R(ox+44,oy-14,'α',16,'var(--mut)');
+  s+=`<circle cx="${bx}" cy="${by}" r="11" style="fill:#d7e85a;stroke:var(--ink);stroke-width:2"/>`+vec(bx,by,bx,by+60,'#e4572e','P⃗',8,0);
+  if(show===2){const vx=v0*Math.cos(al),vy=v0*Math.sin(al)-g*tt;s+=vec(bx,by,bx+vx*7,by,B,'',0,0)+vec(bx,by,bx,by-vy*7,B,'',0,0)}
+  return s}
+function slope(p,fric){let s=ground;const al=25*Math.PI/180,x0=60,y0=372,L=520;const ex=x0+L*Math.cos(al),ey=y0-L*Math.sin(al);
+  s+=`<path d="M${x0} ${y0}L${ex} ${y0}L${ex} ${ey}z" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/>`;
+  const d=lerp(400,140,ease(p)),cx=x0+d*Math.cos(al),cy=y0-d*Math.sin(al),nx=-Math.sin(al),ny=-Math.cos(al);
+  const bx=cx+nx*22,by=cy+ny*22;s+=`<g transform="rotate(${-25} ${bx} ${by})"><rect x="${bx-30}" y="${by-22}" width="60" height="44" rx="5" style="fill:#7aa6e8;stroke:var(--ink);stroke-width:2"/></g>`;
+  s+=vec(bx,by,bx,by+90,'#e4572e','P⃗',8,10)+vec(bx,by,bx+nx*75,by+ny*75,B,'R⃗_{N}',6,0);
+  if(fric)s+=vec(bx,by,bx+Math.cos(al)*70,by-Math.sin(al)*70,O,'f⃗',4,-6);
+  s+=`<path d="M${x0+70} ${y0}A70 70 0 0 0 ${x0+70*Math.cos(al)} ${y0-70*Math.sin(al)}" style="fill:none;stroke:var(--mut)"/>`+R(x0+76,y0-10,'α',16,'var(--mut)');
+  {const dx=-Math.cos(al),dy=Math.sin(al),ox=ex+nx*95,oy=ey+ny*95;const ax=(x2,y2,c,w)=>{const a=Math.atan2(y2-oy,x2-ox),h=8;return`<path d="M${ox} ${oy}L${x2} ${y2}M${x2-h*Math.cos(a-.42)} ${y2-h*Math.sin(a-.42)}L${x2} ${y2}L${x2-h*Math.cos(a+.42)} ${y2-h*Math.sin(a+.42)}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round"/>`};s+=ax(ox+dx*470,oy+dy*470,'var(--ink)',1.6)+ax(ox+nx*80,oy+ny*80,'var(--ink)',1.6)+ax(ox+dx*36,oy+dy*36,A,3)+ax(ox+nx*34,oy+ny*34,A,3)+R(ox+dx*470-4,oy+dy*470+20,'x',16)+R(ox+nx*80+8,oy+ny*80,'y',16)+R(ox+dx*16-4,oy+dy*16+20,'i⃗',15,A)+R(ox+nx*18+8,oy+ny*18,'j⃗',15,A)+R(ox+6,oy-6,'O',15)}
+  return s}
+function fall(p,fric){let s=ground+G.rep(60,40,{lx:0,ly:320,ydown:1,yl:'z',jl:'u⃗_z',jleft:1});const t=p*3;const v=fric?9.81*1*(1-Math.exp(-t/1)):9.81*t,y=fric?40+12*(9.81*(t-1+Math.exp(-t))):40+12*4.9*t*t;const by=Math.min(350,y);
+  s+=`<circle cx="120" cy="${by}" r="16" style="fill:#d7e85a;stroke:var(--ink);stroke-width:2"/>`+vec(120,by,120,by+70,'#e4572e','P⃗',8,0);if(fric)s+=vec(120,by,120,by-Math.min(70,7*v),O,'f⃗',8,4);return s}
+const mini=(svg,x=372,y=8,k=.37)=>`<g transform="translate(${x},${y}) scale(${k})"><rect x="0" y="0" width="600" height="420" rx="20" style="fill:var(--card);stroke:var(--line);stroke-width:3"/>${svg}</g>`;
+const rnd=(a,b,d=0)=>{const k=10**d;return Math.round((a+Math.random()*(b-a))*k)/k};const pick=a=>a[Math.floor(Math.random()*a.length)];
+const f=(x,d)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+const sci=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return f(m,n-1)+'×10<sup>'+String(e).replace('-','−')+'</sup>'};
+Object.assign(window,{MG:{D,box,fr,A,B,O,gExpLn,gDecay,gCharge,gCool,projectile,slope,fall,ground,mini,rnd,pick,f,sci}});
+}
+</script><script>/* Diagnostic des erreurs classiques sur une réponse numérique : v (élève) comparée à A (attendu) */
+window.DIAG=(v,A,S={})=>{if(!isFinite(v)||!isFinite(A)||A===0||v===0)return null;const tol=Math.max(.015,(S.tol||.02)*1.5);const near=(x,y)=>Math.abs(x-y)<=tol*Math.abs(y);
+  const u=String(typeof S.u==='function'?'':S.u||'');const big=x=>x>1?'trop grande':'trop petite';
+  if(near(v,-A))return 'Attention au <b>signe</b> : ta valeur a la bonne taille, mais le signe opposé (travail résistant ? énergie libérée ? sens du vecteur ?).';
+  {const r=Math.abs(v/A);if(Math.abs(r-9.81)<.1||Math.abs(1/r-9.81)<.1)return 'Ta réponse est environ <b>10 fois '+big(r)+'</b> : as-tu oublié g (ou l’as-tu mis en trop) ? Masse en kg et poids en N, ce n’est pas pareil.'}
+  for(const s of[1,-1])for(let k=-12;k<=12;k++){if(!k)continue;if(!near(v,s*A*10**k))continue;const n=Math.abs(k),f=n===3?'1 000':n===6?'un million de':n===2?'100':n===1?'10':'10'+String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+    const why=n===3?'une conversion oubliée ? (g ↔ kg, mL ↔ L, ms ↔ s, mA ↔ A, kJ ↔ J, km ↔ m)':n===6?'une conversion d’unité au carré ou au cube ? (mL ↔ m³, cm² ↔ m², mg ↔ kg)':n===2?'cm ↔ m, ou un pourcentage (× 100) en trop ou en moins ?':n===1?'une virgule mal placée ou une puissance de 10 décalée ?':'vérifie les puissances de 10 et les préfixes (n, µ, m, k, M…).';
+    return `Ta réponse est <b>${f} fois ${big(v/A>0?Math.abs(v/A):Math.abs(v/A))}</b> : ${why}`+(s<0?' Et attention au signe.':'')}
+  if(near(v,A*3.6)||near(v,A/3.6))return 'Ta réponse est <b>3,6 fois '+big(Math.abs(v/A))+'</b> : conversion km/h ↔ m/s (on divise par 3,6 pour passer en m/s).';
+  for(const [f,t] of[[60,'60 (secondes ↔ minutes)'],[3600,'3 600 (secondes ↔ heures)']])if(near(v,A*f)||near(v,A/f))return `Ta réponse est <b>${t.split(' ')[0]} fois ${big(Math.abs(v/A))}</b> : conversion de durée ${t.slice(t.indexOf('('))}.`;
+  if(near(v,A*180/Math.PI)||near(v,A*Math.PI/180))return 'Problème d’<b>angle</b> : ta calculatrice est-elle en mode <b>degrés</b> ? (radians ↔ degrés)';
+  if(Math.abs(A)!==1&&Math.abs(Math.abs(A)-1)>.15&&near(v,1/A))return 'On dirait que tu as <b>inversé la fraction</b> : tu as calculé b ÷ a au lieu de a ÷ b. Repars de la formule.';
+  if(Math.abs(Math.abs(A)-1)>.15&&near(v,A*A))return 'Tu as peut-être oublié une <b>racine carrée</b> (par exemple v = √(2gh)).';
+  if(A>0&&Math.abs(A-1)>.15&&near(v,Math.sqrt(A)))return 'Tu as peut-être oublié un <b>carré</b> (v², d², I²…) ou pris une racine en trop.';
+  if(near(v,2*A)||near(v,A/2))return 'Ta réponse est <b>2 fois '+big(Math.abs(v/A))+'</b> : as-tu oublié le ½ (E<sub>c</sub> = ½ m v²), un aller-retour, ou un coefficient 2 de l’équation ?';
+  if(near(v,A*4.18)||near(v,A/4.18))return 'Facteur 4,18 : vérifie la capacité thermique (c en J·kg⁻¹·°C⁻¹ ou en J·g⁻¹·°C⁻¹).';
+  const e=Math.abs(v-A)/Math.abs(A);if(e<.08)return 'Tu y es <b>presque</b> : garde plus de chiffres dans les calculs intermédiaires et n’arrondis qu’à la fin.';
+  return null};
+{
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const num=s=>{let t=String(s).replace(/\s/g,'').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>'0123456789-+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]).replace(/−/g,'-');t=t.replace(/[×x*·]10\^?\(?([+-]?\d+)\)?$/i,'e$1');return parseFloat(t)};
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+const store=k=>({get(n,d){try{const v=localStorage.getItem(k+'.'+n);return v==null?d:JSON.parse(v)}catch(e){return d}},set(n,v){try{localStorage.setItem(k+'.'+n,JSON.stringify(v))}catch(e){}}});
+window.SCI=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=x/10**e;return (m.toFixed(n-1)).replace('.',',')+'×10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||(c==='-'?'⁻':c)).join('')};
+window.RND=(a,b,d=0)=>{const k=10**d;return Math.round((a+Math.random()*(b-a))*k)/k};window.PICK=a=>a[Math.floor(Math.random()*a.length)];window.FR=(x,d)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('-','−');
+window.Chap=function(CH){
+  document.documentElement.style.setProperty('--acc',`var(--${CH.theme})`);
+  const st=store('chap.'+CH.num);
+  document.body.innerHTML=`<div class="app"><header class="top"><a class="home" href="../index.html${CH.level?'#'+CH.level:'#terminale'}">← Chapitres</a><span class="chip num">${CH.chip||CH.num}</span><div class="ttl"><small>${CH.sub||CH.themeName+' · Chapitre '+CH.num}</small><b>${CH.title}</b></div>
+  <nav class="tabs" role="tablist">${CH.tabs.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}">${t.label}</button>`).join('')}</nav></header>
+  <main id="main">${CH.tabs.map((t,i)=>`<section class="panel${i===0?' on':''}" id="pan${i}" role="tabpanel"></section>`).join('')}</main></div>`;
+  let active=0;const players=[];
+  CH.tabs.forEach((t,i)=>{const P=document.getElementById('pan'+i);players[i]=t.type==='slides'?slides(P,t,i):t.type==='exo'?exo(P,t,i):t.type==='bench'?Bench(P,t):t.type==='manip'?Manip(P,t.def):labs(P,t)});
+  const go=i=>{active=i;CH.tabs.forEach((_,k)=>{document.getElementById('tab'+k).setAttribute('aria-selected',k===i);document.getElementById('pan'+k).classList.toggle('on',k===i)});players[i]&&players[i].enter&&players[i].enter();try{history.replaceState(null,'','#'+CH.tabs[i].id)}catch(e){}};
+  CH.tabs.forEach((_,i)=>document.getElementById('tab'+i).onclick=()=>go(i));
+  const h=location.hash.slice(1),hi=CH.tabs.findIndex(t=>t.id===h);if(hi>0)go(hi);
+  let last=performance.now();(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{players[active]&&players[active].tick&&players[active].tick(dt)}catch(e){console.error(e)}requestAnimationFrame(loop)})(last);
+
+  /* ---------- diaporama animé ---------- */
+  function slides(P,T,ti){
+    P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Animation"></svg></div><div class="side"><p class="kick"></p><h2></h2><div class="scroll"></div><div class="bar"><i></i></div>
+    <div class="ctrl"><div class="dots">${T.slides.map((_,k)=>`<i data-k="${k}" title="Étape ${k+1}"></i>`).join('')}</div><button class="b-prev" aria-label="Étape précédente">◀</button><button class="b-play">Pause</button><button class="b-next pri">Suivant ▶</button></div></div>`;
+    const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let k=0,p=0,play=true;
+    function show(n){k=Math.max(0,Math.min(T.slides.length-1,n));p=0;play=true;const S=T.slides[k];q('.kick').textContent=(T.kick||'')+' · étape '+(k+1)+' / '+T.slides.length;q('h2').innerHTML=S.title;q('.scroll').innerHTML=S.html;
+      P.querySelectorAll('.dots i').forEach((d,j)=>{d.className=j===k?'on':j<k?'done':''});q('.b-next').textContent=k===T.slides.length-1?'Revoir depuis le début':'Suivant ▶';q('.b-play').textContent='Pause'}
+    q('.b-prev').onclick=()=>show(k-1);q('.b-next').onclick=()=>show(k===T.slides.length-1?0:k+1);q('.b-play').onclick=()=>{if(p>=1){p=0;play=true}else play=!play;q('.b-play').textContent=play?'Pause':(p>=1?'Rejouer':'Lecture')};
+    P.querySelectorAll('.dots i').forEach(d=>d.onclick=()=>show(+d.dataset.k));
+    show(0);
+    return{enter(){},tick(dt){const S=T.slides[k];if(play){p=Math.min(1,p+dt/(S.dur||6));if(p>=1){play=false;q('.b-play').textContent='Rejouer'}}svg.innerHTML=S.frame(p);q('.bar i').style.width=(p*100)+'%'}}}
+
+  /* ---------- exercice de laboratoire guidé ---------- */
+  function exo(P,T,ti){
+    P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(st.get('exov'+ti,null)||T.vars()):{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
+    if(k>=T.stages.length)k=T.stages.length-1;
+    function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
+      q('.kick').textContent=(T.kick||'Exercice')+' · étape '+(k+1)+' / '+T.stages.length;q('h2').innerHTML=val(S.title);
+      P.querySelectorAll('.steps li').forEach((l,j)=>l.className=j<k?'done':j===k?'cur':'');
+      const H0=val(S.html)||'';let body=(k>0&&S.kind!=='end'&&T.consigne!==false&&!/rappel/.test(H0)?`<details class="rappel" open><summary>Rappel de la consigne</summary>${val(T.consigne)||val(T.stages[0].html)||''}</details>`:'')+`<div>${H0}</div>`;
+      if(S.kind==='num')body+=`<div class="q"><p class="lab">${val(S.q)}</p><div class="row"><input type="text" inputmode="decimal" class="ans" aria-label="Réponse"><span>${val(S.u)||''}</span></div></div>`;
+      if(S.kind==='choice')body+=`<div class="q"><p class="lab">${val(S.q)}</p>${val(S.opts).map((o,j)=>`<label class="opt"><input type="radio" name="c${ti}" value="${j}"><span>${o}</span></label>`).join('')}</div>`;
+      if(S.kind==='mat')body+=`<div class="q"><p class="lab">${val(S.q)}</p><div class="mat">${val(S.items).map((it,j)=>`<label><input type="checkbox" value="${j}">${it.icon?`<svg viewBox="0 0 70 70">${it.icon}</svg>`:''}<span>${it.name}</span></label>`).join('')}</div></div>`;
+      if(S.kind==='order'){ctx.order=val(S.steps).map((s,j)=>j).sort(()=>Math.random()-.5);body+=`<div class="q"><p class="lab">${val(S.q)}</p><div class="order">${ctx.order.map(j=>`<button data-j="${j}">${val(S.steps)[j]}</button>`).join('')}</div></div>`}
+      if(S.kind==='do')body+=`<div class="q"><p class="lab">${S.q||'Regarde la manipulation se dérouler.'}</p></div>`;
+      if(S.kind==='end')body+=val(S.end)||'';
+      body+=`<p class="fb" aria-live="polite"></p>${(val(S.hints)||[]).map((h,j)=>`<p class="hint" data-h="${j}"><b>Coup de pouce : </b>${h}</p>`).join('')}`;
+      q('.scroll').innerHTML=body;q('.scroll').scrollTop=0;
+      q('.b-hint').style.display=(val(S.hints)||[]).length?'':'none';q('.b-go').textContent=S.kind==='do'?'Lancer la manipulation':S.kind==='end'?'Terminer':S.kind==='order'?'Continuer':'Valider';q('.b-go').disabled=S.kind==='order';
+      if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
+      if(S.kind==='end'){win(true)}}
+    function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
+    q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
+    q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
+      if(S.kind==='num'){const v=num(q('.ans').value);if(!isFinite(v)){fb('Écris un nombre (la virgule est acceptée).',false);return}const A=val(S.a);const e=A?(v-A)/A:v;if(A?Math.abs(e)<=S.tol:Math.abs(v)<=(S.atol||1e-9))win();else{fb((S.ko&&S.ko(v,V))||(window.DIAG&&DIAG(v,A,{tol:S.tol,u:val(S.u)}))||('Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+'.'),false);if(hints===0)q('.b-hint').onclick()}}
+      if(S.kind==='choice'){const r=P.querySelector(`input[name=c${ti}]:checked`);if(!r){fb('Choisis une réponse.',false);return}if(+r.value===val(S.a))win();else{fb((val(S.why)&&val(S.why)[+r.value])||'Non, relis bien la question.',false)}}
+      if(S.kind==='mat'){const sel=[...P.querySelectorAll('.mat input:checked')].map(i=>+i.value);const IT=val(S.items),bad=sel.filter(j=>!IT[j].good),miss=IT.map((it,j)=>it.good&&!sel.includes(j)?j:-1).filter(j=>j>=0);
+        if(!bad.length&&!miss.length)win();else fb(bad.length?IT[bad[0]].name+' : '+IT[bad[0]].why:'Il manque encore '+miss.length+' élément(s) indispensable(s).',false)}
+      if(S.kind==='do'){anim=true;ap=0;q('.b-go').disabled=true;fb('Manipulation en cours…',true)}
+      if(S.kind==='end'){k=0;st.set('exo'+ti,0);newV();render()}};
+    render();
+    return{enter(){},tick(dt){const S=T.stages[k];if(anim){ap=Math.min(1,ap+dt/(S.dur||6));if(ap>=1){anim=false;win()}}svg.innerHTML=S.frame?S.frame(S.kind==='do'?ap:(solved?1:0),ctx,V):''}}}
+
+  /* ---------- labos ---------- */
+  function labs(P,T){P.classList.add('labs');P.style.gridTemplateColumns='1fr';P.innerHTML=`<div class="side" style="overflow:auto"><p class="kick">${T.kick||''}</p><h2>${T.title||'Labos libres'}</h2><p>${T.html||''}</p><div class="cards">${T.items.map(it=>`<a class="lab-card" href="${it.href}"><b>${it.t}</b><small>${it.d}</small><span>${it.cta||"Ouvrir le labo"} →</span></a>`).join('')}</div></div>`;return{}}
+};
+}
+</script><script>{
+/* Maths du physicien · Seconde */
+const {R,deriv,axes,curve}=MK,{plot}=G;
+const {D,box,fr,A,B,O,rnd,pick,f,sci}=MG;
+const {ease,seg,lerp,bubble}=G;
+const ar=(x1,y1,x2,y2,c,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(13,L*.4);return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.8}" y2="${y2-Math.sin(a)*h*.8}" style="stroke:${c};stroke-width:${w};stroke-linecap:round"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.4)} ${y2-h*Math.sin(a-.4)}L${x2-h*Math.cos(a+.4)} ${y2-h*Math.sin(a+.4)}Z" style="fill:${c}"/>`};
+const lab=(x,y,t,c='var(--ink)',fs=17)=>G.t(x,y,t,{s:fs,b:1,c});
+const tab=(x,y,rows,cw=110,rh=44,hl=-1)=>{let s='';rows.forEach((r,i)=>r.forEach((c,j)=>{s+=`<rect x="${x+j*cw}" y="${y+i*rh}" width="${cw}" height="${rh}" style="fill:${j===0?'var(--soft)':i*10+j===hl?'#ffe2b8':'#fff'};stroke:var(--line)"/>`+lab(x+j*cw+cw/2,y+i*rh+rh/2+6,c,j===0?B:'var(--ink)',16)}));return s};
+
+/* 0. carte : quel outil pour quel chapitre */
+const MAP=[['1 Corps purs, mélanges','proportionnalité · conversions · pourcentages'],['2 Solutions aqueuses','proportionnalité · isoler · conversions · graphique'],['3 Décrire un mouvement','conversions · vecteurs et échelle'],['4 Action mécanique','vecteurs · puissances de 10 · isoler'],['5 Atomes','puissances de 10 · ordres de grandeur'],['7 Compter la matière','puissances de 10 · isoler'],['8 Le son','conversions (ms, Hz) · graphique'],['9 Optique','sinus · isoler'],['10 Électricité','proportionnalité · graphique · isoler']];
+function carte(p){let s='';MAP.forEach(([c,o],i)=>{if(p<i*.08)return;const y=30+i*40;s+=`<rect x="20" y="${y}" width="560" height="34" rx="6" style="fill:${i%2?'#fff':'var(--soft)'};stroke:var(--line)"/>`+R(30,y+23,c,15,B,'start')+R(240,y+23,o,13,'var(--ink)')});return s}
+
+/* 1. proportionnalité */
+function gProp(p){let s=tab(40,60,[['m (g)','2','4','6','10'],['V (mL)','2,5','5','7,5','12,5']],100,48);if(p>.35)s+=lab(300,190,'chaque fois : m / V = 0,80 g/mL',O,18);if(p>.55){const Pl=plot(120,220,360,160,[0,14],[0,12],[{pts:[[2.5,2],[5,4],[7.5,6],[12.5,10]],dots:1,c:A},{pts:[[0,0],[14,11.2]],c:A,w:2}],'V (mL)','m (g)',{tx:[0,5,10],ty:[0,5,10]});s+=Pl.svg}
+  if(p>.85)s+=lab(470,250,'droite passant',A,15)+lab(470,272,'par l’origine',A,15);return s}
+function gCroix(p){let s=tab(120,80,[['masse (g)','12','?'],['volume (mL)','15','40']],120,56);if(p>.3)s+=`<line x1="300" y1="110" x2="420" y2="160" style="stroke:${O};stroke-width:3"/>`+lab(380,100,'× ',O,16);if(p>.5)s+=lab(300,250,'? = 12 × 40 ÷ 15',A,22);if(p>.75)s+=lab(300,300,'? = 32 g',O,24);return s}
+const PROP=[
+ {title:'Reconnaître la proportionnalité',dur:10,html:`<p>Deux grandeurs sont <b>proportionnelles</b> si l’une s’obtient en multipliant l’autre par un même nombre, le <b>coefficient de proportionnalité</b> (avec une unité).</p><ul><li>dans un tableau : le quotient est toujours le même ;</li><li>sur un graphique : une <b>droite passant par l’origine</b>.</li></ul><p>En physique : m = ρ × V, P = m × g, U = R × I, d = v × t…</p>`,frame:gProp},
+ {title:'Le produit en croix',dur:9,html:`<p>Dans un tableau de proportionnalité, une valeur manquante se calcule par <b>produit en croix</b> :</p><p>on multiplie les deux nombres en diagonale, puis on divise par le troisième.</p>`,frame:gCroix},
+ {title:'Les pourcentages',dur:8,html:`<p>Un pourcentage est une proportion : p = partie / total.</p>`,frame:D([{p:['p = ',{f:['m_{sucre}','m_{totale}']},' = ',{f:['12 g','150 g']}]},{p:['p = 0,08']},{p:[box('p = 8 %',A)],n:'× 100 pour l’écrire en %'},{p:['20 % de 250 g = 0,20 × 250 = 50 g']}],{fs:22,x:40})}];
+
+/* 2. puissances de 10 */
+const PREF=[['G','giga','10⁹'],['M','méga','10⁶'],['k','kilo','10³'],['c','centi','10⁻²'],['m','milli','10⁻³'],['µ','micro','10⁻⁶'],['n','nano','10⁻⁹']];
+function gPref(p){let s='';PREF.forEach(([sy,n,v],i)=>{if(p<i*.1)return;const y=50+i*44;s+=`<rect x="120" y="${y-26}" width="360" height="36" rx="8" style="fill:none;stroke:var(--line)"/>`+lab(170,y,sy,A,20)+lab(290,y,n,`var(--ink)`,17)+lab(420,y,v,O,18)});return s}
+function gEchelle(p){let s=`<line x1="40" x2="560" y1="200" y2="200" style="stroke:var(--ink);stroke-width:2"/>`;const L=[[-15,'noyau'],[-10,'atome'],[-6,'cellule'],[0,'élève'],[7,'Terre'],[11,'Soleil-Terre']];
+  for(let e=-15;e<=12;e+=3){const x=60+(e+15)*18.5;s+=`<line x1="${x}" x2="${x}" y1="194" y2="206" style="stroke:var(--ink)"/>`+lab(x,230,'10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),'var(--mut)',12)}
+  L.forEach(([e,n],i)=>{if(p<i*.14)return;const x=60+(e+15)*18.5;s+=`<circle cx="${x}" cy="200" r="7" style="fill:${O}"/>`+lab(x,i%2?160:130,n,B,14)});s+=lab(300,320,'longueurs en mètres : un pas de 10³ par graduation',A,15);return s}
+const POW=[
+ {title:'L’écriture scientifique',dur:10,html:`<p>Un nombre s’écrit <b>a × 10ⁿ</b> avec 1 ≤ a &lt; 10.</p><ul><li>grand nombre : n positif (la virgule avance) ;</li><li>petit nombre : n négatif.</li></ul>`,frame:D([{p:['300 000 000 m/s = 3,00 × 10^{8} m/s'],n:'vitesse de la lumière'},{p:['0,000 000 1 m = 1 × 10^{−7} m']},{p:['10^{a} × 10^{b} = 10^{a+b}']},{p:[{f:['10^{a}','10^{b}']},' = 10^{a−b}']}],{fs:22,x:30})},
+ {title:'Les préfixes',dur:9,html:`<p>Un préfixe remplace une puissance de 10 : 5 km = 5 × 10³ m ; 250 mL = 250 × 10⁻³ L.</p><p class="small">m (milli) et M (méga) : attention aux majuscules !</p>`,frame:gPref},
+ {title:'Ordres de grandeur',dur:9,html:`<p>L’ordre de grandeur d’une valeur est la puissance de 10 la plus proche. Il permet de comparer des échelles très différentes : noyau (10⁻¹⁵ m), atome (10⁻¹⁰ m), Terre (10⁷ m).</p>`,frame:gEchelle},
+ {title:'À la calculatrice',dur:8,html:`<p>On saisit 6,02 × 10²³ avec la touche <b>×10ˣ</b> (ou EE, EXP) : 6.02 ×10ˣ 23.</p><p>Erreur fréquente : taper 6,02 × 10 ^ 23 sans parenthèses dans une division.</p>`,frame:D([{p:[{f:['1,8 × 10^{24}','6,02 × 10^{23}']},' = 3,0'],n:'1,8 ÷ 6,02 = 0,30 et 10²⁴ ÷ 10²³ = 10'},{p:[box('n = 3,0 mol',A)]}],{fs:24,x:50})}];
+
+/* 3. conversions */
+function gEsc(p){let s='';const U=['km','hm','dam','m','dm','cm','mm'];U.forEach((u,i)=>{const x=40+i*76,y=260-i*26;s+=`<rect x="${x}" y="${y}" width="76" height="26" style="fill:${i===3?'#ffe2b8':'var(--soft)'};stroke:var(--line)"/>`+lab(x+38,y+19,u,B,15)});
+  if(p>.4)s+=ar(110,330,520,330,O)+lab(315,355,'vers la droite : × 10 à chaque marche',O,15);if(p>.7)s+=lab(300,60,'3,5 km = 3 500 m ; 25 cm = 0,25 m',A,18);return s}
+const CONV=[
+ {title:'Longueurs, masses, durées',dur:10,html:`<p>Pour convertir, on multiplie ou on divise par 10, 100, 1 000…</p><ul><li>1 km = 1 000 m ; 1 m = 100 cm = 1 000 mm</li><li>1 kg = 1 000 g ; 1 g = 1 000 mg</li><li>1 h = 60 min = 3 600 s ; 1 s = 1 000 ms</li></ul>`,frame:gEsc},
+ {title:'Volumes',dur:10,html:`<ul><li>1 L = 1 000 mL = 1 dm³</li><li>1 mL = 1 cm³</li><li>1 m³ = 1 000 L</li></ul>`,frame:D([{p:['250 mL = 250 ÷ 1 000 L = 0,250 L']},{p:['1,5 L = 1 500 mL']},{p:['1 m³ = 1 000 L']},{p:[box('1 mL = 1 cm³',A)]}],{fs:23,x:50})},
+ {title:'Grandeurs composées',dur:11,html:`<p>On convertit chaque unité séparément.</p>`,frame:D([{p:['90 km/h = ',{f:['90 000 m','3 600 s']},' = 25 m/s'],n:'÷ 3,6 de km/h en m/s'},{p:['1 g/mL = ',{f:['1 g','10^{−3} L']},' = 1 000 g/L']},{p:['f = ',{f:['1','T']},' = ',{f:['1','2,5 × 10^{−3} s']},' = 400 Hz'],n:'T en s avant de calculer'}],{fs:21,x:30})}];
+
+/* 4. isoler une grandeur */
+const ISO=[
+ {title:'La méthode',dur:10,html:`<p>On fait la même opération des deux côtés, pour laisser seule la grandeur cherchée.</p><ul><li>« × » d’un côté devient « ÷ » de l’autre ;</li><li>« + » devient « − ».</li></ul>`,frame:D([{p:['ρ = ',{f:['m','V']}]},{p:['ρ × V = m'],n:'× V'},{p:[box('m = ρ × V',A)]},{p:['V = ',{f:['m','ρ']}],n:'÷ ρ'}],{fs:26,x:70})},
+ {title:'Le triangle magique',dur:9,html:`<p>Pour une formule du type a = b × c, on cache la grandeur cherchée :</p><ul><li>a = b × c</li><li>b = a ÷ c</li><li>c = a ÷ b</li></ul><p>Exemples : U = R × I ; P = m × g ; d = v × t ; m = C<sub>m</sub> × V.</p>`,frame:p=>{let s=`<path d="M300 60 L480 330 L120 330 Z" style="fill:#fff;stroke:var(--ink);stroke-width:3"/><line x1="185" x2="415" y1="200" y2="200" style="stroke:var(--ink);stroke-width:3"/><line x1="300" x2="300" y1="200" y2="330" style="stroke:var(--ink);stroke-width:3"/>`+lab(300,170,'U',A,40)+lab(230,285,'R',B,40)+lab(370,285,'I',O,40);if(p>.5)s+=lab(300,380,'je cache I : I = U ÷ R',A,20);return s}},
+ {title:'Avec une grandeur au dénominateur',dur:10,html:`<p>f = 1 / T, v = d / Δt, C<sub>m</sub> = m / V : on multiplie d’abord par le dénominateur.</p>`,frame:D([{p:['v = ',{f:['d','Δt']}]},{p:['v × Δt = d'],n:'× Δt'},{p:[box('Δt = d / v',A)],n:'÷ v'}],{fs:26,x:70})}];
+
+/* 5. graphiques */
+function gLect(p){const Pl=plot(80,40,460,290,[0,12],[0,60],[{pts:[[0,0],[2,10],[4,20],[6,30],[8,40],[10,50]],dots:1,c:A},{pts:[[0,0],[12,60]],c:A,w:2}],'V (mL)','m (g)',{tx:[0,2,4,6,8,10,12],ty:[0,10,20,30,40,50,60]});let s=Pl.svg;
+  if(p>.3)s+=`<line x1="${Pl.X(7)}" x2="${Pl.X(7)}" y1="${Pl.Y(0)}" y2="${Pl.Y(35)}" style="stroke:${O};stroke-dasharray:5 4;stroke-width:2"/><line x1="${Pl.X(0)}" x2="${Pl.X(7)}" y1="${Pl.Y(35)}" y2="${Pl.Y(35)}" style="stroke:${O};stroke-dasharray:5 4;stroke-width:2"/>`+lab(Pl.X(7)+110,Pl.Y(35)+22,'V = 7 mL → m = 35 g',O,15);
+  if(p>.7)s+=lab(Pl.X(3)+20,Pl.Y(55),'coefficient : 50 g ÷ 10 mL = 5 g/mL',A,15);return s}
+const GRA=[
+ {title:'Lire un graphique',dur:11,html:`<ol><li>Repérer les grandeurs sur les axes et leurs <b>unités</b>.</li><li>Repérer l’<b>échelle</b> de chaque axe.</li><li>Lire une valeur : partir de l’axe, aller jusqu’à la courbe, puis revenir sur l’autre axe.</li></ol><p>Pour une droite passant par l’origine, le coefficient = y ÷ x en un point de la droite.</p>`,frame:gLect},
+ {title:'La courbe d’étalonnage',dur:10,html:`<p>On trace une grandeur mesurée pour des solutions connues, puis on lit la valeur inconnue à partir de la mesure : on part de l’axe vertical et on redescend sur l’axe horizontal.</p>`,frame:p=>{const Pl=plot(80,40,460,290,[0,25],[0,1.2],[{pts:[[0,0],[5,.2],[10,.4],[15,.6],[20,.8]],dots:1,c:A},{pts:[[0,0],[25,1]],c:A,w:2}],'C (g/L)','grandeur mesurée',{tx:[0,5,10,15,20,25],ty:[0,.4,.8,1.2]});let s=Pl.svg;if(p>.4)s+=`<line x1="${Pl.X(0)}" x2="${Pl.X(13)}" y1="${Pl.Y(.52)}" y2="${Pl.Y(.52)}" style="stroke:${O};stroke-width:2;stroke-dasharray:5 4"/>`+lab(Pl.X(0)+80,Pl.Y(.52)-8,'mesure : 0,52',O,14);if(p>.7)s+=`<line x1="${Pl.X(13)}" x2="${Pl.X(13)}" y1="${Pl.Y(.52)}" y2="${Pl.Y(0)}" style="stroke:${O};stroke-width:2;stroke-dasharray:5 4"/>`+lab(Pl.X(13),Pl.Y(0)+40,'C = 13 g/L',O,16);return s}}];
+
+/* 6. vecteurs */
+function gVec(p){let s='';for(let i=0;i<=12;i++)s+=`<line x1="${60+i*40}" x2="${60+i*40}" y1="60" y2="340" style="stroke:var(--line)"/>`;for(let j=0;j<=7;j++)s+=`<line x1="60" x2="540" y1="${60+j*40}" y2="${60+j*40}" style="stroke:var(--line)"/>`;
+  const k=ease(seg(p,.2,.6));s+=`<rect x="120" y="230" width="60" height="50" rx="6" style="fill:var(--soft);stroke:var(--ink)"/>`+ar(150,255,150+200*k,255,A,4)+lab(260,240,'F⃗',A,20);s+=ar(150,255,150,255+80*ease(seg(p,.4,.7)),O,4)+lab(170,330,'P⃗',O,18);
+  if(p>.75)s+=lab(400,110,'échelle : 1 carreau ↔ 2 N',B,16)+lab(400,140,'F : 5 carreaux → 10 N',A,16)+lab(400,170,'P : 2 carreaux → 4 N',O,16);return s}
+const VEC=[{title:'Représenter une force ou une vitesse',dur:11,html:`<p>Un vecteur se dessine avec :</p><ul><li>son <b>origine</b> (point d’application) ;</li><li>sa <b>direction</b> et son <b>sens</b> ;</li><li>sa <b>longueur</b>, proportionnelle à sa valeur grâce à une <b>échelle</b>.</li></ul><p>Longueur = valeur ÷ échelle ; valeur = longueur × échelle.</p>`,frame:gVec}];
+
+/* triangle rectangle du collège */
+const TT=(x,y,t,c='var(--ink)',fs=16,a='middle')=>G.t(x,y,t,{s:fs,b:1,c,a});
+function triangle(p,al=35,lab=['hypoténuse','côté adjacent','côté opposé'],showF=0){const a=al*Math.PI/180,L=330;const P0=[110,320],P1=[110+L*Math.cos(a),320],P2=[110+L*Math.cos(a),320-L*Math.sin(a)];let s='';
+  const k=ease(seg(p,0,.25));s+=`<path d="M${P0} L${P1} L${P2} Z" style="fill:#f4f8fc;stroke:var(--ink);stroke-width:2.5;opacity:${.2+.8*k}"/>`+`<path d="M${P1[0]-18} 320 v-18 h18" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;
+  s+=`<path d="M${P0[0]+55} 320 A55 55 0 0 0 ${P0[0]+55*Math.cos(a)} ${320-55*Math.sin(a)}" style="fill:none;stroke:${O};stroke-width:2.5"/>`+TT(P0[0]+72,312,'α',O,18);
+  if(p>.25)s+=`<line x1="${P0[0]}" y1="${P0[1]}" x2="${P2[0]}" y2="${P2[1]}" style="stroke:${B};stroke-width:6;opacity:.55"/>`+TT((P0[0]+P2[0])/2-30,(P0[1]+P2[1])/2-16,lab[0],B,16);
+  if(p>.4)s+=`<line x1="${P0[0]}" y1="320" x2="${P1[0]}" y2="320" style="stroke:${A};stroke-width:6;opacity:.55"/>`+TT((P0[0]+P1[0])/2,348,lab[1],A,16);
+  if(p>.55)s+=`<line x1="${P1[0]}" y1="320" x2="${P2[0]}" y2="${P2[1]}" style="stroke:${O};stroke-width:6;opacity:.55"/>`+TT(P1[0]+16,(320+P2[1])/2,lab[2],O,16,'start');
+  if(p>.7)s+=TT(300,40,'cos α = adjacent ÷ hypoténuse',A,18)+TT(300,68,'sin α = opposé ÷ hypoténuse',O,18);
+  if(p>.85)s+=TT(300,96,showF?'donc F_{x} = F × cos α et F_{y} = F × sin α':'tan α = opposé ÷ adjacent',showF?B:'var(--mut)',showF?17:15);return s}
+/* 7. sinus */
+function gSin(p){const a=lerp(10,70,ease(p))*Math.PI/180;let s='';const O0=[120,320],L=300;const P=[O0[0]+L*Math.cos(a),O0[1]-L*Math.sin(a)];s+=`<path d="M${O0[0]} ${O0[1]} L${P[0]} ${P[1]} L${P[0]} ${O0[1]} Z" style="fill:#f4f8fc;stroke:var(--ink);stroke-width:2.5"/>`;
+  s+=lab((O0[0]+P[0])/2-20,(O0[1]+P[1])/2-12,'hypoténuse',B,15)+lab(P[0]+50,(O0[1]+P[1])/2,'opposé',O,15)+lab((O0[0]+P[0])/2,O0[1]+26,'adjacent',A,15)+lab(O0[0]+44,O0[1]-10,'α',`var(--ink)`,18);
+  s+=lab(470,80,'α = '+Math.round(a*180/Math.PI)+'°',`var(--ink)`,18)+lab(470,110,'sin α = '+fr(Math.sin(a),2),O,18);return s}
+const SIN=[
+ {title:'Rappel du collège : cosinus et sinus',dur:12,html:`<p>Dans un triangle rectangle, pour l’angle α :</p><ul><li><b>hypoténuse</b> : le plus grand côté, en face de l’angle droit ;</li><li><b>adjacent</b> : le côté qui touche α ;</li><li><b>opposé</b> : le côté en face de α.</li></ul><p class="f">cos α = \\frac{adjacent}{hypoténuse} \u2003 sin α = \\frac{opposé}{hypoténuse}</p><p class="small">CAH SOH TOA.</p>`,frame:p=>triangle(p)},
+ {title:'Le sinus d’un angle',dur:10,html:`<p>Dans un triangle rectangle : sin α = côté opposé ÷ hypoténuse. Il est compris entre 0 et 1 pour un angle entre 0° et 90°, et il augmente avec l’angle.</p>`,frame:gSin},
+ {title:'Exemple : décomposer une force',dur:11,html:`<p>Une corde tire une luge avec F = 50 N, à α = 30° au-dessus de l’horizontale. On dessine le triangle rectangle : F est l’hypoténuse.</p><ul><li>partie horizontale (adjacente) : 50 × cos 30° ≈ 43 N ;</li><li>partie verticale (opposée) : 50 × sin 30° = 25 N.</li></ul>`,frame:p=>triangle(p,30,['F = 50 N','horizontale : 43 N','verticale : 25 N'],1)},
+ {title:'Sinus et arcsinus à la calculatrice',dur:11,html:`<p>Pour la loi de Snell-Descartes n₁ sin i₁ = n₂ sin i₂ :</p><ol><li>vérifier que la calculatrice est en mode <b>degrés</b> ;</li><li>calculer sin i₂ ;</li><li>revenir à l’angle avec <b>arcsin</b> (sin⁻¹ ou Asn).</li></ol>`,frame:D([{p:['1,00 × sin 40° = 1,50 × sin i_{2}']},{p:['sin i_{2} = ',{f:['sin 40°','1,50']},' = 0,43']},{p:[box('i_{2} = arcsin(0,43) = 25°',A)]}],{fs:23,x:40})}];
+
+/* 8. mesures */
+function gMes(p){const V=[9.82,9.79,9.85,9.80,9.77,9.83,9.81,9.86];let s='';V.forEach((v,i)=>{if(p<i*.08)return;const x=120+(v-9.75)/.12*360;s+=`<circle cx="${x}" cy="${120+i*18}" r="7" style="fill:${B}"/>`});s+=`<line x1="120" x2="480" y1="290" y2="290" style="stroke:var(--ink)"/>`;[9.75,9.80,9.85].forEach(v=>{const x=120+(v-9.75)/.12*360;s+=`<line x1="${x}" x2="${x}" y1="285" y2="295" style="stroke:var(--ink)"/>`+lab(x,315,fr(v,2),'var(--mut)',12)});
+  if(p>.7){const x=120+(9.816-9.75)/.12*360;s+=`<line x1="${x}" x2="${x}" y1="100" y2="290" style="stroke:${O};stroke-width:3"/>`+lab(x,90,'moyenne : 9,82',O,16)}if(p>.85)s+=lab(300,360,'les mesures sont dispersées : il y a une incertitude',A,15);return s}
+const MES=[
+ {title:'Valeur moyenne et dispersion',dur:11,html:`<p>Des mesures répétées ne donnent pas toutes la même valeur. On retient la <b>moyenne</b> et on évalue la dispersion (écart-type, à la calculatrice ou au tableur).</p>`,frame:gMes},
+ {title:'Écrire un résultat',dur:10,html:`<p>Un résultat s’écrit avec une unité et un nombre raisonnable de chiffres significatifs : autant que la donnée la moins précise.</p><p>On le compare à une valeur de référence avec l’<b>écart relatif</b>.</p>`,frame:D([{p:['g_{mesuré} = 9,82 N/kg ; g_{réf} = 9,81 N/kg']},{p:['écart relatif = ',{f:['|9,82 − 9,81|','9,81']}]},{p:[box('= 0,1 %',A)],n:'très faible : mesure en accord'}],{fs:22,x:40})}];
+
+/* exercices */
+const EXO={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',vars:()=>({m:rnd(5,40,0),V:pick([10,20,25,40,50]),V2:pick([15,30,60,80]),kmh:pick([36,54,72,90,108]),mL:pick([25,50,125,250,750]),T:pick([2,2.5,4,5,8]),R:pick([47,100,220]),U:rnd(1,12,1),i1:pick([20,30,40,50]),pref:pick([['5,0 km','m',5000],['250 mg','g',.25],['40 ms','s',.04],['3,2 µm','m',3.2e-6]])}),stages:[
+ {title:'Produit en croix',kind:'num',html:v=>`<p>${v.V} mL d’un liquide ont une masse de ${v.m} g.</p>`,q:v=>`Masse de ${v.V2} mL du même liquide ?`,u:'g',a:v=>v.m*v.V2/v.V,tol:.02,hints:['m est proportionnelle à V.','m = '+'(masse connue × nouveau volume) ÷ volume connu.'],frame:gCroix},
+ {title:'Convertir une vitesse',kind:'num',html:v=>`<p>v = ${v.kmh} km/h.</p>`,q:'Convertis en m/s.',u:'m/s',a:v=>v.kmh/3.6,tol:.01,hints:['÷ 3,6.'],frame:CONV[2].frame},
+ {title:'Convertir un volume',kind:'num',html:v=>`<p>V = ${v.mL} mL.</p>`,q:'En litres ?',u:'L',a:v=>v.mL/1000,tol:.01,hints:['1 L = 1 000 mL.'],frame:CONV[1].frame},
+ {title:'Préfixes',kind:'num',html:v=>`<p>${v.pref[0]}.</p>`,q:v=>`Convertis en ${v.pref[1]} (tu peux écrire 3,2×10^-6).`,u:v=>v.pref[1],a:v=>v.pref[2],tol:.01,hints:['Remplace le préfixe par sa puissance de 10.'],frame:gPref},
+ {title:'Fréquence',kind:'num',html:v=>`<p>T = ${fr(v.T,1)} ms.</p>`,q:'f en Hz ?',u:'Hz',a:v=>1000/v.T,tol:.01,hints:['T en secondes d’abord : T = '+'… × 10⁻³ s.','f = 1 / T.'],frame:CONV[2].frame},
+ {title:'Isoler I',kind:'num',html:v=>`<p>U = ${fr(v.U,1)} V ; R = ${v.R} Ω. On sait que U = R × I.</p>`,q:'Calcule I en mA.',u:'mA',a:v=>v.U/v.R*1000,tol:.02,hints:['I = U ÷ R, en A, puis × 1 000 pour les mA.'],frame:ISO[1].frame},
+ {title:'Arcsinus',kind:'num',html:v=>`<p>1,00 × sin ${v.i1}° = 1,33 × sin i₂.</p>`,q:'Calcule i₂.',u:'°',a:v=>Math.asin(Math.sin(v.i1*Math.PI/180)/1.33)*180/Math.PI,tol:.02,hints:['sin i₂ = sin i₁ ÷ 1,33, puis arcsin (mode degrés).'],frame:SIN[1].frame},
+ {title:'Bilan',kind:'end',html:`<p>Bravo ! Clique sur « Nouvelles valeurs » pour recommencer.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser la proportionnalité.</li><li>Convertir des unités et manipuler les puissances de 10.</li><li>Isoler une grandeur et utiliser sin et arcsin.</li></ul></div>`,frame:carte}]};
+
+window.CHAP={num:'M',chip:'∫',theme:'maths',level:'seconde',sub:'Seconde · Boîte à outils',title:'Les maths du physicien',tabs:[
+ {id:'carte',label:'Quel outil, quel chapitre ?',type:'slides',kick:'Fiche',slides:[{title:'Les outils dont tu as besoin',dur:10,html:`<p>Chaque chapitre de physique-chimie utilise quelques outils mathématiques. Repère ceux de ton chapitre, puis ouvre la fiche correspondante dans les onglets.</p>`,frame:carte}]},
+ {id:'proportionnalite',label:'Proportionnalité',type:'slides',kick:'Fiche',slides:PROP},
+ {id:'puissances',label:'Puissances de 10',type:'slides',kick:'Fiche',slides:POW},
+ {id:'conversions',label:'Conversions',type:'slides',kick:'Fiche',slides:CONV},
+ {id:'isoler',label:'Isoler une grandeur',type:'slides',kick:'Fiche',slides:ISO},
+ {id:'graphiques',label:'Graphiques',type:'slides',kick:'Fiche',slides:GRA},
+ {id:'vecteurs',label:'Vecteurs',type:'slides',kick:'Fiche',slides:VEC},
+ {id:'sinus',label:'Trigonométrie',type:'slides',kick:'Fiche',slides:SIN},
+ {id:'mesures',label:'Mesures',type:'slides',kick:'Fiche',slides:MES},EXO]};
+for(const t of window.CHAP.tabs)for(const x of (t.slides||t.stages||[]))if(typeof x.html==='string')x.html=x.html.replace(/(.)⃗/g,'<span class="v">$1</span>');
+}
+</script><script>Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
+   Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
+   Écriture explicite possible : \frac{a}{b}. */
+window.FRAC=window.FRAC||(()=>{
+const OPC=/^[A-Za-z0-9À-ÖØ-öø-ÿΑ-Ωα-ωϑϕϵ′″°½¼¾²³¹⁰-⁹⁺⁻ⁿⁱᵃ-ᶻ₀-₉₊₋ₐ-ₜΔ∞πℓ√ħ∑∫⃗]$/;
+const FUN=/^(ln|log|lg|exp|sin|cos|tan)$/;
+/* --- découpage en atomes --- */
+function atomsHTML(s){const A=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c==='<'){
+      const m=s.slice(i).match(/^<(sub|sup)\b[^>]*>[\s\S]*?<\/\1>/);
+      if(m){A.push({s:m[0],k:m[1],t:m[0].replace(/<[^>]+>/g,'')});i+=m[0].length;continue}
+      const o=s.slice(i).match(/^<span class="(v|nuc|fr|sq)"[^>]*>/);
+      if(o){let d=0,j=i;const re=/<span\b[^>]*>|<\/span>/g;re.lastIndex=i;let mm;while((mm=re.exec(s))){d+=mm[0][1]==='/'?-1:1;if(!d){j=re.lastIndex;break}}
+        if(j>i){const w=s.slice(i,j);A.push({s:w,k:o[1],t:w.replace(/<[^>]+>/g,'')});i=j;continue}}
+      const t=s.slice(i).match(/^<[^>]*>/);if(t){A.push({s:t[0],k:'tag',t:''});i+=t[0].length;continue}}
+    if(c==='&'){const e=s.slice(i).match(/^&(#?\w+);/);if(e){const n=e[1];A.push({s:e[0],k:'ch',c:n==='nbsp'||n==='#160'?' ':n==='lt'?'<':n==='gt'?'>':'&',t:n==='nbsp'?' ':''});i+=e[0].length;continue}}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;
+    if(s[i+cp.length]==='⃗')w+='⃗';
+    A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+function groupQ(A){for(let i=A.length-2;i>=0;i--){const a=A[i],b=A[i+1];if(a.k==='ch'&&a.c==='√'&&b&&b.k==='ch'&&b.c==='('){const m=matchFwd(A,i+1);if(m<0)continue;const inner=A.slice(i+2,m);A.splice(i,m-i+1,{k:'Q',a:inner,s:'',t:'√'})}}return A}
+function atomsTXT(s){const A=[];let i=0;
+  while(i<s.length){const m=s.slice(i).match(/^[_^]\{[^}]*\}/);if(m){A.push({s:m[0],k:m[0][0]==='_'?'sub':'sup',t:m[0].slice(2,-1)});i+=m[0].length;continue}
+    const cp=String.fromCodePoint(s.codePointAt(i));let w=cp;if(s[i+cp.length]==='⃗')w+='⃗';A.push({s:w,k:'ch',c:cp,t:w});i+=w.length}
+  return A}
+const isSp=a=>a&&a.k==='ch'&&(a.c===' '||a.c===' '||a.c===' ');
+const isDig=a=>a&&a.k==='ch'&&/[0-9]/.test(a.c);
+function opnd(A,j){const a=A[j];if(!a)return false;if(a.k==='sub'||a.k==='sup'||a.k==='v'||a.k==='nuc'||a.k==='fr'||a.k==='sq'||a.k==='F'||a.k==='Q')return true;if(a.k!=='ch')return false;
+  if(a.c===',')return isDig(A[j-1])&&isDig(A[j+1]);if(a.c==='\u202F'||a.c==='\u00A0'||a.c===' ')return isDig(A[j-1])&&isDig(A[j+1])&&isDig(A[j+2])&&isDig(A[j+3])&&!isDig(A[j+4])&&!(A[j+4]&&A[j+4].k==='ch'&&A[j+4].c===',');return OPC.test(a.c)}
+const OPEN='([',CLOSE=')]';
+function matchBack(A,j){let d=0;for(let k=j;k>=0;k--){const a=A[k];if(a.k!=='ch')continue;if(CLOSE.includes(a.c))d++;else if(OPEN.includes(a.c)){d--;if(!d)return k}}return -1}
+function matchFwd(A,j){let d=0;for(let k=j;k<A.length;k++){const a=A[k];if(a.k!=='ch')continue;if(OPEN.includes(a.c))d++;else if(CLOSE.includes(a.c)){d--;if(!d)return k}}return -1}
+const txt=L=>L.map(a=>a.k==='F'?'#':a.t).join('');
+const UNIT=/^\(?(?:(?:k|m|µ|μ|n|M|G|c|d|h)?(?:mol|g|m|s|J|W|L|V|K|Pa|N|C|A|Hz|eV|Wh|S|Ω|h|min|an|ans|j|jour|Bq|°C|T|t|lm|lx|cd|div|ua|UA|tr)(?:[²³23]|⁻¹|-1)?[·.]?)+\)?$/;
+const EL=/^(?:\((?:[A-Z][a-z]{0,2}[₀-₉0-9]*)+\)[₀-₉0-9]*|[A-Z][a-z]{0,2}[₀-₉0-9]*)+(?:[⁰¹²³⁴-⁹0-9]*[⁺⁻+−-])?$/;
+const SIMPLE=new Set(['O₂','H₂','I₂','Cl₂','Br₂','F₂','N₂','S','Fe','Cu','Zn','Ag','Al','Pb','Mg','Ni','Sn','Au','Pt','Na','Mn','Cr','Hg','Li','Ca','Co','O2','H2','I2','Cl2','Br2']);
+function species(t){if(!EL.test(t))return false;if(/[⁺⁻+−-]$/.test(t))return true;if(SIMPLE.has(t))return true;return(t.match(/[A-Z]/g)||[]).length>=2||/^H?Ind$/.test(t)}
+const WORDS=new Set(['et/ou','ou/et','oui/non','vrai/faux','and/or','acide/base','base/acide','Ox/Red','ox/red']);
+function skip(L,R,spaced){const l=txt(L),r=txt(R);
+  if(!spaced&&UNIT.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&!/[\[\]()]/.test(l+r)&&species(l)&&species(r))return true;
+  if(WORDS.has(l+'/'+r))return true;
+  if(/^(labs|outils|chapitres|ece|fonts|\.\.)$/.test(l))return true;
+  if(!spaced&&/^[a-zà-ÿ]{3,}$/.test(l)&&UNIT.test(r))return true;
+  if(L.every(x=>x.k==='ch')&&R.every(x=>x.k==='ch')&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(l)&&/^[A-Za-zÀ-Ýà-ÿ][a-zà-ÿ]{3,}$/.test(r))return true;
+  if(/^[a-z]1$/.test(l)&&r==='2')return true;
+  return false}
+/* remplace chaque « / » de premier niveau par un atome fraction {k:'F',n:[...],d:[...]} */
+function fold(A){
+  for(let i=0;i<A.length;i++){const a=A[i];if(a.k!=='ch'||a.c!=='/')continue;
+    let j=i-1,spaced=false;while(isSp(A[j])){j--;spaced=true}
+    let e=j;while(j>=0){const b=A[j];if(b.k==='ch'&&b.c==='|'&&j===e){let k=j-1;while(k>=0&&!(A[k].k==='ch'&&A[k].c==='|'))k--;if(k<0)break;j=k-1;continue}if(b.k==='ch'&&CLOSE.includes(b.c)){const k=matchBack(A,j);if(k<0)break;j=k-1;continue}if(opnd(A,j)){j--;continue}break}
+    let ls=j+1;if(ls>e)continue;
+    /* fonction devant : ln 2 / t½ */
+    {let q=ls-1;if(isSp(A[q])){let w='',r=q-1;while(r>=0&&A[r].k==='ch'&&/[a-z]/.test(A[r].c)){w=A[r].c+w;r--}if(FUN.test(w)&&!(r>=0&&opnd(A,r)))ls=r+1}}
+    let k=i+1;while(isSp(A[k])){k++;spaced=true}const rs=k;
+    while(k<A.length){const b=A[k];if(b.k==='ch'&&OPEN.includes(b.c)){const m=matchFwd(A,k);if(m<0)break;k=m+1;continue}if(opnd(A,k)){k++;continue}break}
+    if(FUN.test(txt(A.slice(rs,k)))&&isSp(A[k])&&opnd(A,k+1)){k++;while(k<A.length&&opnd(A,k))k++}
+    const re=k-1;if(re<rs)continue;
+    const L=A.slice(ls,e+1),R=A.slice(rs,re+1);
+    if(skip(L,R,spaced))continue;
+    {let q=ls-1;while(isSp(A[q])||A[q]&&A[q].k==='tag')q--;let w='';while(q>=0&&A[q].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[q].c)){w=A[q].c+w;q--}
+     let r2=re+1;while(isSp(A[r2]))r2++;let w2='';while(r2<A.length&&A[r2].k==='ch'&&/[A-Za-zÀ-ÿ]/.test(A[r2].c)){w2+=A[r2].c;r2++}
+     if(/^\d+$/.test(txt(L).trim())&&/^(image|Image|images|vue|Vue|tir|Tir|tirs|essai|étape|Étape|etape|Etape|défis|Défis|défi|Défi|question|Question|mission|Mission|page|Page|essai|Essai|score|Score|note|Note|niveau|Niveau|série|Série)$/.test(w)||/^(critères|critère|défis|défi|points|point|bonnes|questions|réussis|réussies|étapes)$/.test(w2))continue}
+    const strip=X=>{if(X.length>=2&&X[0].k==='ch'&&X[0].c==='('&&matchFwd(X,0)===X.length-1)return X.slice(1,-1);return X};
+    A.splice(ls,re-ls+1,{k:'F',n:strip(L),d:strip(R)});i=ls}
+  return A}
+/* ---- sortie HTML ---- */
+function outH(A){return A.map(a=>a.k==='F'?`<span class="fr"><span class="nu">${outH(a.n)}</span><span class="de">${outH(a.d)}</span></span>`:a.s).join('')}
+const EXPL=/\\frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+function html(s){if(s.indexOf('√(')>=0)s=sqH(s);if(s.indexOf('/')<0&&s.indexOf('\\frac')<0)return s;
+  let o=s.replace(EXPL,(m,a,b)=>`<span class="fr"><span class="nu">${html(a)}</span><span class="de">${html(b)}</span></span>`);
+  if(o.indexOf('/')<0)return o;
+  return outH(fold(atomsHTML(o)))}
+/* ---- sortie « parts » pour MK.R (SVG) ---- */
+function outP(A){const P=[];let buf='';for(const a of A){if(a.k==='F'){if(buf)P.push(buf);buf='';P.push({f:[outP(a.n),outP(a.d)]})}else if(a.k==='Q'){if(buf)P.push(buf);buf='';P.push({q:outP(fold(a.a))})}else buf+=a.s}if(buf)P.push(buf);return P}
+const SQS='<span class="sqs"><svg viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 14.5L3.6 12.6L7 23L11.6 .8"/></svg></span>';
+function sqH(s){let i;while((i=s.lastIndexOf('√('))>=0){let d=0,j=-1;for(let k=i+1;k<s.length;k++){if(s[k]==='(')d++;else if(s[k]===')'){d--;if(!d){j=k;break}}}if(j<0)break;const inner=s.slice(i+2,j);const ih=html(inner);s=s.slice(0,i)+`<span class="sq${ih.indexOf('class="fr"')>=0?' sqf':''}">${SQS}<span class="sqc">${ih}</span></span>`+s.slice(j+1)}return s}
+function parts(s){s=String(s);if(s.indexOf('<')>=0||(s.indexOf('/')<0&&s.indexOf('\\frac')<0&&s.indexOf('√(')<0))return null;
+  let A;const ex=[];let o=s.replace(EXPL,(m,a,b)=>{ex.push({k:'F',n:atomsTXT(a),d:atomsTXT(b)});return''});
+  A=groupQ(atomsTXT(o).map(a=>a.c===''?ex.shift():a));A.forEach(a=>{if(a.k==='F'){a.n=fold(a.n);a.d=fold(a.d)}});
+  A=fold(A);if(!A.some(a=>a.k==='F'||a.k==='Q'))return null;return outP(A)}
+return{html,parts,_fold:fold,_atomsTXT:atomsTXT}})();
+
+/* Typographie « comme à la main » : indices, exposants, vecteurs et nuclides dans le HTML et le SVG */
+(()=>{
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',SUBD='₀₁₂₃₄₅₆₇₈₉';
+const NUC=/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₋₊]?[₀₁₂₃₄₅₆₇₈₉]+)([A-Z][a-z]?|[a-zαβγνp](?![a-z]))/g;
+const SUB=/([^\s_{(<>])_(\{[^}]*\}|[^\s{}(),;:=+−/·<>'"]+)/g,SUP=/\^\{([^}]*)\}/g,VEC=/(.)⃗/g;
+const need=s=>s.indexOf('_')>=0||s.indexOf('⃗')>=0||s.indexOf('^{')>=0||/[⁰¹²³⁴⁵⁶⁷⁸⁹][₋₊₀₁₂₃₄₅₆₇₈₉]/.test(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const nucH=(m,a,z,x)=>`<span class="nuc"><span class="az"><span>${[...a].map(c=>SUPD.indexOf(c)).join('')}</span><span>${[...z].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join('')}</span></span>${x}</span>`;
+const htmlify=s=>esc(s).replace(NUC,nucH).replace(VEC,'<span class="v">$1</span>').replace(SUB,(m,b,t)=>b+'<sub>'+t.replace(/^\{|\}$/g,'')+'</sub>').replace(SUP,'<sup>$1</sup>');
+const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','CODE','PRE','OPTION']);
+function fixHTML(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.has(p.nodeName)||p.closest&&p.closest('svg'))return NodeFilter.FILTER_REJECT;return need(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  const L=[];while(w.nextNode())L.push(w.currentNode);
+  for(const n of L){const t=document.createElement('template');t.innerHTML=htmlify(n.nodeValue);n.parentNode.replaceChild(t.content,n)}}
+/* SVG : reconstruit les <text> simples avec des tspans et dessine les flèches de vecteurs */
+const NS='http://www.w3.org/2000/svg';
+function fixText(el){const src=el.textContent;if(el.__typo===src||!need(src)||el.querySelector('tspan'))return;
+  const fs=parseFloat(getComputedStyle(el).fontSize)||15;let s=src.replace(SUB,(m,b,t)=>b+'\u0001'+t.replace(/^\{|\}$/g,'')+'\u0002').replace(SUP,'\u0003$1\u0002');
+  s=s.replace(NUC,(m,a,z,x)=>'\u0003'+[...a].map(c=>SUPD.indexOf(c)).join('')+'\u0002'+'\u0001'+[...z].map(c=>c==='₋'?'−':c==='₊'?'+':SUBD.indexOf(c)).join('')+'\u0002'+x);
+  while(el.firstChild)el.removeChild(el.firstChild);let mode=0,dy=0,idx=0;const vec=[];let buf='';
+  const flush=()=>{if(!buf)return;const t=document.createElementNS(NS,'tspan');const target=mode===1?fs*.3:mode===2?-fs*.42:0;t.setAttribute('dy',(target-dy).toFixed(1));dy=target;if(mode)t.style.fontSize=(fs*.7).toFixed(1)+'px';t.textContent=buf;el.appendChild(t);buf=''};
+  for(let i=0;i<s.length;i++){const c=s[i];if(c==='\u0001'||c==='\u0003'){flush();mode=c==='\u0001'?1:2;continue}if(c==='\u0002'){flush();mode=0;continue}
+    if(s[i+1]==='⃗'){vec.push(idx);buf+=c;idx++;i++;continue}buf+=c;idx++}
+  flush();if(dy){const t=document.createElementNS(NS,'tspan');t.setAttribute('dy',(-dy).toFixed(1));t.textContent='​';el.appendChild(t)}
+  el.__typo=el.textContent;
+  if(vec.length&&el.parentNode){const old=el.__arrows||[];old.forEach(a=>a.remove());el.__arrows=[];const col=getComputedStyle(el).fill;
+    for(const i of vec){try{const r=el.getExtentOfChar(i);const y=r.y-1,x1=r.x+r.width*.1,x2=r.x+r.width*.95;const p=document.createElementNS(NS,'path');
+      p.setAttribute('d',`M${x1} ${y}H${x2}M${x2-4} ${y-3}L${x2} ${y}L${x2-4} ${y+3}`);p.setAttribute('style',`fill:none;stroke:${col};stroke-width:1.4;stroke-linecap:round`);if(el.getAttribute('transform'))p.setAttribute('transform',el.getAttribute('transform'));
+      el.parentNode.insertBefore(p,el.nextSibling);el.__arrows.push(p)}catch(e){}}}}
+function fitText(el){if(!IS_LAB)return;const key=el.textContent;if(el.__fit===key)return;el.__fit=key;const svg=el.ownerSVGElement;if(!svg||!svg.viewBox||!svg.viewBox.baseVal||!svg.viewBox.baseVal.width||el.getAttribute('transform'))return;
+  try{const vb=svg.viewBox.baseVal,b=el.getBBox();if(!b.width)return;const L=vb.x+3,Rr=vb.x+vb.width-3;if(b.x>=L&&b.x+b.width<=Rr)return;
+    const an=getComputedStyle(el).textAnchor||'start';const avail=an==='middle'?2*Math.min(b.x+b.width/2-L,Rr-b.x-b.width/2):an==='end'?b.x+b.width-L:Rr-b.x;
+    if(avail<=10)return;const k=Math.max(.55,avail/b.width);const fs=parseFloat(getComputedStyle(el).fontSize)||14;el.style.fontSize=(fs*k).toFixed(1)+'px'}catch(e){}}
+const IS_LAB=!!document.querySelector('.lab3')||/\/labs\//.test(location.pathname);
+function fixSVG(root){(root.nodeName==='text'?[root]:root.querySelectorAll?[...root.querySelectorAll('text')]:[]).forEach(t=>{if(t.closest('g[data-mk]'))return;if(fracSVG(t))return;fixText(t);fitText(t)})}
+const BAD='input,button,select,textarea,svg,canvas,video,iframe';
+function fixFrac(root){if(!window.FRAC)return;const set=new Set();const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.has(p.nodeName)||p.closest&&(p.closest('svg')||p.closest('.fr')||p.closest('.sq')))return NodeFilter.FILTER_REJECT;const v=n.nodeValue;return v.indexOf('/')>=0||v.indexOf('\\frac')>=0||v.indexOf('√(')>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  while(w.nextNode()){let p=w.currentNode.parentNode;if(p.nodeName==='SUB'||p.nodeName==='SUP')continue;if(/^(B|I|EM|STRONG|SPAN)$/.test(p.nodeName)&&p.parentNode&&p.parentNode.nodeType===1&&!p.parentNode.querySelector(BAD))p=p.parentNode;set.add(p)}
+  for(const p of set){if(!p.isConnected||p===document.body||p.querySelector(BAD))continue;const o=p.innerHTML,n=FRAC.html(o);if(n!==o)p.innerHTML=n}}
+function fracSVG(el){if(!window.FRAC||!window.MK||el.__frac||el.querySelector('tspan'))return false;const src=el.textContent;if(src.indexOf('/')<0&&src.indexOf('\\frac')<0&&src.indexOf('√(')<0)return false;
+  const P=FRAC.parts(MK.norm(src));if(!P)return false;el.__frac=1;
+  try{const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize)||15,b=+cs.fontWeight>=600,an=cs.textAnchor||'start',col=cs.fill&&cs.fill!=='none'?cs.fill:'currentColor';
+    const x=parseFloat(el.getAttribute('x'))||0,y=parseFloat(el.getAttribute('y'))||0,w=MK.W(P,fs);const x0=an==='middle'?x-w/2:an==='end'?x-w:x;
+    const g=document.createElementNS(NS,'g');if(el.getAttribute('transform'))g.setAttribute('transform',el.getAttribute('transform'));if(b)g.setAttribute('font-weight','700');g.innerHTML=MK.R(x0,y,P,fs,col);el.replaceWith(g);return true}catch(e){return false}}
+let pending=false;const queue=new Set();
+const run=()=>{pending=false;for(const n of queue){if(!n.isConnected)continue;if(n.closest&&n.closest('svg')||n.nodeName==='svg')fixSVG(n);else{fixHTML(n);fixFrac(n);if(n.querySelectorAll)n.querySelectorAll('svg').forEach(fixSVG)}}queue.clear()};
+const mo=new MutationObserver(ms=>{for(const m of ms){const t=m.type==='characterData'?m.target.parentNode:m.target;if(t)queue.add(t)}if(!pending){pending=true;Promise.resolve().then(run)}});
+const start=()=>{queue.add(document.body);run();mo.observe(document.body,{childList:true,subtree:true,characterData:true})};
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+window.TYPO={htmlify,fixHTML,fixSVG,fixFrac};
+})();
+
+/* Confort sur téléphone et tablette : figure collée en haut, navigation toujours visible,
+   mise en page côte à côte en paysage, bouton pour agrandir la figure. */
+(function(){
+if(window.__MOB)return;window.__MOB=1;
+const PORT='(max-width:900px) and (orientation:portrait), (max-width:600px)';
+const LAND='(orientation:landscape) and (max-height:520px)';
+const st=document.createElement('style');
+st.textContent=`
+@media ${PORT}{
+ .top{gap:8px;padding:8px 10px}.top .ttl b{font-size:17px}
+ .tabs,.wins{flex-wrap:wrap;overflow:visible;gap:4px}
+ .tabs button{padding:7px 10px;font-size:13.5px}
+ .panel.on{padding:8px;gap:8px}
+ .panel.on>.stagebox:not(:has(.shelf:not([hidden]))){position:sticky;top:0;z-index:6;align-self:start;max-height:46vh;border-radius:12px;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
+ .side{padding:12px 14px}
+ .side .ctrl:has(.b-next,.b-go){position:sticky;bottom:0;z-index:4;background:var(--card);margin:0 -14px -12px;padding:10px 14px;border-radius:0 0 18px 18px;box-shadow:0 -8px 12px -10px rgb(0 0 0/.35)}
+ .lab3{padding:8px;gap:8px}
+ .lab3 .col1{position:sticky;top:0;z-index:6;background:var(--bg);padding-bottom:4px}
+ .lab3 .col1 .fig{max-height:44vh;box-shadow:0 6px 16px -6px rgb(0 0 0/.35)}
+ .lab3 .col1 .legend{display:none}
+}
+@media ${LAND}{
+ .app{height:auto;min-height:100vh}
+ .top{padding:3px 8px;gap:6px;flex-wrap:nowrap}.top .home{font-size:0!important;padding:4px 8px}.top .home::before{content:'←';font-size:20px}.top .ttl small{display:none}.top .ttl b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+ .top .chip{min-width:32px;height:32px;font-size:17px}.top .home{padding:4px 6px;font-size:14px}
+ .tabs,.wins{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar,.wins::-webkit-scrollbar{display:none}.tabs button,.wins button{padding:5px 9px;font-size:13px;min-height:34px}
+ .panel.on{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);height:auto;padding:6px;gap:6px}
+ .panel.on>.stagebox:not(:has(.shelf:not([hidden]))){aspect-ratio:auto;position:sticky;top:4px;align-self:start;height:calc(100vh - 58px);height:calc(100dvh - 58px)}
+ .side .ctrl:has(.b-next,.b-go){position:sticky;bottom:0;z-index:4;background:var(--card);margin:0 -12px -8px;padding:8px 12px;box-shadow:0 -8px 12px -10px rgb(0 0 0/.35)}
+ .side .scroll{overflow:visible}
+ .side{padding:8px 12px;border-radius:12px}.side h2{font-size:19px}
+ .lab3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+ .lab3 .col1{grid-column:1;grid-row:1;position:sticky;top:0;align-self:start;z-index:6;background:var(--bg)}
+ .lab3 .col1 .fig{aspect-ratio:540/400!important;max-height:calc(100dvh - 60px)}
+ .lab3 .col1 .legend{display:none}
+ .lab3 .col2{grid-column:1;grid-row:2}
+ .lab3 .col3{grid-column:2;grid-row:1/span 2}
+}
+.mob-zoom{display:none;position:fixed;right:10px;top:10px;z-index:60;border:0;border-radius:22px;padding:8px 12px;min-height:40px;font:700 13px Arial,'Helvetica Neue',Helvetica,sans-serif;opacity:.92;background:var(--acc,#0f7f81);color:#fff;box-shadow:0 6px 18px rgb(0 0 0/.3);cursor:pointer}
+@media ${PORT}{.mob-zoom.has{display:block}}
+@media ${LAND}{.mob-zoom.has{display:block;top:auto;bottom:10px;right:auto;left:10px}}
+.mob-big{position:fixed!important;inset:0!important;z-index:55!important;max-height:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:var(--card,#fff)!important}
+.mob-big.mob-rot{inset:auto!important;top:50%!important;left:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)}
+.mob-big>svg,.mob-big svg.figsvg{position:absolute;inset:0;width:100%!important;height:100%!important}
+body.mob-lock{overflow:hidden}
+.mob-tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:61;background:rgba(20,24,30,.85);color:#fff;font:13px Arial,sans-serif;padding:6px 12px;border-radius:16px;pointer-events:none}
+`;
+document.head.appendChild(st);
+const btn=document.createElement('button');btn.className='mob-zoom';btn.type='button';btn.textContent='⤢ Agrandir';btn.setAttribute('aria-label','Agrandir la figure');
+let big=null,tip=null;
+const visible=e=>e&&e.offsetParent!==null&&e.getClientRects().length>0;
+function target(){const c=[...document.querySelectorAll('.panel.on>.stagebox, .lab3 .col1 .fig, .stagebox')];return c.find(visible)}
+function close(){if(!big)return;big.classList.remove('mob-big','mob-rot');big=null;document.body.classList.remove('mob-lock');btn.textContent='⤢ Agrandir';if(tip){tip.remove();tip=null}dispatchEvent(new Event('resize'))}
+function open(){const t=target();if(!t)return;big=t;t.classList.add('mob-big');if(innerHeight>innerWidth)t.classList.add('mob-rot');document.body.classList.add('mob-lock');btn.textContent='✕ Réduire';
+ if(t.classList.contains('mob-rot')){tip=document.createElement('div');tip.className='mob-tip';tip.textContent='Tourne ton téléphone pour lire la figure';document.body.appendChild(tip);setTimeout(()=>{if(tip){tip.remove();tip=null}},3500)}
+ dispatchEvent(new Event('resize'))}
+btn.addEventListener('click',()=>big?close():open());
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('orientationchange',()=>{if(big){const t=big;close();setTimeout(()=>{big=null;open()},250)}});
+document.addEventListener('click',e=>{if(e.target.closest('.tabs button,.wins button'))close()},true);
+function check(){btn.classList.toggle('has',!!target()||!!big)}
+function init(){document.body.appendChild(btn);check();new MutationObserver(()=>{clearTimeout(init.t);init.t=setTimeout(check,150)}).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
+</script></body></html>

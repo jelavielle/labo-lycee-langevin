@@ -27,7 +27,7 @@ function video(t){const ph=Math.min(3,Math.floor(t)),f=Math.min(1,t-ph);let s=`<
   s+=`<rect x="520" y="40" width="10" height="210" style="fill:var(--energie)"/>`+T(500,150,'1,00 m',{a:'end',s:13,b:1})+(ph<3?G.rep(300,40,{ydown:1,lx:150,ly:300,jleft:1}):'');
   if(ph===0){const n=Math.floor(f*12);s+=`<circle cx="300" cy="${P[Math.min(11,n)][1]}" r="12" style="fill:var(--acc)"/>`+bubble(60,330,320,'filmer avec une règle étalon dans le plan')}
   if(ph>=1){const n=ph===1?Math.floor(f*12):12;for(let i=0;i<n;i++)s+=`<path d="M${290} ${P[i][1]}h20M300 ${P[i][1]-10}v20" style="stroke:var(--acc);stroke-width:2"/>`;if(ph===1)s+=bubble(60,330,320,'pointer le centre de la bille image par image')}
-  if(ph===2){s+=bubble(60,330,420,'échelle : 1,00 m ↔ 210 px · τ = 1/25 s');const v=[];for(let i=1;i<11;i++)if(i<f*11){const vv=(P[i+1][1]-P[i-1][1])/210/(2*tau);s+=arrow(300,P[i][1],300+vv*14,P[i][1],'var(--ink)')}}
+  if(ph===2){s+=bubble(60,330,420,'échelle : 1,00 m ↔ 210 px · τ = 0,04 s');const v=[];for(let i=1;i<11;i++)if(i<f*11){const vv=(P[i+1][1]-P[i-1][1])/210/(2*tau);s+=arrow(300,P[i][1],300+vv*14,P[i][1],'var(--ink)')}}
   if(ph===3){const pts=[];for(let i=1;i<11;i++)pts.push([i*tau,(P[i+1][1]-P[i-1][1])/210/(2*tau)]);s=plot(80,40,460,290,[0,.5],[0,5],[{pts:pts.filter((q,i)=>i<f*12),dots:1}],'t (s)','v (m/s)',{tx:[0,.1,.2,.3,.4,.5],ty:[0,1,2,3,4,5]}).svg;if(f>.7)s+=bubble(300,320,230,'droite : a = pente ≈ 9,8 m/s²')}
   return s}
 const SL_V=[

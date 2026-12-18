@@ -314,7 +314,8 @@ G.meter=(x,y,w,h,txt,name)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" 
 G.electrode=(cx,ty,L=150)=>`<rect x="${cx-6}" y="${ty}" width="12" height="${L}" rx="5" style="fill:var(--ink)"/><circle cx="${cx}" cy="${ty+L}" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
 G.drop=(x,y,col=G.LIQ)=>`<path d="M${x} ${y-7}q6 8 0 12q-6-4 0-12z" style="fill:${col};stroke:var(--ink);stroke-width:1"/>`;
 G.arrow=(x1,y1,x2,y2,c='var(--acc)')=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:${c};stroke-width:3;fill:none"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}z" style="fill:${c}"/>`};
-G.bubble=(x,y,w,txt)=>{let fs=14;if(window.MK){const tw=MK.wSeg(MK.norm(txt),14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}return`<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" style="fill:var(--acc)"/>${G.t(x+w/2,y+17+fs*.36,txt,{s:fs,b:1,c:'#fff'})}`};
+G.bubble=(x,y,w,txt)=>{let fs=14,fr=false;if(window.MK){const n=MK.norm(txt),P=window.FRAC&&txt.indexOf('<')<0?FRAC.parts(n):null;fr=!!P&&JSON.stringify(P).indexOf('"f":')>=0;const tw=P?MK.W(P,14,true):MK.wSeg(n,14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}
+  const h=fr?Math.round(2.2*fs+14):34,y0=y+17-h/2,by=fr?y+17+fs*.32:y+17+fs*.36;return`<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="${h/2}" style="fill:var(--acc)"/>${G.t(x+w/2,by,txt,{s:fs,b:1,c:'#fff'})}`};
 G.zoom=(cx,cy,r,inner)=>{const id='z'+(uid++);return`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--card)"/><g clip-path="url(#${id})">${inner}</g><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`};
 G.ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
 G.seg=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
@@ -586,9 +587,27 @@ const f=(x,d)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('
 const sci=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return f(m,n-1)+'×10<sup>'+String(e).replace('-','−')+'</sup>'};
 Object.assign(window,{MG:{D,box,fr,A,B,O,gExpLn,gDecay,gCharge,gCool,projectile,slope,fall,ground,mini,rnd,pick,f,sci}});
 }
-</script><script>{
+</script><script>/* Diagnostic des erreurs classiques sur une réponse numérique : v (élève) comparée à A (attendu) */
+window.DIAG=(v,A,S={})=>{if(!isFinite(v)||!isFinite(A)||A===0||v===0)return null;const tol=Math.max(.015,(S.tol||.02)*1.5);const near=(x,y)=>Math.abs(x-y)<=tol*Math.abs(y);
+  const u=String(typeof S.u==='function'?'':S.u||'');const big=x=>x>1?'trop grande':'trop petite';
+  if(near(v,-A))return 'Attention au <b>signe</b> : ta valeur a la bonne taille, mais le signe opposé (travail résistant ? énergie libérée ? sens du vecteur ?).';
+  {const r=Math.abs(v/A);if(Math.abs(r-9.81)<.1||Math.abs(1/r-9.81)<.1)return 'Ta réponse est environ <b>10 fois '+big(r)+'</b> : as-tu oublié g (ou l’as-tu mis en trop) ? Masse en kg et poids en N, ce n’est pas pareil.'}
+  for(const s of[1,-1])for(let k=-12;k<=12;k++){if(!k)continue;if(!near(v,s*A*10**k))continue;const n=Math.abs(k),f=n===3?'1 000':n===6?'un million de':n===2?'100':n===1?'10':'10'+String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+    const why=n===3?'une conversion oubliée ? (g ↔ kg, mL ↔ L, ms ↔ s, mA ↔ A, kJ ↔ J, km ↔ m)':n===6?'une conversion d’unité au carré ou au cube ? (mL ↔ m³, cm² ↔ m², mg ↔ kg)':n===2?'cm ↔ m, ou un pourcentage (× 100) en trop ou en moins ?':n===1?'une virgule mal placée ou une puissance de 10 décalée ?':'vérifie les puissances de 10 et les préfixes (n, µ, m, k, M…).';
+    return `Ta réponse est <b>${f} fois ${big(v/A>0?Math.abs(v/A):Math.abs(v/A))}</b> : ${why}`+(s<0?' Et attention au signe.':'')}
+  if(near(v,A*3.6)||near(v,A/3.6))return 'Ta réponse est <b>3,6 fois '+big(Math.abs(v/A))+'</b> : conversion km/h ↔ m/s (on divise par 3,6 pour passer en m/s).';
+  for(const [f,t] of[[60,'60 (secondes ↔ minutes)'],[3600,'3 600 (secondes ↔ heures)']])if(near(v,A*f)||near(v,A/f))return `Ta réponse est <b>${t.split(' ')[0]} fois ${big(Math.abs(v/A))}</b> : conversion de durée ${t.slice(t.indexOf('('))}.`;
+  if(near(v,A*180/Math.PI)||near(v,A*Math.PI/180))return 'Problème d’<b>angle</b> : ta calculatrice est-elle en mode <b>degrés</b> ? (radians ↔ degrés)';
+  if(Math.abs(A)!==1&&Math.abs(Math.abs(A)-1)>.15&&near(v,1/A))return 'On dirait que tu as <b>inversé la fraction</b> : tu as calculé b ÷ a au lieu de a ÷ b. Repars de la formule.';
+  if(Math.abs(Math.abs(A)-1)>.15&&near(v,A*A))return 'Tu as peut-être oublié une <b>racine carrée</b> (par exemple v = √(2gh)).';
+  if(A>0&&Math.abs(A-1)>.15&&near(v,Math.sqrt(A)))return 'Tu as peut-être oublié un <b>carré</b> (v², d², I²…) ou pris une racine en trop.';
+  if(near(v,2*A)||near(v,A/2))return 'Ta réponse est <b>2 fois '+big(Math.abs(v/A))+'</b> : as-tu oublié le ½ (E<sub>c</sub> = ½ m v²), un aller-retour, ou un coefficient 2 de l’équation ?';
+  if(near(v,A*4.18)||near(v,A/4.18))return 'Facteur 4,18 : vérifie la capacité thermique (c en J·kg⁻¹·°C⁻¹ ou en J·g⁻¹·°C⁻¹).';
+  const e=Math.abs(v-A)/Math.abs(A);if(e<.08)return 'Tu y es <b>presque</b> : garde plus de chiffres dans les calculs intermédiaires et n’arrondis qu’à la fin.';
+  return null};
+{
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const num=s=>parseFloat(String(s).replace(',','.').replace(/\s/g,''));
+const num=s=>{let t=String(s).replace(/\s/g,'').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>'0123456789-+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]).replace(/−/g,'-');t=t.replace(/[×x*·]10\^?\(?([+-]?\d+)\)?$/i,'e$1');return parseFloat(t)};
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const store=k=>({get(n,d){try{const v=localStorage.getItem(k+'.'+n);return v==null?d:JSON.parse(v)}catch(e){return d}},set(n,v){try{localStorage.setItem(k+'.'+n,JSON.stringify(v))}catch(e){}}});
 window.SCI=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=x/10**e;return (m.toFixed(n-1)).replace('.',',')+'×10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||(c==='-'?'⁻':c)).join('')};
@@ -596,7 +615,7 @@ window.RND=(a,b,d=0)=>{const k=10**d;return Math.round((a+Math.random()*(b-a))*k
 window.Chap=function(CH){
   document.documentElement.style.setProperty('--acc',`var(--${CH.theme})`);
   const st=store('chap.'+CH.num);
-  document.body.innerHTML=`<div class="app"><header class="top"><a class="home" href="../index.html">← Chapitres</a><span class="chip num">${CH.chip||CH.num}</span><div class="ttl"><small>${CH.sub||CH.themeName+' · Chapitre '+CH.num}</small><b>${CH.title}</b></div>
+  document.body.innerHTML=`<div class="app"><header class="top"><a class="home" href="../index.html${CH.level?'#'+CH.level:'#terminale'}">← Chapitres</a><span class="chip num">${CH.chip||CH.num}</span><div class="ttl"><small>${CH.sub||CH.themeName+' · Chapitre '+CH.num}</small><b>${CH.title}</b></div>
   <nav class="tabs" role="tablist">${CH.tabs.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}">${t.label}</button>`).join('')}</nav></header>
   <main id="main">${CH.tabs.map((t,i)=>`<section class="panel${i===0?' on':''}" id="pan${i}" role="tabpanel"></section>`).join('')}</main></div>`;
   let active=0;const players=[];
@@ -639,12 +658,12 @@ window.Chap=function(CH){
       q('.b-hint').style.display=(val(S.hints)||[]).length?'':'none';q('.b-go').textContent=S.kind==='do'?'Lancer la manipulation':S.kind==='end'?'Terminer':S.kind==='order'?'Continuer':'Valider';q('.b-go').disabled=S.kind==='order';
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
-    function fb(t,ok){const e=q('.fb');e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
+    function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
     function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
-      if(S.kind==='num'){const v=num(q('.ans').value);if(!isFinite(v)){fb('Écris un nombre (la virgule est acceptée).',false);return}const A=val(S.a);const e=(v-A)/A;if(Math.abs(e)<=S.tol)win();else{fb((S.ko&&S.ko(v,V))||('Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+'.'),false);if(hints===0)q('.b-hint').onclick()}}
+      if(S.kind==='num'){const v=num(q('.ans').value);if(!isFinite(v)){fb('Écris un nombre (la virgule est acceptée).',false);return}const A=val(S.a);const e=A?(v-A)/A:v;if(A?Math.abs(e)<=S.tol:Math.abs(v)<=(S.atol||1e-9))win();else{fb((S.ko&&S.ko(v,V))||(window.DIAG&&DIAG(v,A,{tol:S.tol,u:val(S.u)}))||('Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+'.'),false);if(hints===0)q('.b-hint').onclick()}}
       if(S.kind==='choice'){const r=P.querySelector(`input[name=c${ti}]:checked`);if(!r){fb('Choisis une réponse.',false);return}if(+r.value===val(S.a))win();else{fb((val(S.why)&&val(S.why)[+r.value])||'Non, relis bien la question.',false)}}
       if(S.kind==='mat'){const sel=[...P.querySelectorAll('.mat input:checked')].map(i=>+i.value);const IT=val(S.items),bad=sel.filter(j=>!IT[j].good),miss=IT.map((it,j)=>it.good&&!sel.includes(j)?j:-1).filter(j=>j>=0);
         if(!bad.length&&!miss.length)win();else fb(bad.length?IT[bad[0]].name+' : '+IT[bad[0]].why:'Il manque encore '+miss.length+' élément(s) indispensable(s).',false)}
@@ -654,7 +673,7 @@ window.Chap=function(CH){
     return{enter(){},tick(dt){const S=T.stages[k];if(anim){ap=Math.min(1,ap+dt/(S.dur||6));if(ap>=1){anim=false;win()}}svg.innerHTML=S.frame?S.frame(S.kind==='do'?ap:(solved?1:0),ctx,V):''}}}
 
   /* ---------- labos ---------- */
-  function labs(P,T){P.classList.add('labs');P.style.gridTemplateColumns='1fr';P.innerHTML=`<div class="side" style="overflow:auto"><p class="kick">${T.kick||''}</p><h2>${T.title||'Labos libres'}</h2><p>${T.html||''}</p><div class="cards">${T.items.map(it=>`<a class="lab-card" href="${it.href}"><b>${it.t}</b><small>${it.d}</small><span>Ouvrir le labo →</span></a>`).join('')}</div></div>`;return{}}
+  function labs(P,T){P.classList.add('labs');P.style.gridTemplateColumns='1fr';P.innerHTML=`<div class="side" style="overflow:auto"><p class="kick">${T.kick||''}</p><h2>${T.title||'Labos libres'}</h2><p>${T.html||''}</p><div class="cards">${T.items.map(it=>`<a class="lab-card" href="${it.href}"><b>${it.t}</b><small>${it.d}</small><span>${it.cta||"Ouvrir le labo"} →</span></a>`).join('')}</div></div>`;return{}}
 };
 }
 </script><script>{
@@ -711,7 +730,10 @@ const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoi
  {title:'Linéariser pour trouver λ',kind:'num',html:v=>{const T=[0,2,4,6,8,10];return`<p>Mesures d’activité :</p><table class="mt"><tr><th>t (min)</th>${T.map(t=>`<td>${t}</td>`).join('')}</tr><tr><th>N</th>${T.map(t=>`<td>${Math.round(v.N0*Math.exp(-v.lam*t))}</td>`).join('')}</tr></table><p class="small">Calcule ln N pour deux points éloignés, puis la pente.</p>`},q:'Quelle est la constante λ ?',u:'min⁻¹',a:v=>v.lam,tol:.03,hints:v=>['ln N = −λ t + ln N₀ : la pente de ln N(t) vaut −λ.','λ = (ln N(0) − ln N(10)) / 10.'],frame:(p,c,v)=>{const pts=[0,2,4,6,8,10].map(t=>[t,Math.log(v.N0*Math.exp(-v.lam*t))]);const y0=Math.floor(pts[5][1])-1,y1=Math.ceil(pts[0][1]);return plot(90,40,450,300,[0,10],[y0,y1],[{pts,dots:1,c:B},...(p?[{pts:[pts[0],pts[5]],w:2,c:O}]:[])],'t (min)','ln N',{tx:[0,2,4,6,8,10],ty:Array.from({length:y1-y0+1},(_,i)=>y0+i)}).svg}},
  {title:'Quel graphique tracer ?',kind:'choice',html:`<p>On veut prouver que la tension u<sub>C</sub>(t) lors d’une décharge suit une loi exponentielle.</p>`,q:'Quel tracé permet de le vérifier ?',opts:['u<sub>C</sub> en fonction de t : on regarde si ça descend.','ln u<sub>C</sub> en fonction de t : les points doivent être alignés.','u<sub>C</sub> en fonction de 1/t.','e<sup>u<sub>C</sub></sup> en fonction de t.'],a:1,why:['Beaucoup de courbes descendent : ce n’est pas une preuve.',,'Cela testerait une loi en 1/t.','Ce n’est pas la bonne transformation.'],hints:['u<sub>C</sub> = E e<sup>−t/τ</sup> ⇒ ln u<sub>C</sub> = ln E − t/τ.'],frame:p=>gLin(p?1:.4,p?2:1)},
  {title:'Bilan',kind:'end',html:`<p>Bravo ! Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Isoler une variable avec ln, exp et log.</li><li>Dériver et trouver une primitive.</li><li>Prouver une loi exponentielle en traçant ln.</li></ul></div>`,frame:p=>gLin(1,2)}]};
+const MAPT=[[1, "Acide-base", "ln, exp, log, Puissances de 10 et unités"], [2, "Analyse physique", "Fonctions affines et droites, Puissances de 10 et unités, Mesures et incertitudes"], [3, "Analyse chimique", "Dérivées, Fonctions affines et droites, Isoler une grandeur"], [4, "Radioactivité", "ln, exp, log, Prouver une loi exponentielle, Résoudre y′ = a y + b"], [5, "Cinétique", "Dérivées, ln, exp, log, Prouver une loi exponentielle, Résoudre y′ = a y + b"], [6, "Cinématique", "Dérivées, Primitives, Vecteurs"], [7, "Champ uniforme", "Primitives, Mécanique sans frottement, Projections, triangle rectangle"], [8, "Kepler", "1/d², racines, inverses, Puissances de 10 et unités, Vecteurs"], [9, "Évolution spontanée", "Puissances de 10 et unités, Isoler une grandeur"], [10, "Force des acides", "ln, exp, log, Puissances de 10 et unités"], [11, "Ondes", "ln, exp, log, Projections, triangle rectangle, 1/d², racines, inverses"], [12, "Chimie organique", "Mesures et incertitudes, Isoler une grandeur"], [13, "Thermodynamique", "Résoudre y′ = a y + b, Vérifier une solution d’équation différentielle, ln, exp, log"], [14, "Circuit RC", "Résoudre y′ = a y + b, Vérifier une solution d’équation différentielle, Dérivées"], [15, "Lunette", "Projections, triangle rectangle, 1/d², racines, inverses"], [16, "Photons", "Puissances de 10 et unités, Isoler une grandeur, Fonctions affines et droites"], [17, "Fluides", "Isoler une grandeur, 1/d², racines, inverses, Puissances de 10 et unités"]];
+function carteT(p,a=0,b=9){let s='';MAPT.slice(a,b).forEach(([n,c,o],i)=>{if(p<i*.07)return;const y=18+i*42;s+=`<rect x="10" y="${y}" width="580" height="36" rx="6" style="fill:${i%2?'#fff':'var(--soft)'};stroke:var(--line)"/>`+G.t(22,y+23,n+' · '+c,{s:13,b:1,a:'start',c:B})+G.t(220,y+23,o,{s:12,a:'start'})});return s}
 window.CHAP={num:'M1',chip:'∫',theme:'maths',sub:'Boîte à outils · Fiches méthode',title:'Maths : les outils',tabs:[
+ {id:'carte',label:'Quel outil, quel chapitre ?',type:'slides',kick:'Fiche',slides:[{title:'Chapitres 1 à 9',dur:10,html:`<p>Chaque chapitre de Terminale utilise quelques outils mathématiques. Repère ceux de ton chapitre, puis ouvre la fiche (onglets de cette page, page « Équations et mécanique », ou rappels de Première).</p><p class="small">Dans chaque chapitre, l’onglet « Outils maths ∫ » donne les liens directs.</p>`,frame:p=>carteT(p,0,9)},{title:'Chapitres 10 à 17',dur:10,html:`<p>Suite de la carte des outils.</p>`,frame:p=>carteT(p,9,17)}]},
  {id:'ln',label:'ln, exp, log',type:'slides',kick:'Fiche',slides:LN},
  {id:'derivees',label:'Dérivées',type:'slides',kick:'Fiche',slides:DER},
  {id:'primitives',label:'Primitives',type:'slides',kick:'Fiche',slides:PRIM},

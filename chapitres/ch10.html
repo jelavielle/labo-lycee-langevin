@@ -251,7 +251,8 @@ G.meter=(x,y,w,h,txt,name)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" 
 G.electrode=(cx,ty,L=150)=>`<rect x="${cx-6}" y="${ty}" width="12" height="${L}" rx="5" style="fill:var(--ink)"/><circle cx="${cx}" cy="${ty+L}" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
 G.drop=(x,y,col=G.LIQ)=>`<path d="M${x} ${y-7}q6 8 0 12q-6-4 0-12z" style="fill:${col};stroke:var(--ink);stroke-width:1"/>`;
 G.arrow=(x1,y1,x2,y2,c='var(--acc)')=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:${c};stroke-width:3;fill:none"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}z" style="fill:${c}"/>`};
-G.bubble=(x,y,w,txt)=>{let fs=14;if(window.MK){const tw=MK.wSeg(MK.norm(txt),14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}return`<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" style="fill:var(--acc)"/>${G.t(x+w/2,y+17+fs*.36,txt,{s:fs,b:1,c:'#fff'})}`};
+G.bubble=(x,y,w,txt)=>{let fs=14,fr=false;if(window.MK){const n=MK.norm(txt),P=window.FRAC&&txt.indexOf('<')<0?FRAC.parts(n):null;fr=!!P&&JSON.stringify(P).indexOf('"f":')>=0;const tw=P?MK.W(P,14,true):MK.wSeg(n,14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}
+  const h=fr?Math.round(2.2*fs+14):34,y0=y+17-h/2,by=fr?y+17+fs*.32:y+17+fs*.36;return`<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="${h/2}" style="fill:var(--acc)"/>${G.t(x+w/2,by,txt,{s:fs,b:1,c:'#fff'})}`};
 G.zoom=(cx,cy,r,inner)=>{const id='z'+(uid++);return`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--card)"/><g clip-path="url(#${id})">${inner}</g><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`};
 G.ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
 G.seg=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
@@ -289,7 +290,7 @@ const SC=cfg.scenarios||[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],
 const PIPS=[5,10,20,25,50];
 const col=(c,C0)=>`rgba(70,140,230,${(.12+.28*Math.min(1,c/C0)).toFixed(3)})`;
 let M,S;
-function mission(){const sc=PICK(SC),C0=PICK([.1,.05,.2,.5]);const F=sc[0],V1=sc[1],V0=sc[2];
+function mission(){const sc=PICK(SC),C0=PICK(cfg.c0||[.1,.05,.2,.5]);const F=sc[0],V1=sc[1],V0=sc[2];
   let others=PIPS.filter(x=>x!==V0);others=others.sort(()=>Math.random()-.5).slice(0,2);const rack=[V0,...others].sort((a,b)=>a-b);
   M={F,V1,V0,C0,C1:C0/F,rack};
   S={hand:null,flacon:{tilt:0},A:{v:0,c:C0},B:{v:0,c:0},pip:null,pipAt:'rack',prop:'bench',pv:0,pc:C0,vac:0,
@@ -453,11 +454,10 @@ const pHof=c=>c>0?Math.min(7,-Math.log10(c)+.004):7;
 function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk':'bad'}">${b?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`;
   const codes=new Set(S.log.map(l=>l.code));
   const items=[ok(S.usedPip===M.V0,'Bonne pipette jaugée',`V₀ = ${fr(M.V0,1)} mL`),ok(!codes.has('pipFlacon'),'Pas de pipette dans le flacon de solution mère'),ok(!codes.has('bouche')&&!codes.has('propipette'),'Propipette bien utilisée'),
-    ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée'),
-    ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')];
+    ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} mol/L</b>, soit pH = ${fr(pHof(Cth),2)} pour un acide fort.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} mol/L</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
@@ -467,7 +467,7 @@ const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
 function renderSide(){if(S.done)return;const sc=q('.bscroll');
-  sc.innerHTML=`<div class="mission"><p><b>Mission :</b> préparer <b>V₁ = ${fr(M.V1,1)} mL</b> de solution S₁ d’acide chlorhydrique à <b>C₁ = ${SCI(M.C1)} mol/L</b> à partir de la solution mère S₀ à <b>C₀ = ${SCI(M.C0)} mol/L</b>, puis mesurer son pH.</p></div>
+  sc.innerHTML=`<div class="mission"><p><b>Mission :</b> préparer <b>V₁ = ${fr(M.V1,1)} mL</b> de solution S₁ ${cfg.sol||'d’acide chlorhydrique'} à <b>C₁ = ${SCI(M.C1)} ${cfg.unit||'mol/L'}</b> à partir de la solution mère S₀ à <b>C₀ = ${SCI(M.C0)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', puis mesurer son pH'}.</p></div>
   <p class="small">Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.</p>
   <p class="hand">En main : <b>${S.hand?NAMES[S.hand]:'rien'}</b></p>
   <div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;renderCtrl()}
@@ -505,6 +505,7 @@ function nextHint(){const tp=tolP(),tf=tolF();
   if(!S.mixed1&&S.fv<M.V1-tf)return 'Bouche la fiole (bouchon, puis fiole) et agite pour un premier mélange.';
   if(S.fv<M.V1-tf)return (S.stop?'Débouche la fiole, puis c':'C')+'omplète goutte à goutte jusqu’à ce que le bas du ménisque soit sur le trait (loupe).';
   if(!S.homog)return 'Bouche la fiole et retourne-la plusieurs fois pour homogénéiser.';
+  if(cfg.noPH)return 'Ta solution S₁ est prête : clique sur « Terminer : voir le bilan ».';
   if(S.B.v<10)return (S.stop?'Débouche la fiole, puis v':'V')+'erse un peu de S₁ dans le bécher propre : clique sur la fiole, puis sur le bécher propre.';
   if(S.elec!=='B')return 'Plonge l’électrode : clique sur l’électrode, puis sur le bécher propre.';
   return 'Attends que la valeur se stabilise, puis clique sur « Terminer : voir le bilan ».'}
@@ -520,13 +521,14 @@ return{enter(){S.dirty=true},tick}};
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
-  say(t,k='info'){S.msg=t;S.msgK=k;S.dirty=true;side()},
-  err(t,code){S.log.push({t,code});E.say('⚠ '+t,'err')},
+  say(t,k='info'){S.msg=t;S.msgK=k;S.dirty=true;S._dg=null;side()},
+  err(t,code){S.log.push({t,code});const dg=S._dg;E.say('⚠ '+(dg?dg+' ':'')+t,'err')},
+  cmp(x,r,ok){if(!ok&&isFinite(x)&&isFinite(r)&&window.DIAG){const d=DIAG(x,r);if(d)S._dg=d}return ok},
   ok(t){E.say(t,'ok')},
   has(code){return S.log.some(l=>l.code===code)},
   anim(k,d,o={}){S.anim={k,t:0,d,...o};S.dirty=true},
   ap(k){return S.anim&&(!k||S.anim.k===k)?Math.min(1,S.anim.t/S.anim.d):0},
-  inp(k){const v=(S.inputs[k]||'').replace(',','.').replace(/\s/g,'');return v===''?NaN:parseFloat(v)},
+  inp(k){let v=(S.inputs[k]||'').replace(/\s/g,'').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>'0123456789-+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]).replace(/−/g,'-');v=v.replace(/[×x*·]10\^?\(?([+-]?\d+)\)?$/i,'e$1');return v===''?NaN:parseFloat(v)},
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
@@ -687,9 +689,120 @@ const f=(x,d)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d).replace('.',',').replace('
 const sci=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;return f(m,n-1)+'×10<sup>'+String(e).replace('-','−')+'</sup>'};
 Object.assign(window,{MG:{D,box,fr,A,B,O,gExpLn,gDecay,gCharge,gCool,projectile,slope,fall,ground,mini,rnd,pick,f,sci}});
 }
-</script><script>{
+</script><script>/* Diagnostic des erreurs classiques sur une réponse numérique : v (élève) comparée à A (attendu) */
+window.DIAG=(v,A,S={})=>{if(!isFinite(v)||!isFinite(A)||A===0||v===0)return null;const tol=Math.max(.015,(S.tol||.02)*1.5);const near=(x,y)=>Math.abs(x-y)<=tol*Math.abs(y);
+  const u=String(typeof S.u==='function'?'':S.u||'');const big=x=>x>1?'trop grande':'trop petite';
+  if(near(v,-A))return 'Attention au <b>signe</b> : ta valeur a la bonne taille, mais le signe opposé (travail résistant ? énergie libérée ? sens du vecteur ?).';
+  {const r=Math.abs(v/A);if(Math.abs(r-9.81)<.1||Math.abs(1/r-9.81)<.1)return 'Ta réponse est environ <b>10 fois '+big(r)+'</b> : as-tu oublié g (ou l’as-tu mis en trop) ? Masse en kg et poids en N, ce n’est pas pareil.'}
+  for(const s of[1,-1])for(let k=-12;k<=12;k++){if(!k)continue;if(!near(v,s*A*10**k))continue;const n=Math.abs(k),f=n===3?'1 000':n===6?'un million de':n===2?'100':n===1?'10':'10'+String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+    const why=n===3?'une conversion oubliée ? (g ↔ kg, mL ↔ L, ms ↔ s, mA ↔ A, kJ ↔ J, km ↔ m)':n===6?'une conversion d’unité au carré ou au cube ? (mL ↔ m³, cm² ↔ m², mg ↔ kg)':n===2?'cm ↔ m, ou un pourcentage (× 100) en trop ou en moins ?':n===1?'une virgule mal placée ou une puissance de 10 décalée ?':'vérifie les puissances de 10 et les préfixes (n, µ, m, k, M…).';
+    return `Ta réponse est <b>${f} fois ${big(v/A>0?Math.abs(v/A):Math.abs(v/A))}</b> : ${why}`+(s<0?' Et attention au signe.':'')}
+  if(near(v,A*3.6)||near(v,A/3.6))return 'Ta réponse est <b>3,6 fois '+big(Math.abs(v/A))+'</b> : conversion km/h ↔ m/s (on divise par 3,6 pour passer en m/s).';
+  for(const [f,t] of[[60,'60 (secondes ↔ minutes)'],[3600,'3 600 (secondes ↔ heures)']])if(near(v,A*f)||near(v,A/f))return `Ta réponse est <b>${t.split(' ')[0]} fois ${big(Math.abs(v/A))}</b> : conversion de durée ${t.slice(t.indexOf('('))}.`;
+  if(near(v,A*180/Math.PI)||near(v,A*Math.PI/180))return 'Problème d’<b>angle</b> : ta calculatrice est-elle en mode <b>degrés</b> ? (radians ↔ degrés)';
+  if(Math.abs(A)!==1&&Math.abs(Math.abs(A)-1)>.15&&near(v,1/A))return 'On dirait que tu as <b>inversé la fraction</b> : tu as calculé b ÷ a au lieu de a ÷ b. Repars de la formule.';
+  if(Math.abs(Math.abs(A)-1)>.15&&near(v,A*A))return 'Tu as peut-être oublié une <b>racine carrée</b> (par exemple v = √(2gh)).';
+  if(A>0&&Math.abs(A-1)>.15&&near(v,Math.sqrt(A)))return 'Tu as peut-être oublié un <b>carré</b> (v², d², I²…) ou pris une racine en trop.';
+  if(near(v,2*A)||near(v,A/2))return 'Ta réponse est <b>2 fois '+big(Math.abs(v/A))+'</b> : as-tu oublié le ½ (E<sub>c</sub> = ½ m v²), un aller-retour, ou un coefficient 2 de l’équation ?';
+  if(near(v,A*4.18)||near(v,A/4.18))return 'Facteur 4,18 : vérifie la capacité thermique (c en J·kg⁻¹·°C⁻¹ ou en J·g⁻¹·°C⁻¹).';
+  const e=Math.abs(v-A)/Math.abs(A);if(e<.08)return 'Tu y es <b>presque</b> : garde plus de chiffres dans les calculs intermédiaires et n’arrondis qu’à la fin.';
+  return null};
+
+/* ORGA : molécules organiques simples, nom (règles IUPAC du lycée) et formule topologique (SVG).
+   Molécule : {n, br:[{at,len,el}], g:{t,at}|null, flip, es:{n1,n2}|null}
+   g.t : 'OH' alcool, 'CO' cétone, 'CHO' aldéhyde, 'COOH' acide, 'NH2' amine, 'CONH2' amide, 'X' halogène (via br el) */
+window.ORGA=(()=>{
+const ST=['méth','éth','prop','but','pent','hex','hept','oct'];
+const AL=['méthyle','éthyle','propyle','butyle','pentyle'];
+const FAM={OH:'alcool',CO:'cétone',CHO:'aldéhyde',COOH:'acide carboxylique',NH2:'amine',CONH2:'amide',ES:'ester',X:'halogénoalcane',H:'alcane'};
+const PICKR=a=>a[Math.floor(Math.random()*a.length)];
+const cmp=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||99)!==(b[i]||99))return(a[i]||99)-(b[i]||99)}return 0};
+const MULT=['','','di','tri','tétra'];
+function pref(b){return b.el?(b.el==='Cl'?'chloro':'bromo'):(b.len===1?'méthyl':'éthyl')}
+/* nom ; dir forcé (1 ou −1) pour fabriquer des erreurs de numérotation */
+function name(m,force){if(m.es){const a=ST[m.es.n1-1]+'anoate',b=AL[m.es.n2-1];return a+(b[0]==='é'?' d’':' de ')+b}
+  const n=m.n,loc=(k,d)=>d>0?k:n+1-k;const dirs=[1,-1].map(d=>{const g=m.g&&m.g.t!=='X'?[loc(m.g.at,d)]:[];const p=m.br.map(b=>loc(b.at,d)).sort((x,y)=>x-y);return{d,g,p}});
+  let D;if(force)D=dirs.find(x=>x.d===force);else{dirs.sort((x,y)=>cmp(x.g,y.g)||cmp(x.p,y.p)||cmp(alphaLoc(m,x.d),alphaLoc(m,y.d)));D=dirs[0]}
+  const groups={};m.br.forEach(b=>{const k=pref(b);(groups[k]=groups[k]||[]).push(loc(b.at,D.d))});
+  const P=Object.keys(groups).sort((x,y)=>x.localeCompare(y,'fr')).map(k=>groups[k].sort((x,y)=>x-y).join(',')+'-'+MULT[groups[k].length]+k).join('-');
+  const st=ST[n-1],t=m.g?m.g.t:'H',gl=m.g?loc(m.g.at,D.d):0;let core;
+  if(t==='H'||t==='X')core=st+'ane';
+  else if(t==='OH')core=n<=2&&!m.br.length?st+'anol':st+'an-'+gl+'-ol';
+  else if(t==='NH2')core=n<=2&&!m.br.length?st+'anamine':st+'an-'+gl+'-amine';
+  else if(t==='CO')core=n===3&&!m.br.length?'propanone':st+'an-'+gl+'-one';
+  else if(t==='CHO')core=st+'anal';
+  else if(t==='CONH2')core=st+'anamide';
+  else if(t==='COOH')core=st+'anoïque';
+  const full=(P?P+(/^[aeiouyé]/.test(core)?'':''):'')+core;return t==='COOH'?'acide '+full:full}
+function alphaLoc(m,d){const n=m.n;return m.br.map(b=>[pref(b),d>0?b.at:n+1-b.at]).sort((x,y)=>x[0].localeCompare(y[0],'fr')).map(x=>x[1])}
+/* générateur : options {fam:[...], maxBr} */
+function gen(o={}){const fams=o.fam||['H','OH','CO','CHO','COOH','NH2','X','ES','CONH2'];const t=PICKR(fams);
+  if(t==='ES')return{es:{n1:PICKR([1,2,2,3,4]),n2:PICKR([1,2,3,4])},flip:Math.random()<.5,br:[]};
+  let n,g=null;const br=[];
+  if(t==='CHO'||t==='COOH'||t==='CONH2'){n=PICKR([2,3,4,5,5,6]);g={t,at:1}}
+  else if(t==='CO'){n=PICKR([3,4,5,5,6]);g={t,at:2+Math.floor(Math.random()*(n-2))}}
+  else if(t==='OH'||t==='NH2'){n=PICKR([3,4,4,5,5,6]);g={t,at:1+Math.floor(Math.random()*(n<4?2:3))}}
+  else{n=PICKR([4,5,5,6,6])}
+  if(t==='X'){br.push({at:1+Math.floor(Math.random()*n),len:0,el:PICKR(['Cl','Br'])});g={t:'X',at:br[0].at}}
+  const maxB=o.maxBr===undefined?2:o.maxBr;const nb=t==='H'?1+Math.floor(Math.random()*maxB):Math.floor(Math.random()*(maxB+1));
+  for(let i=0;i<nb;i++){const eth=n>=5&&Math.random()<.25;const lo=eth?3:2,hi=eth?n-2:n-1;if(hi<lo)continue;const at=lo+Math.floor(Math.random()*(hi-lo+1));
+    if(g&&g.at===at&&g.t!=='OH'&&g.t!=='NH2'&&g.t!=='X')continue;if(g&&(g.t==='CHO'||g.t==='COOH'||g.t==='CONH2')&&at===1)continue;if(br.filter(b=>b.at===at).length>=2)continue;
+    if(g&&g.t==='CO'&&at===g.at)continue;
+    const used=(at===1||at===n?1:2)+br.filter(b=>b.at===at).length+(g&&g.at===at&&g.t!=='X'?(g.t==='CO'?2:1):0);if(used+1>4)continue;
+    br.push({at,len:eth?2:1})}
+  if(t==='H'&&!br.length)br.push({at:2,len:1});
+  /* la chaîne principale doit rester la plus longue : éthyl seulement si chaque côté a ≥ 2 C */
+  const m={n,br,g,flip:Math.random()<.5};return m}
+/* dessin topologique */
+function draw(m,x0,y0,o={}){const dx=o.dx||46,dy=o.dy||22,sc=o.s||1,col=o.c||'var(--ink)',hc=o.hc||'var(--matiere)',fs=Math.max(15,16*sc);let s='';
+  const L=(a,b,c=col,w=3)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" style="stroke:${c};stroke-width:${w*sc};stroke-linecap:round"/>`;
+  const lab=(p,t)=>`<text x="${p[0].toFixed(1)}" y="${(p[1]+fs*.36).toFixed(1)}" text-anchor="middle" style="font:bold ${fs}px Arial;fill:${hc}">${t}</text>`;
+  const dbl=(a,b,c)=>{const ddx=b[0]-a[0],ddy=b[1]-a[1],l=Math.hypot(ddx,ddy),nx=-ddy/l*3.2*sc,ny=ddx/l*3.2*sc;return L([a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],c)+L([a[0]-nx,a[1]-ny],[b[0]-nx,b[1]-ny],c)};
+  const shorten=(a,b,r)=>{const ddx=b[0]-a[0],ddy=b[1]-a[1],l=Math.hypot(ddx,ddy);return[b[0]-ddx/l*r,b[1]-ddy/l*r]};
+  if(m.es){const N=m.es.n1+1+m.es.n2;const P=i=>[x0+i*dx*sc,y0+(i%2?-dy:dy)*sc];const idx=[];for(let i=0;i<N;i++)idx.push(m.flip?N-1-i:i);
+    /* ordre : chaîne acide (C1 = carbonyle, côté O), O, chaîne alkyle */
+    const atoms=[];for(let k=m.es.n1;k>=1;k--)atoms.push('C'+k);atoms.push('O');for(let k=1;k<=m.es.n2;k++)atoms.push('R'+k);
+    const pos=atoms.map((a,i)=>P(idx[i]));for(let i=0;i<N-1;i++){let a=pos[i],b=pos[i+1];if(atoms[i]==='O')a=shorten(b,a,fs*.7);if(atoms[i+1]==='O')b=shorten(a,b,fs*.7);s+=L(a,b)}
+    const io=atoms.indexOf('O');s+=lab(pos[io],'O');const c1=pos[io-1],up=(idx[io-1]%2)?-1:1;const q=[c1[0],c1[1]+up*36*sc];s+=dbl(c1,shorten(c1,q,fs*.8),hc)+lab(q,'O');return s}
+  const n=m.n;const P=i=>[x0+i*dx*sc,y0+(i%2?-dy:dy)*sc];const di=k=>m.flip?n-k:k-1;const V=k=>P(di(k));const out=k=>(di(k)%2)?-1:1;
+  const tg=m.g&&m.g.t;const nb=n+((tg==='COOH'||tg==='CONH2')?0:0);
+  for(let k=1;k<n;k++){let a=V(k),b=V(k+1);s+=L(a,b)}
+  if(n===1){s+=`<circle cx="${V(1)[0]}" cy="${V(1)[1]}" r="${3*sc}" style="fill:${col}"/>`}
+  m.br.forEach((b,bi)=>{const v=V(b.at),u=out(b.at),same=m.br.filter(c=>c.at===b.at);const side=same.length>1?(same.indexOf(b)?1:-1)*.5:0;
+    if(b.el){const q=[v[0]+side*dx*sc,v[1]+u*36*sc];s+=L(v,shorten(v,q,fs*.7),hc)+lab(q,b.el);return}
+    const q=[v[0]+side*dx*sc,v[1]+u*34*sc];s+=L(v,q);if(b.len===2){const r=[q[0]+30*sc,q[1]+u*20*sc];s+=L(q,r)}});
+  if(m.g&&tg!=='X'){const k=m.g.at,v=V(k),u=out(k);
+    if(tg==='OH'||tg==='NH2'){const q=[v[0],v[1]+u*36*sc];s+=L(v,shorten(v,q,fs*.75),hc)+lab(q,tg==='OH'?'OH':'NH₂')}
+    if(tg==='CO'||tg==='CHO'||tg==='COOH'||tg==='CONH2'){const q=[v[0],v[1]+u*36*sc];s+=dbl(v,shorten(v,q,fs*.8),hc)+lab(q,'O');
+      if(tg==='COOH'||tg==='CONH2'){const nx=m.flip?v[0]+dx*sc*.9:v[0]-dx*sc*.9;const r=[nx,v[1]-u*dy*sc*.0+(-u)*0];const r2=[nx,v[1]+(-u)*dy*sc*.9];s+=L(v,shorten(v,r2,fs*.8),hc)+lab(r2,tg==='COOH'?'OH':'NH₂')}
+      if(tg==='CHO'&&o.h){const nx=m.flip?v[0]+dx*sc*.8:v[0]-dx*sc*.8;const r2=[nx,v[1]-u*dy*sc*.9];s+=L(v,shorten(v,r2,fs*.6),col,2)+lab(r2,'H')}}}
+  if(o.num){const nm=name(m);const d=numDir(m);for(let k=1;k<=n;k++){const v=V(k),u=out(k);const L2=d>0?k:n+1-k;s+=`<text x="${v[0].toFixed(1)}" y="${(v[1]-u*16*sc+5).toFixed(1)}" text-anchor="middle" style="font:bold ${12*sc}px Arial;fill:var(--acc-ink)">${L2}</text>`}}
+  return s}
+function numDir(m){if(m.es)return 1;const a=name(m,1),b=name(m,-1);return name(m)===a?1:-1}
+function width(m,o={}){const dx=o.dx||46,sc=o.s||1;const N=m.es?m.es.n1+1+m.es.n2:m.n;return(N-1)*dx*sc}
+function fam(m){return FAM[m.es?'ES':m.g?m.g.t:'H']}
+/* noms erronés plausibles (pour les choix multiples) */
+function wrong(m){const ok=name(m),W=new Set();
+  if(!m.es){const r=name(m,1),q=name(m,-1);[r,q].forEach(x=>{if(x!==ok)W.add(x)});
+    W.add(name({...m,n:m.n+1,br:m.br.filter(b=>b.at!==2||b.len!==1).map(b=>b)})); if(m.br.length)W.add(name({...m,br:m.br.slice(1)}));
+    const sw={OH:'CO',CO:'OH',CHO:'CO',COOH:'CHO',NH2:'OH',CONH2:'COOH'};if(m.g&&sw[m.g.t]){let g2={t:sw[m.g.t],at:m.g.at};if(g2.t==='CO'&&(g2.at===1||g2.at===m.n))g2.at=2;if(['CHO','COOH','CONH2'].includes(g2.t))g2.at=1;if(!(g2.t==='CO'&&m.n<3))W.add(name({...m,g:g2}))}}
+  else{const e=m.es;W.add(name({es:{n1:e.n2,n2:e.n1}}));W.add(name({es:{n1:e.n1+1,n2:Math.max(1,e.n2-1)}}));W.add(name({es:{n1:Math.max(1,e.n1-1),n2:e.n2+1}}));
+    W.add('acide '+ST[e.n1-1]+'anoïque');}
+  W.delete(ok);return[...W].filter(x=>x&&!x.includes('undefined'))}
+/* variante de structure erronée (pour « du nom à la formule ») */
+function wrongMols(m){const L=[];if(m.es){L.push({es:{n1:m.es.n2,n2:m.es.n1},flip:m.flip});L.push({es:{n1:m.es.n1+1,n2:Math.max(1,m.es.n2-1)},flip:!m.flip})}
+  else{if(m.g&&m.g.t!=='CHO'&&m.g.t!=='COOH'&&m.g.t!=='CONH2'){const at=m.g.at===2?3:2;if(at<=m.n&&!(m.g.t==='CO'&&at>=m.n))L.push({...m,g:{...m.g,at},flip:!m.flip})}
+    if(m.br.length){const b=m.br[0],at=b.at===2?3:2;if(at<m.n)L.push({...m,br:[{...b,at},...m.br.slice(1)]})}
+    L.push({...m,n:m.n+1,flip:!m.flip});L.push({...m,n:Math.max(3,m.n-1),br:m.br.filter(b=>b.at<Math.max(3,m.n-1))})}
+  const ok=name(m);return L.filter(x=>{try{return name(x)!==ok}catch(e){return false}})}
+function box(m,o={}){const dx=(o.dx||46)*(o.s||1);let a=-14,b=width(m,o)+14;const t=m.g&&m.g.t;if(t==='COOH'||t==='CONH2'){if(m.flip)b+=dx*.9+16;else a-=dx*.9+16}if(m.br&&m.br.some(x=>x.len===2))b+=30*(o.s||1);return[a,b]}
+/* dessine la molécule centrée sur cx */
+function at(m,cx,y,o={}){const[a,b]=box(m,o);return draw(m,cx-(a+b)/2,y,o)}
+return{gen,name,draw,at,box,width,fam,wrong,wrongMols,numDir,ST,FAM}})();
+
+{
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const num=s=>parseFloat(String(s).replace(',','.').replace(/\s/g,''));
+const num=s=>{let t=String(s).replace(/\s/g,'').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>'0123456789-+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]).replace(/−/g,'-');t=t.replace(/[×x*·]10\^?\(?([+-]?\d+)\)?$/i,'e$1');return parseFloat(t)};
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const store=k=>({get(n,d){try{const v=localStorage.getItem(k+'.'+n);return v==null?d:JSON.parse(v)}catch(e){return d}},set(n,v){try{localStorage.setItem(k+'.'+n,JSON.stringify(v))}catch(e){}}});
 window.SCI=(x,n=2)=>{if(!x)return '0';const e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=x/10**e;return (m.toFixed(n-1)).replace('.',',')+'×10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||(c==='-'?'⁻':c)).join('')};
@@ -697,7 +810,7 @@ window.RND=(a,b,d=0)=>{const k=10**d;return Math.round((a+Math.random()*(b-a))*k
 window.Chap=function(CH){
   document.documentElement.style.setProperty('--acc',`var(--${CH.theme})`);
   const st=store('chap.'+CH.num);
-  document.body.innerHTML=`<div class="app"><header class="top"><a class="home" href="../index.html">← Chapitres</a><span class="chip num">${CH.chip||CH.num}</span><div class="ttl"><small>${CH.sub||CH.themeName+' · Chapitre '+CH.num}</small><b>${CH.title}</b></div>
+  document.body.innerHTML=`<div class="app"><header class="top"><a class="home" href="../index.html${CH.level?'#'+CH.level:'#terminale'}">← Chapitres</a><span class="chip num">${CH.chip||CH.num}</span><div class="ttl"><small>${CH.sub||CH.themeName+' · Chapitre '+CH.num}</small><b>${CH.title}</b></div>
   <nav class="tabs" role="tablist">${CH.tabs.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}">${t.label}</button>`).join('')}</nav></header>
   <main id="main">${CH.tabs.map((t,i)=>`<section class="panel${i===0?' on':''}" id="pan${i}" role="tabpanel"></section>`).join('')}</main></div>`;
   let active=0;const players=[];
@@ -740,12 +853,12 @@ window.Chap=function(CH){
       q('.b-hint').style.display=(val(S.hints)||[]).length?'':'none';q('.b-go').textContent=S.kind==='do'?'Lancer la manipulation':S.kind==='end'?'Terminer':S.kind==='order'?'Continuer':'Valider';q('.b-go').disabled=S.kind==='order';
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
-    function fb(t,ok){const e=q('.fb');e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
+    function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
     function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
-      if(S.kind==='num'){const v=num(q('.ans').value);if(!isFinite(v)){fb('Écris un nombre (la virgule est acceptée).',false);return}const A=val(S.a);const e=(v-A)/A;if(Math.abs(e)<=S.tol)win();else{fb((S.ko&&S.ko(v,V))||('Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+'.'),false);if(hints===0)q('.b-hint').onclick()}}
+      if(S.kind==='num'){const v=num(q('.ans').value);if(!isFinite(v)){fb('Écris un nombre (la virgule est acceptée).',false);return}const A=val(S.a);const e=A?(v-A)/A:v;if(A?Math.abs(e)<=S.tol:Math.abs(v)<=(S.atol||1e-9))win();else{fb((S.ko&&S.ko(v,V))||(window.DIAG&&DIAG(v,A,{tol:S.tol,u:val(S.u)}))||('Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+'.'),false);if(hints===0)q('.b-hint').onclick()}}
       if(S.kind==='choice'){const r=P.querySelector(`input[name=c${ti}]:checked`);if(!r){fb('Choisis une réponse.',false);return}if(+r.value===val(S.a))win();else{fb((val(S.why)&&val(S.why)[+r.value])||'Non, relis bien la question.',false)}}
       if(S.kind==='mat'){const sel=[...P.querySelectorAll('.mat input:checked')].map(i=>+i.value);const IT=val(S.items),bad=sel.filter(j=>!IT[j].good),miss=IT.map((it,j)=>it.good&&!sel.includes(j)?j:-1).filter(j=>j>=0);
         if(!bad.length&&!miss.length)win();else fb(bad.length?IT[bad[0]].name+' : '+IT[bad[0]].why:'Il manque encore '+miss.length+' élément(s) indispensable(s).',false)}
@@ -755,7 +868,7 @@ window.Chap=function(CH){
     return{enter(){},tick(dt){const S=T.stages[k];if(anim){ap=Math.min(1,ap+dt/(S.dur||6));if(ap>=1){anim=false;win()}}svg.innerHTML=S.frame?S.frame(S.kind==='do'?ap:(solved?1:0),ctx,V):''}}}
 
   /* ---------- labos ---------- */
-  function labs(P,T){P.classList.add('labs');P.style.gridTemplateColumns='1fr';P.innerHTML=`<div class="side" style="overflow:auto"><p class="kick">${T.kick||''}</p><h2>${T.title||'Labos libres'}</h2><p>${T.html||''}</p><div class="cards">${T.items.map(it=>`<a class="lab-card" href="${it.href}"><b>${it.t}</b><small>${it.d}</small><span>Ouvrir le labo →</span></a>`).join('')}</div></div>`;return{}}
+  function labs(P,T){P.classList.add('labs');P.style.gridTemplateColumns='1fr';P.innerHTML=`<div class="side" style="overflow:auto"><p class="kick">${T.kick||''}</p><h2>${T.title||'Labos libres'}</h2><p>${T.html||''}</p><div class="cards">${T.items.map(it=>`<a class="lab-card" href="${it.href}"><b>${it.t}</b><small>${it.d}</small><span>${it.cta||"Ouvrir le labo"} →</span></a>`).join('')}</div></div>`;return{}}
 };
 }
 
@@ -819,10 +932,14 @@ const D={
  {title:'Diffraction',kind:'num',html:v=>`<p>Laser λ = ${v.lam} nm, fente de largeur a = ${v.a} µm, écran à D = ${f(v.D,1)} m.</p>`,q:'Largeur de la tache centrale L (en cm) ?',u:'cm',a:v=>2*v.lam*1e-9*v.D/(v.a*1e-6)*100,tol:.02,hints:['θ = λ/a et L = 2 D θ.'],frame:DR(v=>[{p:['L = 2 λ D / a']},{p:[box(`L ≈ ${f(2*v.lam*1e-9*v.D/(v.a*1e-6)*100,2)} cm`)]}])},
  {title:'Interférences',kind:'num',html:v=>`<p>Fentes d’Young distantes de b = ${f(v.b,1)} mm, λ = ${v.lam} nm, D = ${f(v.D,1)} m.</p>`,q:'Interfrange i (en mm) ?',u:'mm',a:v=>v.lam*1e-9*v.D/(v.b*1e-3)*1000,tol:.02,hints:['i = λ D / b.'],frame:DR(v=>[{p:['i = λ D / b']},{p:[box(`i ≈ ${f(v.lam*1e-9*v.D/(v.b*1e-3)*1000,2)} mm`)]}])},
  {title:'Niveau sonore',kind:'num',html:v=>`<p>Intensité sonore I = ${sci(v.I)} W/m² ; I₀ = 1,0×10⁻¹² W/m².</p>`,q:'Niveau sonore L ?',u:'dB',a:v=>10*Math.log10(v.I/1e-12),tol:.01,hints:['L = 10 log(I / I₀).'],frame:DR(v=>[{p:['L = 10 log(I / I₀)']},{p:[box(`L = ${f(10*Math.log10(v.I/1e-12),0)} dB`)]}])}]},
-12:{vars:()=>{const o={na:rnd(.1,.5,2),nb:rnd(.1,.5,2),M:pick([88.1,130.2,102.1]),eta:rnd(.4,.9,2)};o.mo=Math.round(o.eta*Math.min(o.na,o.nb)*o.M*10)/10;return o},stages:[
+12:{vars:()=>{const o={na:rnd(.1,.5,2),nb:rnd(.1,.5,2),M:pick([88.1,130.2,102.1]),eta:rnd(.4,.9,2)};o.mo=Math.round(o.eta*Math.min(o.na,o.nb)*o.M*10)/10;
+  for(let t=0;t<50&&!o.nq;t++){const m=ORGA.gen();const w=ORGA.wrong(m);if(w.length>=2){const L=[ORGA.name(m),...w.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);o.nq={m,L,a:L.indexOf(ORGA.name(m))}}}return o},stages:[
+ {title:'Nommer une molécule',kind:'choice',html:'<p>Observe la formule topologique.</p>',q:'Quel est son nom ?',opts:v=>v.nq.L,a:v=>v.nq.a,hints:['Chaîne la plus longue qui porte le groupe, numérotée pour donner au groupe le plus petit numéro ; ramifications en préfixes.'],frame:(p,c,v)=>ORGA.at(v.nq.m,300,190,{s:1.4})},
  {title:'Réactif limitant',kind:'choice',html:v=>`<p>Acide + alcool → ester + eau (1 : 1). n(acide) = ${f(v.na,2)} mol ; n(alcool) = ${f(v.nb,2)} mol.</p>`,q:'Quel est le réactif limitant ?',opts:['L’acide','L’alcool','Aucun : mélange stœchiométrique'],a:v=>v.na<v.nb?0:v.na>v.nb?1:2,hints:['Stœchiométrie 1 : 1 : le limitant est celui en plus petite quantité.'],frame:DR(v=>[{p:['x_{max} = min(n_{acide} ; n_{alcool})']}])},
  {title:'Rendement',kind:'num',html:v=>`<p>Acide + alcool → ester + eau (1 : 1) avec n(acide) = ${f(v.na,2)} mol et n(alcool) = ${f(v.nb,2)} mol. On obtient m = ${f(v.mo,1)} g d’ester (M = ${f(v.M,1)} g/mol).</p>`,q:'Rendement (en %) ?',u:'%',a:v=>Math.min(100,v.mo/v.M/Math.min(v.na,v.nb)*100),tol:.02,hints:['η = n<sub>obtenu</sub> / n<sub>max</sub> avec n<sub>max</sub> = x<sub>max</sub>.'],frame:DR(v=>[{p:['η = n_{exp} / n_{max} = (m / M) / x_{max}']},{p:[box(`η ≈ ${f(Math.min(100,v.mo/v.M/Math.min(v.na,v.nb)*100),1)} %`)]}])}]},
-13:{vars:()=>({m:pick([.2,.5,1,1.5]),c:pick([4180,900,450,2400]),dt:rnd(5,60,0),e:pick([.1,.2,.3]),S:pick([1,2,5,10]),lam:pick([.04,1,1.2,50]),d1:rnd(10,25,0)}),stages:[
+13:{vars:()=>({m:pick([.2,.5,1,1.5]),c:pick([4180,900,450,2400]),dt:rnd(5,60,0),e:pick([.1,.2,.3]),S:pick([1,2,5,10]),lam:pick([.04,1,1.2,50]),d1:rnd(10,25,0),p:pick([1,1.5,2,3]),V:pick([1,2,5,10,20]),th:pick([0,20,25,37,100]),A:pick([.06,.12,.3,.5,.77])}),stages:[
+ {title:'Gaz parfait',kind:'num',html:v=>`<p>Un récipient de ${v.V} L contient un gaz parfait à ${f(v.p,1)} bar et ${v.th} °C. R = 8,314 J·K⁻¹·mol⁻¹.</p>`,q:'Quantité de matière n (en mol) ?',u:'mol',a:v=>v.p*1e5*v.V*1e-3/(8.314*(v.th+273.15)),tol:.02,hints:['n = pV/(RT) avec p en Pa, V en m³, T en K.'],frame:DR(v=>[{p:['n = p V / (R T)']},{p:[box(`n = ${f(v.p*1e5*v.V*1e-3/(8.314*(v.th+273.15)),3)} mol`)]}])},
+ {title:'Température d’équilibre',kind:'num',html:v=>`<p>Planète sans atmosphère, F<sub>S</sub> = 1 361 W/m², albédo A = ${f(v.A,2)}, σ = 5,67×10⁻⁸ W·m⁻²·K⁻⁴.</p>`,q:'Température d’équilibre (en K) ?',u:'K',a:v=>Math.pow((1-v.A)*1361/(4*5.67e-8),.25),tol:.01,hints:['(1 − A) F<sub>S</sub> = 4σT⁴.'],frame:DR(v=>[{p:['T⁴ = (1 − A) F_{S} / (4 σ)']},{p:[box(`T ≈ ${f(Math.pow((1-v.A)*1361/(4*5.67e-8),.25),0)} K`)]}])},
  {title:'Énergie thermique',kind:'num',html:v=>`<p>On chauffe ${f(v.m,1)} kg d’un corps (c = ${v.c} J·kg⁻¹·K⁻¹) de ${f(v.dt,0)} °C.</p>`,q:'Énergie reçue Q (en kJ) ?',u:'kJ',a:v=>v.m*v.c*v.dt/1000,tol:.01,hints:['Q = m c Δθ.'],frame:DR(v=>[{p:['Q = m c Δθ']},{p:[box(`Q ≈ ${f(v.m*v.c*v.dt/1000,1)} kJ`)]}])},
  {title:'Résistance thermique',kind:'num',html:v=>`<p>Paroi d’épaisseur e = ${f(v.e,1)} m, surface S = ${v.S} m², conductivité λ = ${f(v.lam,2)} W·m⁻¹·K⁻¹.</p>`,q:'Résistance thermique R<sub>th</sub> (K/W) ?',u:'K/W',a:v=>v.e/(v.lam*v.S),tol:.02,hints:['R<sub>th</sub> = e / (λ S).'],frame:DR(v=>[{p:['R_{th} = e / (λ S)']},{p:[box(`R_{th} ≈ ${sT(v.e/(v.lam*v.S),3)} K/W`)]}])},
  {title:'Flux thermique',kind:'num',html:v=>`<p>Paroi d’épaisseur e = ${f(v.e,1)} m, surface S = ${v.S} m², conductivité λ = ${f(v.lam,2)} W·m⁻¹·K⁻¹ ; écart de température de ${f(v.d1,0)} °C.</p>`,q:'Flux thermique Φ (en W) ?',u:'W',a:v=>v.d1*v.lam*v.S/v.e,tol:.02,hints:['Φ = Δθ / R<sub>th</sub>.'],frame:DR(v=>[{p:['Φ = Δθ / R_{th}']},{p:[box(`Φ ≈ ${sT(v.d1*v.lam*v.S/v.e,3)} W`)]}])}]},
@@ -845,7 +962,161 @@ const D={
  {title:'Vidange : Torricelli',kind:'num',html:v=>`<p>L’eau s’écoule par un orifice situé h = ${f(v.h,1)} m sous la surface libre ; g = 9,81 m/s².</p>`,q:'Vitesse d’écoulement (m/s) ?',u:'m/s',a:v=>Math.sqrt(2*g*v.h),tol:.01,hints:['Bernoulli : v = √(2 g h).'],frame:DR(v=>[{p:['v = √(2 g h)']},{p:[box(`v ≈ ${f(Math.sqrt(2*g*v.h),2)} m/s`)]}])},
  {title:'Pression en profondeur',kind:'num',html:v=>`<p>Plongée à ${f(v.z,1)} m dans l’eau de mer (ρ = 1 030 kg/m³) ; P₀ = 1,013×10⁵ Pa.</p>`,q:'Pression (en bar, 1 bar = 10⁵ Pa) ?',u:'bar',a:v=>(1.013e5+1030*g*v.z)/1e5,tol:.01,hints:['P = P₀ + ρ g z.'],frame:DR(v=>[{p:['P = P₀ + ρ g z']},{p:[box(`P ≈ ${f((1.013e5+1030*g*v.z)/1e5,2)} bar`)]}])},
  {title:'Débit volumique',kind:'num',html:v=>`<p>Un tuyau de section ${v.S} cm² transporte de l’eau à ${f(v.v,1)} m/s.</p>`,q:'Débit volumique (en L/s) ?',u:'L/s',a:v=>v.S*1e-4*v.v*1000,tol:.01,hints:['D<sub>v</sub> = S × v (S en m²), puis 1 m³ = 1 000 L.'],frame:DR(v=>[{p:['D_{v} = S v']},{p:[box(`D_{v} = ${f(v.S*1e-4*v.v*1000,2)} L/s`)]}])}]}};
-window.addDrills=CH=>{const d=D[+CH.num];if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+/* Exercices à valeurs aléatoires · Première spécialité (inséré dans drills.js) */
+const NA=6.02e23;
+const ALK=['méthane','éthane','propane','butane','pentane','hexane','heptane','octane','nonane','décane'];
+const XI={H:2.20,C:2.55,N:3.04,O:3.44,F:3.98,Cl:3.16,S:2.58,Na:.93,K:.82,Br:2.96};
+const CN=k=>({'':'noir',R:'rouge',V:'vert',B:'bleu',RV:'jaune',RB:'magenta',VB:'cyan',RVB:'blanc'})[['R','V','B'].filter(c=>k.includes(c)).join('')];
+const MOL1=[['propane','C₃H₈',44.0,'3 × 12,0 + 8 × 1,0'],['glucose','C₆H₁₂O₆',180.0,'6 × 12,0 + 12 × 1,0 + 6 × 16,0'],['éthanol','C₂H₆O',46.0,'2 × 12,0 + 6 × 1,0 + 16,0'],['dioxyde de carbone','CO₂',44.0,'12,0 + 2 × 16,0'],['acide sulfurique','H₂SO₄',98.1,'2 × 1,0 + 32,1 + 4 × 16,0'],['aspirine','C₉H₈O₄',180.0,'9 × 12,0 + 8 × 1,0 + 4 × 16,0'],['ammoniac','NH₃',17.0,'14,0 + 3 × 1,0'],['acide éthanoïque','C₂H₄O₂',60.0,'2 × 12,0 + 4 × 1,0 + 2 × 16,0']];
+const SOL1=[['chlorure de sodium','NaCl',58.5],['sulfate de cuivre pentahydraté','CuSO₄,5H₂O',249.6],['glucose','C₆H₁₂O₆',180.0],['permanganate de potassium','KMnO₄',158.0]];
+const LIQ1=[['éthanol','C₂H₆O',.79,46.0],['acétone','C₃H₆O',.79,58.0],['cyclohexane','C₆H₁₂',.78,84.0],['eau','H₂O',1.00,18.0]];
+const D1={
+1:{vars:()=>({mo:Math.floor(Math.random()*MOL1.length),so:Math.floor(Math.random()*SOL1.length),li:Math.floor(Math.random()*LIQ1.length),m:rnd(2,40,1),V:pick([10,20,25,50,100]),Vg:pick([60,120,250,480,1200]),C:pick([.02,.05,.1,.2,.5]),Vs:pick([50,100,200,250,500]),Cm0:pick([.1,.2,.5,1]),F:pick([2,4,5,10,20,25,50]),Vf:pick([50,100,200,250])}),stages:[
+ {title:'Masse molaire moléculaire',kind:'num',html:v=>`<p>Calcule la masse molaire du ${MOL1[v.mo][0]} <b>${MOL1[v.mo][1]}</b>.</p><p>M(H) = 1,0 ; M(C) = 12,0 ; M(N) = 14,0 ; M(O) = 16,0 ; M(S) = 32,1 g·mol⁻¹.</p>`,q:'M = ? (g·mol⁻¹)',u:'g·mol⁻¹',a:v=>MOL1[v.mo][2],tol:.005,hints:['On additionne les masses molaires de tous les atomes.'],frame:DR(v=>[{p:['M('+MOL1[v.mo][1]+') = '+MOL1[v.mo][3]]},{p:[box(`M = ${f(MOL1[v.mo][2],1)} g·mol⁻¹`)]}])},
+ {title:'De la masse à la quantité de matière',kind:'num',html:v=>`<p>On pèse m = ${f(v.m,1)} g de ${SOL1[v.so][0]} ${SOL1[v.so][1]} (M = ${f(SOL1[v.so][2],1)} g·mol⁻¹).</p>`,q:'Quantité de matière n (en mol) ?',u:'mol',a:v=>v.m/SOL1[v.so][2],tol:.02,hints:['n = m / M.'],frame:DR(v=>[{p:['n = m / M']},{p:[box(`n = ${f(v.m,1)} / ${f(SOL1[v.so][2],1)} ≈ ${sT(v.m/SOL1[v.so][2],3)} mol`)]}])},
+ {title:'Compter les entités',kind:'num',html:v=>`<p>Un échantillon contient n = ${f(Number((v.m/SOL1[v.so][2]).toPrecision(3)),3)} mol de ${SOL1[v.so][0]}. N<sub>A</sub> = 6,02 × 10²³ mol⁻¹.</p>`,q:'Nombre d’entités N, en multiple de 10²³ (N = ? × 10²³) ?',u:'× 10²³',a:v=>Number((v.m/SOL1[v.so][2]).toPrecision(3))*6.02,tol:.02,hints:['N = n × N<sub>A</sub>.'],frame:DR(v=>[{p:['N = n × N_{A}']},{p:[box(`N ≈ ${f(Number((v.m/SOL1[v.so][2]).toPrecision(3))*6.02,2)} × 10^{23}`)]}])},
+ {title:'Un liquide',kind:'num',html:v=>`<p>On prélève V = ${v.V} mL de ${LIQ1[v.li][0]} ${LIQ1[v.li][1]} pur : ρ = ${f(LIQ1[v.li][2],2)} g·mL⁻¹ ; M = ${f(LIQ1[v.li][3],1)} g·mol⁻¹.</p>`,q:'Quantité de matière n (en mol) ?',u:'mol',a:v=>LIQ1[v.li][2]*v.V/LIQ1[v.li][3],tol:.02,hints:['m = ρ × V, puis n = m / M.'],frame:DR(v=>[{p:['n = ρ × V / M']},{p:[box(`n = ${f(LIQ1[v.li][2],2)} × ${v.V} / ${f(LIQ1[v.li][3],1)} ≈ ${sT(LIQ1[v.li][2]*v.V/LIQ1[v.li][3],3)} mol`)]}])},
+ {title:'Un gaz',kind:'num',html:v=>`<p>Une seringue contient V = ${v.Vg} mL de dioxygène à 20 °C, où V<sub>m</sub> = 24,0 L·mol⁻¹.</p>`,q:'Quantité de matière n (en mol) ?',u:'mol',a:v=>v.Vg/1000/24,tol:.02,hints:['n = V / V<sub>m</sub>, avec V en litres.'],frame:DR(v=>[{p:['n = V_{gaz} / V_{m}']},{p:[box(`n = ${f(v.Vg/1000,3)} / 24,0 ≈ ${sT(v.Vg/1000/24,3)} mol`)]}])},
+ {title:'Concentration en masse',kind:'num',html:v=>`<p>Une solution de ${SOL1[v.so][0]} (M = ${f(SOL1[v.so][2],1)} g·mol⁻¹) a une concentration C = ${f(v.C,2)} mol·L⁻¹.</p>`,q:'Concentration en masse C<sub>m</sub> (en g·L⁻¹) ?',u:'g·L⁻¹',a:v=>v.C*SOL1[v.so][2],tol:.01,hints:['C<sub>m</sub> = C × M.'],frame:DR(v=>[{p:['C_{m} = C × M']},{p:[box(`C_{m} = ${f(v.C,2)} × ${f(SOL1[v.so][2],1)} ≈ ${sT(v.C*SOL1[v.so][2],3)} g·L⁻¹`)]}])},
+ {title:'Masse à peser',kind:'num',html:v=>`<p>On veut préparer V = ${v.Vs} mL de solution de ${SOL1[v.so][0]} à C = ${f(v.C,2)} mol·L⁻¹ (M = ${f(SOL1[v.so][2],1)} g·mol⁻¹).</p>`,q:'Masse de solide à peser (en g) ?',u:'g',a:v=>v.C*v.Vs/1000*SOL1[v.so][2],tol:.01,hints:['m = C × V × M, avec V en litres.'],frame:DR(v=>[{p:['m = C × V × M']},{p:[box(`m = ${f(v.C,2)} × ${f(v.Vs/1000,3)} × ${f(SOL1[v.so][2],1)} ≈ ${sT(v.C*v.Vs/1000*SOL1[v.so][2],3)} g`)]}])},
+ {title:'Dilution',kind:'num',html:v=>`<p>On veut préparer V<sub>fille</sub> = ${v.Vf} mL de solution à C<sub>fille</sub> = ${sT(v.Cm0/v.F,3)} mol·L⁻¹ à partir d’une solution mère à C<sub>mère</sub> = ${f(v.Cm0,1)} mol·L⁻¹.</p>`,q:'Volume de solution mère à prélever (en mL) ?',u:'mL',a:v=>v.Vf/v.F,tol:.01,hints:['C<sub>mère</sub> × V<sub>mère</sub> = C<sub>fille</sub> × V<sub>fille</sub>.'],frame:DR(v=>[{p:['V_{mère} = C_{fille} × V_{fille} / C_{mère}']},{p:[box(`V_{mère} = ${f(v.Vf/v.F,2)} mL`)]}])}]},
+2:{vars:()=>({nA:rnd(.5,6,1),nB:rnd(.5,6,1),a:pick([1,2,3]),b:pick([1,2]),k:rnd(.15,.35,3),C:rnd(1,8,1),s:Math.random()}),stages:[
+ {title:'Avancement maximal',kind:'num',html:v=>`<p>Réaction ${v.a>1?v.a+' ':''}A + ${v.b>1?v.b+' ':''}B → C. État initial : n₀(A) = ${f(v.nA,1)} mol ; n₀(B) = ${f(v.nB,1)} mol.</p>`,q:'Avancement maximal x<sub>max</sub> (en mol) ?',u:'mol',a:v=>Math.min(v.nA/v.a,v.nB/v.b),tol:.01,hints:['Calcule n₀(A) / a et n₀(B) / b, puis garde la plus petite valeur.'],frame:DR(v=>[{p:[`x_{max} = min(${f(v.nA,1)} / ${v.a} ; ${f(v.nB,1)} / ${v.b})`]},{p:[box(`x_{max} = ${f(Math.min(v.nA/v.a,v.nB/v.b),2)} mol`)]}])},
+ {title:'Réactif limitant',kind:'choice',html:v=>`<p>Réaction ${v.a>1?v.a+' ':''}A + ${v.b>1?v.b+' ':''}B → C, avec n₀(A) = ${f(v.nA,1)} mol et n₀(B) = ${f(v.nB,1)} mol.</p>`,q:'Quel est le réactif limitant ?',opts:['A','B','aucun : mélange stœchiométrique'],a:v=>Math.abs(v.nA/v.a-v.nB/v.b)<1e-9?2:v.nA/v.a<v.nB/v.b?0:1,hints:['Le limitant donne la plus petite valeur de x<sub>max</sub>.'],frame:DR(v=>[{p:[`n₀(A) / a = ${f(v.nA/v.a,2)} ; n₀(B) / b = ${f(v.nB/v.b,2)}`]}])},
+ {title:'Quantité restante',kind:'num',html:v=>`<p>Réaction ${v.a>1?v.a+' ':''}A + ${v.b>1?v.b+' ':''}B → C, avec n₀(A) = ${f(v.nA,1)} mol et n₀(B) = ${f(v.nB,1)} mol. Transformation totale.</p>`,q:'Quantité de B restant à l’état final (en mol) ?',u:'mol',a:v=>v.nB-v.b*Math.min(v.nA/v.a,v.nB/v.b),tol:.01,hints:['n(B) = n₀(B) − b × x<sub>max</sub>.'],frame:DR(v=>[{p:['n_{f}(B) = n₀(B) − b x_{max}']},{p:[box(`n_{f}(B) = ${f(v.nB-v.b*Math.min(v.nA/v.a,v.nB/v.b),2)} mol`)]}])},
+ {title:'Droite d’étalonnage',kind:'num',html:v=>`<p>La droite d’étalonnage a pour équation A = ${f(v.k,3)} × C (C en mmol·L⁻¹). Une solution donne A = ${f(v.k*v.C,3)}.</p>`,q:'Concentration (en mmol·L⁻¹) ?',u:'mmol·L⁻¹',a:v=>v.C,tol:.02,hints:['C = A / k.'],frame:DR(v=>[{p:['C = A / k']},{p:[box(`C = ${f(v.k*v.C,3)} / ${f(v.k,3)} = ${f(v.C,1)} mmol·L⁻¹`)]}])},
+ {title:'Couleur perçue',kind:'choice',html:v=>`<p>Une solution absorbe uniquement dans le ${['bleu','vert','rouge'][Math.floor(v.s*3)]}.</p>`,q:'Quelle est sa couleur ?',opts:['jaune','magenta','cyan'],a:v=>Math.floor(v.s*3),hints:['Couleur complémentaire : diamétralement opposée sur le cercle chromatique.'],frame:DR(v=>[{p:['absorbe '+['bleu → paraît jaune','vert → paraît magenta','rouge → paraît cyan'][Math.floor(v.s*3)]]}])}]},
+3:{vars:()=>({Cb:pick([.01,.02,.05,.1]),VE:rnd(8,18,1),Va:pick([10,20]),cp:Math.floor(Math.random()*3),s:Math.random()}),stages:[
+ {title:'Oxydation ou réduction ?',kind:'choice',html:v=>`<p>${['Cu²⁺ + 2 e⁻ → Cu','Fe → Fe²⁺ + 2 e⁻','2 I⁻ → I₂ + 2 e⁻'][v.cp]}</p>`,q:'S’agit-il d’une oxydation ou d’une réduction ?',opts:['une oxydation','une réduction'],a:v=>v.cp===0?1:0,hints:['Réduction = gain d’électrons ; oxydation = perte d’électrons.'],frame:DR(v=>[{p:['Oxydant Gagne, Réducteur Perd']}])},
+ {title:'Titrage MnO₄⁻ / Fe²⁺',kind:'num',html:v=>`<p>On titre V<sub>A</sub> = ${v.Va},0 mL de Fe²⁺ par MnO₄⁻ à C<sub>B</sub> = ${f(v.Cb,2)} mol·L⁻¹ : V<sub>E</sub> = ${f(v.VE,1)} mL. Équation : MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺.</p>`,q:'Concentration C<sub>A</sub> en ions Fe²⁺ (mol·L⁻¹) ?',u:'mol·L⁻¹',a:v=>5*v.Cb*v.VE/v.Va,tol:.02,hints:['À l’équivalence : n₀(Fe²⁺) / 5 = n(MnO₄⁻)<sub>E</sub> / 1.','C<sub>A</sub> = 5 C<sub>B</sub> V<sub>E</sub> / V<sub>A</sub>.'],frame:DR(v=>[{p:['C_{A} = 5 C_{B} V_{E} / V_{A}']},{p:[box(`C_{A} = ${sT(5*v.Cb*v.VE/v.Va,3)} mol·L⁻¹`)]}])},
+ {title:'Titrage I₂ / thiosulfate',kind:'num',html:v=>`<p>On titre V<sub>A</sub> = ${v.Va},0 mL de diiode par le thiosulfate à C<sub>B</sub> = ${f(v.Cb,2)} mol·L⁻¹ : V<sub>E</sub> = ${f(v.VE,1)} mL. Équation : I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻.</p>`,q:'Concentration C<sub>A</sub> en diiode (mol·L⁻¹) ?',u:'mol·L⁻¹',a:v=>v.Cb*v.VE/(2*v.Va),tol:.02,hints:['À l’équivalence : n₀(I₂) = n(S₂O₃²⁻)<sub>E</sub> / 2.'],frame:DR(v=>[{p:['C_{A} = C_{B} V_{E} / (2 V_{A})']},{p:[box(`C_{A} = ${sT(v.Cb*v.VE/(2*v.Va),3)} mol·L⁻¹`)]}])},
+ {title:'Électrons échangés',kind:'num',html:`<p>MnO₄⁻ + 8 H⁺ + 5 e⁻ = Mn²⁺ + 4 H₂O et Fe³⁺ + e⁻ = Fe²⁺.</p>`,q:'Par combien faut-il multiplier la demi-équation du fer ?',a:5,tol:.001,hints:['Le nombre d’électrons cédés doit égaler le nombre d’électrons captés.'],frame:DR(v=>[{p:['5 e⁻ captés = 5 × 1 e⁻ cédé']}])}]},
+4:{vars:()=>({o:pick(['RV','VB','RB','R','V','B','RVB']),l:pick(['R','V','B','RV','RB','VB','RVB']),c:pick(['R','V','B','RV','RB','VB']),lam:rnd(300,900,0)}),stages:[
+ {title:'Objet éclairé',kind:'choice',html:v=>`<p>Un objet <b>${CN(v.o)}</b> (en lumière blanche) est éclairé en lumière <b>${CN(v.l)}</b>.</p>`,q:'Couleur perçue ?',opts:['rouge','vert','bleu','jaune','cyan','magenta','blanc','noir'],a:v=>['rouge','vert','bleu','jaune','cyan','magenta','blanc','noir'].indexOf(CN(['R','V','B'].filter(x=>v.o.includes(x)&&v.l.includes(x)).join(''))),hints:['On ne perçoit que les lumières à la fois reçues et diffusées par l’objet.'],frame:DR(v=>[{p:['perçue = reçue ∩ diffusée']}])},
+ {title:'Couleur complémentaire',kind:'choice',html:v=>`<p>Couleur : <b>${CN(v.c)}</b>.</p>`,q:'Quelle est sa couleur complémentaire ?',opts:['rouge','vert','bleu','jaune','cyan','magenta'],a:v=>['rouge','vert','bleu','jaune','cyan','magenta'].indexOf(CN(['R','V','B'].filter(x=>!v.c.includes(x)).join(''))),hints:['Les deux superposées doivent donner du blanc (R + V + B).'],frame:DR(v=>[{p:['complémentaire = ce qui manque pour faire R + V + B']}])},
+ {title:'Domaine de la radiation',kind:'choice',html:v=>`<p>Radiation de longueur d’onde λ = ${v.lam} nm dans le vide.</p>`,q:'À quel domaine appartient-elle ?',opts:['ultraviolet','visible','infrarouge'],a:v=>v.lam<400?0:v.lam<=800?1:2,hints:['Visible : de 400 nm à 800 nm environ.'],frame:DR(v=>[{p:['UV < 400 nm < visible < 800 nm < IR']}])}]},
+5:{vars:()=>({lam:rnd(380,780,0),nu:rnd(4,7.5,2),dE:rnd(1.6,3.2,2)}),stages:[
+ {title:'Fréquence',kind:'num',html:v=>`<p>Radiation de longueur d’onde λ = ${v.lam} nm ; c = 3,00 × 10⁸ m·s⁻¹.</p>`,q:'Fréquence ν (en 10¹⁴ Hz) ?',u:'× 10¹⁴ Hz',a:v=>c/(v.lam*1e-9)/1e14,tol:.01,hints:['ν = c / λ, λ en m.'],frame:DR(v=>[{p:['ν = c / λ']},{p:[box(`ν = ${f(c/(v.lam*1e-9)/1e14,2)} × 10^{14} Hz`)]}])},
+ {title:'Longueur d’onde',kind:'num',html:v=>`<p>Radiation de fréquence ν = ${f(v.nu,2)} × 10¹⁴ Hz.</p>`,q:'Longueur d’onde (en nm) ?',u:'nm',a:v=>c/(v.nu*1e14)*1e9,tol:.01,hints:['λ = c / ν.'],frame:DR(v=>[{p:['λ = c / ν']},{p:[box(`λ = ${f(c/(v.nu*1e14)*1e9,0)} nm`)]}])},
+ {title:'Énergie d’un photon',kind:'num',html:v=>`<p>Photon de longueur d’onde λ = ${v.lam} nm ; h = 6,63 × 10⁻³⁴ J·s ; 1 eV = 1,60 × 10⁻¹⁹ J.</p>`,q:'Énergie du photon (en eV) ?',u:'eV',a:v=>h*c/(v.lam*1e-9)/e,tol:.01,hints:['E = h c / λ, puis division par 1,60 × 10⁻¹⁹.'],frame:DR(v=>[{p:['E = h c / λ']},{p:[box(`E = ${f(h*c/(v.lam*1e-9)/e,2)} eV`)]}])},
+ {title:'Transition',kind:'num',html:v=>`<p>Un atome passe d’un niveau à un autre plus bas, séparés de ΔE = ${f(v.dE,2)} eV.</p>`,q:'Longueur d’onde du photon émis (en nm) ?',u:'nm',a:v=>h*c/(v.dE*e)*1e9,tol:.01,hints:['λ = h c / ΔE, avec ΔE en joules.'],frame:DR(v=>[{p:['λ = h c / ΔE']},{p:[box(`λ = ${f(h*c/(v.dE*e)*1e9,0)} nm`)]}])}]},
+6:{vars:()=>({f:pick([2,2.5,4,5,10,12.5,20]),OA:-pick([6,8,10,15,20,25,30,40,50]),AB:pick([1,2,3])}),stages:[
+ {title:'Vergence',kind:'num',html:v=>`<p>Lentille convergente de distance focale f′ = ${f(v.f,1)} cm.</p>`,q:'Vergence C (en δ) ?',u:'δ',a:v=>100/v.f,tol:.01,hints:['C = 1 / f′, f′ en m.'],frame:DR(v=>[{p:['C = 1 / f′']},{p:[box(`C = 1 / ${f(v.f/100,3)} = ${f(100/v.f,1)} δ`)]}])},
+ {title:'Position de l’image',kind:'num',html:v=>`<p>Objet à OA = ${v.OA} cm d’une lentille de f′ = ${f(v.f,1)} cm.</p>`,q:'OA′ (en cm) ?',u:'cm',a:v=>1/(1/v.f+1/v.OA),tol:.02,hints:['1/OA′ = 1/f′ + 1/OA.'],frame:DR(v=>[{p:['1/OA′ = 1/f′ + 1/OA']},{p:[box(`OA′ = ${f(1/(1/v.f+1/v.OA),2)} cm`)]}])},
+ {title:'Grandissement',kind:'num',html:v=>`<p>OA = ${v.OA} cm ; f′ = ${f(v.f,1)} cm.</p>`,q:'Grandissement γ ?',a:v=>1/(1/v.f+1/v.OA)/v.OA,tol:.02,hints:['Calcule d’abord OA′, puis γ = OA′ / OA.'],frame:DR(v=>[{p:['γ = OA′ / OA']},{p:[box(`γ = ${f(1/(1/v.f+1/v.OA)/v.OA,3)}`)]}])}]},
+7:{vars:()=>({a:pick(['H','C','N','O','Cl','Na','S']),b:pick(['O','Cl','F','H','N','Br']),ty:Math.floor(Math.random()*5)}),stages:[
+ {title:'Différence d’électronégativité',kind:'num',html:v=>`<p>χ(H) = 2,20 ; χ(C) = 2,55 ; χ(N) = 3,04 ; χ(O) = 3,44 ; χ(F) = 3,98 ; χ(Na) = 0,93 ; χ(S) = 2,58 ; χ(Cl) = 3,16 ; χ(Br) = 2,96.</p><p>Liaison ${v.a}–${v.b}.</p>`,q:'Δχ ?',a:v=>Math.abs(XI[v.a]-XI[v.b]),tol:.01,hints:['Δχ = χ(le plus grand) − χ(le plus petit).'],frame:DR(v=>[{p:[`Δχ = |${f(XI[v.a],2)} − ${f(XI[v.b],2)}|`]},{p:[box(`Δχ = ${f(Math.abs(XI[v.a]-XI[v.b]),2)}`)]}])},
+ {title:'Nature de la liaison',kind:'choice',html:v=>`<p>Liaison ${v.a}–${v.b} : Δχ = ${f(Math.abs(XI[v.a]-XI[v.b]),2)}.</p>`,q:'Cette liaison est :',opts:['non polarisée','polarisée','ionique'],a:v=>{const d=Math.abs(XI[v.a]-XI[v.b]);return d<.4?0:d<1.7?1:2},hints:['Seuils : 0,4 et 1,7.'],frame:DR(v=>[{p:['moins de 0,4 : non polarisée · de 0,4 à 1,7 : polarisée · au-delà : ionique']}])},
+ {title:'Géométrie',kind:'choice',html:v=>`<p>Molécule de type ${['AX₄','AX₃E','AX₂E₂','AX₃','AX₂'][v.ty]}.</p>`,q:'Géométrie ?',opts:['tétraédrique','pyramidale','coudée','triangulaire plane','linéaire'],a:v=>v.ty,hints:['Les doublets non liants E comptent pour l’orientation mais pas pour la forme.'],frame:DR(v=>[{p:['AX₄ tétra · AX₃E pyramide · AX₂E₂ coudée · AX₃ plane · AX₂ linéaire']}])}]},
+8:{vars:()=>({n:Math.floor(rnd(1,10,0)),k:Math.floor(Math.random()*5)}),stages:[
+ {title:'Nom d’un alcane',kind:'choice',html:v=>`<p>Alcane linéaire à ${v.n} atomes de carbone.</p>`,q:'Son nom ?',opts:v=>shuffle([ALK[v.n-1],ALK[v.n%10],ALK[(v.n+1)%10]],v.n),a:v=>shuffle([ALK[v.n-1],ALK[v.n%10],ALK[(v.n+1)%10]],v.n).indexOf(ALK[v.n-1]),hints:['méth, éth, prop, but, pent, hex, hept, oct, non, déc.'],frame:DR(v=>[{p:['1 méth · 2 éth · 3 prop · 4 but · 5 pent']}])},
+ {title:'Formule brute',kind:'num',html:v=>`<p>Alcane à ${v.n} atomes de carbone.</p>`,q:'Nombre d’atomes d’hydrogène ?',a:v=>2*v.n+2,tol:.001,hints:['C<sub>n</sub>H<sub>2n+2</sub>.'],frame:DR(v=>[{p:['C_{n}H_{2n+2}']},{p:[box(`H = 2 × ${v.n} + 2 = ${2*v.n+2}`)]}])},
+ {title:'Terminaison',kind:'choice',html:v=>`<p>Famille : <b>${['alcool','aldéhyde','cétone','acide carboxylique','amine'][v.k]}</b>.</p>`,q:'Terminaison du nom ?',opts:['-ol','-al','-one','acide …-oïque','-amine'],a:v=>v.k,hints:['alcool -ol, aldéhyde -al, cétone -one.'],frame:DR(v=>[{p:['–OH : -ol · CHO : -al · C=O : -one']}])}]},
+9:{vars:()=>({d:rnd(1,40,1),tau:rnd(2,60,1),f:pick([100,200,250,440,500,1000,2000]),v:pick([340,1500]),lam:rnd(.2,4,2)}),stages:[
+ {title:'Célérité',kind:'num',html:v=>`<p>Une onde parcourt d = ${f(v.d,1)} m en τ = ${f(v.tau,1)} ms.</p>`,q:'Calcule sa célérité.',u:'m·s⁻¹',a:v=>v.d/(v.tau/1000),tol:.02,hints:['v = d / τ, avec τ en secondes.'],frame:DR(v=>[{p:['v = \\frac{d}{τ}']},{p:[box(`v = ${f(v.d,1)} / ${sT(v.tau/1000,3)} = ${sT(v.d/(v.tau/1000),3)} m·s⁻¹`)]}])},
+ {title:'Longueur d’onde',kind:'num',html:v=>`<p>Un son de fréquence f = ${v.f} Hz se propage à v = ${v.v} m·s⁻¹.</p>`,q:'Calcule sa longueur d’onde.',u:'m',a:v=>v.v/v.f,tol:.01,hints:['λ = v / f.'],frame:DR(v=>[{p:['λ = \\frac{v}{f}']},{p:[box(`λ = ${v.v} / ${v.f} = ${sT(v.v/v.f,3)} m`)]}])},
+ {title:'Période',kind:'num',html:v=>`<p>f = ${v.f} Hz.</p>`,q:'Calcule la période, en ms.',u:'ms',a:v=>1000/v.f,tol:.01,hints:['T = 1 / f.'],frame:DR(v=>[{p:['T = \\frac{1}{f}']},{p:[box(`T = 1 / ${v.f} = ${sT(1000/v.f,3)} ms`)]}])}]},
+10:{vars:()=>({d:rnd(1.5,6,1),dt:pick([.02,.04,.05,.1]),ech:pick([.05,.1,.2,.5]),m:pick([.5,1,2,5,10]),F:rnd(2,40,1),Dt:pick([.1,.2,.5,1])}),stages:[
+ {title:'Vitesse sur une chronophotographie',kind:'num',html:v=>`<p>Sur le document, M<sub>i−1</sub>M<sub>i+1</sub> = ${f(v.d,1)} cm. Échelle : 1 cm ↔ ${f(v.ech,2)} m. Δt = ${f(v.dt*1000,0)} ms.</p>`,q:'Calcule v<sub>i</sub>.',u:'m·s⁻¹',a:v=>v.d*v.ech/(2*v.dt),tol:.02,hints:['v<sub>i</sub> = M<sub>i−1</sub>M<sub>i+1</sub> / (2Δt), distance réelle en m.'],frame:DR(v=>[{p:['v_{i} = \\frac{M_{i-1}M_{i+1}}{2Δt}']},{p:[box(`v = ${f(v.d*v.ech,3)} / (2 × ${f(v.dt,2)}) = ${sT(v.d*v.ech/(2*v.dt),3)} m·s⁻¹`)]}])},
+ {title:'Variation de vitesse',kind:'num',html:v=>`<p>Un système de masse ${f(v.m,1)} kg subit une force totale de ${f(v.F,1)} N pendant Δt = ${f(v.Dt,1)} s.</p>`,q:'Calcule la valeur de Δv.',u:'m·s⁻¹',a:v=>v.F*v.Dt/v.m,tol:.02,hints:['ΣF = m Δv / Δt, donc Δv = ΣF Δt / m.'],frame:DR(v=>[{p:['Δv = \\frac{ΣF × Δt}{m}']},{p:[box(`Δv = ${f(v.F,1)} × ${f(v.Dt,1)} / ${f(v.m,1)} = ${sT(v.F*v.Dt/v.m,3)} m·s⁻¹`)]}])}]},
+11:{vars:()=>({m:pick([.2,.5,1,2,60,800]),v:rnd(2,30,1),h:rnd(1,20,1),F:rnd(5,50,0),L:rnd(2,20,1),al:pick([0,30,45,60,90,120,180])}),stages:[
+ {title:'Énergie cinétique',kind:'num',html:v=>`<p>m = ${f(v.m,1)} kg ; v = ${f(v.v,1)} m·s⁻¹.</p>`,q:'Calcule E<sub>c</sub>.',u:'J',a:v=>.5*v.m*v.v*v.v,tol:.02,hints:['E<sub>c</sub> = ½ m v².'],frame:DR(v=>[{p:['E_{c} = \\frac{1}{2} m v²']},{p:[box(`E_{c} = 0,5 × ${f(v.m,1)} × ${f(v.v,1)}² = ${sT(.5*v.m*v.v*v.v,3)} J`)]}])},
+ {title:'Travail d’une force',kind:'num',html:v=>`<p>F = ${f(v.F,0)} N ; AB = ${f(v.L,1)} m ; angle α = ${v.al}°.</p>`,q:'Calcule W<sub>AB</sub>(F).',u:'J',a:v=>Math.round(v.F*v.L*Math.cos(v.al*Math.PI/180)*10)/10,tol:.02,hints:['W = F × AB × cos α.'],frame:DR(v=>[{p:['W = F × AB × cos α']},{p:[box(`W = ${f(v.F,0)} × ${f(v.L,1)} × cos ${v.al}° = ${f(v.F*v.L*Math.cos(v.al*Math.PI/180),1)} J`)]}])},
+ {title:'Vitesse après une chute',kind:'num',html:v=>`<p>Un objet tombe sans vitesse initiale d’une hauteur h = ${f(v.h,1)} m, sans frottement. g = 9,81 N·kg⁻¹.</p>`,q:'Vitesse à l’arrivée ?',u:'m·s⁻¹',a:v=>Math.sqrt(2*g*v.h),tol:.02,hints:['½ m v² = m g h.'],frame:DR(v=>[{p:['v = √(2 g h)']},{p:[box(`v = √(2 × 9,81 × ${f(v.h,1)}) = ${sT(Math.sqrt(2*g*v.h),3)} m·s⁻¹`)]}])}]},
+12:{vars:()=>({m:pick([10,50,100,250,500]),PC:pick([[29.7,'éthanol'],[50,'méthane'],[46,'propane'],[45,'gazole']]),n:rnd(.1,5,2),Er:pick([-890,-1367,-2220,-2878])}),stages:[
+ {title:'Énergie libérée (PC)',kind:'num',html:v=>`<p>On brûle ${v.m} g de ${v.PC[1]} (PC = ${f(v.PC[0],1)} MJ·kg⁻¹).</p>`,q:'Énergie de réaction E (avec son signe), en MJ ?',u:'MJ',a:v=>-v.m/1000*v.PC[0],tol:.02,hints:['E = − m × PC, avec m en kg.'],frame:DR(v=>[{p:['E = −m × PC']},{p:[box(`E = −${f(v.m/1000,3)} × ${f(v.PC[0],1)} = ${f(-v.m/1000*v.PC[0],3)} MJ`)]}])},
+ {title:'Énergie libérée (E_r)',kind:'num',html:v=>`<p>n = ${f(v.n,2)} mol de combustible ; E<sub>r</sub> = ${v.Er} kJ·mol⁻¹.</p>`,q:'Calcule E, en kJ.',u:'kJ',a:v=>v.n*v.Er,tol:.02,hints:['E = n × E<sub>r</sub>.'],frame:DR(v=>[{p:['E = n × E_{r}']},{p:[box(`E = ${f(v.n,2)} × (${v.Er}) = ${f(v.n*v.Er,0)} kJ`)]}])}]},
+13:{vars:()=>({k:Math.floor(Math.random()*5),c:pick([.01,.02,.05,.1,.2])}),stages:[
+ {title:'Concentration d’un ion',kind:'num',html:v=>{const S=[['CaCl₂','Cl⁻',2],['Na₂SO₄','Na⁺',2],['AlCl₃','Cl⁻',3],['KCl','K⁺',1],['Fe₂(SO₄)₃','SO₄²⁻',3]][v.k];return `<p>On dissout du ${S[0]} : concentration apportée c = ${f(v.c,2)} mol·L⁻¹.</p>`},q:v=>'Calcule ['+[['CaCl₂','Cl⁻',2],['Na₂SO₄','Na⁺',2],['AlCl₃','Cl⁻',3],['KCl','K⁺',1],['Fe₂(SO₄)₃','SO₄²⁻',3]][v.k][1]+'].',u:'mol·L⁻¹',a:v=>v.c*[2,2,3,1,3][v.k],tol:.01,hints:['Écris l’équation de dissolution, puis multiplie c par le coefficient de l’ion.'],frame:DR(v=>[{p:['[ion] = coefficient × c']},{p:[box(`[ion] = ${[2,2,3,1,3][v.k]} × ${f(v.c,2)} = ${f(v.c*[2,2,3,1,3][v.k],2)} mol·L⁻¹`)]}])},
+ {title:'Phases',kind:'choice',html:v=>`<p>On mélange de l’eau (d = 1,00) et ${['du cyclohexane (d = 0,78)','du dichlorométhane (d = 1,33)','de l’éther (d = 0,71)'][v.k%3]}, non miscibles.</p>`,q:'Où est la phase organique ?',opts:['en haut','en bas'],a:v=>v.k%3===1?1:0,hints:['La phase la moins dense surnage.'],frame:DR(v=>[{p:['la phase la moins dense est au-dessus']}])}]},
+14:{vars:()=>({h:rnd(1,6,1),H:rnd(6.5,8,1),mexp:rnd(2,8,2),mmax:rnd(8.5,12,2)}),stages:[
+ {title:'Rapport frontal',kind:'num',html:v=>`<p>Une tache est à h = ${f(v.h,1)} cm de la ligne de dépôt ; le front de l’éluant à H = ${f(v.H,1)} cm.</p>`,q:'Calcule R<sub>f</sub>.',a:v=>v.h/v.H,tol:.02,hints:['R<sub>f</sub> = h / H.'],frame:DR(v=>[{p:['R_{f} = \\frac{h}{H}']},{p:[box(`R_{f} = ${f(v.h,1)} / ${f(v.H,1)} = ${f(v.h/v.H,2)}`)]}])},
+ {title:'Rendement',kind:'num',html:v=>`<p>m<sub>exp</sub> = ${f(v.mexp,2)} g ; m<sub>max</sub> = ${f(v.mmax,2)} g.</p>`,q:'Calcule le rendement, en %.',u:'%',a:v=>v.mexp/v.mmax*100,tol:.02,hints:['η = m<sub>exp</sub> / m<sub>max</sub>.'],frame:DR(v=>[{p:['η = \\frac{m_{exp}}{m_{max}}']},{p:[box(`η = ${f(v.mexp,2)} / ${f(v.mmax,2)} = ${f(v.mexp/v.mmax*100,1)} %`)]}])}]},
+15:{vars:()=>({qa:rnd(1,9,0),qb:rnd(1,9,0),d:rnd(1,20,0),U:pick([50,100,200,500,1000]),dp:pick([1,2,4,5,10])}),stages:[
+ {title:'Loi de Coulomb',kind:'num',html:v=>`<p>|q<sub>A</sub>| = ${v.qa} nC ; |q<sub>B</sub>| = ${v.qb} nC ; d = ${v.d} cm. k = 9,0 × 10⁹ N·m²·C⁻².</p>`,q:'Valeur de la force, en µN ?',u:'µN',a:v=>9e9*v.qa*1e-9*v.qb*1e-9/(v.d/100)**2*1e6,tol:.02,hints:['F = k |q<sub>A</sub> q<sub>B</sub>| / d², en unités SI.'],frame:DR(v=>[{p:['F = k \\frac{|q_{A} q_{B}|}{d²}']},{p:[box(`F = ${sT(9e9*v.qa*1e-9*v.qb*1e-9/(v.d/100)**2,3)} N`)]}])},
+ {title:'Champ entre deux plaques',kind:'num',html:v=>`<p>U = ${v.U} V ; d = ${v.dp} cm.</p>`,q:'Calcule E.',u:'V·m⁻¹',a:v=>v.U/(v.dp/100),tol:.01,hints:['E = U / d, avec d en m.'],frame:DR(v=>[{p:['E = \\frac{U}{d}']},{p:[box(`E = ${v.U} / ${f(v.dp/100,2)} = ${sT(v.U/(v.dp/100),3)} V·m⁻¹`)]}])}]},
+16:{vars:()=>({E:pick([4.5,6,9,12]),r:rnd(.5,3,1),I:rnd(.1,1,2),P:pick([40,60,100,1000,2000]),t:rnd(.5,8,1)}),stages:[
+ {title:'Tension d’une source réelle',kind:'num',html:v=>`<p>E = ${f(v.E,1)} V ; r = ${f(v.r,1)} Ω ; I = ${f(v.I,2)} A.</p>`,q:'Calcule U<sub>PN</sub>.',u:'V',a:v=>v.E-v.r*v.I,tol:.01,hints:['U<sub>PN</sub> = E − r I.'],frame:DR(v=>[{p:['U_{PN} = E − r I']},{p:[box(`U = ${f(v.E,1)} − ${f(v.r,1)} × ${f(v.I,2)} = ${f(v.E-v.r*v.I,2)} V`)]}])},
+ {title:'Énergie consommée',kind:'num',html:v=>`<p>Un appareil de ${v.P} W fonctionne ${f(v.t,1)} h.</p>`,q:'Énergie, en kWh ?',u:'kWh',a:v=>v.P/1000*v.t,tol:.01,hints:['E = P × Δt, en kW et en h.'],frame:DR(v=>[{p:['E = P × Δt']},{p:[box(`E = ${f(v.P/1000,2)} × ${f(v.t,1)} = ${f(v.P/1000*v.t,2)} kWh`)]}])},
+ {title:'Effet Joule',kind:'num',html:v=>`<p>R = ${f(v.r*10,0)} Ω parcourue par I = ${f(v.I,2)} A.</p>`,q:'Puissance dissipée ?',u:'W',a:v=>Math.round(v.r*10)*v.I*v.I,tol:.02,hints:['P = R I².'],frame:DR(v=>[{p:['P = R I²']},{p:[box(`P = ${f(v.r*10,0)} × ${f(v.I,2)}² = ${f(Math.round(v.r*10)*v.I*v.I,2)} W`)]}])}]},
+17:{vars:()=>({P1:rnd(1,2,1),V1:pick([30,40,50,60]),V2:pick([10,15,20,25]),h:rnd(2,40,1),S:pick([1,2,5,10]),P:pick([1,1.5,2,3])}),stages:[
+ {title:'Loi de Mariotte',kind:'num',html:v=>`<p>P₁ = ${f(v.P1,1)} bar ; V₁ = ${v.V1} mL ; V₂ = ${v.V2} mL, à température constante.</p>`,q:'Calcule P₂.',u:'bar',a:v=>v.P1*v.V1/v.V2,tol:.01,hints:['P₁ V₁ = P₂ V₂.'],frame:DR(v=>[{p:['P_{2} = \\frac{P_{1} V_{1}}{V_{2}}']},{p:[box(`P₂ = ${f(v.P1,1)} × ${v.V1} / ${v.V2} = ${f(v.P1*v.V1/v.V2,2)} bar`)]}])},
+ {title:'Pression en profondeur',kind:'num',html:v=>`<p>Dans l’eau (ρ = 1,0 × 10³ kg·m⁻³), à h = ${f(v.h,1)} m. P₀ = 1,013 × 10⁵ Pa, g = 9,81 N·kg⁻¹.</p>`,q:'Calcule P, en bar.',u:'bar',a:v=>(1.013e5+1e3*g*v.h)/1e5,tol:.01,hints:['P = P₀ + ρ g h.'],frame:DR(v=>[{p:['P = P_{0} + ρ g h']},{p:[box(`P = ${f((1.013e5+1e3*g*v.h)/1e5,2)} bar`)]}])},
+ {title:'Force pressante',kind:'num',html:v=>`<p>P = ${f(v.P,1)} bar sur S = ${v.S} cm².</p>`,q:'Calcule F.',u:'N',a:v=>v.P*1e5*v.S*1e-4,tol:.01,hints:['F = P × S, en Pa et m².'],frame:DR(v=>[{p:['F = P × S']},{p:[box(`F = ${sT(v.P*1e5,3)} × ${sT(v.S*1e-4,2)} = ${f(v.P*1e5*v.S*1e-4,1)} N`)]}])}]}};
+
+/* Exercices à valeurs aléatoires · Seconde (inséré dans drills.js) */
+const S2NUC=[[23,11,'Na'],[27,13,'Al'],[35,17,'Cl'],[32,16,'S'],[24,12,'Mg'],[19,9,'F'],[16,8,'O'],[14,7,'N'],[12,6,'C'],[40,18,'Ar'],[39,19,'K'],[40,20,'Ca']];
+const S2SUP=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),S2SUB=n=>String(n).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]);
+const D2={
+1:{vars:()=>({m:rnd(5,80,1),V:pick([20,25,50,100]),ms:rnd(2,30,0),mt:pick([100,150,200,250])}),stages:[
+ {title:'Masse volumique',kind:'num',html:v=>`<p>m = ${f(v.m,1)} g ; V = ${v.V} mL.</p>`,q:'Calcule ρ en g/mL.',u:'g/mL',a:v=>v.m/v.V,tol:.02,hints:['ρ = m / V.'],frame:DR(v=>[{p:['ρ = \\frac{m}{V}']},{p:[box(`ρ = ${f(v.m,1)} / ${v.V} = ${f(v.m/v.V,3)} g/mL`)]}])},
+ {title:'Masse volumique en g/L',kind:'num',html:v=>`<p>ρ = ${f(v.m/v.V,3)} g/mL.</p>`,q:'Convertis en g/L.',u:'g/L',a:v=>v.m/v.V*1000,tol:.01,hints:['1 L = 1 000 mL.'],frame:DR(v=>[{p:[box(`ρ = ${f(v.m/v.V*1000,0)} g/L`)]}])},
+ {title:'Pourcentage massique',kind:'num',html:v=>`<p>${v.ms} g de soluté dans un mélange de masse totale ${v.mt} g.</p>`,q:'Pourcentage massique ?',u:'%',a:v=>v.ms/v.mt*100,tol:.01,hints:['w = m<sub>espèce</sub> / m<sub>totale</sub>.'],frame:DR(v=>[{p:['w = \\frac{m_{espèce}}{m_{totale}}']},{p:[box(`w = ${v.ms} / ${v.mt} = ${f(v.ms/v.mt*100,1)} %`)]}])}]},
+2:{vars:()=>({m:rnd(1,20,1),V:pick([.05,.1,.2,.25,.5]),C:pick([5,10,20,50]),F:pick([2,4,5,10,20]),Vf:pick([50,100,200,250])}),stages:[
+ {title:'Concentration en masse',kind:'num',html:v=>`<p>m = ${f(v.m,1)} g de soluté ; V = ${f(v.V*1000,0)} mL de solution.</p>`,q:'C<sub>m</sub> ?',u:'g/L',a:v=>v.m/v.V,tol:.02,hints:['C<sub>m</sub> = m / V, V en L.'],frame:DR(v=>[{p:['C_{m} = \\frac{m}{V}']},{p:[box(`C_{m} = ${f(v.m,1)} / ${f(v.V,3)} = ${sT(v.m/v.V,3)} g/L`)]}])},
+ {title:'Masse à dissoudre',kind:'num',html:v=>`<p>Préparer ${v.Vf} mL à ${v.C} g/L.</p>`,q:'Masse à peser ?',u:'g',a:v=>v.C*v.Vf/1000,tol:.02,hints:['m = C<sub>m</sub> × V.'],frame:DR(v=>[{p:['m = C_{m} × V']},{p:[box(`m = ${v.C} × ${f(v.Vf/1000,3)} = ${sT(v.C*v.Vf/1000,3)} g`)]}])},
+ {title:'Dilution',kind:'num',html:v=>`<p>On veut ${v.Vf} mL de solution diluée ${v.F} fois.</p>`,q:'Volume de solution mère à prélever ?',u:'mL',a:v=>v.Vf/v.F,tol:.01,hints:['V<sub>mère</sub> = V<sub>fille</sub> / F.'],frame:DR(v=>[{p:['V_{mère} = \\frac{V_{fille}}{F}']},{p:[box(`V = ${v.Vf} / ${v.F} = ${f(v.Vf/v.F,1)} mL`)]}])}]},
+3:{vars:()=>({d:rnd(.5,50,1),t:rnd(.2,10,1),kmh:pick([18,36,45,72,90,110,130]),ms:rnd(1,40,1)}),stages:[
+ {title:'Vitesse moyenne',kind:'num',html:v=>`<p>d = ${f(v.d,1)} km en Δt = ${f(v.t,1)} h.</p>`,q:'v<sub>moy</sub> en km/h ?',u:'km/h',a:v=>v.d/v.t,tol:.02,hints:['v = d / Δt.'],frame:DR(v=>[{p:['v = \\frac{d}{Δt}']},{p:[box(`v = ${f(v.d,1)} / ${f(v.t,1)} = ${sT(v.d/v.t,3)} km/h`)]}])},
+ {title:'km/h → m/s',kind:'num',html:v=>`<p>v = ${v.kmh} km/h.</p>`,q:'En m/s ?',u:'m/s',a:v=>v.kmh/3.6,tol:.01,hints:['÷ 3,6.'],frame:DR(v=>[{p:[box(`v = ${v.kmh} / 3,6 = ${f(v.kmh/3.6,1)} m/s`)]}])},
+ {title:'m/s → km/h',kind:'num',html:v=>`<p>v = ${f(v.ms,1)} m/s.</p>`,q:'En km/h ?',u:'km/h',a:v=>v.ms*3.6,tol:.01,hints:['× 3,6.'],frame:DR(v=>[{p:[box(`v = ${f(v.ms,1)} × 3,6 = ${f(v.ms*3.6,1)} km/h`)]}])}]},
+4:{vars:()=>({m:rnd(.1,80,1),g:pick([[9.81,'la Terre'],[1.62,'la Lune'],[3.71,'Mars'],[24.8,'Jupiter']]),P:rnd(5,500,0)}),stages:[
+ {title:'Poids',kind:'num',html:v=>`<p>m = ${f(v.m,1)} kg sur ${v.g[1]} (g = ${f(v.g[0],2)} N/kg).</p>`,q:'Poids ?',u:'N',a:v=>v.m*v.g[0],tol:.01,hints:['P = m × g.'],frame:DR(v=>[{p:['P = m × g']},{p:[box(`P = ${f(v.m,1)} × ${f(v.g[0],2)} = ${sT(v.m*v.g[0],3)} N`)]}])},
+ {title:'Masse',kind:'num',html:v=>`<p>Sur Terre, un objet a un poids de ${v.P} N (g = 9,81 N/kg).</p>`,q:'Sa masse ?',u:'kg',a:v=>v.P/9.81,tol:.02,hints:['m = P / g.'],frame:DR(v=>[{p:['m = \\frac{P}{g}']},{p:[box(`m = ${v.P} / 9,81 = ${sT(v.P/9.81,3)} kg`)]}])}]},
+5:{vars:()=>{const N=pick(S2NUC);return{A:N[0],Z:N[1],X:N[2]}},stages:[
+ {title:'Protons et neutrons',kind:'num',html:v=>`<p>Noyau ${S2SUP(v.A)}${S2SUB(v.Z)}${v.X}.</p>`,q:'Nombre de neutrons ?',a:v=>v.A-v.Z,tol:.001,hints:['N = A − Z.'],frame:DR(v=>[{p:['N = A − Z']},{p:[box(`N = ${v.A} − ${v.Z} = ${v.A-v.Z}`)]}])},
+ {title:'Masse de l’atome',kind:'num',html:v=>`<p>Atome ${S2SUP(v.A)}${S2SUB(v.Z)}${v.X} ; m<sub>nucléon</sub> = 1,67 × 10⁻²⁷ kg.</p>`,q:'Masse approchée (écris par exemple 3,8×10^-26) ?',u:'kg',a:v=>v.A*1.67e-27,tol:.02,hints:['m ≈ A × m<sub>nucléon</sub>.'],frame:DR(v=>[{p:['m ≈ A × m_{nucléon}']},{p:[box(`m ≈ ${v.A} × 1,67 × 10^{−27} = ${sT(v.A*1.67e-27,3)} kg`)]}])},
+ {title:'Électrons',kind:'num',html:v=>`<p>Atome de ${v.X} (Z = ${v.Z}).</p>`,q:'Nombre d’électrons de l’atome ?',a:v=>v.Z,tol:.001,hints:['Un atome est neutre : autant d’électrons que de protons.'],frame:DR(v=>[{p:[box(`${v.Z} électrons`)]}])}]},
+6:{vars:()=>({k:Math.floor(Math.random()*8)}),stages:[
+ {title:'Ion formé',kind:'choice',html:v=>{const L=[['Na',11],['Mg',12],['Al',13],['O',8],['F',9],['S',16],['Cl',17],['Li',3]];return `<p>Atome de ${L[v.k][0]} (Z = ${L[v.k][1]}).</p>`},q:'Quel ion forme-t-il ?',opts:v=>{const I=[['Na⁺','Na⁻','Na²⁺'],['Mg²⁺','Mg⁺','Mg²⁻'],['Al³⁺','Al⁺','Al³⁻'],['O²⁻','O²⁺','O⁻'],['F⁻','F⁺','F²⁻'],['S²⁻','S²⁺','S⁻'],['Cl⁻','Cl⁺','Cl²⁻'],['Li⁺','Li⁻','Li²⁺']][v.k];return v.k%2?[I[1],I[0],I[2]]:I},a:v=>v.k%2?1:0,hints:['Il gagne ou perd des électrons pour avoir la configuration du gaz noble le plus proche.'],frame:DR(v=>[{p:['règle du duet / de l’octet']}])},
+ {title:'Nombre de liaisons',kind:'num',html:v=>{const A=[['H',1],['C',4],['N',3],['O',2],['Cl',1]][v.k%5];return `<p>Atome ${A[0]}, dans une molécule.</p>`},q:'Combien de liaisons covalentes forme-t-il ?',a:v=>[1,4,3,2,1][v.k%5],tol:.001,hints:['Nombre de liaisons = électrons manquants pour le duet (H) ou l’octet.'],frame:DR(v=>[{p:['H : 1 · O : 2 · N : 3 · C : 4 · Cl : 1']}])}]},
+7:{vars:()=>({N:rnd(.5,9,2),m:rnd(.1,2,2),L:pick([[334,'fusion de la glace'],[2260,'vaporisation de l’eau']])}),stages:[
+ {title:'Quantité de matière',kind:'num',html:v=>`<p>N = ${f(v.N,2)} × 10²³ entités ; N<sub>A</sub> = 6,02 × 10²³ mol⁻¹.</p>`,q:'n ?',u:'mol',a:v=>v.N/6.02,tol:.02,hints:['n = N / N<sub>A</sub>.'],frame:DR(v=>[{p:['n = \\frac{N}{N_{A}}']},{p:[box(`n = ${f(v.N,2)} / 6,02 = ${f(v.N/6.02,3)} mol`)]}])},
+ {title:'Énergie de changement d’état',kind:'num',html:v=>`<p>${v.L[1]} de ${f(v.m,2)} kg ; L = ${v.L[0]} kJ/kg.</p>`,q:'E en kJ ?',u:'kJ',a:v=>v.m*v.L[0],tol:.01,hints:['E = m × L.'],frame:DR(v=>[{p:['E = m × L']},{p:[box(`E = ${f(v.m,2)} × ${v.L[0]} = ${f(v.m*v.L[0],0)} kJ`)]}])}]},
+8:{vars:()=>({T:rnd(.5,20,1),dt:rnd(.5,6,1)}),stages:[
+ {title:'Fréquence',kind:'num',html:v=>`<p>T = ${f(v.T,1)} ms.</p>`,q:'f ?',u:'Hz',a:v=>1000/v.T,tol:.01,hints:['f = 1 / T, T en s.'],frame:DR(v=>[{p:['f = \\frac{1}{T}']},{p:[box(`f = 1 / ${sT(v.T/1000,3)} = ${sT(1000/v.T,3)} Hz`)]}])},
+ {title:'Distance par le son',kind:'num',html:v=>`<p>Un écho revient après ${f(v.dt,1)} s (aller-retour) ; v = 340 m/s.</p>`,q:'Distance de la paroi ?',u:'m',a:v=>340*v.dt/2,tol:.01,hints:['Le son fait l’aller et le retour : d = v × Δt / 2.'],frame:DR(v=>[{p:['d = \\frac{v × Δt}{2}']},{p:[box(`d = 340 × ${f(v.dt,1)} / 2 = ${f(340*v.dt/2,0)} m`)]}])}]},
+9:{vars:()=>({i1:pick([15,25,35,45,55,65]),n2:pick([1.33,1.5,1.6]),f:pick([.02,.04,.05,.08,.1,.125,.2,.25,.5])}),stages:[
+ {title:'Snell-Descartes',kind:'num',html:v=>`<p>Air (n = 1,00) → milieu d’indice ${f(v.n2,2)} ; i₁ = ${v.i1}°.</p>`,q:'i₂ en degrés ?',u:'°',a:v=>Math.asin(Math.sin(v.i1*Math.PI/180)/v.n2)*180/Math.PI,tol:.02,hints:['sin i₂ = sin i₁ / n₂, puis arcsin.'],frame:DR(v=>[{p:['n_{1} sin i_{1} = n_{2} sin i_{2}']},{p:[box(`i₂ = ${f(Math.asin(Math.sin(v.i1*Math.PI/180)/v.n2)*180/Math.PI,1)}°`)]}])},
+ {title:'Vergence',kind:'num',html:v=>`<p>f′ = ${f(v.f*100,1)} cm.</p>`,q:'Vergence C ?',u:'δ',a:v=>1/v.f,tol:.01,hints:['C = 1 / f′, f′ en m.'],frame:DR(v=>[{p:['C = \\frac{1}{f′}']},{p:[box(`C = 1 / ${f(v.f,3)} = ${f(1/v.f,1)} δ`)]}])}]},
+10:{vars:()=>({R:pick([10,47,100,220,330,470,1000]),I:rnd(5,50,0),I1:rnd(.1,.5,2),I2:rnd(.1,.5,2)}),stages:[
+ {title:'Loi d’Ohm',kind:'num',html:v=>`<p>R = ${v.R} Ω ; I = ${v.I} mA.</p>`,q:'U ?',u:'V',a:v=>v.R*v.I/1000,tol:.01,hints:['U = R × I, I en A.'],frame:DR(v=>[{p:['U = R × I']},{p:[box(`U = ${v.R} × ${f(v.I/1000,3)} = ${sT(v.R*v.I/1000,3)} V`)]}])},
+ {title:'Loi des nœuds',kind:'num',html:v=>`<p>Deux branches dérivées : I₁ = ${f(v.I1,2)} A et I₂ = ${f(v.I2,2)} A.</p>`,q:'I dans la branche principale ?',u:'A',a:v=>v.I1+v.I2,tol:.01,hints:['I = I₁ + I₂.'],frame:DR(v=>[{p:[box(`I = ${f(v.I1,2)} + ${f(v.I2,2)} = ${f(v.I1+v.I2,2)} A`)]}])}]}
+};
+
+/* Exercices à valeurs aléatoires · STL (inséré dans drills.js) */
+const SDEV=a=>{const m=a.reduce((s,x)=>s+x,0)/a.length;return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+const DSTL={
+'stl1-pcm1':{vars:()=>({xs:Array.from({length:5},()=>rnd(4.85,5.15,2)),a:pick([.02,.05,.1,.03]),g:pick([1,.5,.1,2]),ref:5}),stages:[
+ {title:'Incertitude de type A',kind:'num',html:v=>`<p>Cinq mesures d’une même tension (V) : ${v.xs.map(x=>f(x,2)).join(' ; ')}.</p>`,q:'Incertitude-type sur la moyenne u = s/√n (en V) ?',u:'V',a:v=>SDEV(v.xs)/Math.sqrt(5),tol:.04,hints:['s : écart-type σ<sub>n−1</sub> de la calculatrice.'],frame:DR(v=>[{p:['u = s / √n']},{p:[box(`u = ${f(SDEV(v.xs),3)} / √5 = ${f(SDEV(v.xs)/Math.sqrt(5),3)} V`)]}])},
+ {title:'Tolérance de la notice',kind:'num',html:v=>`<p>Une pipette jaugée porte l’indication ± ${f(v.a,2)} mL.</p>`,q:'Incertitude-type (en mL) ?',u:'mL',a:v=>v.a/Math.sqrt(3),tol:.02,hints:['u = a / √3.'],frame:DR(v=>[{p:['u = a / √3']},{p:[box(`u = ${f(v.a/Math.sqrt(3),3)} mL`)]}])},
+ {title:'Lecture sur une graduation',kind:'num',html:v=>`<p>Une éprouvette est graduée tous les ${f(v.g,1)} mL.</p>`,q:'Incertitude-type de lecture (en mL) ?',u:'mL',a:v=>v.g/Math.sqrt(12),tol:.02,hints:['u = 1 graduation / √12.'],frame:DR(v=>[{p:['u = graduation / √12']},{p:[box(`u = ${f(v.g/Math.sqrt(12),3)} mL`)]}])},
+ {title:'Écart normalisé',kind:'num',html:v=>{const m=v.xs.reduce((s,x)=>s+x,0)/5,u=SDEV(v.xs)/Math.sqrt(5);return `<p>m = ${f(m,3)} V ; u = ${f(u,3)} V ; valeur de référence : ${f(v.ref,2)} V.</p>`},q:'Écart normalisé z ?',a:v=>{const m=v.xs.reduce((s,x)=>s+x,0)/5;return Math.abs(m-v.ref)/(SDEV(v.xs)/Math.sqrt(5))},tol:.05,hints:['z = |m − m<sub>réf</sub>| / u ; compatible si z ≤ 2.'],frame:DR(v=>[{p:['z = |m − m_{réf}| / u']}])}]},
+'stl1-spcl1':{vars:()=>({r:pick([[46,60,88,'éthanoate d’éthyle'],[32,60,74,'éthanoate de méthyle'],[74,60,116,'éthanoate de butyle']]),k:Math.floor(Math.random()*4)}),stages:[
+ {title:'Économie d’atomes',kind:'num',html:v=>`<p>Acide éthanoïque (60 g/mol) + alcool (${v.r[0]} g/mol) → ${v.r[3]} (${v.r[2]} g/mol) + eau.</p>`,q:'Économie d’atomes (en %) ?',u:'%',a:v=>v.r[2]/(v.r[0]+v.r[1])*100,tol:.01,hints:['EA = M(produit) / somme des M(réactifs).'],frame:DR(v=>[{p:['EA = M_{produit} / ΣM_{réactifs}']},{p:[box(`EA = ${v.r[2]} / ${v.r[0]+v.r[1]} = ${f(v.r[2]/(v.r[0]+v.r[1])*100,1)} %`)]}])},
+ {title:'Rubrique de la FDS',kind:'choice',html:v=>`<p>Tu cherches ${['les protections individuelles','le mode d’élimination','la toxicité','les conditions de stockage'][v.k]}.</p>`,q:'Quelle rubrique ?',opts:['8','13','11','7'],a:v=>v.k,hints:['7 : stockage ; 8 : protection ; 11 : toxicité ; 13 : élimination.'],frame:()=>''}]},
+'stl1-spcl3':{vars:()=>({k:Math.floor(Math.random()*5),t:Math.floor(Math.random()*3)}),stages:[
+ {title:'Classe d’un alcool',kind:'choice',html:v=>`<p>${['propan-1-ol','propan-2-ol','2-méthylpropan-2-ol','éthanol','butan-2-ol'][v.k]}</p>`,q:'Classe ?',opts:['primaire','secondaire','tertiaire'],a:v=>[0,1,2,0,1][v.k],hints:['Nombre de carbones liés au carbone fonctionnel.'],frame:()=>''},
+ {title:'Type de réaction',kind:'choice',html:v=>`<p>${['A + B → C','A → B + H₂O','A−X + Y⁻ → A−Y + X⁻'][v.t]}</p>`,q:'Type ?',opts:['addition','élimination','substitution'],a:v=>v.t,hints:['Compte réactifs et produits.'],frame:()=>''}]},
+'stl1-spcl4':{vars:()=>({m:rnd(15,26,2),V:pick([20,25]),k:Math.floor(Math.random()*6)}),stages:[
+ {title:'Masse volumique',kind:'num',html:v=>`<p>${v.V} mL de liquide pèsent ${f(v.m,2)} g.</p>`,q:'ρ (en g/mL) ?',u:'g/mL',a:v=>v.m/v.V,tol:.005,hints:['ρ = m / V.'],frame:DR(v=>[{p:['ρ = m / V']},{p:[box(`ρ = ${f(v.m/v.V,3)} g/mL`)]}])},
+ {title:'Test d’ion',kind:'choice',html:v=>`<p>Observation : ${['précipité bleu avec la soude','précipité rouille avec la soude','précipité vert avec la soude','précipité blanc avec le nitrate d’argent','précipité blanc avec le chlorure de baryum','précipité blanc avec la soude'][v.k]}.</p>`,q:'Ion mis en évidence ?',opts:['Cu²⁺','Fe³⁺','Fe²⁺','Cl⁻','SO₄²⁻','Zn²⁺'],a:v=>v.k,hints:['Revois le tableau des tests du cours.'],frame:()=>''}]},
+'stl1-spcl9':{vars:()=>({f:pick([24,35,50,85,105]),D:pick([10,15,20,25]),L:pick([4000,5000,6000]),deb:pick([8,20,50])}),stages:[
+ {title:'Nombre d’ouverture',kind:'num',html:v=>`<p>f′ = ${v.f} mm ; D = ${v.D} mm.</p>`,q:'N ?',a:v=>v.f/v.D,tol:.02,hints:['N = f′ / D.'],frame:DR(v=>[{p:['N = f′ / D']},{p:[box(`N = ${f(v.f/v.D,2)}`)]}])},
+ {title:'Taille d’une image',kind:'num',html:v=>`<p>Image de ${v.L} × ${v.L*3/4} pixels en RVB (3 octets par pixel).</p>`,q:'Taille (en Mo, 1 Mo = 10⁶ octets) ?',u:'Mo',a:v=>v.L*v.L*.75*3/1e6,tol:.02,hints:['Nombre de pixels × 3.'],frame:DR(v=>[{p:['taille = pixels × 3 octets']},{p:[box(`${f(v.L*v.L*.75*3/1e6,1)} Mo`)]}])},
+ {title:'Transmission',kind:'num',html:v=>`<p>Fichier de ${f(v.L*v.L*.75*3/1e6,1)} Mo, débit ${v.deb} Mbit/s.</p>`,q:'Durée (en s) ?',u:'s',a:v=>v.L*v.L*.75*3*8/(v.deb*1e6),tol:.03,hints:['Δt = taille en bits / débit.'],frame:DR(v=>[{p:['Δt = 8 × taille / débit']},{p:[box(`Δt ≈ ${f(v.L*v.L*.75*3*8/(v.deb*1e6),1)} s`)]}])}]},
+'stl1-spcl10':{vars:()=>({n:pick([8,10,12,16]),E:pick([3.3,5]),R:pick([1,2.2,4.7,10]),Rt:pick([1.5,3.3,6.8,12]),s:pick([.01,.02,.05,.1])}),stages:[
+ {title:'Quantum d’un CAN',kind:'num',html:v=>`<p>CAN ${v.n} bits, pleine échelle ${f(v.E,1)} V.</p>`,q:'q (en mV) ?',u:'mV',a:v=>v.E*1000/2**v.n,tol:.01,hints:['q = E / 2ⁿ.'],frame:DR(v=>[{p:['q = E / 2^{n}']},{p:[box(`q = ${f(v.E*1000/2**v.n,3)} mV`)]}])},
+ {title:'Pont diviseur',kind:'num',html:v=>`<p>E = ${f(v.E,1)} V ; R = ${f(v.R,1)} kΩ ; R(θ) = ${f(v.Rt,1)} kΩ.</p>`,q:'U aux bornes de R (en V) ?',u:'V',a:v=>v.E*v.R/(v.R+v.Rt),tol:.01,hints:['U = E R / (R + R(θ)).'],frame:DR(v=>[{p:['U = E R / (R + R(θ))']},{p:[box(`U = ${f(v.E*v.R/(v.R+v.Rt),3)} V`)]}])},
+ {title:'Résolution',kind:'num',html:v=>`<p>Quantum ${f(v.E*1000/2**v.n,3)} mV ; sensibilité ${f(v.s,2)} V/°C.</p>`,q:'Résolution (en °C) ?',u:'°C',a:v=>v.E/2**v.n/v.s,tol:.02,hints:['Δθ = q / s.'],frame:DR(v=>[{p:['Δθ = q / s']},{p:[box(`Δθ = ${f(v.E/2**v.n/v.s,4)} °C`)]}])}]},
+'stl1-spcl11':{vars:()=>({c:pick([20,25,37,60]),h:pick([.5,1,2]),th:rnd(-3,3,1)}),stages:[
+ {title:'Seuil bas',kind:'num',html:v=>`<p>Consigne ${v.c} °C, hystérésis ± ${f(v.h,1)} °C.</p>`,q:'Seuil bas (en °C) ?',u:'°C',a:v=>v.c-v.h,tol:.002,hints:['Seuil bas = consigne − demi-largeur.'],frame:DR(v=>[{p:[box(`seuil bas = ${f(v.c-v.h,1)} °C`)]}])},
+ {title:'Commande',kind:'choice',html:v=>`<p>Consigne ${v.c} °C, seuils ${f(v.c-v.h,1)} et ${f(v.c+v.h,1)} °C. Température mesurée : ${f(v.c+v.th,1)} °C ; le chauffage était à l’arrêt.</p>`,q:'État du chauffage ?',opts:['en marche','à l’arrêt'],a:v=>v.c+v.th<v.c-v.h?0:1,hints:['À l’arrêt, il ne redémarre que sous le seuil bas.'],frame:()=>''}]},
+'stl1-pcm2':()=>D1[7],'stl1-pcm3':()=>D1[8],'stl1-pcm4':()=>D1[1],'stl1-pcm5':()=>D[1],'stl1-pcm6':()=>D[5],'stl1-pcm7':()=>D1[10],'stl1-pcm8':()=>D[7],'stl1-pcm9':()=>D1[11],'stl1-pcm10':()=>D1[9],'stl1-pcm11':()=>D1[5],
+'stl1-spcl2':()=>D1[14],'stl1-spcl5':()=>D[2],'stl1-spcl6':()=>D[3],'stl1-spcl7':()=>D1[4],'stl1-spcl8':()=>D1[6]};
+
+
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
   const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>{
@@ -920,7 +1191,7 @@ controls(S){const C=[];if(S.e!=='sup')C.push({label:'pH-mètre',items:[{t:'Noter
   if(Object.keys(S.A).length>=5)C.push({label:'Exploitation',items:[{inp:'pk',ph:'pK_i =',u:''},{t:'Vérifier',a:'check'}]});return C},
 act(a,S,M,E){if(a==='nph'){const i=+S.e;if(!S.dr[i])E.err('Ajoute d’abord le BBT dans ce tube.','bbt');S.phm[i]=+S.phr.toFixed(2);return E.say('Tube n°'+(i+1)+' : pH = '+E.fr(S.phr,2)+'.')}
   if(a==='na'){const i=S.cuve.c;if(!S.dr[i])E.err('Ce tube ne contient pas de BBT.','bbt');S.A[i]=+S.read.toFixed(3);return E.say('Tube n°'+(i+1)+' : A = '+E.fr(S.read,3)+'.')}
-  if(a==='check'){const v=E.inp('pk');S.ans=v;return Math.abs(v-PKI)<=.2?E.ok('Bravo : à pH = pK_i, les deux formes sont en quantités égales : A = A_max / 2.'):E.err('pK_i est l’abscisse du point où A vaut la moitié de A_max.','pk')}},
+  if(a==='check'){const v=E.inp('pk');S.ans=v;return E.cmp(v,PKI,Math.abs(v-PKI)<=.2)?E.ok('Bravo : à pH = pK_i, les deux formes sont en quantités égales : A = A_max / 2.'):E.err('pK_i est l’abscisse du point où A vaut la moitié de A_max.','pk')}},
 hint(S){if(S.dr.some(d=>!d))return 'Ajoute 5 gouttes de BBT dans chaque tube (flacon, puis tube).';if(Object.keys(S.phm).length<N)return 'Mesure le pH de chaque tube (électrode, puis tube, « Noter le pH ») en rinçant l’électrode entre deux tubes.';
   if(Object.keys(S.A).length<N)return 'Mesure l’absorbance de chaque tube : tube → cuve, papier → cuve, cuve → spectrophotomètre, « Noter A ». Rince la cuve entre deux tubes.';return 'Lis l’abscisse du point d’ordonnée A_max/2 sur la courbe A(pH).'},
 bilan(S,M,E){return{items:[[S.dr.every(d=>d===5),'Même quantité d’indicateur dans chaque tube'],[Object.keys(S.phm).length>=N,'pH de chaque tube mesuré'],[!E.has('rince'),'Électrode rincée entre deux mesures'],[Object.keys(S.A).length>=N,'Absorbance de chaque tube mesurée'],[!E.has('trace')&&!E.has('rinceCuve'),'Cuve rincée et essuyée'],[S.ans!=null&&Math.abs(S.ans-PKI)<=.2,'pK_i du BBT','pK_i ≈ 7,1']],
@@ -929,7 +1200,8 @@ demo:[...Array.from({length:N},(_,i)=>[['c','cg'],['c','t'+i]]).flat(),...Array.
   ...Array.from({length:N},(_,i)=>[['c','t'+i],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','na'],['c','cuve'],['f',S=>{S.hand=null}],['c','pis'],['c','cuve']]).flat(),['i','pk','7,1'],['a','check']]};
 const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
-</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
+
+window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "ln, exp, log", "d": "Fiche animée", "href": "../outils/maths.html#ln", "cta": "Ouvrir la fiche"}, {"t": "Puissances de 10 et unités", "d": "Fiche animée", "href": "../outils/maths-premiere.html#puissances", "cta": "Ouvrir la fiche"}, {"t": "Quel outil pour quel chapitre ?", "d": "La carte des outils de Terminale", "href": "../outils/maths.html#carte", "cta": "Ouvrir"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
    Écriture explicite possible : \frac{a}{b}. */
 window.FRAC=window.FRAC||(()=>{

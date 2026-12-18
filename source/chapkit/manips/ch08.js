@@ -27,7 +27,7 @@ controls(S){const C=[{label:'Mise au point',items:[{t:'◀',a:'f-'},{t:'▶',a:'
 act(a,S,M,E){if(a==='f-'||a==='f+'){S.focus+=a==='f+'?1:-1;return E.redraw()}if(a==='mes'){S.mode='mes';return E.say('Clique sur le satellite '+M.m.n+'.')}
   if(a==='next'){if(!S.pts.some(p=>p.t===S.t))E.say('Tu n’as pas mesuré cette observation.');S.t+=M.dt;if(Math.random()<.3)S.focus+=PICK([-1,1]);return E.redraw()}
   if(a==='check'){const T=E.inp('T'),aa=E.inp('a'),Mj=E.inp('M');S.ans={T,a:aa,M:Mj};const mt=4*Math.PI**2*(M.m.a*RJ)**3/(GG*(M.m.T*86400)**2)/1e27;S.Mt=mt;
-    const okT=Math.abs(T-M.m.T)/M.m.T<.08,okA=Math.abs(aa-M.m.a)/M.m.a<.06,okM=Math.abs(Mj-4*Math.PI**2*(aa*RJ)**3/(GG*(T*86400)**2)/1e27)/mt<.05&&Math.abs(Mj-mt)/mt<.25;
+    const okT=E.cmp(T,M.m.T,Math.abs(T-M.m.T)/M.m.T<.08),okA=E.cmp(aa,M.m.a,Math.abs(aa-M.m.a)/M.m.a<.06),okM=Math.abs(Mj-4*Math.PI**2*(aa*RJ)**3/(GG*(T*86400)**2)/1e27)/mt<.05&&E.cmp(Mj,mt,Math.abs(Mj-mt)/mt<.25);
     if(okT&&okA&&okM)return E.ok('Bravo : M_J ≈ '+E.fr(mt,2)+'×10²⁷ kg.');return E.err(!okT?'T : durée d’une oscillation complète de x(t).':!okA?'a : amplitude de x(t) (écart maximal au centre).':'M_J = 4π² a³ / (G T²), avec a en m et T en s (R_J = 7,15×10⁷ m).','res')}},
 hint(S,M){if(Math.abs(S.focus-M.f0)>.6)return 'Fais la mise au point (◀ ▶) jusqu’à ce que l’image soit nette.';if(S.pts.length<10)return 'Clique « Mesurer x », pointe le satellite, puis « Observation suivante ». Il faut au moins une période complète.';return 'Lis la période T (en jours) et l’amplitude a sur x(t), puis M_J = 4π² a³ / (G T²).'},
 bilan(S,M,E){const span=S.pts.length?S.pts[S.pts.length-1].t-S.pts[0].t:0;

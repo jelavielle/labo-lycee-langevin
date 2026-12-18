@@ -18,9 +18,60 @@ CH=[
 (16,'ondes','La lumière : un flux de photons',[('Effet photoélectrique','labs/photoelectrique.html'),('Panneau photovoltaïque','labs/panneau-pv.html')]),
 (17,'mouvement','Mécanique des fluides',[('Poussée d’Archimède','labs/archimede.html'),('Vidange : relation de Bernoulli','labs/vidange-bernoulli.html')])]
 PAGES={n:f'chapitres/ch{n:02d}.html' for n in range(1,18)}
+import os
+P1=[(1,'matiere','La mole'),(2,'matiere','Tableau d’avancement et dosage par étalonnage'),(3,'matiere','Oxydoréduction et titrage'),(4,'ondes','Vision et couleurs'),(5,'ondes','Modèle ondulatoire et particulaire de la lumière'),(6,'ondes','Lentilles minces'),(7,'matiere','Structure et polarité des molécules'),(8,'matiere','Composés organiques'),(9,'ondes','Ondes mécaniques'),(10,'mouvement','Mouvement d’un système'),(11,'energie','Énergie mécanique'),(12,'matiere','Combustion et énergie chimique'),(13,'matiere','Cohésion et solubilité'),(14,'matiere','Synthèse organique'),(15,'mouvement','Interactions et champs'),(16,'energie','Énergie électrique'),(17,'mouvement','Fluides au repos')]
+L1={2:[('Spectrophotométrie (Beer-Lambert)','labs/spectrophotometrie.html')],3:[('Titrage colorimétrique','labs/titrage-colorimetrique.html'),('Titrage d’oxydoréduction','labs/titrage-redox.html')],6:[('Lunette astronomique (deux lentilles)','labs/lunette.html')],10:[('Chronophotographie','labs/chronophotographie.html'),('Plan incliné','labs/plan-incline.html'),('Tir parabolique','labs/tir-parabolique.html')],11:[('Plan incliné et énergie','labs/plan-incline.html')],12:[('Calorimétrie','labs/calorimetrie.html')],14:[('Synthèse d’un ester','labs/synthese-ester.html')],15:[('Particule chargée dans un champ uniforme','labs/particule-chargee.html')],16:[('Panneau photovoltaïque','labs/panneau-pv.html')],17:[('Poussée d’Archimède','labs/archimede.html')]}
+P2=[(1,'matiere','Corps purs et mélanges'),(2,'matiere','Solutions aqueuses'),(3,'mouvement','Décrire un mouvement'),(4,'mouvement','Modéliser une action mécanique'),(5,'matiere','Les atomes'),(6,'matiere','Structure électronique et stabilité'),(7,'matiere','Compter et transformer la matière'),(8,'ondes','Le son'),(9,'ondes','Optique'),(10,'ondes','Signaux électriques')]
+L2={3:[('Chronophotographie','labs/chronophotographie.html')],4:[('Plan incliné : les forces','labs/plan-incline.html')]}
+import re as _re
+def acts(page):
+    if not page or not os.path.exists('../site/'+page):return []
+    s=open('../site/'+page).read();out=[]
+    titles=_re.findall(r"title:'([^']+)',kick:'Paillasse",s);ti=0
+    for tid,lab,ty in _re.findall(r"\{id:'([\w-]+)',label:'([^']+)',type:'(\w+)'",s):
+        lab=_re.sub(r'\s*[🖐🎲]','',lab).strip()
+        if tid=='alea':continue
+        if ty=='slides' and tid!='cours':out.append(('anim','Animation : '+lab,page+'#'+tid))
+        elif ty=='exo':out.append(('exo',lab,page+'#'+tid))
+        elif ty=='manip':out.append(('manip','Paillasse : '+(titles[ti] if ti<len(titles) else lab),page+'#'+tid));ti+=1
+        elif ty=='bench':out.append(('manip','Paillasse : préparer une solution par dilution',page+'#'+tid))
+    if "id:'alea'" in s or 'addDrills' in s:out.append(('exo','Entraîne-toi : exercices à valeurs aléatoires',page+'#alea'))
+    seen=set();res=[]
+    for k,l,u in out:
+        if u in seen:continue
+        seen.add(u);res.append([k,l,u])
+    order={'anim':0,'manip':1,'exo':2};res.sort(key=lambda x:order[x[0]])
+    return res
+def lvl(P,L,folder):
+    return [{'n':n,'th':th,'t':t,'labs':L.get(n,[]),'page':(f'{folder}/ch{n:02d}.html' if os.path.exists(f'../site/{folder}/ch{n:02d}.html') else None),'acts':acts(f'{folder}/ch{n:02d}.html'),'ece':[]} for n,th,t in P]
+
+S1=[('pcm',1,'matiere','Mesure et incertitudes'),('pcm',2,'matiere','Structure des molécules et interactions'),('pcm',3,'matiere','Molécules organiques et chiralité'),('pcm',4,'matiere','Solvants, solutés et solutions'),('pcm',5,'matiere','Acides et bases'),('pcm',6,'matiere','Cinétique d’une transformation'),('pcm',7,'mouvement','Décrire un mouvement'),('pcm',8,'mouvement','Lois de Newton, frottements et viscosité'),('pcm',9,'energie','Énergie cinétique, travail et puissance'),('pcm',10,'ondes','Ondes mécaniques et sonores'),('pcm',11,'ondes','Ondes électromagnétiques et photons'),
+ ('spcl',1,'matiere','Sécurité au laboratoire et chimie verte'),('spcl',2,'matiere','Synthèse d’un composé organique'),('spcl',3,'matiere','Réactions de synthèse'),('spcl',4,'matiere','Analyses physico-chimiques'),('spcl',5,'matiere','Dosages par étalonnage'),('spcl',6,'matiere','Dosages par titrage'),('spcl',7,'ondes','Image, couleur et vision'),('spcl',8,'ondes','Lentilles minces et focométrie'),('spcl',9,'ondes','L’appareil photographique numérique'),('spcl',10,'energie','Instruments et chaîne de mesure'),('spcl',11,'energie','Régulation tout ou rien')]
+LS1={('pcm',5):[('Mesurer un pH, diluer une solution','labs/ph-dilution.html'),('Diagramme de distribution','labs/diagramme-distribution.html')],('pcm',6):[('Suivi cinétique et t½','labs/cinetique-suivi.html'),('Facteurs cinétiques','labs/cinetique-facteurs.html')],('pcm',7):[('Chronophotographie','labs/chronophotographie.html')],('pcm',8):[('Plan incliné','labs/plan-incline.html'),('Tir parabolique','labs/tir-parabolique.html')],('pcm',9):[('Plan incliné et énergie','labs/plan-incline.html')],('spcl',2):[('Synthèse d’un ester','labs/synthese-ester.html')],('spcl',5):[('Spectrophotométrie (Beer-Lambert)','labs/spectrophotometrie.html')],('spcl',6):[('Titrage pH-métrique','labs/titrage-ph.html'),('Titrage colorimétrique','labs/titrage-colorimetrique.html')],('spcl',8):[('Lunette astronomique (deux lentilles)','labs/lunette.html')]}
+S2=[('pcm',1,'matiere','Stéréochimie'),('pcm',2,'matiere','Acides et bases en solution aqueuse'),('pcm',3,'matiere','Oxydoréduction et piles'),('pcm',4,'matiere','Cinétique chimique'),('pcm',5,'matiere','Radioactivité'),('pcm',6,'mouvement','Mouvements et interactions'),('pcm',7,'energie','Énergie mécanique'),('pcm',8,'energie','Énergie chimique'),('pcm',9,'energie','Énergie électrique'),('pcm',10,'ondes','Énergie et ondes'),
+ ('spcl',1,'matiere','Dosages : pH-métrie, conductimétrie, potentiométrie'),('spcl',2,'matiere','Solubilité et précipitation'),('spcl',3,'matiere','Synthèses et spectroscopies'),('spcl',4,'matiere','Mécanismes et stéréochimie'),('spcl',5,'ondes','Oscillateurs et ondes'),('spcl',6,'ondes','Des ondes pour mesurer'),('spcl',7,'ondes','Des ondes pour observer'),('spcl',8,'ondes','Transmettre et stocker l’information'),('spcl',9,'energie','Régulation'),('spcl',10,'energie','Transferts thermiques'),('spcl',11,'mouvement','Fluides et distillation')]
+_MP=[q for q in ['../site/stl-manifest.json','../chapkit/stl-manifest.json'] if os.path.exists(q)]
+MAN=json.load(open(_MP[0])) if _MP else {}
+def acts_m(page):
+    out=[]
+    for tid,lab,ty,ti in MAN.get(page,[]):
+        lab=_re.sub(r'\s*[🖐🎲]','',lab).strip()
+        if tid=='alea':out.append(('exo','Entraîne-toi : exercices à valeurs aléatoires',page+'#alea'));continue
+        if ty=='slides' and tid!='cours':out.append(('anim','Animation : '+lab,page+'#'+tid))
+        elif ty=='exo':out.append(('exo',lab,page+'#'+tid))
+        elif ty=='manip':out.append(('manip','Paillasse : '+(ti or lab),page+'#'+tid))
+        elif ty=='bench':out.append(('manip','Paillasse : préparer une solution par dilution',page+'#'+tid))
+    order={'anim':0,'manip':1,'exo':2};out.sort(key=lambda x:order[x[0]]);return [list(x) for x in out]
+def lvls(P,L,folder):
+    r=[]
+    for fam,n,th,t in P:
+        pg=f'{folder}/{fam}{n:02d}.html';ok=os.path.exists('../site/'+pg)
+        r.append({'n':n,'fam':fam,'th':th,'t':t,'labs':L.get((fam,n),[]),'page':pg if ok else None,'acts':acts_m(pg) if ok else [],'ece':[]})
+    return r
 TH={'matiere':'Constitution et transformations de la matière','mouvement':'Mouvement et interactions','energie':'L’énergie : conversions et transferts','ondes':'Ondes et signaux'}
 ECEL=[('ECE 1 · La solution de Dakin est-elle conforme ?','ece/ece01-dakin.html',[2,3]),('ECE 2 · Le degré d’acidité d’un vinaigre','ece/ece02-vinaigre.html',[3,10]),('ECE 3 · Le condensateur est-il dans la tolérance ?','ece/ece03-condensateur.html',[14]),('ECE 4 · Mesurer le diamètre d’un cheveu','ece/ece04-cheveu.html',[11]),('ECE 5 · Vérifier la deuxième loi de Newton','ece/ece05-chute.html',[6,7]),('ECE 6 · La capacité thermique massique de l’eau','ece/ece06-calorimetrie.html',[13])]
-data=[{'n':n,'th':th,'t':t,'labs':l,'page':PAGES.get(n),'ece':[[a,b] for a,b,c in ECEL if n in c]} for n,th,t,l in CH]
+DOCS=json.load(open('../chapkit/docs_terminale.json')) if os.path.exists('../chapkit/docs_terminale.json') else {}
+data={'terminale':[{'n':n,'th':th,'t':t,'labs':l,'page':PAGES.get(n),'acts':acts(PAGES.get(n)),'docs':DOCS.get(str(n),[]),'ece':[[a,b] for a,b,c in ECEL if n in c]} for n,th,t,l in CH],'premiere':lvl(P1,L1,'premiere'),'seconde':lvl(P2,L2,'seconde'),'stl1':lvls(S1,LS1,'premiere-stl'),'stl2':lvls(S2,{},'terminale-stl')}
 theme=open('theme.css').read().replace('__FONTS__','fonts');TY=open('frac.js').read()+'\n'+open('typo.js').read()+'\n'+open('mobile.js').read();HERO=open('hero.js').read()
 html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,6 +97,10 @@ h1{{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:.1em 0 .25em;text-wra
 .tile .new{{position:absolute;top:14px;right:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}}
 .tile.ece{{--acc:var(--ece);background:color-mix(in srgb,var(--acc) 12%,var(--card))}}
 .sec{{grid-column:1/-1;margin:18px 2px 0;font-size:22px}}
+.lv{{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%}}
+.lv button{{border:0;background:none;color:var(--mut);font-weight:700;font-size:16px;padding:9px 18px;border-radius:999px;cursor:pointer}}
+.lv button[aria-selected=true]{{background:var(--ink);color:var(--bg)}}
+.tile.soon{{opacity:.55;cursor:default}}.tile.soon:hover{{transform:none;background:var(--card);box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line)}}
 .ov{{position:fixed;inset:0;background:rgba(10,10,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}}
 .ov.on{{display:flex}}
 .win{{--acc:var(--matiere);width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--card);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}}
@@ -62,7 +117,7 @@ footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 @media(max-width:760px){{header{{grid-template-columns:minmax(0,1fr)}}.hero{{aspect-ratio:16/9}}}}
 </style></head><body>
 <div class="wrap">
-<header><div><p class="kick">Physique-chimie · Terminale spécialité · Lycée Paul Langevin</p><h1>Labo Lycée Langevin</h1>
+<header><div><div class="lv" role="tablist" aria-label="Niveau"><button role="tab" data-l="seconde">Seconde</button><button role="tab" data-l="premiere">Première spé</button><button role="tab" data-l="terminale">Terminale spé</button><button role="tab" data-l="stl1">Première STL</button><button role="tab" data-l="stl2">Terminale STL</button></div><p class="kick" id="kick">Physique-chimie · Lycée Paul Langevin</p><h1>Labo Lycée Langevin</h1>
 
 <div class="legend">{''.join(f'<span><i style="background:var(--{k})"></i>{v}</span>' for k,v in TH.items())}</div></div>
 <div class="hero" aria-hidden="true"><svg viewBox="0 0 500 400" id="heroSvg"></svg></div></header>
@@ -71,22 +126,29 @@ footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="win" id="win"></div></div>
 <script>
 {{
-const D={json.dumps(data,ensure_ascii=False)},TH={json.dumps(TH,ensure_ascii=False)};
-const g=document.getElementById('grid');
-g.innerHTML=D.map(c=>`<button class="tile" data-n="${{c.n}}" style="--acc:var(--${{c.th}})"><span class="n num">${{c.n}}</span><b>${{c.t}}</b>${{c.page?'<span class="new">cours + exercice</span>':''}}<small>${{c.labs.length}} labo${{c.labs.length>1?'s':''}}${{c.page?' · cours animé · exercice guidé':''}}</small></button>`).join('')+
+const DATA={json.dumps(data,ensure_ascii=False)},TH={json.dumps(TH,ensure_ascii=False)},LN={{seconde:'Seconde',premiere:'Première spécialité',terminale:'Terminale spécialité',stl1:'Première STL',stl2:'Terminale STL'}},FAM={{pcm:'Physique-chimie et mathématiques (PCM)',spcl:'Sciences physiques et chimiques en laboratoire (SPCL)'}};
+const g=document.getElementById('grid');let D=[],LV='terminale';
+function render(l){{LV=l;D=DATA[l];document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===l));document.getElementById('kick').textContent='Physique-chimie · '+LN[l]+' · Lycée Paul Langevin';try{{localStorage.setItem('niveau',l)}}catch(e){{}};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
+g.innerHTML=D.map((c,i)=>(c.fam&&(i===0||D[i-1].fam!==c.fam)?`<h2 class="sec">${{FAM[c.fam]}}</h2>`:'')+`<button class="tile${{c.page||c.labs.length?'':' soon'}}" data-i="${{i}}" style="--acc:var(--${{c.th}})"${{c.page||c.labs.length?'':' aria-disabled="true"'}}><span class="n num">${{c.n}}</span><b>${{c.t}}</b>${{c.page?'<span class="new">cours + paillasse</span>':(c.labs.length?'':'<span class="new" style="background:var(--mut)">bientôt</span>')}}<small>${{c.page?'cours animé'+((c.acts||[]).some(x=>x[0]==='manip')?' · paillasse':'')+' · exercices'+(c.labs.length?' · '+c.labs.length+' labo'+(c.labs.length>1?'s':''):''):(c.labs.length?c.labs.length+' labo'+(c.labs.length>1?'s':'')+' · cours bientôt':'bientôt disponible')}}</small></button>`).join('')+
  `<h2 class="sec">Boîte à outils</h2>`+
- `<a class="tile ece" href="ece/index.html" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE</b><small>6 sujets : matériel à choisir, appels, grille de compétences</small></a>`+
+ (l==='terminale'?`<a class="tile ece" href="ece/index.html" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE</b><small>6 sujets : matériel à choisir, appels, grille de compétences</small></a>`:'')+
  `<a class="tile ece" href="outils/gestes.html" style="text-decoration:none"><span class="n num">⚗</span><b>Les gestes du labo en vidéo</b><small>Dissolution, dilution, burette, pH-mètre</small></a>`+
  `<a class="tile ece" href="outils/atelier.html" style="text-decoration:none"><span class="n num">✓</span><b>Atelier verrerie</b><small>Choisis exactement ta pipette et ta fiole : missions au hasard</small></a>`+
- `<a class="tile ece" href="outils/maths.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>ln, exp, dérivées, primitives, linéarisation, équations différentielles, mécanique</small></a>`;
+ ((l==='premiere'||l==='stl1')?`<a class="tile ece" href="outils/maths-premiere.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>vecteurs, projections, fonctions affines, puissances de 10, isoler une grandeur</small></a>`:(l==='terminale'||l==='stl2')?`<a class="tile ece" href="outils/maths.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>ln, exp, dérivées, primitives, linéarisation, équations différentielles, mécanique</small></a>`:`<a class="tile ece" href="outils/maths-seconde.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>proportionnalité, puissances de 10, conversions, isoler, graphiques, vecteurs, sinus, mesures</small></a>`);
+ g.querySelectorAll('button.tile').forEach(b=>{{if(b.classList.contains('soon'))return;b.onclick=()=>{{last=b;open(+b.dataset.i)}}}})}}
 const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
-function open(n){{const c=D.find(x=>x.n===n);win.style.setProperty('--acc',`var(--${{c.th}})`);
- win.innerHTML=`<div class="head"><span class="n num">${{c.n}}</span><div><div class="th">${{TH[c.th]}} · Chapitre ${{c.n}}</div><h2 id="wt">${{c.t}}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
- (c.page?`<a class="item big" href="${{c.page}}">Cours animé, animations et exercice de labo <span>→</span></a>`:`<p class="soon">Cours animé et exercice de labo guidé : bientôt disponibles.</p>`)+
- `<p class="th" style="margin:14px 2px 4px">Labos libres</p>`+c.labs.map(l=>`<a class="item" href="${{l[1]}}">${{l[0]}} <span>→</span></a>`).join('')+(c.ece.length?`<p class="th" style="margin:14px 2px 4px">S’entraîner à l’ECE</p>`+c.ece.map(l=>`<a class="item" href="${{l[1]}}" style="--acc:var(--ece)">${{l[0]}} <span>→</span></a>`).join(''):'');
+function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`);
+ win.innerHTML=`<div class="head"><span class="n num">${{c.n}}</span><div><div class="th">${{LN[LV]}}${{c.fam?' · '+c.fam.toUpperCase():''}} · ${{TH[c.th]}} · Chapitre ${{c.n}}</div><h2 id="wt">${{c.t}}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
+ (c.page?`<a class="item big" href="${{c.page}}">Cours animé <span>→</span></a>`:`<p class="soon">Cours animé et exercice de labo guidé : bientôt disponibles.</p>`)+
+ ((c.docs||[]).length?`<p class="th" style="margin:14px 2px 4px">Documents (PDF)</p>`+c.docs.map(d=>`<a class="item" href="${{d[1]}}" target="_blank" rel="noopener">${{d[0]}} <span>PDF ↗</span></a>`).join(''):'')+
+ ((c.acts||[]).filter(x=>x[0]==='manip').length?`<p class="th" style="margin:14px 2px 4px">Manipuler</p>`+c.acts.filter(x=>x[0]==='manip').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Paillasse : ','')}} <span>→</span></a>`).join(''):'')+
+ ((c.acts||[]).filter(x=>x[0]==='anim').length?`<p class="th" style="margin:14px 2px 4px">Animations</p>`+c.acts.filter(x=>x[0]==='anim').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Animation : ','')}} <span>→</span></a>`).join(''):'')+
+ ((c.acts||[]).filter(x=>x[0]==='exo').length?`<p class="th" style="margin:14px 2px 4px">S’exercer</p>`+c.acts.filter(x=>x[0]==='exo').map(x=>`<a class="item" href="${{x[2]}}">${{x[1]}} <span>→</span></a>`).join(''):'')+
+ (c.labs.length?`<p class="th" style="margin:14px 2px 4px">Labos libres</p>`:'')+c.labs.map(l=>`<a class="item" href="${{l[1]}}">${{l[0]}} <span>→</span></a>`).join('')+(c.ece.length?`<p class="th" style="margin:14px 2px 4px">S’entraîner à l’ECE</p>`+c.ece.map(l=>`<a class="item" href="${{l[1]}}" style="--acc:var(--ece)">${{l[0]}} <span>→</span></a>`).join(''):'');
  win.querySelector('.x').onclick=close;ov.classList.add('on');win.querySelector('a,button').focus()}}
 function close(){{ov.classList.remove('on');last&&last.focus()}}
-g.querySelectorAll('button.tile').forEach(b=>b.onclick=()=>{{last=b;open(+b.dataset.n)}});
+document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>render(b.dataset.l));
+let l0=location.hash.slice(1);if(!DATA[l0]){{try{{l0=localStorage.getItem('niveau')}}catch(e){{}}}}render(DATA[l0]?l0:'terminale');window.addEventListener('hashchange',()=>{{const h=location.hash.slice(1);if(DATA[h]&&h!==LV)render(h)}});
 ov.onclick=e=>{{if(e.target===ov)close()}};document.addEventListener('keydown',e=>{{if(e.key==='Escape')close()}});
 {HERO}
 }}

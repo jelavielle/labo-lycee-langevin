@@ -7,7 +7,7 @@ FONT='<link href="../assets/fonts.css" rel="stylesheet">'
 HEAD=lambda t:f'<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t}</title>{FONT}<style>{css}</style></head><body><noscript>Cette page nécessite JavaScript.</noscript>'
 TY=r('chapkit/frac.js')+'\n'+r('chapkit/typo.js')+'\n'+r('chapkit/mobile.js')
 os.makedirs(B+'site/outils',exist_ok=True)
-for name,src,title in [('gestes','gestes','Les gestes du laboratoire'),('maths','maths-outils','Maths : les outils'),('maths-meca','maths-meca','Maths : équations et mécanique')]:
-    open(B+f'site/outils/{name}.html','w').write(HEAD(title)+f'<script>{base}</script><script>{r("chapkit/chapkit.js")}</script><script>{r("outils/pages/"+src+".js")}</script><script>Chap(window.CHAP);</script><script>{TY}</script></body></html>');print('built',name)
+for name,src,title in [('gestes','gestes','Les gestes du laboratoire'),('maths','maths-outils','Maths : les outils'),('maths-meca','maths-meca','Maths : équations et mécanique'),('maths-premiere','maths-premiere','Les maths du physicien · Première spé'),('maths-seconde','maths-seconde','Les maths du physicien · Seconde')]:
+    open(B+f'site/outils/{name}.html','w').write(HEAD(title)+f'<script>{base}</script><script>{r("chapkit/diag.js")}{r("chapkit/chapkit.js")}</script><script>{r("outils/pages/"+src+".js")}</script><script>Chap(window.CHAP);</script><script>{TY}</script></body></html>');print('built',name)
 icons=r('ecekit/ecekit.js')
 open(B+'site/outils/atelier.html','w').write(HEAD('Atelier verrerie')+f'<script>{base}</script><script>{icons}</script><script>{r("outils/atelier.js")}</script><script>{TY}</script></body></html>');print('built atelier')

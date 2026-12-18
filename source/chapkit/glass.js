@@ -52,7 +52,8 @@ G.meter=(x,y,w,h,txt,name)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" 
 G.electrode=(cx,ty,L=150)=>`<rect x="${cx-6}" y="${ty}" width="12" height="${L}" rx="5" style="fill:var(--ink)"/><circle cx="${cx}" cy="${ty+L}" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
 G.drop=(x,y,col=G.LIQ)=>`<path d="M${x} ${y-7}q6 8 0 12q-6-4 0-12z" style="fill:${col};stroke:var(--ink);stroke-width:1"/>`;
 G.arrow=(x1,y1,x2,y2,c='var(--acc)')=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:${c};stroke-width:3;fill:none"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)}L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}z" style="fill:${c}"/>`};
-G.bubble=(x,y,w,txt)=>{let fs=14;if(window.MK){const tw=MK.wSeg(MK.norm(txt),14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}return`<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" style="fill:var(--acc)"/>${G.t(x+w/2,y+17+fs*.36,txt,{s:fs,b:1,c:'#fff'})}`};
+G.bubble=(x,y,w,txt)=>{let fs=14,fr=false;if(window.MK){const n=MK.norm(txt),P=window.FRAC&&txt.indexOf('<')<0?FRAC.parts(n):null;fr=!!P&&JSON.stringify(P).indexOf('"f":')>=0;const tw=P?MK.W(P,14,true):MK.wSeg(n,14,true);if(tw>w-24)fs=Math.max(8,14*(w-24)/tw)}
+  const h=fr?Math.round(2.2*fs+14):34,y0=y+17-h/2,by=fr?y+17+fs*.32:y+17+fs*.36;return`<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="${h/2}" style="fill:var(--acc)"/>${G.t(x+w/2,by,txt,{s:fs,b:1,c:'#fff'})}`};
 G.zoom=(cx,cy,r,inner)=>{const id='z'+(uid++);return`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--card)"/><g clip-path="url(#${id})">${inner}</g><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`};
 G.ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
 G.seg=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));

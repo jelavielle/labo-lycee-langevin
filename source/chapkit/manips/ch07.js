@@ -27,8 +27,8 @@ act(a,S,M,E){if(/^c\d$/.test(a)){S.cran=+a[1];return E.say('Lanceur sur le cran 
     S.fly={v,T:T2,t:0,D};E.anim('fly',1.6,{done:()=>{S.fly=null;const ok=S.carb!=null&&X(D)>=S.carb&&X(D)<=S.carb+64;if(ok){S.marks.push(+D.toFixed(3));S.cranUsed=S.cran;S.alUsed=S.al;E.ok('Trace n°'+S.marks.length+' sur le papier carbone.')}else E.err('La balle est tombée hors du papier carbone : pas de trace. Déplace-le.','horsCarbone')}});return}
   if(a==='check'){const D=E.inp('D'),v=E.inp('v');const Dm=S.marks.reduce((a,b)=>a+b,0)/S.marks.length;S.ans={D,v,Dm};const vt=Math.sqrt(Dm*g/Math.sin(2*S.alUsed*Math.PI/180));
     if(S.cranUsed!==M.cr)return E.err('Tes tirs n’ont pas été faits avec le cran demandé ('+M.cr+').','cran');
-    if(Math.abs(D-Dm)>.02)return E.err('Relis la portée : position moyenne des traces au ruban (à 1 cm près).','D');
-    return Math.abs(v-vt)/vt<.03?E.ok('Bravo : v₀ = √(\\frac{g D}{sin 2α}) ≈ '+E.fr(vt,2)+' m/s.'):E.err('Utilise D = v₀² sin(2α) / g, donc v₀ = √(g D / sin 2α).','v')}},
+    if(!E.cmp(D,Dm,!(Math.abs(D-Dm)>.02)))return E.err('Relis la portée : position moyenne des traces au ruban (à 1 cm près).','D');
+    return E.cmp(v,vt,Math.abs(v-vt)/vt<.03)?E.ok('Bravo : v₀ = √(\\frac{g D}{sin 2α}) ≈ '+E.fr(vt,2)+' m/s.'):E.err('Utilise D = v₀² sin(2α) / g, donc v₀ = √(g D / sin 2α).','v')}},
 tick(dt,S){if(S.fly){S.fly.t=S.fly.T*Math.min(1,E_t(S));return true}return false},
 hint(S,M){if(S.cran!==M.cr)return 'Règle le lanceur sur le cran '+M.cr+'.';if(S.carb==null)return 'Prends le papier carbone et pose-le au sol, là où tu penses que la balle va tomber (fais un premier tir pour repérer).';
   if(S.marks.length<3)return 'Fais au moins trois tirs identiques pour vérifier la reproductibilité.';if(S.zoomM==null)return 'Prends le mètre ruban et clique sur une trace pour lire sa position.';return 'Calcule la portée moyenne D, puis v₀ = √(g D / sin 2α).'},

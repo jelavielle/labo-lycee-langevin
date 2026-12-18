@@ -59,7 +59,7 @@ act(a,S,M,E){if(a==='water'){S.water=!S.water;if(!S.water&&S.T>40)E.err('Ne coup
   if(a==='bouch'){S.amp.bouch=!S.amp.bouch;return E.redraw()}
   if(a==='ag'){if(!S.amp.bouch)return E.err('Bouche l’ampoule avant d’agiter !','bouchon');if(S.amp.ag>0&&!S.amp.deg)E.err('Dégaze après chaque agitation (ampoule retournée, robinet ouvert) : la pression monte !','degaz');S.amp.deg=false;S.amp.dec=0;E.anim('ag',1.2,{done:()=>{S.amp.ag++;E.say('Agitation faite. Dégaze, puis laisse décanter (pose l’ampoule, bouchon retiré).')}});return}
   if(a==='deg'){if(!S.amp.ag)return E.say('Agite d’abord.');S.amp.deg=true;return E.ok('Ampoule dégazée.')}
-  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return Math.abs(v-ref)<=1.5?E.ok('Bravo : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
+  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Bravo : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
 tick(dt,S,M,E){let ch=false;if(S.heat){S.tr=Math.min(1,S.tr+dt/8);S.T+=(120-S.T)*Math.min(1,dt);ch=true}else if(S.T>20){S.T+=(20-S.T)*Math.min(1,dt*(S.low?.6:.15));ch=true}
   const A=S.amp;if(A.bal&&A.sal&&A.ag&&!A.bouch&&A.dec<1){A.dec=Math.min(1,A.dec+dt/2.5);ch=true}
   if(S.hold==='rob'){if(A.bouch){S.hold=null;E.err('Retire le bouchon avant d’ouvrir le robinet (sinon rien ne s’écoule).','bouchRob');return true}if(A.dec<1){S.hold=null;E.say('Attends que les deux phases soient bien séparées.');return true}

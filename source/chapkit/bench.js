@@ -7,7 +7,7 @@ const SC=cfg.scenarios||[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],
 const PIPS=[5,10,20,25,50];
 const col=(c,C0)=>`rgba(70,140,230,${(.12+.28*Math.min(1,c/C0)).toFixed(3)})`;
 let M,S;
-function mission(){const sc=PICK(SC),C0=PICK([.1,.05,.2,.5]);const F=sc[0],V1=sc[1],V0=sc[2];
+function mission(){const sc=PICK(SC),C0=PICK(cfg.c0||[.1,.05,.2,.5]);const F=sc[0],V1=sc[1],V0=sc[2];
   let others=PIPS.filter(x=>x!==V0);others=others.sort(()=>Math.random()-.5).slice(0,2);const rack=[V0,...others].sort((a,b)=>a-b);
   M={F,V1,V0,C0,C1:C0/F,rack};
   S={hand:null,flacon:{tilt:0},A:{v:0,c:C0},B:{v:0,c:0},pip:null,pipAt:'rack',prop:'bench',pv:0,pc:C0,vac:0,
@@ -171,11 +171,10 @@ const pHof=c=>c>0?Math.min(7,-Math.log10(c)+.004):7;
 function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk':'bad'}">${b?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`;
   const codes=new Set(S.log.map(l=>l.code));
   const items=[ok(S.usedPip===M.V0,'Bonne pipette jaugée',`V₀ = ${fr(M.V0,1)} mL`),ok(!codes.has('pipFlacon'),'Pas de pipette dans le flacon de solution mère'),ok(!codes.has('bouche')&&!codes.has('propipette'),'Propipette bien utilisée'),
-    ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée'),
-    ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')];
+    ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} mol/L</b>, soit pH = ${fr(pHof(Cth),2)} pour un acide fort.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} mol/L</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
@@ -185,7 +184,7 @@ const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
 function renderSide(){if(S.done)return;const sc=q('.bscroll');
-  sc.innerHTML=`<div class="mission"><p><b>Mission :</b> préparer <b>V₁ = ${fr(M.V1,1)} mL</b> de solution S₁ d’acide chlorhydrique à <b>C₁ = ${SCI(M.C1)} mol/L</b> à partir de la solution mère S₀ à <b>C₀ = ${SCI(M.C0)} mol/L</b>, puis mesurer son pH.</p></div>
+  sc.innerHTML=`<div class="mission"><p><b>Mission :</b> préparer <b>V₁ = ${fr(M.V1,1)} mL</b> de solution S₁ ${cfg.sol||'d’acide chlorhydrique'} à <b>C₁ = ${SCI(M.C1)} ${cfg.unit||'mol/L'}</b> à partir de la solution mère S₀ à <b>C₀ = ${SCI(M.C0)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', puis mesurer son pH'}.</p></div>
   <p class="small">Clique sur un objet pour le prendre, puis sur l’endroit où tu veux l’utiliser. Clique à nouveau dessus pour le reposer.</p>
   <p class="hand">En main : <b>${S.hand?NAMES[S.hand]:'rien'}</b></p>
   <div class="msg ${S.msgK}" aria-live="polite">${S.msg||'À toi de jouer !'}</div>`;renderCtrl()}
@@ -223,6 +222,7 @@ function nextHint(){const tp=tolP(),tf=tolF();
   if(!S.mixed1&&S.fv<M.V1-tf)return 'Bouche la fiole (bouchon, puis fiole) et agite pour un premier mélange.';
   if(S.fv<M.V1-tf)return (S.stop?'Débouche la fiole, puis c':'C')+'omplète goutte à goutte jusqu’à ce que le bas du ménisque soit sur le trait (loupe).';
   if(!S.homog)return 'Bouche la fiole et retourne-la plusieurs fois pour homogénéiser.';
+  if(cfg.noPH)return 'Ta solution S₁ est prête : clique sur « Terminer : voir le bilan ».';
   if(S.B.v<10)return (S.stop?'Débouche la fiole, puis v':'V')+'erse un peu de S₁ dans le bécher propre : clique sur la fiole, puis sur le bécher propre.';
   if(S.elec!=='B')return 'Plonge l’électrode : clique sur l’électrode, puis sur le bécher propre.';
   return 'Attends que la valeur se stabilise, puis clique sur « Terminer : voir le bilan ».'}

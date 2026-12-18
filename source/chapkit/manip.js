@@ -6,13 +6,14 @@
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
-  say(t,k='info'){S.msg=t;S.msgK=k;S.dirty=true;side()},
-  err(t,code){S.log.push({t,code});E.say('⚠ '+t,'err')},
+  say(t,k='info'){S.msg=t;S.msgK=k;S.dirty=true;S._dg=null;side()},
+  err(t,code){S.log.push({t,code});const dg=S._dg;E.say('⚠ '+(dg?dg+' ':'')+t,'err')},
+  cmp(x,r,ok){if(!ok&&isFinite(x)&&isFinite(r)&&window.DIAG){const d=DIAG(x,r);if(d)S._dg=d}return ok},
   ok(t){E.say(t,'ok')},
   has(code){return S.log.some(l=>l.code===code)},
   anim(k,d,o={}){S.anim={k,t:0,d,...o};S.dirty=true},
   ap(k){return S.anim&&(!k||S.anim.k===k)?Math.min(1,S.anim.t/S.anim.d):0},
-  inp(k){const v=(S.inputs[k]||'').replace(',','.').replace(/\s/g,'');return v===''?NaN:parseFloat(v)},
+  inp(k){let v=(S.inputs[k]||'').replace(/\s/g,'').replace(',','.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>'0123456789-+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]).replace(/−/g,'-');v=v.replace(/[×x*·]10\^?\(?([+-]?\d+)\)?$/i,'e$1');return v===''?NaN:parseFloat(v)},
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);

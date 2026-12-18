@@ -47,7 +47,7 @@ controls(S,M){const C=[];if(S.r!=null){C.push({label:'Robinet de la burette',ite
 act(a,S,M,E){if(a==='stir'){if(!S.tit.bar&&!S.stir)return E.say('Mets d’abord le barreau aimanté dans le bécher.');S.stir=!S.stir;return E.say(S.stir?'Agitation douce en marche.':'Agitation arrêtée.')}
   if(a==='chase'){if(!S.bub)return E.say('Il n’y a pas de bulle d’air sous le robinet.');if(S.under!=='pou')return E.err('On chasse la bulle au-dessus du bécher poubelle !','bullePou');E.anim('chase',.8,{done:()=>{S.bub=false;S.r+=.6;E.ok('Bulle chassée (robinet ouvert en grand un court instant).')}});return}
   if(a==='note'){if(S.r0==null)return;if(!S.stir&&!E.has('agit'))E.err('Sans agitation, la solution n’est pas homogène : la mesure de pH est fausse.','agit');const V=+S.r.toFixed(2);if(S.pts.some(p=>Math.abs(p[0]-V)<.01))return E.say('Ce volume est déjà noté : verse encore un peu de soude.');S.pts.push([V,+S.ph.toFixed(2)]);S.pts.sort((a,b)=>a[0]-b[0]);return E.say('Noté : V = '+E.fr(V,2)+' mL ; pH = '+E.fr(S.ph,2)+'.')}
-  if(a==='check'){const ve=E.inp('ve'),ca=E.inp('ca'),VE=M.Ca*M.Va/M.Cb;S.ans={ve,ca};const okV=Math.abs(ve-VE)<=.35,okC=Math.abs(ca-M.Ca)/M.Ca<=.05;
+  if(a==='check'){const ve=E.inp('ve'),ca=E.inp('ca'),VE=M.Ca*M.Va/M.Cb;S.ans={ve,ca};const okV=E.cmp(ve,VE,Math.abs(ve-VE)<=.35),okC=E.cmp(ca,M.Ca,Math.abs(ca-M.Ca)/M.Ca<=.05);
     if(okV&&okC)return E.ok('Bravo : V_E ≈ '+E.fr(VE,1)+' mL et C_A = C_B V_E / V_A = '+E.fr(M.Ca,3)+' mol/L.');return E.err(!okV?'V_E se lit au maximum de la dérivée dpH/dV ou par la méthode des tangentes parallèles.':'À l’équivalence : C_A V_A = C_B V_E.','resultat')}},
 tick(dt,S,M,E){let ch=false;
   if(S.hold==='open'||S.hold==='drip'){if(S.r==null){S.hold=null;return}const dv=(S.hold==='open'?.7:.05)*dt;
