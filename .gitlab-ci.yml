@@ -6,8 +6,8 @@ pages:
     entrypoint: [""]
   script:
     - git clone --depth 1 https://github.com/jelavielle/labo-lycee-langevin.git src
-    - mkdir -p public
-    - cp -r src/index.html src/chapitres src/labs src/ece src/outils src/assets src/robots.txt src/sitemap.xml src/qr-code.png public/
+    - rm -rf src/.git src/source
+    - mv src public
   artifacts:
     paths:
       - public
