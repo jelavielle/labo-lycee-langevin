@@ -840,85 +840,7 @@
   ]
  },
  "bts": {
-  "elec01": [
-   [
-    "maths-bts",
-    "isoler",
-    "Isoler une grandeur"
-   ],
-   [
-    "maths-bts",
-    "puissances",
-    "Puissances de 10"
-   ],
-   [
-    "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "elec02": [
-   [
-    "maths-bts",
-    "affines",
-    "Fonctions affines"
-   ],
-   [
-    "maths-bts",
-    "isoler",
-    "Isoler une grandeur"
-   ],
-   [
-    "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "elec03": [
-   [
-    "maths-bts",
-    "ln",
-    "ln, exp, log"
-   ],
-   [
-    "maths-bts",
-    "derivees",
-    "Dérivées"
-   ],
-   [
-    "maths-bts",
-    "resoudre",
-    "Équations différentielles"
-   ],
-   [
-    "maths-bts",
-    "limites",
-    "Limites"
-   ],
-   [
-    "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "elec04": [
-   [
-    "maths-bts",
-    "sinusoides",
-    "Radians et sinusoïdes"
-   ],
-   [
-    "maths-bts",
-    "complexes",
-    "Nombres complexes"
-   ],
-   [
-    "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "elec05": [
+  "c00": [
    [
     "maths-bts",
     "puissances",
@@ -935,11 +857,28 @@
     "Exercices de maths 🎲"
    ]
   ],
-  "elec06": [
+  "c01": [
    [
     "maths-bts",
-    "integrales",
-    "Intégrales"
+    "puissances",
+    "Puissances de 10"
+   ],
+   [
+    "maths-bts",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "c02": [
+   [
+    "maths-bts",
+    "isoler",
+    "Isoler une grandeur"
    ],
    [
     "maths-bts",
@@ -952,29 +891,7 @@
     "Exercices de maths 🎲"
    ]
   ],
-  "elec07": [
-   [
-    "maths-bts",
-    "puissances",
-    "Puissances de 10"
-   ],
-   [
-    "maths-bts",
-    "isoler",
-    "Isoler une grandeur"
-   ],
-   [
-    "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "sig01": [
-   [
-    "maths-bts",
-    "integrales",
-    "Intégrales"
-   ],
+  "c03": [
    [
     "maths-bts",
     "sinusoides",
@@ -982,11 +899,16 @@
    ],
    [
     "maths-bts",
+    "integrales",
+    "Intégrales"
+   ],
+   [
+    "maths-bts",
     "exercice",
     "Exercices de maths 🎲"
    ]
   ],
-  "sig02": [
+  "c04": [
    [
     "maths-bts",
     "sinusoides",
@@ -1003,12 +925,63 @@
     "Exercices de maths 🎲"
    ]
   ],
-  "sig03": [
+  "c05": [
+   [
+    "maths-bts",
+    "integrales",
+    "Intégrales"
+   ],
+   [
+    "maths-bts",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-bts",
+    "decibels",
+    "Décibels"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "c06": [
    [
     "maths-bts",
     "complexes",
     "Nombres complexes"
    ],
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "c07": [
+   [
+    "maths-bts",
+    "complexes",
+    "Nombres complexes"
+   ],
+   [
+    "maths-bts",
+    "limites",
+    "Limites"
+   ],
+   [
+    "maths-bts",
+    "exercice",
+    "Exercices de maths 🎲"
+   ]
+  ],
+  "c08": [
    [
     "maths-bts",
     "decibels",
@@ -1021,20 +994,8 @@
    ],
    [
     "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "sig04": [
-   [
-    "maths-bts",
-    "puissances",
-    "Puissances de 10"
-   ],
-   [
-    "maths-bts",
-    "suites",
-    "Suites"
+    "complexes",
+    "Nombres complexes"
    ],
    [
     "maths-bts",
@@ -1042,11 +1003,11 @@
     "Exercices de maths 🎲"
    ]
   ],
-  "sig05": [
+  "c09": [
    [
     "maths-bts",
-    "affines",
-    "Fonctions affines"
+    "complexes",
+    "Nombres complexes"
    ],
    [
     "maths-bts",
@@ -1059,29 +1020,7 @@
     "Exercices de maths 🎲"
    ]
   ],
-  "sig06": [
-   [
-    "maths-bts",
-    "decibels",
-    "Décibels"
-   ],
-   [
-    "maths-bts",
-    "ln",
-    "ln, exp, log"
-   ],
-   [
-    "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "sig07": [
-   [
-    "maths-bts",
-    "decibels",
-    "Décibels"
-   ],
+  "c10": [
    [
     "maths-bts",
     "puissances",
@@ -1089,20 +1028,8 @@
    ],
    [
     "maths-bts",
-    "exercice",
-    "Exercices de maths 🎲"
-   ]
-  ],
-  "sig08": [
-   [
-    "maths-bts",
-    "resoudre",
-    "Équations différentielles"
-   ],
-   [
-    "maths-bts",
-    "limites",
-    "Limites"
+    "suites",
+    "Suites"
    ],
    [
     "maths-bts",

@@ -83,7 +83,9 @@ const q=new URLSearchParams(location.search),f=q.get('f')||'',t=q.get('t')||'Doc
 const msg=document.getElementById('msg'),box=document.getElementById('pages');
 document.getElementById('ttl').textContent=t;document.title=t+' · Labo Lycée Langevin';
 if(document.referrer&&new URL(document.referrer).origin===location.origin)document.getElementById('back').onclick=e=>{e.preventDefault();history.back()};
+const LOCK={};
 if(!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\.pdf$/.test(f)){msg.textContent='Document introuvable.'}
+else if(LOCK[f]&&new Date()<new Date(LOCK[f]+'T00:00:00')){msg.textContent='Ce document sera disponible le '+new Date(LOCK[f]+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+'.';document.getElementById('dl').style.display='none'}
 else{
  document.getElementById('dl').href=f;
  let pdf=null,zoom=1;

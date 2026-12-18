@@ -1,0 +1,156 @@
+{
+ "0": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-00.pdf"
+  ]
+ ],
+ "1": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-01.pdf"
+  ],
+  [
+   "TP : Mesurages de grandeurs et incertitudes",
+   "docs/bts/TP01-Mesurages-de-grandeurs-et-incertitudes.pdf"
+  ]
+ ],
+ "2": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-02.pdf"
+  ],
+  [
+   "TP : Mesurages de grandeurs et incertitudes – Loi des mailles",
+   "docs/bts/TP02-Mesurages-de-grandeurs-et-incertitudes-Loi-des-mailles.pdf"
+  ],
+  [
+   "TP : Étude du système pont diviseur de tension, en régime continu",
+   "docs/bts/TP03-Etude-du-systeme-pont-diviseur-de-tension-en-regime-continu.pdf"
+  ]
+ ],
+ "3": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-03.pdf"
+  ],
+  [
+   "TP : Signaux sinusoïdaux : mesurages de grandeurs caractéristiques",
+   "docs/bts/TP04-Signaux-sinusoidaux-mesurages-de-grandeurs-caracteristiques.pdf"
+  ],
+  [
+   "TP : Représentation temporelle et valeur moyenne d’un signal périodique",
+   "docs/bts/TP05-Representation-temporelle-et-valeur-moyenne-dun-signal-periodique.pdf"
+  ]
+ ],
+ "4": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-04.pdf"
+  ],
+  [
+   "TP : Représentation fréquentielle de signaux",
+   "docs/bts/TP06-Representation-frequentielle-de-signaux.pdf"
+  ],
+  [
+   "TP : Synthèse de Fourier de signaux périodiques",
+   "docs/bts/TP07-Synthese-de-Fourier-de-signaux-periodiques.pdf"
+  ]
+ ],
+ "5": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-05.pdf"
+  ],
+  [
+   "TP : Valeur efficace d’un signal périodique",
+   "docs/bts/TP08-Valeur-efficace-dun-signal-periodique.pdf"
+  ],
+  [
+   "TP : Puissance de signaux sinusoïdaux (partie expérimentale)",
+   "docs/bts/TP09_experimentale-Puissance-de-signaux-sinusoidaux-partie-experimentale.pdf"
+  ],
+  [
+   "TP : Puissance de signaux sinusoïdaux (partie simulation)",
+   "docs/bts/TP09_simulation-Puissance-de-signaux-sinusoidaux-partie-simulation.pdf"
+  ],
+  [
+   "TP : Spectres, puissances et signaux périodiques",
+   "docs/bts/TP10-Spectres-puissances-et-signaux-periodiques.pdf"
+  ]
+ ],
+ "6": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-06.pdf"
+  ],
+  [
+   "TP : Mesurages de l’impédance complexe d’un condensateur",
+   "docs/bts/TP11-Mesurages-de-limpedance-complexe-dun-condensateur.pdf"
+  ],
+  [
+   "TP : Adaptations d’impédances",
+   "docs/bts/TP12-Adaptations-dimpedances.pdf"
+  ]
+ ],
+ "7": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-07.pdf"
+  ],
+  [
+   "TP : Détermination d’une transmittance isochrone – passe-bas d’ordre 2",
+   "docs/bts/TP13-Determination-dune-transmittance-isochrone-passe-bas-dordre-2.pdf"
+  ],
+  [
+   "TP : Détermination d’une transmittance isochrone – passe-haut d’ordre 2",
+   "docs/bts/TP14-Determination-dune-transmittance-isochrone-passe-haut-dordre-2.pdf"
+  ]
+ ],
+ "8": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-08.pdf"
+  ],
+  [
+   "TP : Diagramme de Bode d’un système linéaire",
+   "docs/bts/TP15-Diagramme-de-Bode-dun-systeme-lineaire.pdf"
+  ],
+  [
+   "TP : Diagramme de Bode de systèmes passifs d’ordre 2",
+   "docs/bts/TP16-Diagramme-de-Bode-de-systemes-passifs-dordre-2.pdf"
+  ],
+  [
+   "TP : Diagramme de Bode de systèmes d’ordre n",
+   "docs/bts/TP16bis-Diagramme-de-Bode-de-systemes-dordre-n.pdf"
+  ]
+ ],
+ "9": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-09.pdf"
+  ],
+  [
+   "TP : Étude du système sommateur",
+   "docs/bts/TP17-Etude-du-systeme-sommateur.pdf"
+  ],
+  [
+   "TP : Filtres actifs",
+   "docs/bts/TP18-Filtres-actifs.pdf"
+  ]
+ ],
+ "10": [
+  [
+   "Cours",
+   "docs/bts/Cours-chapitre-10.pdf"
+  ],
+  [
+   "TP : Échantillonner correctement un signal analogique",
+   "docs/bts/TP19-Echantillonner-correctement-un-signal-analogique.pdf"
+  ],
+  [
+   "TP : Conversion analogique-numérique",
+   "docs/bts/TP20-Conversion-analogique-numerique.pdf"
+  ]
+ ]
+}

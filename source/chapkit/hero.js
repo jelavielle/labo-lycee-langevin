@@ -40,6 +40,6 @@ s+=`<circle cx="${274+100}" cy="${260+18*Math.sin(100/16-t*3)}" r="5" style="fil
  for(let k=0;k<4;k++){const r=((t*22+k*22)%88);s+=`<ellipse cx="375" cy="335" rx="${r}" ry="${r*.32}" style="fill:none;stroke:var(--ondes);stroke-width:2;opacity:${Math.max(0,1-r/88)}"/>`}
  s+=`<circle cx="375" cy="${335-6*Math.abs(Math.sin(t*2))}" r="4" style="fill:var(--ondes)"/>`;
  return s}
-function draw(now){const t=(now-t0)/1000;svg.innerHTML=matiere(t)+mouvement(t)+energie(t)+ondes(t);
+function draw(now){const t=(now-t0)/1000;const elec=document.body.classList.contains('bts');const vb=elec?'0 200 500 200':'0 0 500 400';if(svg.getAttribute('viewBox')!==vb)svg.setAttribute('viewBox',vb);svg.innerHTML=elec?energie(t)+ondes(t):matiere(t)+mouvement(t)+energie(t)+ondes(t);
  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))requestAnimationFrame(draw)}
 requestAnimationFrame(draw);

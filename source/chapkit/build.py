@@ -40,10 +40,10 @@ for lv,(out,lab) in STLN.items():
             items=[{'t':l,'d':'Fiche animée','href':f'../outils/{pg}.html#{i}','cta':'Ouvrir la fiche'} for pg,i,l in MM]
             src+='\nwindow.CHAP.tabs.push('+json.dumps({'id':'maths','label':'Outils maths ∫','type':'labs','kick':'Boîte à outils','title':'Les outils mathématiques de ce chapitre','html':'Ces fiches rappellent les outils de maths utilisés dans ce chapitre.','items':items},ensure_ascii=False)+');'
         title=re.search(r"title:'([^']*)',tabs",src.split('window.CHAP={')[-1] if 'window.CHAP={' in src else src).group(1)
-        fam={'pcm':'PCM','spcl':'SPCL','elec':'Électricité','sig':'Signaux'}[re.sub(r'\d','',n)];num=int(re.sub(r'\D','',n))
+        fam={'pcm':'PCM','spcl':'SPCL','elec':'','sig':'','c':''}[re.sub(r'\d','',n)];num=int(re.search(r"num:(\d+)",src.split('window.CHAP={')[-1]).group(1)) if lv=='bts' else int(re.sub(r'\D','',n))
         html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{lab} {fam} · Chapitre {num} · {title}</title>{FONT}<style>{theme}{css}</style></head><body>
+<title>{lab}{' '+fam if fam else ''} · Chapitre {num} · {title}</title>{FONT}<style>{theme}{css}</style></head><body>
 <noscript>Cette page nécessite JavaScript.</noscript>
 <script>{g}</script><script>{k}</script><script>{src}</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>{TY}</script></body></html>'''
         os.makedirs(f'../site/{out}',exist_ok=True);open(f'../site/{out}/{n}.html','w').write(html);print('built',out,n)
