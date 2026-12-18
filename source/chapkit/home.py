@@ -71,7 +71,7 @@ def lvls(P,L,folder):
 TH={'matiere':'Constitution et transformations de la matière','mouvement':'Mouvement et interactions','energie':'L’énergie : conversions et transferts','ondes':'Ondes et signaux'}
 ECEL=[('ECE 1 · La solution de Dakin est-elle conforme ?','ece/ece01-dakin.html',[2,3]),('ECE 2 · Le degré d’acidité d’un vinaigre','ece/ece02-vinaigre.html',[3,10]),('ECE 3 · Le condensateur est-il dans la tolérance ?','ece/ece03-condensateur.html',[14]),('ECE 4 · Mesurer le diamètre d’un cheveu','ece/ece04-cheveu.html',[11]),('ECE 5 · Vérifier la deuxième loi de Newton','ece/ece05-chute.html',[6,7]),('ECE 6 · La capacité thermique massique de l’eau','ece/ece06-calorimetrie.html',[13])]
 DOCS=json.load(open('../chapkit/docs_terminale.json')) if os.path.exists('../chapkit/docs_terminale.json') else {}
-data={'terminale':[{'n':n,'th':th,'t':t,'labs':l,'page':PAGES.get(n),'acts':acts(PAGES.get(n)),'docs':DOCS.get(str(n),[]),'ece':[[a,b] for a,b,c in ECEL if n in c]} for n,th,t,l in CH],'premiere':lvl(P1,L1,'premiere'),'seconde':lvl(P2,L2,'seconde'),'stl1':lvls(S1,LS1,'premiere-stl'),'stl2':lvls(S2,{},'terminale-stl')}
+data={'terminale':[{'n':n,'th':th,'t':t,'labs':l,'page':PAGES.get(n),'acts':acts(PAGES.get(n)),'docs':DOCS.get(str(n),[]),'ece':[[a,b] for a,b,c in ECEL if n in c]} for n,th,t,l in CH],'premiere':lvl(P1,L1,'premiere'),'seconde':lvl(P2,L2,'seconde'),'stl1':lvls(S1,LS1,'premiere-stl'),'stl2':lvls(S2,{},'terminale-stl'),'sti1':[],'sti2':[],'bts':[]}
 theme=open('theme.css').read().replace('__FONTS__','fonts');TY=open('frac.js').read()+'\n'+open('typo.js').read()+'\n'+open('mobile.js').read();HERO=open('hero.js').read()
 html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -100,6 +100,10 @@ h1{{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:.1em 0 .25em;text-wra
 .lv{{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%}}
 .lv button{{border:0;background:none;color:var(--mut);font-weight:700;font-size:16px;padding:9px 18px;border-radius:999px;cursor:pointer}}
 .lv button[aria-selected=true]{{background:var(--ink);color:var(--bg)}}
+.sub{{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px 6px}}.sub:empty{{display:none}}
+.sub button{{border:1.5px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;font-size:14.5px;padding:6px 14px;min-height:38px;border-radius:999px;cursor:pointer}}
+.sub button[aria-selected=true]{{border-color:var(--ink);color:var(--ink);background:var(--soft)}}
+.prep{{grid-column:1/-1;margin:6px 0 10px;padding:22px 24px;border:1.5px dashed var(--line);border-radius:18px;background:var(--card);color:var(--mut);font-size:16px}}.prep b{{color:var(--ink)}}
 .tile.soon{{opacity:.55;cursor:default}}.tile.soon:hover{{transform:none;background:var(--card);box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line)}}
 .ov{{position:fixed;inset:0;background:rgba(10,10,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}}
 .ov.on{{display:flex}}
@@ -117,7 +121,7 @@ footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 @media(max-width:760px){{header{{grid-template-columns:minmax(0,1fr)}}.hero{{aspect-ratio:16/9}}}}
 </style></head><body>
 <div class="wrap">
-<header><div><div class="lv" role="tablist" aria-label="Niveau"><button role="tab" data-l="seconde">Seconde</button><button role="tab" data-l="premiere">Première spé</button><button role="tab" data-l="terminale">Terminale spé</button><button role="tab" data-l="stl1">Première STL</button><button role="tab" data-l="stl2">Terminale STL</button></div><p class="kick" id="kick">Physique-chimie · Lycée Paul Langevin</p><h1>Labo Lycée Langevin</h1>
+<header><div><div class="lv" role="tablist" aria-label="Filière"><button role="tab" data-g="seconde">Seconde</button><button role="tab" data-g="spe">Spé</button><button role="tab" data-g="stl">STL</button><button role="tab" data-g="sti2d">STI2D</button><button role="tab" data-g="bts">BTS</button></div><div class="sub" role="tablist" aria-label="Niveau" id="sub"></div><p class="kick" id="kick">Physique-chimie · Lycée Paul Langevin</p><h1>Labo Lycée Langevin</h1>
 
 <div class="legend">{''.join(f'<span><i style="background:var(--{k})"></i>{v}</span>' for k,v in TH.items())}</div></div>
 <div class="hero" aria-hidden="true"><svg viewBox="0 0 500 400" id="heroSvg"></svg></div></header>
@@ -126,10 +130,11 @@ footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="win" id="win"></div></div>
 <script>
 {{
-const DATA={json.dumps(data,ensure_ascii=False)},TH={json.dumps(TH,ensure_ascii=False)},LN={{seconde:'Seconde',premiere:'Première spécialité',terminale:'Terminale spécialité',stl1:'Première STL',stl2:'Terminale STL'}},FAM={{pcm:'Physique-chimie et mathématiques (PCM)',spcl:'Sciences physiques et chimiques en laboratoire (SPCL)'}};
+const DATA={json.dumps(data,ensure_ascii=False)},TH={json.dumps(TH,ensure_ascii=False)},LN={{seconde:'Seconde',premiere:'Première spécialité',terminale:'Terminale spécialité',stl1:'Première STL',stl2:'Terminale STL',sti1:'Première STI2D',sti2:'Terminale STI2D',bts:'BTS Ciel'}},GR={{seconde:['seconde'],spe:['premiere','terminale'],stl:['stl1','stl2'],sti2d:['sti1','sti2'],bts:['bts']}},SUBL={{premiere:'Première',terminale:'Terminale',stl1:'Première STL',stl2:'Terminale STL',sti1:'Première',sti2:'Terminale'}},GOF=l=>Object.keys(GR).find(k=>GR[k].includes(l)),FAM={{pcm:'Physique-chimie et mathématiques (PCM)',spcl:'Sciences physiques et chimiques en laboratoire (SPCL)'}};
 const g=document.getElementById('grid');let D=[],LV='terminale';
-function render(l){{LV=l;D=DATA[l];document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===l));document.getElementById('kick').textContent='Physique-chimie · '+LN[l]+' · Lycée Paul Langevin';try{{localStorage.setItem('niveau',l)}}catch(e){{}};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
-g.innerHTML=D.map((c,i)=>(c.fam&&(i===0||D[i-1].fam!==c.fam)?`<h2 class="sec">${{FAM[c.fam]}}</h2>`:'')+`<button class="tile${{c.page||c.labs.length?'':' soon'}}" data-i="${{i}}" style="--acc:var(--${{c.th}})"${{c.page||c.labs.length?'':' aria-disabled="true"'}}><span class="n num">${{c.n}}</span><b>${{c.t}}</b>${{c.page?'<span class="new">cours + paillasse</span>':(c.labs.length?'':'<span class="new" style="background:var(--mut)">bientôt</span>')}}<small>${{c.page?'cours animé'+((c.acts||[]).some(x=>x[0]==='manip')?' · paillasse':'')+' · exercices'+(c.labs.length?' · '+c.labs.length+' labo'+(c.labs.length>1?'s':''):''):(c.labs.length?c.labs.length+' labo'+(c.labs.length>1?'s':'')+' · cours bientôt':'bientôt disponible')}}</small></button>`).join('')+
+function render(l){{LV=l;D=DATA[l];const G=GOF(l);document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===G));try{{localStorage.setItem('niv_'+G,l)}}catch(e){{}}
+ const sb=document.getElementById('sub');sb.innerHTML=GR[G].length>1?GR[G].map(k=>`<button role="tab" data-l="${{k}}" aria-selected="${{k===l}}">${{SUBL[k]}}</button>`).join(''):'';sb.querySelectorAll('button').forEach(b=>b.onclick=()=>render(b.dataset.l));document.getElementById('kick').textContent='Physique-chimie · '+LN[l]+' · Lycée Paul Langevin';try{{localStorage.setItem('niveau',l)}}catch(e){{}};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
+g.innerHTML=(D.length?'':`<p class="prep"><b>${{LN[l]}} : en préparation.</b><br>Les cours animés, paillasses et exercices de ce niveau arrivent bientôt.</p>`)+D.map((c,i)=>(c.fam&&(i===0||D[i-1].fam!==c.fam)?`<h2 class="sec">${{FAM[c.fam]}}</h2>`:'')+`<button class="tile${{c.page||c.labs.length?'':' soon'}}" data-i="${{i}}" style="--acc:var(--${{c.th}})"${{c.page||c.labs.length?'':' aria-disabled="true"'}}><span class="n num">${{c.n}}</span><b>${{c.t}}</b>${{c.page?'<span class="new">cours + paillasse</span>':(c.labs.length?'':'<span class="new" style="background:var(--mut)">bientôt</span>')}}<small>${{c.page?'cours animé'+((c.acts||[]).some(x=>x[0]==='manip')?' · paillasse':'')+' · exercices'+(c.labs.length?' · '+c.labs.length+' labo'+(c.labs.length>1?'s':''):''):(c.labs.length?c.labs.length+' labo'+(c.labs.length>1?'s':'')+' · cours bientôt':'bientôt disponible')}}</small></button>`).join('')+
  `<h2 class="sec">Boîte à outils</h2>`+
  (l==='terminale'?`<a class="tile ece" href="ece/index.html" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE</b><small>6 sujets : matériel à choisir, appels, grille de compétences</small></a>`:'')+
  `<a class="tile ece" href="outils/gestes.html" style="text-decoration:none"><span class="n num">⚗</span><b>Les gestes du labo en vidéo</b><small>Dissolution, dilution, burette, pH-mètre</small></a>`+
@@ -147,7 +152,7 @@ function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`)
  (c.labs.length?`<p class="th" style="margin:14px 2px 4px">Labos libres</p>`:'')+c.labs.map(l=>`<a class="item" href="${{l[1]}}">${{l[0]}} <span>→</span></a>`).join('')+(c.ece.length?`<p class="th" style="margin:14px 2px 4px">S’entraîner à l’ECE</p>`+c.ece.map(l=>`<a class="item" href="${{l[1]}}" style="--acc:var(--ece)">${{l[0]}} <span>→</span></a>`).join(''):'');
  win.querySelector('.x').onclick=close;ov.classList.add('on');win.querySelector('a,button').focus()}}
 function close(){{ov.classList.remove('on');last&&last.focus()}}
-document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>render(b.dataset.l));
+document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{{const G=b.dataset.g;let l=null;try{{l=localStorage.getItem('niv_'+G)}}catch(e){{}}render(GR[G].includes(l)?l:GR[G][GR[G].length>1&&G!=='spe'&&G!=='sti2d'?0:GR[G].length-1])}});
 let l0=location.hash.slice(1);if(!DATA[l0]){{try{{l0=localStorage.getItem('niveau')}}catch(e){{}}}}render(DATA[l0]?l0:'terminale');window.addEventListener('hashchange',()=>{{const h=location.hash.slice(1);if(DATA[h]&&h!==LV)render(h)}});
 ov.onclick=e=>{{if(e.target===ov)close()}};document.addEventListener('keydown',e=>{{if(e.key==='Escape')close()}});
 {HERO}

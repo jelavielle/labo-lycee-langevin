@@ -62,3 +62,30 @@ function check(){btn.classList.toggle('has',!!target()||!!big)}
 function init(){document.body.appendChild(btn);check();new MutationObserver(()=>{clearTimeout(init.t);init.t=setTimeout(check,150)}).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true})}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
+
+/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+(function(){
+if(window.__PAL)return;window.__PAL=1;
+const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
+ ['classique','Blanc et corail','le thème d’origine',['#fbfaf7','#e4572e','#2e6fdb','#e89a1c']],
+ ['peche','Nuit et pêche','mode sombre',['#121012','#ffe7da','#e5735a','#d98c3f']],
+ ['ocean','Bleu océan','bleu profond, soleil et turquoise',['#0d2136','#eef6ff','#d99a1e','#14a58e']],
+ ['foret','Forêt et bois','bois clair et verts',['#ede4d0','#a4552c','#2f7a4c','#4c7d2c']],
+ ['tableau','Tableau et craie','vert de tableau, craies de couleur',['#1b3128','#f4f2e8','#d9606f','#c79a1d']],
+ ['lavande','Lavande','pastel doux',['#f5f2fb','#cf4a7a','#6556c9','#259a8c']],
+ ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']]];
+const KEY='llPalette';let cur='auto';try{cur=localStorage.getItem(KEY)||'auto'}catch(e){}
+const apply=k=>{cur=k;if(k==='auto')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=k;try{localStorage.setItem(KEY,k)}catch(e){}};
+apply(P.some(p=>p[0]===cur)?cur:'auto');
+const ui=()=>{if(document.querySelector('.palbtn'))return;
+ const b=document.createElement('button');b.className='palbtn';b.type='button';b.title='Couleurs du site';b.setAttribute('aria-label','Choisir les couleurs du site');b.setAttribute('aria-expanded','false');
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.4-.7-2.2 0-1 .8-1.6 1.8-1.6h2.1A4.2 4.2 0 0 0 21 11.4C21 6.8 17 3 12 3z" style="fill:none;stroke:currentColor;stroke-width:1.8"/><circle cx="7.5" cy="11" r="1.5" style="fill:#e4572e"/><circle cx="10.5" cy="7" r="1.5" style="fill:#e89a1c"/><circle cx="15" cy="7.5" r="1.5" style="fill:#139f94"/><circle cx="17" cy="11.5" r="1.5" style="fill:#2e6fdb"/></svg>';
+ const box=document.createElement('div');box.className='palbox';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Couleurs du site');
+ const draw=()=>{box.innerHTML='<p>Couleurs du site</p>'+P.map(p=>`<button type="button" class="pal" data-k="${p[0]}" aria-pressed="${p[0]===cur}"><span class="sw">${p[3].map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${p[1]}<small>${p[2]}</small></span></button>`).join('');
+  box.querySelectorAll('button.pal').forEach(x=>x.onclick=()=>{apply(x.dataset.k);draw();box.querySelector(`[data-k="${cur}"]`).focus()})};
+ b.onclick=()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden){draw();box.querySelector('[aria-pressed=true]').focus()}};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){box.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
+ document.addEventListener('click',e=>{if(!box.hidden&&!box.contains(e.target)&&!b.contains(e.target)){box.hidden=true;b.setAttribute('aria-expanded','false')}});
+ document.body.append(box,b)};
+if(document.body)ui();else document.addEventListener('DOMContentLoaded',ui);
+})();

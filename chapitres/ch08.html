@@ -29,6 +29,34 @@ button:disabled{opacity:.45;cursor:default}
 sub,sup{font-size:.7em;line-height:0}
 .fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.25;white-space:nowrap}.fr>.nu{display:block;padding:0 .25em .08em}.fr>.de{display:block;padding:.1em .25em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}
 .sq{display:inline-flex;align-items:stretch;vertical-align:-.3em;white-space:nowrap;margin:0 .08em}.sq.sqf{vertical-align:middle}.sq>.sqs{display:flex;width:.6em;flex:none;padding-top:.02em}.sq>.sqs>svg{width:100%;height:100%;overflow:visible;display:block}.sq>.sqs path{fill:none;stroke:currentColor;stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.sq>.sqc{display:inline-flex;align-items:center;border-top:1.5px solid currentColor;padding:.12em .12em .05em .1em;line-height:1.15}
+
+/* ===== Palettes au choix (bouton « Couleurs ») : :root[data-pal=…] ===== */
+:root[data-pal=classique]{color-scheme:light}
+:root[data-pal=peche]{color-scheme:dark;--bg:#121012;--card:#1d1819;--ink:#ffe7da;--mut:#c9aa9c;--line:#3d302c;--soft:#2a2122;
+ --matiere:#e5735a;--mouvement:#d9708c;--energie:#d98c3f;--ondes:#c97a5a;--ece:#b77bc4;--maths:#e0718f}
+:root[data-pal=ocean]{color-scheme:dark;--bg:#0d2136;--card:#132e4b;--ink:#eef6ff;--mut:#a7c0da;--line:#27496e;--soft:#1a3a5d;
+ --matiere:#ea6f55;--mouvement:#3d8fe0;--energie:#d99a1e;--ondes:#14a58e;--ece:#8a6fe0;--maths:#d6588f}
+:root[data-pal=foret]{color-scheme:light;--bg:#ede4d0;--card:#fbf7ee;--ink:#25241b;--mut:#5d5846;--line:#d3c5a5;--soft:#e4d9c0;
+ --matiere:#a4552c;--mouvement:#2f7a4c;--energie:#b9822a;--ondes:#4c7d2c;--ece:#6d5a96;--maths:#8e3d5c}
+:root[data-pal=tableau]{color-scheme:dark;--bg:#1b3128;--card:#223d31;--ink:#f4f2e8;--mut:#b8c5b5;--line:#3b5b4b;--soft:#2a4a3b;
+ --matiere:#d9606f;--mouvement:#3f88cc;--energie:#c79a1d;--ondes:#2ea37a;--ece:#9b78d6;--maths:#d0609c}
+:root[data-pal=lavande]{color-scheme:light;--bg:#f5f2fb;--card:#ffffff;--ink:#211c2c;--mut:#625b72;--line:#ddd5ec;--soft:#ece6f6;
+ --matiere:#cf4a7a;--mouvement:#6556c9;--energie:#dd8a32;--ondes:#259a8c;--ece:#8a4fbf;--maths:#b8408a}
+:root[data-pal=contraste]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#000000;--mut:#1f1f1f;--line:#000000;--soft:#efefef;
+ --matiere:#b3261e;--mouvement:#0b4fbf;--energie:#8a5300;--ondes:#00695c;--ece:#5b2fa8;--maths:#a1155f}
+:root[data-pal]:not([data-pal=classique]){--acc-soft:color-mix(in srgb,var(--acc) 16%,var(--card))}
+:root[data-pal=peche],:root[data-pal=ocean],:root[data-pal=tableau]{--acc-ink:color-mix(in srgb,var(--acc) 62%,#fff)}
+:root[data-pal=foret],:root[data-pal=lavande],:root[data-pal=contraste]{--acc-ink:color-mix(in srgb,var(--acc) 78%,#000)}
+.palbtn{position:fixed;left:12px;bottom:12px;z-index:60;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 14px -4px rgb(0 0 0/.35);display:grid;place-items:center}
+.palbtn svg{width:24px;height:24px}
+.palbox{position:fixed;left:12px;bottom:68px;z-index:61;width:min(300px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 12px 30px -8px rgb(0 0 0/.45)}
+.palbox[hidden]{display:none}
+.palbox p{margin:2px 6px 8px;font-weight:700}
+.palbox button.pal{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0 0 6px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);color:var(--ink);font-weight:700;text-align:left}
+.palbox button.pal[aria-pressed=true]{border-color:var(--ink);border-width:2.5px}
+.palbox .sw{display:flex;flex:none;border-radius:8px;overflow:hidden;border:1px solid rgb(0 0 0/.25)}.palbox .sw i{display:block;width:13px;height:26px}
+.palbox small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+@media print{.palbtn,.palbox{display:none!important}}
 html,body{height:100%}
 .app{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
 .top{display:flex;align-items:center;gap:14px;padding:10px max(2vw,12px);background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -1414,5 +1442,32 @@ document.addEventListener('click',e=>{if(e.target.closest('.tabs button,.wins bu
 function check(){btn.classList.toggle('has',!!target()||!!big)}
 function init(){document.body.appendChild(btn);check();new MutationObserver(()=>{clearTimeout(init.t);init.t=setTimeout(check,150)}).observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true})}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})();
+
+/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+(function(){
+if(window.__PAL)return;window.__PAL=1;
+const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
+ ['classique','Blanc et corail','le thème d’origine',['#fbfaf7','#e4572e','#2e6fdb','#e89a1c']],
+ ['peche','Nuit et pêche','mode sombre',['#121012','#ffe7da','#e5735a','#d98c3f']],
+ ['ocean','Bleu océan','bleu profond, soleil et turquoise',['#0d2136','#eef6ff','#d99a1e','#14a58e']],
+ ['foret','Forêt et bois','bois clair et verts',['#ede4d0','#a4552c','#2f7a4c','#4c7d2c']],
+ ['tableau','Tableau et craie','vert de tableau, craies de couleur',['#1b3128','#f4f2e8','#d9606f','#c79a1d']],
+ ['lavande','Lavande','pastel doux',['#f5f2fb','#cf4a7a','#6556c9','#259a8c']],
+ ['contraste','Contraste élevé','noir sur blanc, pour mieux lire',['#ffffff','#000000','#b3261e','#0b4fbf']]];
+const KEY='llPalette';let cur='auto';try{cur=localStorage.getItem(KEY)||'auto'}catch(e){}
+const apply=k=>{cur=k;if(k==='auto')delete document.documentElement.dataset.pal;else document.documentElement.dataset.pal=k;try{localStorage.setItem(KEY,k)}catch(e){}};
+apply(P.some(p=>p[0]===cur)?cur:'auto');
+const ui=()=>{if(document.querySelector('.palbtn'))return;
+ const b=document.createElement('button');b.className='palbtn';b.type='button';b.title='Couleurs du site';b.setAttribute('aria-label','Choisir les couleurs du site');b.setAttribute('aria-expanded','false');
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.4-.7-2.2 0-1 .8-1.6 1.8-1.6h2.1A4.2 4.2 0 0 0 21 11.4C21 6.8 17 3 12 3z" style="fill:none;stroke:currentColor;stroke-width:1.8"/><circle cx="7.5" cy="11" r="1.5" style="fill:#e4572e"/><circle cx="10.5" cy="7" r="1.5" style="fill:#e89a1c"/><circle cx="15" cy="7.5" r="1.5" style="fill:#139f94"/><circle cx="17" cy="11.5" r="1.5" style="fill:#2e6fdb"/></svg>';
+ const box=document.createElement('div');box.className='palbox';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Couleurs du site');
+ const draw=()=>{box.innerHTML='<p>Couleurs du site</p>'+P.map(p=>`<button type="button" class="pal" data-k="${p[0]}" aria-pressed="${p[0]===cur}"><span class="sw">${p[3].map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${p[1]}<small>${p[2]}</small></span></button>`).join('');
+  box.querySelectorAll('button.pal').forEach(x=>x.onclick=()=>{apply(x.dataset.k);draw();box.querySelector(`[data-k="${cur}"]`).focus()})};
+ b.onclick=()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden){draw();box.querySelector('[aria-pressed=true]').focus()}};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){box.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
+ document.addEventListener('click',e=>{if(!box.hidden&&!box.contains(e.target)&&!b.contains(e.target)){box.hidden=true;b.setAttribute('aria-expanded','false')}});
+ document.body.append(box,b)};
+if(document.body)ui();else document.addEventListener('DOMContentLoaded',ui);
 })();
 </script></body></html>
