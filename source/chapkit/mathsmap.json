@@ -1037,5 +1037,243 @@
     "Exercices de maths 🎲"
    ]
   ]
+ },
+ "stl2": {
+  "pcm01": [],
+  "pcm02": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "pcm03": [
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "pcm04": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths",
+    "lineariser",
+    "Prouver une loi expo"
+   ],
+   [
+    "maths-meca",
+    "resoudre",
+    "Résoudre y′ = ay + b"
+   ]
+  ],
+  "pcm05": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths",
+    "lineariser",
+    "Prouver une loi expo"
+   ]
+  ],
+  "pcm06": [
+   [
+    "maths-meca",
+    "sans",
+    "Méca sans frottement"
+   ],
+   [
+    "maths-meca",
+    "avec",
+    "Méca avec frottement"
+   ],
+   [
+    "maths",
+    "primitives",
+    "Primitives"
+   ]
+  ],
+  "pcm07": [
+   [
+    "maths-meca",
+    "energie",
+    "Énergie"
+   ],
+   [
+    "maths-premiere",
+    "vecteurs",
+    "Vecteurs"
+   ]
+  ],
+  "pcm08": [
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "pcm09": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "pcm10": [
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10, unités"
+   ]
+  ],
+  "spcl01": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines"
+   ]
+  ],
+  "spcl02": [
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ]
+  ],
+  "spcl03": [
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "spcl04": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl05": [
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ],
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ]
+  ],
+  "spcl06": [
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl07": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ]
+  ],
+  "spcl08": [
+   [
+    "maths-bts",
+    "decibels",
+    "Décibels"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10, unités"
+   ]
+  ],
+  "spcl09": [
+   [
+    "maths-meca",
+    "resoudre",
+    "Résoudre y′ = ay + b"
+   ],
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ]
+  ],
+  "spcl10": [
+   [
+    "maths-meca",
+    "resoudre",
+    "Résoudre y′ = ay + b"
+   ],
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "spcl11": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ]
+  ]
  }
 }

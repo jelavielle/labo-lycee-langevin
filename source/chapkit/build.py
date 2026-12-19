@@ -9,7 +9,7 @@ def chapsrc(f):
     mp=md+'/'+n+'.js'
     if md and os.path.exists(mp):src+='\n'+inc(open(mp).read())
     return src
-def use(t):return re.sub(r'^//@use (\w+) (\S+)\s*$',lambda m:f'const {m.group(1)}=(()=>{{const SAVE=window.CHAP;\n'+chapsrc(m.group(2))+f'\nconst R=window.CHAP;window.CHAP=SAVE;return R}})();',t,flags=re.M)
+def use(t):return re.sub(r'^//@use (\w+) (\S+)\s*$',lambda m:f'const {m.group(1)}=(()=>{{const SAVE=window.CHAP;\n'+use(chapsrc(m.group(2)))+f'\nconst R=window.CHAP;window.CHAP=SAVE;return R}})();',t,flags=re.M)
 STLK=open('stlkit.js').read()
 for f,out,md in [(f,'chapitres','manips') for f in sorted(glob.glob('chapters/ch*.js'))]+[(f,'premiere','manips_premiere') for f in sorted(glob.glob('chapters_premiere/ch*.js'))]+[(f,'seconde','manips_seconde') for f in sorted(glob.glob('chapters_seconde/ch*.js'))]:
     n=os.path.basename(f)[:-3];src=chapsrc(f)
@@ -39,7 +39,7 @@ for lv,(out,lab) in STLN.items():
         if MM:
             items=[{'t':l,'d':'Fiche animée','href':f'../outils/{pg}.html#{i}','cta':'Ouvrir la fiche'} for pg,i,l in MM]
             src+='\nwindow.CHAP.tabs.push('+json.dumps({'id':'maths','label':'Outils maths ∫','type':'labs','kick':'Boîte à outils','title':'Les outils mathématiques de ce chapitre','html':'Ces fiches rappellent les outils de maths utilisés dans ce chapitre.','items':items},ensure_ascii=False)+');'
-        title=re.search(r"title:'([^']*)',tabs",src.split('window.CHAP={')[-1] if 'window.CHAP={' in src else src).group(1)
+        title=(re.search(r"window\.CHAP=ST2\(\{n:\d+,f:'\w+',th:'\w+',t:'([^']*)'",src) or re.search(r"title:'([^']*)',tabs",src.split('window.CHAP={')[-1] if 'window.CHAP={' in src else src)).group(1)
         fam={'pcm':'PCM','spcl':'SPCL','elec':'','sig':'','c':''}[re.sub(r'\d','',n)];num=int(re.search(r"num:(\d+)",src.split('window.CHAP={')[-1]).group(1)) if lv=='bts' else int(re.sub(r'\D','',n))
         html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

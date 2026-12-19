@@ -28,3 +28,7 @@ const DSTL={
  {title:'Commande',kind:'choice',html:v=>`<p>Consigne ${v.c} °C, seuils ${f(v.c-v.h,1)} et ${f(v.c+v.h,1)} °C. Température mesurée : ${f(v.c+v.th,1)} °C ; le chauffage était à l’arrêt.</p>`,q:'État du chauffage ?',opts:['en marche','à l’arrêt'],a:v=>v.c+v.th<v.c-v.h?0:1,hints:['À l’arrêt, il ne redémarre que sous le seuil bas.'],frame:()=>''}]},
 'stl1-pcm2':()=>D1[7],'stl1-pcm3':()=>D1[8],'stl1-pcm4':()=>D1[1],'stl1-pcm5':()=>D[1],'stl1-pcm6':()=>D[5],'stl1-pcm7':()=>D1[10],'stl1-pcm8':()=>D[7],'stl1-pcm9':()=>D1[11],'stl1-pcm10':()=>D1[9],'stl1-pcm11':()=>D1[5],
 'stl1-spcl2':()=>D1[14],'stl1-spcl5':()=>D[2],'stl1-spcl6':()=>D[3],'stl1-spcl7':()=>D1[4],'stl1-spcl8':()=>D1[6]};
+/* Terminale STL : reprise des séries existantes */
+(()=>{const R=k=>()=>{const x=DSTL[k];return typeof x==='function'?x():x};Object.assign(DSTL,{
+'stl2-pcm1':R('stl1-pcm3'),'stl2-pcm2':()=>D[10],'stl2-pcm3':()=>D[9],'stl2-pcm4':()=>D[5],'stl2-pcm5':()=>D[4],'stl2-pcm6':()=>D[7],'stl2-pcm7':()=>D1[11],'stl2-pcm8':()=>D1[12],'stl2-pcm9':()=>D1[16],'stl2-pcm10':()=>D1[5],
+'stl2-spcl1':()=>D[3],'stl2-spcl3':()=>D[12],'stl2-spcl4':R('stl1-pcm3'),'stl2-spcl5':()=>D[11],'stl2-spcl6':()=>D[11],'stl2-spcl7':()=>D[15],'stl2-spcl8':R('stl1-spcl10'),'stl2-spcl9':R('bts-sig08'),'stl2-spcl10':()=>D[13],'stl2-spcl11':()=>D[17]})})();
