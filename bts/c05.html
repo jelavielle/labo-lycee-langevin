@@ -1155,6 +1155,9 @@ const DSTL={
 (()=>{const R=k=>()=>{const x=DSTL[k];return typeof x==='function'?x():x};Object.assign(DSTL,{
 'stl2-pcm1':R('stl1-pcm3'),'stl2-pcm2':()=>D[10],'stl2-pcm3':()=>D[9],'stl2-pcm4':()=>D[5],'stl2-pcm5':()=>D[4],'stl2-pcm6':()=>D[7],'stl2-pcm7':()=>D1[11],'stl2-pcm8':()=>D1[12],'stl2-pcm9':()=>D1[16],'stl2-pcm10':()=>D1[5],
 'stl2-spcl1':()=>D[3],'stl2-spcl3':()=>D[12],'stl2-spcl4':R('stl1-pcm3'),'stl2-spcl5':()=>D[11],'stl2-spcl6':()=>D[11],'stl2-spcl7':()=>D[15],'stl2-spcl8':R('stl1-spcl10'),'stl2-spcl9':R('bts-sig08'),'stl2-spcl10':()=>D[13],'stl2-spcl11':()=>D[17]})})();
+/* Terminale STI2D : reprise des séries existantes */
+(()=>{const R=k=>()=>{const x=DSTL[k];return typeof x==='function'?x():x};Object.assign(DSTL,{
+'sti2-c1':()=>D1[16],'sti2-c2':()=>D[13],'sti2-c3':R('stl2-pcm8'),'sti2-c4':()=>D[16],'sti2-c5':()=>D1[11],'sti2-c6':()=>D[7],'sti2-c7':()=>D[9],'sti2-c8':()=>D[1],'sti2-c9':()=>D1[12],'sti2-c10':()=>D1[9],'sti2-c11':R('stl1-pcm10'),'sti2-c12':R('stl1-pcm11'),'sti2-c13':R('bts-c03'),'sti2-c14':()=>D[4],'sti2-c15':()=>D[4],'sti2-c16':()=>D1[16],'sti2-c17':()=>D1[17]})})();
 
 /* Exercices à valeurs aléatoires · BTS Ciel (inséré dans drills.js, après drills_stl.js) */
 Object.assign(DSTL,{

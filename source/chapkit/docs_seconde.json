@@ -1,0 +1,154 @@
+{
+ "1": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-01.pdf"
+  ],
+  [
+   "TP : Tests d’identification de gaz",
+   "docs/seconde/TP-01-Tests-didentification-de-gaz.pdf"
+  ],
+  [
+   "TP : Solidification du cyclohexane",
+   "docs/seconde/TP-01-Solidification-du-cyclohexane.pdf"
+  ],
+  [
+   "TP : Réaliser une chromatographie sur couche mince",
+   "docs/seconde/TP-01-Realiser-une-chromatographie-sur-couche-mince.pdf"
+  ],
+  [
+   "TP : Distillation du vin, extraire l’éthanol",
+   "docs/seconde/TP-01-Distillation-du-vin-extraire-lethanol.pdf"
+  ]
+ ],
+ "2": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-02.pdf"
+  ],
+  [
+   "TP : Incertitude et choix de la verrerie",
+   "docs/seconde/TP-02-Incertitude-et-choix-de-la-verrerie.pdf"
+  ],
+  [
+   "TP : Dosage par étalonnage, échelle des teintes",
+   "docs/seconde/TP-02-Dosage-par-etalonnage-echelle-des-teintes.pdf"
+  ]
+ ],
+ "3": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-03.pdf"
+  ],
+  [
+   "TP : Trajectoires et référentiels",
+   "docs/seconde/TP-03-Trajectoires-et-referentiels.pdf"
+  ],
+  [
+   "TP : Le vecteur vitesse",
+   "docs/seconde/TP-03-Le-vecteur-vitesse.pdf"
+  ],
+  [
+   "TP : Principe d’inertie, la chute libre",
+   "docs/seconde/TP-03-Principe-dinertie-la-chute-libre.pdf"
+  ]
+ ],
+ "4": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-04.pdf"
+  ],
+  [
+   "TP : Le curling, forces et interactions",
+   "docs/seconde/TP-04-Le-curling-forces-et-interactions.pdf"
+  ],
+  [
+   "TP : Actions réciproques",
+   "docs/seconde/TP-04-Actions-reciproques.pdf"
+  ]
+ ],
+ "5": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-05.pdf"
+  ],
+  [
+   "TP : Les familles chimiques",
+   "docs/seconde/TP-05-Les-familles-chimiques.pdf"
+  ]
+ ],
+ "6": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-06.pdf"
+  ]
+ ],
+ "7": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-07.pdf"
+  ],
+  [
+   "TP : Le liquide magique",
+   "docs/seconde/TP-07-Le-liquide-magique.pdf"
+  ],
+  [
+   "TP : Fusion de l’eau",
+   "docs/seconde/TP-07-Fusion-de-leau.pdf"
+  ],
+  [
+   "TP : Stœchiométrie",
+   "docs/seconde/TP-07-Stchiometrie.pdf"
+  ]
+ ],
+ "8": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-08.pdf"
+  ],
+  [
+   "TP : La nature du son",
+   "docs/seconde/TP-08-La-nature-du-son.pdf"
+  ],
+  [
+   "TP : Produire un son avec Arduino",
+   "docs/seconde/TP-08-Produire-un-son-avec-Arduino.pdf"
+  ],
+  [
+   "TP : Mesure de la vitesse du son",
+   "docs/seconde/TP-08-Mesure-de-la-vitesse-du-son.pdf"
+  ]
+ ],
+ "9": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-09.pdf"
+  ],
+  [
+   "TP : Réfraction, indice de réfraction",
+   "docs/seconde/TP-09-Refraction-indice-de-refraction.pdf"
+  ],
+  [
+   "TP : Produire et caractériser une image",
+   "docs/seconde/TP-09-Produire-et-caracteriser-une-image.pdf"
+  ],
+  [
+   "TP : La lumière des étoiles : étude de spectres",
+   "docs/seconde/TP-09-La-lumiere-des-etoiles-etude-de-spectres.pdf"
+  ]
+ ],
+ "10": [
+  [
+   "Cours",
+   "docs/seconde/Cours-chapitre-10.pdf"
+  ],
+  [
+   "TP : Lois en électricité",
+   "docs/seconde/TP-10-Lois-en-electricite.pdf"
+  ],
+  [
+   "TP : La thermistance",
+   "docs/seconde/TP-10-La-thermistance.pdf"
+  ]
+ ]
+}

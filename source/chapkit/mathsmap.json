@@ -1275,5 +1275,176 @@
     "1/d², racines, inverses"
    ]
   ]
+ },
+ "sti2": {
+  "c01": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10, unités"
+   ],
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "c02": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "c03": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ]
+  ],
+  "c04": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines"
+   ],
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ]
+  ],
+  "c05": [
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ],
+   [
+    "maths-meca",
+    "energie",
+    "Énergie"
+   ]
+  ],
+  "c06": [
+   [
+    "maths-meca",
+    "sans",
+    "Méca sans frottement"
+   ],
+   [
+    "maths-meca",
+    "avec",
+    "Méca avec frottement"
+   ]
+  ],
+  "c07": [
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "c08": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10, unités"
+   ]
+  ],
+  "c09": [
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "c10": [
+   [
+    "maths-premiere",
+    "inverses",
+    "1/d², racines, inverses"
+   ]
+  ],
+  "c11": [
+   [
+    "maths-bts",
+    "decibels",
+    "Décibels"
+   ],
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ]
+  ],
+  "c12": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10, unités"
+   ],
+   [
+    "maths-bts",
+    "decibels",
+    "Décibels"
+   ]
+  ],
+  "c13": [
+   [
+    "maths-bts",
+    "sinusoides",
+    "Radians et sinusoïdes"
+   ]
+  ],
+  "c14": [
+   [
+    "maths",
+    "ln",
+    "ln, exp, log"
+   ],
+   [
+    "maths",
+    "lineariser",
+    "Prouver une loi expo"
+   ]
+  ],
+  "c15": [
+   [
+    "maths-premiere",
+    "puissances",
+    "Puissances de 10, unités"
+   ]
+  ],
+  "c16": [
+   [
+    "maths-premiere",
+    "isoler",
+    "Isoler une grandeur"
+   ],
+   [
+    "maths-premiere",
+    "proportions",
+    "Proportions"
+   ]
+  ],
+  "c17": [
+   [
+    "maths-premiere",
+    "affines",
+    "Fonctions affines"
+   ]
+  ]
  }
 }
