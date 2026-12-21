@@ -38,14 +38,14 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=R(cx+(w-wn)/2,y-fs*.5-up,p.f[0],f2,c,b)+R(cx+(w-wd)/2,y+fs*.75,p.f[1],f2,c,b)+`<line x1="${cx+2}" y1="${y-fs*.32}" x2="${cx+w-2}" y2="${y-fs*.32}" style="stroke:${c};stroke-width:1.8"/>`;cx+=w+fs*.12}
   else if(p.q){const c=p.c||col,fr=hasF(p.q),t=y-(fr?fs*1.62:fs*1.02),bt=y+(fr?fs*1.0:fs*.28),wi=W(p.q,fs,b),x0=cx+fs*.06,xs=x0+fs*.56,h=bt-t;
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
-  else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.c||col,p.b||b).s;cx+=w}}
+  else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
 /* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
-const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*2.7:j.includes('"f"')?fs*2.3:fs*1.75};
+const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
       const lim=av&&yy+fs*.5>av[1]&&yy-fs*1.1<av[3]?av[0]-12:590;let w=W(l.p,fs);if(l.n)w+=24+wSeg(norm((l.arrow===false?'':'← ')+l.n),fs*.6,1);
-      if(x+w>lim)worst=Math.min(worst,(lim-x)/w);yy+=hh});if(worst>=.995)break;fs*=Math.max(.5,worst*.99)}}
+      if(x+w>lim)worst=Math.min(worst,(lim-x)/w);yy+=hh});const lastH=L.length?(L[L.length-1].h||LH(L[L.length-1].p,fs)):0;if(yy-lastH>(o.ymax||395))worst=Math.min(worst,((o.ymax||395)-y0)/(yy-lastH-y0));if(worst>=.995)break;fs*=Math.max(.5,worst*.99)}}
   L.forEach((l,i)=>{const a=Math.max(0,Math.min(1,(k-i)*1.6));const hh=l.h||LH(l.p,fs);
     if(a>0){const cur=i===Math.min(n-1,Math.floor(k));s+=`<g style="opacity:${a.toFixed(2)}" transform="translate(${(1-a)*16},0)">`;
       if(cur&&o.mark!==false)s+=`<rect x="${x-14}" y="${y-fs*1.05}" width="6" height="${fs*1.4}" rx="3" style="fill:var(--acc)"/>`;

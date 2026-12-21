@@ -659,14 +659,14 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=R(cx+(w-wn)/2,y-fs*.5-up,p.f[0],f2,c,b)+R(cx+(w-wd)/2,y+fs*.75,p.f[1],f2,c,b)+`<line x1="${cx+2}" y1="${y-fs*.32}" x2="${cx+w-2}" y2="${y-fs*.32}" style="stroke:${c};stroke-width:1.8"/>`;cx+=w+fs*.12}
   else if(p.q){const c=p.c||col,fr=hasF(p.q),t=y-(fr?fs*1.62:fs*1.02),bt=y+(fr?fs*1.0:fs*.28),wi=W(p.q,fs,b),x0=cx+fs*.06,xs=x0+fs*.56,h=bt-t;
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
-  else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.c||col,p.b||b).s;cx+=w}}
+  else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
 /* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
-const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*2.7:j.includes('"f"')?fs*2.3:fs*1.75};
+const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
       const lim=av&&yy+fs*.5>av[1]&&yy-fs*1.1<av[3]?av[0]-12:590;let w=W(l.p,fs);if(l.n)w+=24+wSeg(norm((l.arrow===false?'':'← ')+l.n),fs*.6,1);
-      if(x+w>lim)worst=Math.min(worst,(lim-x)/w);yy+=hh});if(worst>=.995)break;fs*=Math.max(.5,worst*.99)}}
+      if(x+w>lim)worst=Math.min(worst,(lim-x)/w);yy+=hh});const lastH=L.length?(L[L.length-1].h||LH(L[L.length-1].p,fs)):0;if(yy-lastH>(o.ymax||395))worst=Math.min(worst,((o.ymax||395)-y0)/(yy-lastH-y0));if(worst>=.995)break;fs*=Math.max(.5,worst*.99)}}
   L.forEach((l,i)=>{const a=Math.max(0,Math.min(1,(k-i)*1.6));const hh=l.h||LH(l.p,fs);
     if(a>0){const cur=i===Math.min(n-1,Math.floor(k));s+=`<g style="opacity:${a.toFixed(2)}" transform="translate(${(1-a)*16},0)">`;
       if(cur&&o.mark!==false)s+=`<rect x="${x-14}" y="${y-fs*1.05}" width="6" height="${fs*1.4}" rx="3" style="fill:var(--acc)"/>`;
@@ -681,15 +681,19 @@ window.MK={R,W,deriv,axes,curve,vec,txt,norm,rich,wSeg};
 
 {
 const {R,deriv,axes,curve,vec,txt}=MK,{ease,seg,lerp,bubble}=G;
-const A='var(--acc)',B='var(--mouvement)',O='#e89a1c';
+const A='var(--acc)',B='var(--mouvement)',O='#b4560c';
 const D=(L,o)=>p=>deriv(L,p,o);
 const box=(t,c)=>({t,box:1,c});
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 /* ---------- graphes ---------- */
 const gExpLn=p=>{const x=330,y=60,w=240,h=240;let s=axes(x,y,w,h,'x','y');const X=u=>x+(u+1)/5*w,Y=v=>y+h-(v+1)/5*h;
+  for(let k=-1;k<=3;k++){s+=`<line x1="${X(k)}" y1="${Y(-1)}" x2="${X(k)}" y2="${Y(-1)+5}" style="stroke:var(--ink)"/>`+txt(X(k),Y(-1)+20,String(k).replace('-','−'),12,'var(--ink)');s+=`<line x1="${X(-1)-5}" y1="${Y(k)}" x2="${X(-1)}" y2="${Y(k)}" style="stroke:var(--ink)"/>`+txt(X(-1)-16,Y(k)+4,String(k).replace('-','−'),12,'var(--ink)')}
   s+=`<line x1="${X(-1)}" y1="${Y(-1)}" x2="${X(4)}" y2="${Y(4)}" style="stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 5"/>`;
   let d1='',d2='';for(let i=0;i<=60*p;i++){const u=-1+i/60*2.4;d1+=(i?'L':'M')+X(u)+' '+Y(Math.exp(u))}for(let i=1;i<=60*p;i++){const u=.25+i/60*3.75;d2+=(i>1?'L':'M')+X(u)+' '+Y(Math.log(u))}
-  return s+`<path d="${d1}" style="fill:none;stroke:${A};stroke-width:3"/><path d="${d2}" style="fill:none;stroke:${B};stroke-width:3"/>`+R(X(1.3)+6,Y(3.6),'exp',17,A)+R(X(3.2),Y(1.4)-8,'ln',17,B)+R(X(3.1),Y(3.4),'y = x',14,'var(--mut)')};
+  s+=`<path d="${d1}" style="fill:none;stroke:${A};stroke-width:3"/><path d="${d2}" style="fill:none;stroke:${B};stroke-width:3"/>`+R(X(1.3)+6,Y(3.6),'exp',17,A)+R(X(3.2),Y(1.4)-8,'ln',17,B)+R(X(3.1),Y(3.4),'y = x',14,'var(--mut)');
+  if(p>.85){const E=Math.E,pt=(u,v,lab,dx,dy,c)=>`<line x1="${X(u)}" y1="${Y(v)}" x2="${X(u)}" y2="${Y(-1)}" style="stroke:var(--mut);stroke-dasharray:3 3"/><line x1="${X(u)}" y1="${Y(v)}" x2="${X(-1)}" y2="${Y(v)}" style="stroke:var(--mut);stroke-dasharray:3 3"/><circle cx="${X(u)}" cy="${Y(v)}" r="5" style="fill:${c}"/>`+R(X(u)+dx,Y(v)+dy,lab,13,'var(--ink)');
+   s+=pt(0,1,'(0 ; 1)',8,-8,A)+pt(1,E,'(1 ; e ≈ 2,72)',8,4,A)+pt(1,0,'(1 ; 0)',6,-10,B)+pt(E,1,'(e ; 1)',6,18,B)}
+  return s};
 const gDecay=(p,lab='t_{1/2}')=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t','N');s+=curve(x,y,w,h,u=>Math.exp(-u),p,A,[0,4],[0,1.1]);
   if(p>.6){const tx=x+Math.log(2)/4*w,ty=y+h-.5/1.1*h;s+=`<path d="M${x} ${ty}H${tx}V${y+h}" style="fill:none;stroke:${O};stroke-width:2;stroke-dasharray:5 4"/>`+R(x-34,ty+5,'N₀/2',14,O)+R(tx-14,y+h+20,lab,15,O)}return s};
 const gCharge=(p,y0=0,yl='u',lim='E',tau=true)=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t',yl);const Yl=y+h-1/1.2*h;
@@ -1783,10 +1787,14 @@ window.CHAP={num:2,level:'stl1',fam:'spcl',drill:'stl1-spcl2',chip:'2',theme:'ma
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();
-function binaire(p){const X=x=>90+x*420,Y=t=>320-(t-60)/45*250;const eb=x=>100-22*x+.0*x,ro=x=>100-22*Math.pow(x,.45);let s=`<rect x="90" y="70" width="420" height="250" style="fill:var(--card);stroke:var(--line)"/>`;
- let d1='',d2='';for(let i=0;i<=50;i++){const x=i/50;const te=100-22*x-8*x*(1-x),tr=100-22*x+8*x*(1-x);d1+=(i?'L':'M')+X(x)+' '+Y(te);d2+=(i?'L':'M')+X(x)+' '+Y(tr)}s+=`<path d="${d1}" style="fill:none;stroke:${ACC};stroke-width:3"/>`;if(p>.3)s+=`<path d="${d2}" style="fill:none;stroke:${C2};stroke-width:3"/>`;
- s+=T(300,350,'fraction molaire en éthanol x',{s:13,b:1})+T(85,62,'T (°C)',{s:13,b:1,a:'start'})+T(95,Y(100)+5,'100',{s:12,a:'end',c:MUT})+T(505,Y(78)+5,'78',{s:12,a:'start',c:MUT});
- if(p>.5)s+=T(250,150,'vapeur',{s:15,b:1})+T(380,290,'liquide',{s:15,b:1})+T(470,Y(85),'courbe de rosée',{s:12,b:1,c:C2,a:'end'})+T(160,Y(98),'courbe d’ébullition',{s:12,b:1,c:ACC,a:'start'});
+function binaire(p){const CE='#c0392b',CR='#1e8449';const X=x=>90+x*420,Y=t=>320-(t-75)/30*250;const te=x=>100-22*x-8*x*(1-x),tr=x=>100-22*x+8*x*(1-x);let s=`<rect x="90" y="70" width="420" height="250" style="fill:var(--card);stroke:var(--line)"/>`;
+ for(let k=0;k<=5;k++){const x=k/5;s+=`<line x1="${X(x)}" y1="320" x2="${X(x)}" y2="326" style="stroke:var(--ink)"/>`+T(X(x),342,fr(x,1),{s:12})}
+ for(let t=75;t<=105;t+=5){s+=`<line x1="84" y1="${Y(t)}" x2="90" y2="${Y(t)}" style="stroke:var(--ink)"/>`+T(80,Y(t)+4,String(t),{s:12,a:'end'})}
+ let d1='',d2='';for(let i=0;i<=50;i++){const x=i/50;d1+=(i?'L':'M')+X(x)+' '+Y(te(x));d2+=(i?'L':'M')+X(x)+' '+Y(tr(x))}
+ s+=`<path d="${d1}" style="fill:none;stroke:${CE};stroke-width:3"/>`;if(p>.3)s+=`<path d="${d2}" style="fill:none;stroke:${CR};stroke-width:3"/>`;
+ s+=T(300,368,'fraction molaire en éthanol x (0 : eau pure ; 1 : éthanol pur)',{s:13,b:1})+T(95,62,'θ (°C)',{s:13,b:1,a:'start'});
+ s+=T(X(.38)-6,Y(te(.38))+22,'courbe d’ébullition',{s:13,b:1,c:CE,a:'end'});if(p>.3)s+=T(X(.55)+8,Y(tr(.55))-12,'courbe de rosée',{s:13,b:1,c:CR,a:'start'});
+ if(p>.5)s+=T(X(.25),Y(102.5),'vapeur',{s:15,b:1})+T(X(.72),Y(77),'liquide',{s:15,b:1})+`<line x1="${X(.66)}" y1="${Y(99)}" x2="${X(.5)}" y2="${Y((te(.5)+tr(.5))/2)}" style="stroke:var(--mut)"/><circle cx="${X(.5)}" cy="${Y((te(.5)+tr(.5))/2)}" r="3" style="fill:var(--mut)"/>`+T(X(.66)+4,Y(99)-4,'liquide + vapeur',{s:13,b:1,c:'var(--mut)',a:'start'});
  if(p>.75)s+=T(300,30,'la vapeur est plus riche que le liquide en composé le plus volatil',{s:14,b:1,c:AI});return s}
 const NEW=[
  SF('Débit et conservation','<p>Le <b>débit volumique</b> d’un fluide incompressible se conserve le long d’une canalisation :</p>',['D_{v} = S × v (m³/s)','S₁ v₁ = S₂ v₂ : là où la section diminue, la vitesse augmente']),

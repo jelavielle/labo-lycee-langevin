@@ -1,14 +1,18 @@
 {
 const {R,deriv,axes,curve,vec,txt}=MK,{ease,seg,lerp,bubble}=G;
-const A='var(--acc)',B='var(--mouvement)',O='#e89a1c';
+const A='var(--acc)',B='var(--mouvement)',O='#b4560c';
 const D=(L,o)=>p=>deriv(L,p,o);
 const box=(t,c)=>({t,box:1,c});
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 /* ---------- graphes ---------- */
 const gExpLn=p=>{const x=330,y=60,w=240,h=240;let s=axes(x,y,w,h,'x','y');const X=u=>x+(u+1)/5*w,Y=v=>y+h-(v+1)/5*h;
+  for(let k=-1;k<=3;k++){s+=`<line x1="${X(k)}" y1="${Y(-1)}" x2="${X(k)}" y2="${Y(-1)+5}" style="stroke:var(--ink)"/>`+txt(X(k),Y(-1)+20,String(k).replace('-','−'),12,'var(--ink)');s+=`<line x1="${X(-1)-5}" y1="${Y(k)}" x2="${X(-1)}" y2="${Y(k)}" style="stroke:var(--ink)"/>`+txt(X(-1)-16,Y(k)+4,String(k).replace('-','−'),12,'var(--ink)')}
   s+=`<line x1="${X(-1)}" y1="${Y(-1)}" x2="${X(4)}" y2="${Y(4)}" style="stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 5"/>`;
   let d1='',d2='';for(let i=0;i<=60*p;i++){const u=-1+i/60*2.4;d1+=(i?'L':'M')+X(u)+' '+Y(Math.exp(u))}for(let i=1;i<=60*p;i++){const u=.25+i/60*3.75;d2+=(i>1?'L':'M')+X(u)+' '+Y(Math.log(u))}
-  return s+`<path d="${d1}" style="fill:none;stroke:${A};stroke-width:3"/><path d="${d2}" style="fill:none;stroke:${B};stroke-width:3"/>`+R(X(1.3)+6,Y(3.6),'exp',17,A)+R(X(3.2),Y(1.4)-8,'ln',17,B)+R(X(3.1),Y(3.4),'y = x',14,'var(--mut)')};
+  s+=`<path d="${d1}" style="fill:none;stroke:${A};stroke-width:3"/><path d="${d2}" style="fill:none;stroke:${B};stroke-width:3"/>`+R(X(1.3)+6,Y(3.6),'exp',17,A)+R(X(3.2),Y(1.4)-8,'ln',17,B)+R(X(3.1),Y(3.4),'y = x',14,'var(--mut)');
+  if(p>.85){const E=Math.E,pt=(u,v,lab,dx,dy,c)=>`<line x1="${X(u)}" y1="${Y(v)}" x2="${X(u)}" y2="${Y(-1)}" style="stroke:var(--mut);stroke-dasharray:3 3"/><line x1="${X(u)}" y1="${Y(v)}" x2="${X(-1)}" y2="${Y(v)}" style="stroke:var(--mut);stroke-dasharray:3 3"/><circle cx="${X(u)}" cy="${Y(v)}" r="5" style="fill:${c}"/>`+R(X(u)+dx,Y(v)+dy,lab,13,'var(--ink)');
+   s+=pt(0,1,'(0 ; 1)',8,-8,A)+pt(1,E,'(1 ; e ≈ 2,72)',8,4,A)+pt(1,0,'(1 ; 0)',6,-10,B)+pt(E,1,'(e ; 1)',6,18,B)}
+  return s};
 const gDecay=(p,lab='t_{1/2}')=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t','N');s+=curve(x,y,w,h,u=>Math.exp(-u),p,A,[0,4],[0,1.1]);
   if(p>.6){const tx=x+Math.log(2)/4*w,ty=y+h-.5/1.1*h;s+=`<path d="M${x} ${ty}H${tx}V${y+h}" style="fill:none;stroke:${O};stroke-width:2;stroke-dasharray:5 4"/>`+R(x-34,ty+5,'N₀/2',14,O)+R(tx-14,y+h+20,lab,15,O)}return s};
 const gCharge=(p,y0=0,yl='u',lim='E',tau=true)=>{const x=340,y=70,w=230,h=200;let s=axes(x,y,w,h,'t',yl);const Yl=y+h-1/1.2*h;

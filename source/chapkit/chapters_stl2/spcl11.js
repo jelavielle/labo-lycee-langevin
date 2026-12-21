@@ -3,10 +3,14 @@
 //@include stl2kit.js
 //@use A chapters/ch17.js
 //@use C chapters_stl1/spcl02.js
-function binaire(p){const X=x=>90+x*420,Y=t=>320-(t-60)/45*250;const eb=x=>100-22*x+.0*x,ro=x=>100-22*Math.pow(x,.45);let s=`<rect x="90" y="70" width="420" height="250" style="fill:var(--card);stroke:var(--line)"/>`;
- let d1='',d2='';for(let i=0;i<=50;i++){const x=i/50;const te=100-22*x-8*x*(1-x),tr=100-22*x+8*x*(1-x);d1+=(i?'L':'M')+X(x)+' '+Y(te);d2+=(i?'L':'M')+X(x)+' '+Y(tr)}s+=`<path d="${d1}" style="fill:none;stroke:${ACC};stroke-width:3"/>`;if(p>.3)s+=`<path d="${d2}" style="fill:none;stroke:${C2};stroke-width:3"/>`;
- s+=T(300,350,'fraction molaire en éthanol x',{s:13,b:1})+T(85,62,'T (°C)',{s:13,b:1,a:'start'})+T(95,Y(100)+5,'100',{s:12,a:'end',c:MUT})+T(505,Y(78)+5,'78',{s:12,a:'start',c:MUT});
- if(p>.5)s+=T(250,150,'vapeur',{s:15,b:1})+T(380,290,'liquide',{s:15,b:1})+T(470,Y(85),'courbe de rosée',{s:12,b:1,c:C2,a:'end'})+T(160,Y(98),'courbe d’ébullition',{s:12,b:1,c:ACC,a:'start'});
+function binaire(p){const CE='#c0392b',CR='#1e8449';const X=x=>90+x*420,Y=t=>320-(t-75)/30*250;const te=x=>100-22*x-8*x*(1-x),tr=x=>100-22*x+8*x*(1-x);let s=`<rect x="90" y="70" width="420" height="250" style="fill:var(--card);stroke:var(--line)"/>`;
+ for(let k=0;k<=5;k++){const x=k/5;s+=`<line x1="${X(x)}" y1="320" x2="${X(x)}" y2="326" style="stroke:var(--ink)"/>`+T(X(x),342,fr(x,1),{s:12})}
+ for(let t=75;t<=105;t+=5){s+=`<line x1="84" y1="${Y(t)}" x2="90" y2="${Y(t)}" style="stroke:var(--ink)"/>`+T(80,Y(t)+4,String(t),{s:12,a:'end'})}
+ let d1='',d2='';for(let i=0;i<=50;i++){const x=i/50;d1+=(i?'L':'M')+X(x)+' '+Y(te(x));d2+=(i?'L':'M')+X(x)+' '+Y(tr(x))}
+ s+=`<path d="${d1}" style="fill:none;stroke:${CE};stroke-width:3"/>`;if(p>.3)s+=`<path d="${d2}" style="fill:none;stroke:${CR};stroke-width:3"/>`;
+ s+=T(300,368,'fraction molaire en éthanol x (0 : eau pure ; 1 : éthanol pur)',{s:13,b:1})+T(95,62,'θ (°C)',{s:13,b:1,a:'start'});
+ s+=T(X(.38)-6,Y(te(.38))+22,'courbe d’ébullition',{s:13,b:1,c:CE,a:'end'});if(p>.3)s+=T(X(.55)+8,Y(tr(.55))-12,'courbe de rosée',{s:13,b:1,c:CR,a:'start'});
+ if(p>.5)s+=T(X(.25),Y(102.5),'vapeur',{s:15,b:1})+T(X(.72),Y(77),'liquide',{s:15,b:1})+`<line x1="${X(.66)}" y1="${Y(99)}" x2="${X(.5)}" y2="${Y((te(.5)+tr(.5))/2)}" style="stroke:var(--mut)"/><circle cx="${X(.5)}" cy="${Y((te(.5)+tr(.5))/2)}" r="3" style="fill:var(--mut)"/>`+T(X(.66)+4,Y(99)-4,'liquide + vapeur',{s:13,b:1,c:'var(--mut)',a:'start'});
  if(p>.75)s+=T(300,30,'la vapeur est plus riche que le liquide en composé le plus volatil',{s:14,b:1,c:AI});return s}
 const NEW=[
  SF('Débit et conservation','<p>Le <b>débit volumique</b> d’un fluide incompressible se conserve le long d’une canalisation :</p>',['D_{v} = S × v (m³/s)','S₁ v₁ = S₂ v₂ : là où la section diminue, la vitesse augmente']),

@@ -1,0 +1,170 @@
+[
+{
+"lv": "tspe",
+"label": "ECE 1 · La solution de Dakin est-elle conforme ?",
+"href": "ece/ece01-dakin.html",
+"ch": "2 et 3"
+},
+{
+"lv": "tspe",
+"label": "ECE 2 · Le degré d’acidité d’un vinaigre",
+"href": "ece/ece02-vinaigre.html",
+"ch": "3 et 10"
+},
+{
+"lv": "tspe",
+"label": "ECE 3 · Le condensateur est-il dans la tolérance ?",
+"href": "ece/ece03-condensateur.html",
+"ch": "14"
+},
+{
+"lv": "tspe",
+"label": "ECE 4 · Mesurer le diamètre d’un cheveu",
+"href": "ece/ece04-cheveu.html",
+"ch": "11"
+},
+{
+"lv": "tspe",
+"label": "ECE 5 · Vérifier la deuxième loi de Newton",
+"href": "ece/ece05-chute.html",
+"ch": "6 et 7"
+},
+{
+"lv": "tspe",
+"label": "ECE 6 · La capacité thermique massique de l’eau",
+"href": "ece/ece06-calorimetrie.html",
+"ch": "13"
+},
+{
+"lv": "tspe",
+"label": "ECE 7 · Le refroidissement suit-il la loi de Newton ?",
+"href": "ece/ece07-refroidissement.html",
+"ch": "13"
+},
+{
+"lv": "tspe",
+"label": "ECE 8 · Quelle est la longueur d’onde du laser ?",
+"href": "ece/ece08-interferences.html",
+"ch": "11"
+},
+{
+"lv": "tspe",
+"label": "ECE 9 · Mesurer une vitesse par effet Doppler",
+"href": "ece/ece09-doppler.html",
+"ch": "11"
+},
+{
+"lv": "tspe",
+"label": "ECE 10 · Quel est le pKa du bleu de bromothymol ?",
+"href": "ece/ece10-pka.html",
+"ch": "10"
+},
+{
+"lv": "tspe",
+"label": "ECE 11 · La décoloration est-elle d’ordre 1 ?",
+"href": "ece/ece11-cinetique.html",
+"ch": "5"
+},
+{
+"lv": "tspe",
+"label": "ECE 12 · Identifier un radionucléide par sa demi-vie",
+"href": "ece/ece12-radioactivite.html",
+"ch": "4"
+},
+{
+"lv": "tspe",
+"label": "ECE 13 · Quel est le rendement de ce panneau solaire ?",
+"href": "ece/ece13-photovoltaique.html",
+"ch": "16"
+},
+{
+"lv": "tspe",
+"label": "ECE 14 · La relation de Torricelli est-elle vérifiée ?",
+"href": "ece/ece14-vidange.html",
+"ch": "17"
+},
+{
+"lv": "tspe",
+"label": "ECE 15 · Cuivrer une pièce : quelle masse déposer ?",
+"href": "ece/ece15-electrolyse.html",
+"ch": "9"
+},
+{
+"lv": "tspe",
+"label": "ECE 16 · Le sérum physiologique est-il conforme ?",
+"href": "ece/ece16-serum.html",
+"ch": "2"
+},
+{
+"lv": "tspe",
+"label": "ECE 17 · Quel est le grossissement de la lunette ?",
+"href": "ece/ece17-lunette.html",
+"ch": "15"
+},
+{
+"lv": "tspe",
+"label": "ECE 18 · Mesurer g avec un plan incliné",
+"href": "ece/ece18-planincline.html",
+"ch": "7"
+},
+{
+"lv": "tspe",
+"label": "ECE 19 · L’acide chlorhydrique est-il un acide fort ?",
+"href": "ece/ece19-ph.html",
+"ch": "1"
+},
+{
+"lv": "tspe",
+"label": "ECE 20 · Comment améliorer le rendement d’une estérification ?",
+"href": "ece/ece20-ester.html",
+"ch": "12"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 1 · Quelle est la teneur en sucre de ce sirop ?",
+"href": "ece/stl01-biot.html",
+"ch": "SPCL 4"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 2 · Doser un antichlorose par potentiométrie",
+"href": "ece/stl02-nernst.html",
+"ch": "SPCL 1"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 3 · Quelle est la solubilité du sulfate de calcium ?",
+"href": "ece/stl03-ks.html",
+"ch": "SPCL 2"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 4 · Déterminer une focale par la méthode de Bessel",
+"href": "ece/stl04-bessel.html",
+"ch": "SPCL 7"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 5 · Identifier un liquide par son indice",
+"href": "ece/stl05-snell.html",
+"ch": "SPCL 6"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 6 · Mesurer la célérité du son avec un tube résonant",
+"href": "ece/stl06-stationnaire.html",
+"ch": "SPCL 5"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 7 · Mesurer un débit avec un tube de Venturi",
+"href": "ece/stl07-venturi.html",
+"ch": "SPCL 11"
+},
+{
+"lv": "tstl",
+"label": "ECE STL 8 · Doser le colorant bleu d’une boisson",
+"href": "ece/stl08-colorant.html",
+"ch": "SPCL 1"
+}
+]
