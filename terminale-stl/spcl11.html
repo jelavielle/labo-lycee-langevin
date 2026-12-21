@@ -1540,15 +1540,16 @@ const B=(()=>{const SAVE=window.CHAP;
 /* Mécanismes réactionnels animés : atomes, doublets non liants, charges, flèches courbes, passage d'un état au suivant */
 const MECA=window.MECA=window.MECA||(()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),sg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t<.5?2*t*t:1-2*(1-t)*(1-t),lp_=(a,b,k)=>a+(b-a)*k;
-const ARC='var(--ece)',INK='var(--ink)';
+const ARC='light-dark(#b0391b,#ff8f70)',INK='var(--ink)';
 const rad=l=>{const n=[...String(l).replace(/[₀-₉⁰-⁹⁺⁻′]/g,'')].length;return n<=1?13:5+6*n};
-const col=a=>a.c||(/^(O|HO|H₂O)$/.test(a.l)?'var(--matiere)':/^(Cl|Br|I)$/.test(a.l)?'var(--ondes)':INK);
+const col=a=>a.c||INK;
 const pt=(a,ang,d)=>[a.x+d*Math.cos(ang*Math.PI/180),a.y+d*Math.sin(ang*Math.PI/180)];
 const er=(a,ux,uy)=>{const r=rad(a.l);return 1/Math.sqrt((ux/r)**2+(uy/14)**2)};
 const f1=v=>v.toFixed(1);
 function deco(a,op){if(op<=.01)return'';const r=rad(a.l);let s=`<g style="opacity:${op.toFixed(2)}">`;
-  for(const g of a.lp||[]){const[cx,cy]=pt(a,g,r+6),sx=Math.sin(g*Math.PI/180)*4.6,sy=-Math.cos(g*Math.PI/180)*4.6;
-    s+=`<circle cx="${f1(cx+sx)}" cy="${f1(cy+sy)}" r="2.7" style="fill:${INK}"/><circle cx="${f1(cx-sx)}" cy="${f1(cy-sy)}" r="2.7" style="fill:${INK}"/>`}
+  for(const g of a.lp||[]){const[cx,cy]=pt(a,g,r+5),sx=Math.sin(g*Math.PI/180)*7.5,sy=-Math.cos(g*Math.PI/180)*7.5;
+    s+=`<line x1="${f1(cx+sx)}" y1="${f1(cy+sy)}" x2="${f1(cx-sx)}" y2="${f1(cy-sy)}" style="stroke:${INK};stroke-width:2.6;stroke-linecap:round"/>`}
+  if(a.lac!=null){const[x,y]=pt(a,a.lac,r+8);s+=`<rect x="${f1(x-4)}" y="${f1(y-7.5)}" width="8" height="15" rx="1" transform="rotate(${a.lac+90} ${f1(x)} ${f1(y)})" style="fill:var(--card);stroke:${INK};stroke-width:1.7"/>`}
   if(a.ch){const[x,y]=pt(a,a.chA==null?-40:a.chA,r+9);s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="9" style="fill:var(--card);stroke:${col(a)};stroke-width:1.6"/><text x="${f1(x)}" y="${f1(y+5)}" style="font-size:15px;font-weight:700;text-anchor:middle;fill:${col(a)}">${a.ch==='-'?'−':a.ch}</text>`}
   if(a.d){const[x,y]=pt(a,a.dA==null?-140:a.dA,r+17);s+=`<text x="${f1(x)}" y="${f1(y+5)}" style="font-size:15px;font-style:italic;font-weight:700;text-anchor:middle;fill:var(--acc-ink)">${a.d}</text>`}
   return s+'</g>'}
@@ -1611,53 +1612,56 @@ function chain(o,p){let s=title(o.title,o.sub);const pos=[[82,145],[300,145],[51
 const S=(a,b)=>({a,b});
 return{draw,morph,arrow,scene,play,chain,tag,note,title,S,sg,ez}})();
 
-/* ===== Estérification (catalyse acide) : 5 actes élémentaires ===== */
-const ESTER=window.ESTER||(()=>{const O='var(--matiere)',OA='var(--mouvement)',HC='var(--energie)';
-const A0={R:{l:'R',x:130,y:230},C:{l:'C',x:210,y:230},O1:{l:'O',x:255,y:160,lp:[-115,-25]},O2:{l:'O',x:255,y:300,lp:[95,170]},H2:{l:'H',x:315,y:320},
-  Hp:{l:'H',x:370,y:120,ch:'+',c:HC},O3:{l:'O',x:450,y:240,lp:[180,-115],c:OA},H3:{l:'H',x:478,y:294},Rp:{l:'R′',x:522,y:205}};
-const up=(base,ch)=>{const a={};for(const k in base)a[k]={...base[k]};for(const k in ch)a[k]=ch[k]===null?undefined:{...a[k],...ch[k]};for(const k in a)if(!a[k])delete a[k];return a};
-const B0=[['R','C',1],['C','O1',2],['C','O2',1],['O2','H2',1],['O3','H3',1],['O3','Rp',1]];
-const S0=MECA.S(A0,B0);
-const A1=up(A0,{Hp:{x:312,y:122,ch:null},O1:{ch:'+',chA:-110,lp:[180]},C:{d:'δ+',dA:150}});
-const S1=MECA.S(A1,[...B0,['O1','Hp',1]]);
-const A2=up(A1,{C:{d:null},R:{x:140,y:228},O1:{x:230,y:150,ch:null,lp:[180,-105]},Hp:{x:282,y:120},O2:{x:232,y:312},H2:{x:292,y:332},
-  O3:{x:298,y:232,ch:'+',chA:-70,lp:[-140]},Rp:{x:366,y:200},H3:{x:336,y:284}});
-const B2=[['R','C',1],['C','O1',1],['O1','Hp',1],['C','O2',1],['O2','H2',1],['C','O3',1],['O3','Rp',1],['O3','H3',1]];
+/* ===== Estérification (catalyse acide), selon le schéma du cours : notation de Lewis, lacunes, forme carbocation ===== */
+const ESTER=window.ESTER||(()=>{const OA='var(--mouvement)';
+const up=(base,ch)=>{const a={};for(const k in base)a[k]={...base[k]};for(const k in ch){if(ch[k]===null){delete a[k];continue}a[k]={...(a[k]||{}),...ch[k]}}return a};
+const A0={R:{l:'R',x:110,y:230},C:{l:'C',x:190,y:230},O1:{l:'O',x:235,y:160,lp:[-90,0]},O2:{l:'O',x:235,y:300,lp:[90,180]},H2:{l:'H',x:295,y:320},
+  Hp:{l:'H',x:335,y:140,ch:'+',chA:-60,lac:180}};
+const S0=MECA.S(A0,[['R','C',1],['C','O1',2],['C','O2',1],['O2','H2',1]]);
+const A1=up(A0,{Hp:{x:290,y:126,ch:null,lac:null},O1:{ch:'+',chA:-160,lp:[-90]}});
+const S1=MECA.S(A1,[['R','C',1],['C','O1',2],['C','O2',1],['O2','H2',1],['O1','Hp',1]]);
+const A1m=up(A1,{O1:{ch:null,lp:[-90,0]},C:{ch:'+',chA:-115,lac:90}});
+const S1m=MECA.S(A1m,[['R','C',1],['C','O1',1],['C','O2',1],['O2','H2',1],['O1','Hp',1]]);
+const A1a=up(A1m,{H3:{l:'H',x:380,y:250},O3:{l:'O',x:440,y:250,lp:[-90,90],c:OA},Rp:{l:'R′',x:505,y:250}});
+const S1a=MECA.S(A1a,[...S1m.b,['H3','O3',1],['O3','Rp',1]]);
+const A2=up(A1a,{C:{ch:null,lac:null},O1:{x:190,y:150,lp:[-90,0]},Hp:{x:128,y:150},O2:{x:190,y:310,lp:[0,90]},H2:{x:128,y:310},
+  O3:{x:272,y:230,ch:'+',chA:118,lp:[0]},H3:{x:318,y:180},Rp:{x:322,y:282}});
+const B2=[['R','C',1],['C','O1',1],['O1','Hp',1],['C','O2',1],['O2','H2',1],['C','O3',1],['O3','H3',1],['O3','Rp',1]];
 const S2=MECA.S(A2,B2);
-const A3=up(A2,{H3:{x:196,y:362},O2:{ch:'+',chA:60,lp:[-170]},O3:{ch:null,lp:[-140,115]}});
-const S3=MECA.S(A3,[...B2.filter(b=>!(b[0]==='O3'&&b[1]==='H3')),['O2','H3',1]]);
-const A4=up(A3,{R:{x:130,y:230},O1:{x:255,y:160,ch:'+',chA:45,lp:[-130]},Hp:{x:310,y:125},O3:{x:262,y:296,lp:[70,150]},Rp:{x:330,y:312},
-  O2:{x:450,y:300,ch:null,lp:[-140,-50]},H2:{x:502,y:320},H3:{x:432,y:350}});
-const B4=[['R','C',1],['C','O1',2],['O1','Hp',1],['C','O3',1],['O3','Rp',1],['O2','H2',1],['O2','H3',1]];
+const A3=up(A2,{O1:{ch:'+',chA:180,lp:[0]},Hp:{x:148,y:102},H3:{x:232,y:102},O3:{ch:null,lp:[-90,90]},Rp:{x:345,y:230}});
+const S3=MECA.S(A3,[...B2.filter(b=>b[1]!=='H3'),['O1','H3',1]]);
+const A4=up(A3,{C:{ch:'+',chA:-115,lac:90},O3:{x:240,y:160,lp:[-90,90]},Rp:{x:308,y:160},O2:{x:240,y:300,lp:[180,90]},H2:{x:318,y:300},
+  O1:{x:450,y:150,ch:null,lp:[0,180]},Hp:{x:408,y:104},H3:{x:492,y:104}});
+const B4=[['R','C',1],['C','O3',1],['O3','Rp',1],['C','O2',1],['O2','H2',1],['O1','Hp',1],['O1','H3',1]];
 const S4=MECA.S(A4,B4);
-const A5=up(A4,{Hp:{x:368,y:96,ch:'+'},O1:{ch:null,lp:[-120,-30]}});
-const S5=MECA.S(A5,B4.filter(b=>b[1]!=='Hp'));
+const A5=up(A4,{C:{ch:null,lac:null},O2:{lp:[0,90]},H2:{x:345,y:345,ch:'+',chA:-60,lac:180}});
+const S5=MECA.S(A5,[...B4.filter(b=>!(b[0]==='O2'&&b[1]==='H2')).map(b=>b[0]==='C'&&b[1]==='O2'?['C','O2',2]:b)]);
 const steps=[
- {title:'Étape 1 · protonation du groupe carbonyle',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:-25},t:{at:'Hp'},c:-30}],tag:'le carbone devient plus accepteur (δ+ renforcé)',
-  notes:[{x:470,y:100,t:'catalyseur H⁺',c:HC,b:1}]},
- {title:'Étape 2 · addition de l’alcool',sub:'le doublet de O (alcool) attaque le carbone accepteur',A:S1,B:S2,arrows:[{f:{lp:'O3',a:180},t:{at:'C'},c:40},{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'intermédiaire réactionnel tétraédrique'},
- {title:'Étape 3 · transfert d’un ion H⁺',sub:'H⁺ passe de l’oxygène de l’alcool à un groupe OH',A:S2,B:S3,arrows:[{f:{lp:'O2',a:95},t:{at:'H3'},c:-45},{f:{b:['O3','H3']},t:{at:'O3'},c:16}],tag:'un bon groupe partant se forme : H₂O'},
- {title:'Étape 4 · départ d’une molécule d’eau',sub:'la double liaison C=O se reforme, l’eau part',A:S3,B:S4,arrows:[{f:{lp:'O1',a:180},t:{b:['C','O1']},c:-30},{f:{b:['C','O2']},t:{at:'O2'},c:30}],tag:'ester protoné + eau'},
- {title:'Étape 5 · déprotonation',sub:'H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{b:['O1','Hp']},t:{at:'O1'},c:28}],tag:'ester + eau + H⁺ (régénéré)',tagC:HC}];
-const chainO={title:'Le mécanisme de l’estérification',sub:'5 actes élémentaires',items:['acide + alcool','acide\nprotoné','intermédiaire\ntétraédrique','après transfert\nde H⁺','ester protoné\n+ eau','ester + eau'],
-  steps:[{t:'+ H⁺',c:HC},{t:'+ R′−OH'},{t:'H⁺ déplacé'},{t:'− H₂O'},{t:'− H⁺',c:HC}],inter:[1,2,3,4]};
-return{S0,S1,S2,S3,S4,S5,steps,chain:chainO}})();
+ {title:'Étape 1 · protonation',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:0},t:{at:'Hp'},c:-30}],tag:'l’acide est protoné'},
+ {title:'Étape 1 bis · forme carbocation',sub:'écriture mésomère de la même entité',A:S1,B:S1m,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'le carbone porte une lacune : site accepteur'},
+ {title:'Étape 2 · addition de l’alcool',sub:'le doublet de O (alcool) comble la lacune du carbone',A:S1a,B:S2,arrows:[{f:{lp:'O3',a:90},t:{at:'C'},c:-60}],tag:'intermédiaire réactionnel tétraédrique'},
+ {title:'Étape 3 · prototropie',sub:'un ion H⁺ passe d’un oxygène à l’autre',A:S2,B:S3,arrows:[{f:{lp:'O1',a:0},t:{at:'H3'},c:-40},{f:{b:['O3','H3']},t:{at:'O3'},c:18}],tag:'un bon groupe partant se forme : H₂O'},
+ {title:'Étape 4 · départ d’une molécule d’eau',sub:'le doublet de la liaison C−O part avec l’oxygène',A:S3,B:S4,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-26}],tag:'carbocation + eau'},
+ {title:'Étape 5 · déprotonation',sub:'C=O se reforme, H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{lp:'O2',a:180},t:{at:'C'},c:-30},{f:{b:['O2','H2']},t:{at:'O2'},c:24}],tag:'ester + H⁺ (régénéré)'}];
+const chainO={title:'Le mécanisme de l’estérification',sub:'5 actes élémentaires',items:['acide\ncarboxylique','acide protoné\n(carbocation)','intermédiaire\ntétraédrique','après\nprototropie','carbocation\n+ eau','ester\n+ eau'],
+  steps:[{t:'+ H⁺'},{t:'+ R′−OH'},{t:'prototropie'},{t:'− H₂O'},{t:'− H⁺'}],inter:[1,2,3,4]};
+return{S0,S1,S1m,S1a,S2,S3,S4,S5,steps,chain:chainO}})();
 window.ESTER=ESTER;
 
 /* ===== Substitutions : une étape (SN2) et deux étapes avec carbocation (SN1) ===== */
 const SUBST=window.SUBST||(()=>{const HC='var(--mouvement)';
-const T0=MECA.S({O:{l:'HO',x:140,y:215,ch:'-',chA:-90,lp:[-50,0,50],c:'var(--matiere)'},C:{l:'C',x:300,y:215,d:'δ+',dA:-60},Cl:{l:'Cl',x:382,y:215,d:'δ−',dA:-60,lp:[-60,0,60]},
-  Ha:{l:'H',x:282,y:150},Hb:{l:'H',x:250,y:268},Hc:{l:'H',x:296,y:286}},[['C','Cl',1],['C','Ha',1],['C','Hb','w'],['C','Hc','d']]);
-const T1=MECA.S({O:{l:'HO',x:216,y:215,lp:[-90,90],c:'var(--matiere)'},C:{l:'C',x:300,y:215},Cl:{l:'Cl',x:470,y:215,ch:'-',chA:-90,lp:[-30,30,90,180]},
-  Ha:{l:'H',x:318,y:150},Hb:{l:'H',x:350,y:268},Hc:{l:'H',x:304,y:286}},[['O','C',1],['C','Ha',1],['C','Hb','w'],['C','Hc','d']]);
+const T0=MECA.S({Hx:{l:'H',x:92,y:215},O:{l:'O',x:150,y:215,ch:'-',chA:-135,lp:[-90,0,90]},C:{l:'C',x:300,y:215,d:'δ+',dA:-60},Cl:{l:'Cl',x:382,y:215,d:'δ−',dA:-45,lp:[-90,0,90]},
+  Ha:{l:'H',x:282,y:150},Hb:{l:'H',x:250,y:268},Hc:{l:'H',x:296,y:286}},[['C','Cl',1],['C','Ha',1],['C','Hb','w'],['C','Hc','d'],['Hx','O',1]]);
+const T1=MECA.S({Hx:{l:'H',x:172,y:215},O:{l:'O',x:230,y:215,lp:[-90,90]},C:{l:'C',x:300,y:215},Cl:{l:'Cl',x:470,y:215,ch:'-',chA:-45,lp:[-90,0,90,180]},
+  Ha:{l:'H',x:318,y:150},Hb:{l:'H',x:350,y:268},Hc:{l:'H',x:304,y:286}},[['O','C',1],['C','Ha',1],['C','Hb','w'],['C','Hc','d'],['Hx','O',1]]);
 const sn2={title:'Une substitution en une seule étape',sub:'HO⁻ + CH₃−Cl → CH₃−OH + Cl⁻',A:T0,B:T1,arrows:[{f:{lp:'O',a:0},t:{at:'C'},c:-38},{f:{b:['C','Cl']},t:{at:'Cl'},c:-30}],tag:'les deux flèches : un seul acte élémentaire'};
-const U0=MECA.S({C:{l:'C',x:270,y:215,d:'δ+',dA:-30},Cl:{l:'Cl',x:356,y:215,d:'δ−',dA:-60,lp:[-60,0,60]},M1:{l:'CH₃',x:248,y:145},M2:{l:'CH₃',x:196,y:256},M3:{l:'CH₃',x:282,y:292}},
+const U0=MECA.S({C:{l:'C',x:270,y:215,d:'δ+',dA:-30},Cl:{l:'Cl',x:356,y:215,d:'δ−',dA:-45,lp:[-90,0,90]},M1:{l:'CH₃',x:248,y:145},M2:{l:'CH₃',x:196,y:256},M3:{l:'CH₃',x:282,y:292}},
   [['C','Cl',1],['C','M1',1],['C','M2','w'],['C','M3','d']]);
-const U1=MECA.S({C:{l:'C',x:262,y:215,ch:'+',chA:-25},Cl:{l:'Cl',x:458,y:170,ch:'-',chA:-90,lp:[-30,30,90,180]},M1:{l:'CH₃',x:262,y:138},M2:{l:'CH₃',x:194,y:258},M3:{l:'CH₃',x:330,y:258}},
+const U1=MECA.S({C:{l:'C',x:262,y:215,ch:'+',chA:-30,lac:90},Cl:{l:'Cl',x:458,y:170,ch:'-',chA:-45,lp:[-90,0,90,180]},M1:{l:'CH₃',x:262,y:138},M2:{l:'CH₃',x:194,y:258},M3:{l:'CH₃',x:330,y:258}},
   [['C','M1',1],['C','M2',1],['C','M3',1]]);
-const U1b=MECA.S({...U1.a,O:{l:'HO',x:108,y:200,ch:'-',chA:-90,lp:[-50,0,50],c:'var(--matiere)'}},U1.b);
-const U2=MECA.S({C:{l:'C',x:262,y:215},Cl:{l:'Cl',x:490,y:140,ch:'-',chA:-90,lp:[-30,30,90,180]},O:{l:'HO',x:178,y:205,lp:[-90,90],c:'var(--matiere)'},
-  M1:{l:'CH₃',x:285,y:146},M2:{l:'CH₃',x:330,y:256},M3:{l:'CH₃',x:258,y:292}},[['O','C',1],['C','M1',1],['C','M2','w'],['C','M3','d']]);
+const U1b=MECA.S({...U1.a,Hx:{l:'H',x:62,y:200},O:{l:'O',x:120,y:200,ch:'-',chA:-135,lp:[-90,0,90]}},[...U1.b,['Hx','O',1]]);
+const U2=MECA.S({C:{l:'C',x:262,y:215},Cl:{l:'Cl',x:490,y:140,ch:'-',chA:-45,lp:[-90,0,90,180]},Hx:{l:'H',x:132,y:205},O:{l:'O',x:190,y:205,lp:[-90,90]},
+  M1:{l:'CH₃',x:285,y:146},M2:{l:'CH₃',x:330,y:256},M3:{l:'CH₃',x:258,y:292}},[['O','C',1],['C','M1',1],['C','M2','w'],['C','M3','d'],['Hx','O',1]]);
 const sn1a={title:'Deux étapes · 1 : la liaison C−Cl se rompt',sub:'(CH₃)₃C−Cl → (CH₃)₃C⁺ + Cl⁻',A:U0,B:U1,arrows:[{f:{b:['C','Cl']},t:{at:'Cl'},c:-32}],tag:'intermédiaire réactionnel : un carbocation plan'};
 const sn1b={title:'Deux étapes · 2 : HO⁻ attaque le carbocation',sub:'(CH₃)₃C⁺ + HO⁻ → (CH₃)₃C−OH',A:U1b,B:U2,arrows:[{f:{lp:'O',a:0},t:{at:'C'},c:-36}],tag:'le carbocation, formé puis consommé, n’apparaît pas dans le bilan'};
 return{sn2,sn1a,sn1b}})();
@@ -1666,35 +1670,37 @@ window.SUBST=SUBST;
 /* ===== Diapos prêtes à l'emploi ===== */
 const MECASL=window.MECASL||(()=>{const sc=o=>p=>MECA.scene(o,p),E=ESTER,X=SUBST;
 const stepHTML=[
- `<p>Un doublet non liant de l’oxygène du groupe carbonyle (<b>site donneur</b>) se lie à l’ion H⁺ (<b>site accepteur</b>).</p><p>L’oxygène porte alors une charge +, qui attire les électrons de la liaison C=O : le carbone devient <b>encore plus accepteur</b>. C’est ainsi que H⁺ accélère la réaction.</p>`,
- `<p>Un doublet non liant de l’oxygène de l’alcool (site donneur) attaque le carbone (site accepteur) : une liaison C−O se forme.</p><p>En même temps, un doublet de la double liaison C=O bascule sur l’oxygène, qui perd sa charge +.</p><p>On obtient un <b>intermédiaire réactionnel</b> : il est formé puis consommé.</p>`,
- `<p>Un ion H⁺ passe de l’oxygène venu de l’alcool (chargé +) à l’un des groupes OH.</p><p>Deux flèches : le doublet non liant de O capte H⁺, et le doublet de la liaison O−H revient sur l’oxygène de l’alcool.</p><p>Le groupe −OH₂⁺ formé est un bon <b>groupe partant</b> : c’est une molécule d’eau.</p>`,
- `<p>Un doublet non liant de l’oxygène du groupe OH reforme la double liaison C=O.</p><p>Le doublet de la liaison C−O part avec l’oxygène du groupe −OH₂⁺ : une <b>molécule d’eau</b> est libérée.</p>`,
- `<p>Le doublet de la liaison O−H revient sur l’oxygène : l’ion <b>H⁺ est libéré</b>.</p><p>On obtient l’ester et H⁺ est <b>régénéré</b> : consommé à l’étape 1, restitué à l’étape 5, il n’apparaît pas dans l’équation de la réaction. C’est le rôle d’un <b>catalyseur</b>.</p>`];
-const esterSteps=E.steps.map((o,i)=>({title:o.title.replace(/^Étape (\d) · /,'Étape $1 : ').replace(/^./,c=>c.toUpperCase()),dur:12,html:stepHTML[i],frame:sc(o)}));
+ `<p>L’acide sulfurique est modélisé par H⁺. Un doublet non liant de l’oxygène du groupe C=O (<b>site donneur</b>) se lie à l’ion H⁺, qui porte une lacune (<b>site accepteur</b>).</p><p>L’oxygène porte alors une charge ⊕.</p>`,
+ `<p>La charge ⊕ attire le doublet de la double liaison C=O : on peut écrire la même entité sous une autre forme, où le carbone porte la charge ⊕ et une <b>lacune électronique</b>.</p><p>Ce n’est pas un nouvel acte élémentaire, c’est une autre écriture. Elle montre que le carbone est devenu très <b>accepteur</b> : c’est ainsi que H⁺ accélère la réaction.</p>`,
+ `<p>Un doublet non liant de l’oxygène de l’alcool R′−OH (site donneur) vient combler la lacune du carbone (site accepteur) : une liaison C−O se forme.</p><p>L’oxygène de l’alcool, en bleu, porte alors la charge ⊕. On obtient un <b>intermédiaire réactionnel</b> tétraédrique.</p>`,
+ `<p><b>Prototropie</b> : un ion H⁺ passe de l’oxygène chargé ⊕ à l’oxygène d’un groupe OH.</p><p>Deux flèches : le doublet non liant de cet oxygène capte H⁺, et le doublet de la liaison O−H revient sur l’oxygène de l’alcool, qui perd sa charge.</p><p>Le groupe −OH₂⊕ formé est un bon <b>groupe partant</b>.</p>`,
+ `<p>Le doublet de la liaison C−O part avec l’oxygène du groupe −OH₂⊕ : une <b>molécule d’eau</b> est libérée.</p><p>Le carbone retrouve une charge ⊕ et une lacune.</p>`,
+ `<p>Un doublet non liant de l’oxygène du groupe OH reforme la double liaison C=O, et le doublet de la liaison O−H revient sur l’oxygène : l’ion <b>H⁺ est libéré</b>.</p><p>On obtient l’ester. H⁺, consommé à l’étape 1, est <b>régénéré</b> : c’est un <b>catalyseur</b>, il n’apparaît pas dans l’équation de la réaction.</p>`];
+const esterSteps=E.steps.map((o,i)=>({title:o.title.replace(/^Étape (\d( bis)?) · /,'Étape $1 : ').replace(/^./,c=>c.toUpperCase()),dur:12,html:stepHTML[i],frame:sc(o)}));
 const chainFrame=(extra={})=>p=>MECA.chain({...E.chain,...extra},p);
 const catFrame=p=>MECA.chain({...E.chain,title:'Le rôle du catalyseur H⁺',sub:'consommé à l’étape 1, régénéré à l’étape 5',steps:E.chain.steps.map((s,i)=>i===0||i===4?{...s,c:'var(--energie)'}:s),hi:[0,5],
   foot:'bilan : R−COOH + R′−OH ⇄ R−COO−R′ + H₂O (H⁺ n’y figure pas)',footC:'var(--energie)'},p);
-const siteFrame=p=>{const S=MECA.S({...E.S0.a,C:{...E.S0.a.C,d:'δ+',dA:150},O1:{...E.S0.a.O1,d:'δ−',dA:-70}},E.S0.b);let s=MECA.title('Sites donneurs et sites accepteurs','un acide carboxylique, l’ion H⁺ et un alcool')+MECA.draw(S);
-  const k=MECA.sg(p,.15,.3),k2=MECA.sg(p,.45,.6);
-  s+=`<g style="opacity:${k}"><circle cx="255" cy="160" r="34" style="fill:none;stroke:var(--mouvement);stroke-width:2.4;stroke-dasharray:6 4"/><circle cx="450" cy="240" r="34" style="fill:none;stroke:var(--mouvement);stroke-width:2.4;stroke-dasharray:6 4"/>`+MECA.note({x:450,y:350,t:'donneurs : doublets non liants',c:'var(--mouvement)',b:1},1)+'</g>';
-  s+=`<g style="opacity:${k2}"><circle cx="210" cy="230" r="30" style="fill:none;stroke:var(--matiere);stroke-width:2.4;stroke-dasharray:6 4"/><circle cx="370" cy="120" r="30" style="fill:none;stroke:var(--matiere);stroke-width:2.4;stroke-dasharray:6 4"/>`+MECA.note({x:150,y:350,t:'accepteurs : C (δ+) et H⁺',c:'var(--matiere)',b:1},1)+'</g>';
+const siteFrame=p=>{const al=E.S1a.a;const S=MECA.S({...E.S0.a,C:{...E.S0.a.C,d:'δ+',dA:150},O1:{...E.S0.a.O1,d:'δ−',dA:-150},H3:al.H3,O3:al.O3,Rp:al.Rp},[...E.S0.b,['H3','O3',1],['O3','Rp',1]]);
+  let s=MECA.title('Sites donneurs et sites accepteurs','acide carboxylique, ion H⁺ et alcool')+MECA.draw(S);
+  const k=MECA.sg(p,.15,.3),k2=MECA.sg(p,.45,.6),ring=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="32" style="fill:none;stroke:${c};stroke-width:2.4;stroke-dasharray:6 4"/>`;
+  s+=`<g style="opacity:${k}">`+ring(235,160,'var(--mouvement)')+ring(440,250,'var(--mouvement)')+MECA.note({x:445,y:320,t:'donneurs : doublets non liants',c:'var(--mouvement)',b:1},1)+'</g>';
+  s+=`<g style="opacity:${k2}">`+ring(190,230,'var(--matiere)')+ring(335,140,'var(--matiere)')+MECA.note({x:170,y:360,t:'accepteurs : C (δ+) et H⁺ (lacune)',c:'var(--matiere)',b:1},1)+'</g>';
   return s+MECA.tag('une flèche courbe va toujours d’un donneur vers un accepteur',MECA.sg(p,.75,.85))};
 const allFrame=p=>MECA.play(E.steps,p);
 const Q=(title,q,opts,a,why,hints,frame,html)=>({title,kind:'choice',html:html||'',q,opts,a,why,hints,frame});
 const stat=(o,p=.45)=>()=>MECA.scene(o,p);
 const qEster=[
  Q('Le rôle de H⁺','Quel est le rôle de l’ion H⁺ dans ce mécanisme ?',['C’est un réactif : il est consommé','C’est un catalyseur : consommé à l’étape 1, régénéré à l’étape 5','C’est un produit de la réaction'],1,['Il est bien consommé à l’étape 1… mais regarde l’étape 5.',,'Il est libéré à l’étape 5, mais il avait été consommé à l’étape 1.'],['Compare les étapes 1 et 5.'],catFrame,'<p>Observe où H⁺ apparaît dans la chaîne des actes élémentaires.</p>'),
- Q('Le sens de la flèche','À l’étape 2, la flèche courbe qui forme la liaison C−O part…',['du doublet non liant de l’oxygène de l’alcool vers le carbone','du carbone vers l’oxygène de l’alcool','de l’hydrogène de l’alcool vers le carbone'],0,[,'Une flèche courbe part d’un doublet (site donneur), jamais d’un atome pauvre en électrons.','L’hydrogène n’a pas de doublet non liant.'],['Une flèche part toujours d’un site donneur : un doublet.'],stat(E.steps[1]),'<p>Les flèches de l’étape 2 sont tracées.</p>'),
+ Q('Le sens de la flèche','À l’étape 2, la flèche courbe qui forme la liaison C−O part…',['du doublet non liant de l’oxygène de l’alcool vers le carbone','du carbone vers l’oxygène de l’alcool','de l’hydrogène de l’alcool vers le carbone'],0,[,'Une flèche courbe part d’un doublet (site donneur), jamais d’un atome pauvre en électrons.','L’hydrogène n’a pas de doublet non liant.'],['Une flèche part toujours d’un site donneur : un doublet.'],stat(E.steps[2]),'<p>La flèche de l’étape 2 est tracée.</p>'),
  Q('Un intermédiaire ?','Laquelle de ces espèces n’est PAS un intermédiaire réactionnel ?',['L’acide protoné (étape 1)','L’intermédiaire tétraédrique (étape 2)','L’ester (étape 5)'],2,['Il est formé à l’étape 1 puis consommé à l’étape 2 : c’est un intermédiaire.','Il est formé puis consommé : c’est un intermédiaire.'],['Un intermédiaire est formé puis consommé : il n’apparaît pas dans le bilan.'],chainFrame({static:1})),
- Q('D’où vient l’oxygène ?','L’oxygène qui relie les deux chaînes carbonées dans l’ester vient…',['de l’alcool','du groupe OH de l’acide','de l’eau'],0,[,'Le groupe OH de l’acide part avec l’eau à l’étape 4.','L’eau est un produit, elle ne fournit pas d’atome à l’ester.'],['Suis l’oxygène en bleu au fil des étapes.'],()=>MECA.scene(E.steps[4],1),'<p>Dans l’animation, l’oxygène de l’alcool est en bleu.</p>')];
+ Q('D’où vient l’oxygène ?','L’oxygène qui relie les deux chaînes carbonées dans l’ester vient…',['de l’alcool','du groupe OH de l’acide','de l’eau'],0,[,'Le groupe OH de l’acide part avec l’eau à l’étape 4.','L’eau est un produit, elle ne fournit pas d’atome à l’ester.'],['Suis l’oxygène en bleu au fil des étapes.'],()=>MECA.scene(E.steps[5],1),'<p>Dans l’animation, l’oxygène de l’alcool est en bleu.</p>')];
 const endE={title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs.</li><li>Tracer et lire une flèche courbe.</li><li>Reconnaître actes élémentaires, intermédiaires et catalyseur.</li><li>Décrire le mécanisme de l’estérification.</li></ul></div>`,frame:chainFrame({static:1})};
 /* onglet complet de l'estérification (Terminale spé ch. 12, STL synthèses) */
 const esterTab={id:'mecanisme',label:'Mécanisme de l’estérification',type:'slides',kick:'Mécanisme',slides:[
  {title:'Une équation, plusieurs étapes',dur:9,html:`<p>L’équation R−COOH + R′−OH ⇄ R−COO−R′ + H₂O ne dit pas <b>comment</b> les liaisons se font et se défont.</p><p>Le <b>mécanisme réactionnel</b> décrit la suite des <b>actes élémentaires</b> réellement subis par les entités. En catalyse acide, il en compte cinq.</p>`,frame:chainFrame()},
  {title:'Les sites donneurs et accepteurs',dur:9,html:`<p>Un <b>site donneur</b> de doublet est riche en électrons : doublet non liant, liaison multiple, charge −.</p><p>Un <b>site accepteur</b> est pauvre en électrons : atome δ+ (C lié à O, plus électronégatif), charge +.</p>`,frame:siteFrame},
  ...esterSteps,
- {title:'Les cinq étapes à la suite',dur:20,html:`<p>Revois le mécanisme d’un bout à l’autre. Suis l’oxygène de l’alcool (en bleu) et l’ion H⁺ (en orange).</p><p>L’oxygène de l’alcool se retrouve dans l’ester ; l’oxygène du groupe OH de l’acide part dans l’eau.</p>`,frame:allFrame},
+ {title:'Le mécanisme en entier',dur:24,html:`<p>Revois le mécanisme d’un bout à l’autre, comme dans le schéma du cours. Suis l’oxygène de l’alcool, en bleu : il se retrouve dans l’ester.</p><p>Doublets non liants : une barre ; lacune électronique : un rectangle vide.</p>`,frame:allFrame},
  {title:'Le rôle du catalyseur',dur:9,html:`<p>H⁺ est consommé à l’étape 1 et régénéré à l’étape 5 : il n’apparaît pas dans l’équation.</p><p>Il rend le carbone plus accepteur, donc l’étape 2 plus facile : la réaction est plus <b>rapide</b>, mais l’<b>état final</b> (et donc le rendement) est inchangé.</p>`,frame:catFrame},
  ...qEster,endE]};
 /* onglet des notions générales (Terminale spé ch. 5) */
