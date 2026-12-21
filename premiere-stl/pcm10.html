@@ -1329,6 +1329,32 @@ window.CHAP={num:9,level:'premiere',chip:'9',theme:'ondes',themeName:'Première 
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 
+{/* Première ch09 : TP 11 du professeur, célérité du son */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+ADD('celerite','Mesurer la célérité du son',{title:'Mesurer la célérité du son et son incertitude',kick:'Paillasse virtuelle · salves, deux récepteurs et oscilloscope',
+mission(){return{v:PICK([340,343,346]),d:PICK([.5,.6,.8])}},init(){return{L:[],ans:{}}},
+missionHTML:M=>`<p><b>Mission :</b> deux récepteurs sont distants de d = ${fr(M.d*100,0)} cm (± 0,5 cm). Un émetteur envoie des salves : mesure le retard Δt plusieurs fois, calcule la célérité moyenne, puis son incertitude-type u(v) = s ÷ √n (s : écart-type des valeurs).</p>`,
+objs(){return[]},
+draw(S,M){let s=`<rect x="40" y="70" width="40" height="40" rx="6" style="fill:#555"/>`+T(60,130,'émetteur',{s:12})+`<rect x="160" y="80" width="12" height="24" style="fill:#333"/><rect x="${160+M.d*300}" y="80" width="12" height="24" style="fill:#333"/>`+T(166+M.d*150,130,'d = '+fr(M.d*100,0)+' cm',{s:13,b:1});
+ return s+LOG(S.L.map((x,i)=>'n°'+(i+1)+' : Δt = '+fr(x*1000,3)+' ms → v = '+fr(M.d/x,0)+' m/s'),330,60,10)},
+controls(){return[{label:'Mesure',items:[{t:'Mesurer Δt',a:'m'}]},{label:'Résultat',items:[{inp:'v',ph:'v moyenne =',u:'m/s'},{inp:'u',ph:'u(v) =',u:'m/s'},{t:'Valider',a:'ok'}]}]},
+act(a,S,M,E){if(a==='m'){S.L.push(M.d/M.v*(1+(Math.random()-.5)*.03));return true}
+ if(a==='ok'){if(S.L.length<5)return E.err('Fais au moins cinq mesures pour une évaluation de type A.','peu');const vs=S.L.map(x=>M.d/x),n=vs.length,mo=vs.reduce((p,q)=>p+q)/n,sd=Math.sqrt(vs.reduce((p,q)=>p+(q-mo)**2,0)/(n-1)),u=sd/Math.sqrt(n);const v=E.inp('v'),uu=E.inp('u');S.ans={v,uu,mo,u};
+  if(!E.cmp(v,mo,Math.abs(v-mo)<=1.5))return E.err('Fais la moyenne des célérités calculées.','v');if(!E.cmp(uu,u,Math.abs(uu-u)<=Math.max(.3,u*.25)))return E.err('u(v) = écart-type ÷ √n (calculatrice : σn−1).','u');return E.ok('v = '+fr(mo,0)+' m/s avec u(v) = '+fr(u,1)+' m/s.')}},
+hint(){return 'Pour chaque mesure, v = d ÷ Δt.'},
+bilan(S,M,E){return{items:[[S.L.length>=5,'Mesures répétées'],[S.ans.v!=null&&Math.abs(S.ans.v-S.ans.mo)<=1.5,'Valeur moyenne'],[S.ans.uu!=null&&Math.abs(S.ans.uu-S.ans.u)<=Math.max(.3,S.ans.u*.25),'Incertitude-type']]}},
+demo:[['a','m'],['a','m'],['a','m'],['a','m'],['a','m'],['a','m'],['f',(S,M,B)=>{const vs=S.L.map(x=>M.d/x),n=vs.length,mo=vs.reduce((p,q)=>p+q)/n,sd=Math.sqrt(vs.reduce((p,q)=>p+(q-mo)**2,0)/(n-1));B.input('v',fr(mo,2));B.input('u',fr(sd/Math.sqrt(n),3));B.act('ok')}]]});
+}
+
 const R=window.CHAP;window.CHAP=SAVE;return R})();
 const B=(()=>{const SAVE=window.CHAP;
 {
@@ -1396,6 +1422,67 @@ window.CHAP={num:8,level:'seconde',chip:'8',theme:'ondes',themeName:'Seconde · 
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+}
+
+{/* Seconde ch08 : paillasses tirées des TP 15 à 17 du professeur */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* TP15 : la nature du son */
+ADD('cloche','Le son dans le vide',{title:'Le son peut-il se propager dans le vide ?',kick:'Paillasse virtuelle · cloche à vide',
+mission(){return{}},init(){return{p:1013,on:false,lv:[],ans:null}},
+missionHTML:()=>`<p><b>Mission :</b> un réveil qui sonne est placé sous une cloche reliée à une pompe à vide. Fais le vide progressivement en relevant le niveau sonore perçu, puis laisse rentrer l’air. Conclus.</p>`,
+objs(){return[]},
+draw(S){const dB=S.on?Math.round(20+50*S.p/1013):0;let s=`<path d="M170 300 L170 140 Q300 40 430 140 L430 300 Z" style="fill:#eef6fc;opacity:.7;stroke:var(--ink);stroke-width:2"/><rect x="140" y="300" width="320" height="14" style="fill:#777"/><circle cx="300" cy="250" r="34" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+T(300,256,'⏰',{s:24});
+ if(S.on&&S.p>50)for(let k=1;k<=3;k++)s+=`<path d="M${345+k*18} ${230-k*6} q10 20 0 40" style="fill:none;stroke:var(--ondes);stroke-width:2;opacity:${S.p/1013}"/>`;
+ s+=`<line x1="460" y1="307" x2="530" y2="307" style="stroke:#777;stroke-width:5"/>`+BOX(500,250,90,50,'pompe');return s+T(300,40,'pression : '+S.p+' hPa · sonomètre : '+(S.on?dB+' dB':'—'),{s:14,b:1})+LOG(S.lv,40,80,6)},
+controls(){return[{label:'Réveil',items:[{t:'Faire sonner',a:'on'}]},{label:'Pompe',items:[{t:'Pomper (retirer de l’air)',a:'pump'},{t:'Laisser rentrer l’air',a:'air'},{t:'Noter le niveau sonore',a:'note'}]},{label:'Conclusion',items:[{t:'Le son a besoin d’un milieu matériel',a:'c1'},{t:'Le son se propage dans le vide',a:'c2'}]}]},
+act(a,S,M,E){if(a==='on'){S.on=true;return true}if(a==='pump'){S.p=Math.max(5,Math.round(S.p*.35));return true}if(a==='air'){S.p=1013;return true}
+ if(a==='note'){if(!S.on)return E.say('Fais d’abord sonner le réveil.');S.lv.push(S.p+' hPa : '+Math.round(20+50*S.p/1013)+' dB');return true}
+ if(a==='c1'||a==='c2'){if(S.lv.length<3||!S.lv.some(x=>parseInt(x)<50))return E.err('Fais plusieurs relevés, jusqu’à une pression très faible.','peu');S.ans=a;if(a==='c2')return E.err('Quand il n’y a presque plus d’air, on n’entend presque plus rien.','c');return E.ok('Le son est une vibration qui se propage de proche en proche dans un milieu matériel : pas de son dans le vide.')}},
+hint(){return 'Pompe plusieurs fois en notant le niveau sonore à chaque fois.'},
+bilan(S,M,E){return{items:[[S.lv.length>=3,'Relevés à différentes pressions'],[S.ans==='c1','Conclusion','un milieu matériel est nécessaire']]}},
+demo:[['a','on'],['a','note'],['a','pump'],['a','note'],['a','pump'],['a','note'],['a','pump'],['a','note'],['a','c1']]});
+
+/* TP17 : mesure de la vitesse du son */
+ADD('vson','Mesurer la vitesse du son',{title:'Mesurer la vitesse du son dans l’air',kick:'Paillasse virtuelle · deux microphones et oscilloscope',
+views:[{id:'graph',t:()=>'📈 d = f(Δt)',empty:'Fais au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,6],[0,2],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'Δt (ms)','d (m)',{tx:[0,1,2,3,4,5,6],ty:[0,.5,1,1.5,2]}).svg}],
+mission(){return{v:PICK([340,343,346])}},init(){return{d:.5,pts:[],ans:null}},
+missionHTML:()=>`<p><b>Mission :</b> deux micros sont alignés avec une source qui émet un clap. L’oscilloscope mesure le retard Δt entre les deux signaux. Fais varier la distance d entre les micros, relève Δt, trace d = f(Δt) et déduis-en la vitesse du son.</p>`,
+objs(){return[]},
+draw(S,M){const dt=S.d/M.v*1000;const X=d=>120+d*200;let s=`<circle cx="60" cy="120" r="18" style="fill:var(--card);stroke:var(--ink)"/>`+T(60,126,'🔊',{s:16})+`<rect x="${X(0)-6}" y="105" width="12" height="30" style="fill:#333"/><rect x="${X(S.d)-6}" y="105" width="12" height="30" style="fill:#333"/>`+T(X(S.d/2),160,'d = '+fr(S.d,2)+' m',{s:14,b:1});
+ s+=`<rect x="60" y="200" width="420" height="130" style="fill:#0d1a12"/>`;const sig=(off,y,c)=>{let p='';for(let i=0;i<=200;i++){const t=i/200*8,u=t-off;p+=(i?'L':'M')+(60+i*2.1)+' '+(y-(u>0&&u<1.5?18*Math.sin(u*14)*Math.exp(-u*2):0))}return`<path d="${p}" style="fill:none;stroke:${c};stroke-width:2"/>`};
+ return s+sig(1,240,'#ffd23f')+sig(1+dt,295,'#4fd1ff')+T(270,348,'base de temps : 1 ms/div · Δt = '+fr(dt,2)+' ms',{s:13,b:1})+LOG(S.pts.map(p=>fr(p[1],2)+' m : '+fr(p[0],2)+' ms'),500,60,8)},
+controls(){return[{label:'Distance',items:[{t:'+ 0,25 m',a:'p'},{t:'− 0,25 m',a:'m'},{t:'Clap et noter Δt',a:'note'}]},{label:'Résultat',items:[{inp:'v',ph:'v =',u:'m/s'},{t:'Valider',a:'v'}]}]},
+act(a,S,M,E){if(a==='p'){S.d=Math.min(2,S.d+.25);return true}if(a==='m'){S.d=Math.max(.25,S.d-.25);return true}
+ if(a==='note'){S.pts.push([Math.round(S.d/M.v*1e5)/100,S.d]);return true}
+ if(a==='v'){if(S.pts.length<3)return E.err('Fais au moins trois mesures pour tracer une droite.','peu');const v=E.inp('v');S.ans=v;if(!E.cmp(v,M.v,Math.abs(v-M.v)<=6))return E.err('La pente de d = f(Δt) est la vitesse : attention, Δt est en ms.','v');return E.ok('v ≈ '+M.v+' m/s dans l’air à 20 °C.')}},
+hint(){return 'v = d ÷ Δt : convertis Δt en secondes.'},
+bilan(S,M,E){return{items:[[S.pts.length>=3,'Plusieurs distances testées'],[S.ans!=null&&Math.abs(S.ans-M.v)<=6,'Vitesse du son',M.v+' m/s']]}},
+demo:[['a','note'],['a','p'],['a','note'],['a','p'],['a','p'],['a','note'],['i','v',(S,M)=>String(M.v)],['a','v']]});
+
+/* TP16 : produire un son avec Arduino */
+const NT=[['la₃',440],['do₄',523],['mi₄',659],['sol₃',392]];
+ADD('arduino','Produire un son avec Arduino',{title:'Programmer la fréquence d’un son',kick:'Paillasse virtuelle · carte Arduino et haut-parleur',
+mission(){return{n:PICK(NT)}},init(){return{f:0,up:false,T:null,ok:false}},
+missionHTML:M=>`<p><b>Mission :</b> la fonction <code>tone(8, f)</code> fait vibrer le haut-parleur à la fréquence f (en Hz). Écris le programme qui joue la note <b>${M.n[0]}</b> (f = ${M.n[1]} Hz), téléverse-le, puis mesure la période du signal à l’oscilloscope pour vérifier.</p>`,
+objs(){return[]},
+draw(S,M){let s=`<rect x="40" y="60" width="240" height="120" rx="8" style="fill:#1b2b44"/>`+T(160,95,'void loop() {',{s:13,c:'#cde',a:'middle'})+T(160,125,'tone(8, '+(S.f||'?')+');',{s:15,b:1,c:'#ffd23f'})+T(160,155,'}',{s:13,c:'#cde'});
+ s+=`<rect x="320" y="60" width="240" height="150" style="fill:#0d1a12"/>`;if(S.up&&S.f){let p='';const per=1000/S.f;for(let i=0;i<=240;i++){const t=i/240*5;p+=(i?'L':'M')+(320+i)+' '+(135-40*Math.sign(Math.sin(2*Math.PI*t/per)))}s+=`<path d="${p}" style="fill:none;stroke:#4fd1ff;stroke-width:2"/>`}
+ return s+T(440,232,'0,5 ms/div',{s:12,c:'var(--mut)'})+T(300,300,S.up?'♪ le haut-parleur joue '+(S.f?S.f+' Hz':'rien'):'programme non téléversé',{s:15,b:1})},
+controls(){return[{label:'Programme',items:[{inp:'f',ph:'f =',u:'Hz'},{t:'Écrire et téléverser',a:'up'}]},{label:'Vérifier',items:[{inp:'T',ph:'T mesurée =',u:'ms'},{t:'Valider la période',a:'T'}]}]},
+act(a,S,M,E){if(a==='up'){const f=E.inp('f');if(!(f>20&&f<20000))return E.say('Écris une fréquence audible (entre 20 Hz et 20 kHz).');S.f=Math.round(f);S.up=true;return S.f===M.n[1]?E.ok('Programme téléversé : on entend la note.'):E.err('Ce n’est pas la note demandée : relis sa fréquence.','f')}
+ if(a==='T'){if(!S.up||S.f!==M.n[1])return E.say('Téléverse d’abord le bon programme.');const v=E.inp('T'),r=1000/M.n[1];S.T=v;if(!E.cmp(v,r,Math.abs(v-r)<=.06))return E.err('T = 1 ÷ f, en millisecondes.','T');S.ok=true;return E.ok('T = '+fr(r,2)+' ms : f = 1 ÷ T = '+M.n[1]+' Hz, c’est bien '+M.n[0]+'.')}},
+hint(){return 'Plus la fréquence est grande, plus le son est aigu ; T = 1 / f.'},
+bilan(S,M,E){return{items:[[S.f===M.n[1],'Programme correct','tone(8, '+M.n[1]+')'],[S.ok,'Période vérifiée',fr(1000/M.n[1],2)+' ms']]}},
+demo:[['i','f',(S,M)=>String(M.n[1])],['a','up'],['i','T',(S,M)=>fr(1000/M.n[1],3)],['a','T']]});
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();

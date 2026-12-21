@@ -1460,6 +1460,32 @@ bilan(S,M,E){return{items:[[!!S.ans.f,'Distance focale mesurée','f′ = '+fr(M.
 demo:[['f',(S,M)=>{S.E=M.f}],['i','f',(S,M)=>fr(M.f,1)],['a','vf'],['a','obj'],['f',(S,M)=>{S.OA=-2*M.f;S.E=2*M.f}],['i','g',()=>'-1'],['a','vg']]};
 const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique 🖐',type:'manip',def:DEFL});
 }
+{/* Seconde ch09 : spectres d'étoiles (TP 20 du professeur) */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const RAIES={H:[410,434,486,656],He:[447,502,588,668],Na:[589,590],Ca:[393,397,423],Fe:[438,496,527]};
+const X=l=>60+(l-380)/(720-380)*480,hue=l=>l<440?270-(l-380)*1.2:l<490?200-(l-440)*1.4:l<580?130-(l-490)*.95:l<645?45-(l-580)*.6:0;
+const band=(y,lines,lab,abs)=>{let s=abs?'':`<rect x="${X(380)}" y="${y}" width="${X(720)-X(380)}" height="34" style="fill:#111"/>`;if(abs)for(let l=380;l<720;l+=4)s+=`<rect x="${X(l)}" y="${y}" width="${480/85+.5}" height="34" style="fill:${abs?`hsl(${hue(l)},85%,55%)`:'#111'}"/>`;lines.forEach(l=>s+=`<rect x="${X(l)-1.5}" y="${y}" width="3" height="34" style="fill:${abs?'#111':`hsl(${hue(l)},90%,60%)`}"/>`);return s+T(52,y+22,lab,{s:13,b:1,a:'end'})};
+ADD('etoiles','Spectres d’étoiles',{title:'Identifier les éléments présents dans une étoile',kick:'Paillasse virtuelle · spectroscope',
+mission(){const el=SHUF(Object.keys(RAIES)).slice(0,PICK([2,3]));return{el}},init(){return{ch:[],ans:null}},
+missionHTML:()=>`<p><b>Mission :</b> le spectre de la lumière d’une étoile présente des raies noires. Compare-les aux spectres d’émission des éléments de référence et sélectionne les éléments présents dans l’atmosphère de l’étoile.</p><p class="small">Une raie d’absorption et une raie d’émission d’un même élément ont la même longueur d’onde.</p>`,
+objs(){return[]},
+draw(S,M){const st=[].concat(...M.el.map(e=>RAIES[e]));let s=band(30,st,'étoile',1);Object.keys(RAIES).forEach((e,i)=>s+=band(95+i*48,RAIES[e],e+(S.ch.includes(e)?' ✓':''),0));for(let l=400;l<=700;l+=50)s+=T(X(l),350,l+' nm',{s:11,c:'var(--mut)'});return s},
+controls(){return[{label:'Éléments présents',items:Object.keys(RAIES).map(e=>({t:e,a:'e_'+e}))},{label:'Valider',items:[{t:'Valider ma sélection',a:'ok'}]}]},
+act(a,S,M,E){if(a.startsWith('e_')){const e=a.slice(2);S.ch=S.ch.includes(e)?S.ch.filter(x=>x!==e):[...S.ch,e];return true}
+ if(a==='ok'){const good=M.el.every(e=>S.ch.includes(e))&&S.ch.every(e=>M.el.includes(e));S.ans=good;if(!good)return E.err('Un élément est présent si toutes ses raies se retrouvent dans le spectre de l’étoile.','sel');return E.ok('L’atmosphère de l’étoile contient : '+M.el.join(', ')+'.')}},
+hint(){return 'Aligne chaque raie noire avec les raies colorées des spectres de référence.'},
+bilan(S,M,E){return{items:[[!!S.ans,'Éléments identifiés',M.el.join(', ')],[!E.has('sel'),'Du premier coup']]}},
+demo:[['f',(S,M,B)=>{M.el.forEach(e=>B.act('e_'+e));B.act('ok')}]]});
+}
 
 window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "Trigonométrie (cos, sin, arcsin)", "d": "Fiche animée", "href": "../outils/maths-seconde.html#sinus", "cta": "Ouvrir la fiche"}, {"t": "Isoler une grandeur", "d": "Fiche animée", "href": "../outils/maths-seconde.html#isoler", "cta": "Ouvrir la fiche"}, {"t": "Graphiques et étalonnage", "d": "Fiche animée", "href": "../outils/maths-seconde.html#graphiques", "cta": "Ouvrir la fiche"}, {"t": "Toutes les fiches de maths", "d": "Avec des exercices à valeurs aléatoires", "href": "../outils/maths-seconde.html#exercice", "cta": "Ouvrir"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

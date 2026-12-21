@@ -1319,6 +1319,37 @@ window.CHAP={num:6,level:'seconde',chip:'6',theme:'matiere',themeName:'Seconde �
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 
+{/* Seconde ch06 : formule d'un solide ionique */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const CAT=[['Na⁺','sodium',1],['Mg²⁺','magnésium',2],['Al³⁺','aluminium',3],['Ca²⁺','calcium',2]],AN=[['Cl⁻','chlorure',1],['O²⁻','oxyde',2]];
+const sub=n=>n>1?'₂₃'[n-2]:'';const nom=(c,a)=>(a[0][0]==='C'?'chlorure':'oxyde')+' de '+c[1];
+ADD('ionique','Formule d’un solide ionique',{title:'Écrire la formule d’un solide ionique',kick:'Paillasse virtuelle · assembler des ions',
+mission(){const L=SHUF([[0,0],[1,0],[2,1],[3,1],[1,1],[2,0]]).slice(0,3);return{L}},init(){return{k:0,nc:0,na:0}},
+missionHTML:()=>`<p><b>Mission :</b> un solide ionique est électriquement neutre. Pour chaque composé, ajoute des cations et des anions jusqu’à obtenir un ensemble neutre, puis valide la formule.</p>`,
+objs(){return[]},
+draw(S,M){if(S.k>2)return T(300,200,'Les trois formules sont écrites.',{s:18,b:1});const [ci,ai]=M.L[S.k],c=CAT[ci],a=AN[ai];let s=BOX(150,20,300,50,nom(c,a),'ions '+c[0]+' et '+a[0]);
+ for(let i=0;i<S.nc;i++)s+=`<circle cx="${110+i*60}" cy="160" r="24" style="fill:#e7f0fb;stroke:#3a7dbd"/>`+T(110+i*60,166,c[0],{s:14,b:1});
+ for(let i=0;i<S.na;i++)s+=`<circle cx="${110+i*60}" cy="240" r="28" style="fill:#fbe9e7;stroke:#c0504d"/>`+T(110+i*60,246,a[0],{s:14,b:1});
+ const q=S.nc*c[2]-S.na*a[2];return s+T(300,320,'charge totale : '+(q>0?'+':'')+q,{s:16,b:1,c:q?'#c0504d':'#2e8b57'})},
+controls(){return[{label:'Ions',items:[{t:'+ cation',a:'c+'},{t:'− cation',a:'c-'},{t:'+ anion',a:'a+'},{t:'− anion',a:'a-'}]},{label:'Formule',items:[{t:'Valider la formule',a:'ok'}]}]},
+act(a,S,M,E){if(S.k>2)return E.say('Terminé.');if(a==='c+')S.nc=Math.min(6,S.nc+1);if(a==='c-')S.nc=Math.max(0,S.nc-1);if(a==='a+')S.na=Math.min(6,S.na+1);if(a==='a-')S.na=Math.max(0,S.na-1);if(a!=='ok')return true;
+ const [ci,ai]=M.L[S.k],c=CAT[ci],x=AN[ai];if(!S.nc||!S.na)return E.say('Ajoute des cations et des anions.');if(S.nc*c[2]!==S.na*x[2])return E.err('L’ensemble n’est pas neutre : la charge totale doit être nulle.','neutre');
+ const g=(p,q)=>q?g(q,p%q):p,d=g(S.nc,S.na);if(d>1)return E.err('C’est neutre, mais on écrit la plus petite proportion entière : divise par '+d+'.','min');
+ const f=c[0].replace(/[⁺²³]/g,'')+sub(S.nc)+x[0].replace(/[⁻²]/g,'')+sub(S.na);S.k++;S.nc=0;S.na=0;return E.ok('Formule : '+f+'.'+(S.k>2?' Bravo !':''))},
+hint(S,M){return 'Charge des cations × nombre = charge des anions × nombre.'},
+bilan(S,M,E){return{items:[[S.k>2,'Trois formules écrites'],[!E.has('neutre'),'Neutralité respectée du premier coup'],[!E.has('min'),'Proportions les plus simples']]}},
+demo:[0,1,2].map(i=>['f',(S,M,B)=>{const [ci,ai]=M.L[i],a=CAT[ci][2],b=AN[ai][2],g=(p,q)=>q?g(q,p%q):p,l=a*b/g(a,b);S.nc=l/a;S.na=l/b;B.act('ok')}])});
+}
+
 window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "Puissances de 10", "d": "Fiche animée", "href": "../outils/maths-seconde.html#puissances", "cta": "Ouvrir la fiche"}, {"t": "Toutes les fiches de maths", "d": "Avec des exercices à valeurs aléatoires", "href": "../outils/maths-seconde.html#exercice", "cta": "Ouvrir"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
    Écriture explicite possible : \frac{a}{b}. */

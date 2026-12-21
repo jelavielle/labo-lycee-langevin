@@ -22,3 +22,19 @@ bilan(S,M,E){return{items:[[S.emp,'Empois d’amidon utilisé'],[S.noted!=null&&
 demo:[['f',(S,M)=>{S.V=Math.floor(M.VE*10-3)/10}],['a','emp'],['a','v01'],['a','v01'],['a','v01'],['a','v01'],['f',(S,M)=>{S.V=Math.ceil(M.VE*10-1e-9)/10;S.cross=.1}],['a','note'],['i','c',(S,M)=>(1e-2*S.noted/20*1e3).toFixed(3).replace('.',',')],['a','check']]};
 const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
+{/* Première ch03 : TP 3 du professeur, découverte de l'oxydoréduction */
+//@include tpkit.js
+const EXP=[{m:'Zn',s:'Cu²⁺',r:1,obs:'un dépôt rouge de cuivre se forme sur la lame de zinc ; la solution bleue se décolore.',ox:'Cu²⁺ + 2 e⁻ → Cu',red:'Zn → Zn²⁺ + 2 e⁻'},{m:'Cu',s:'Ag⁺',r:1,obs:'des cristaux d’argent apparaissent ; la solution bleuit.',ox:'Ag⁺ + e⁻ → Ag',red:'Cu → Cu²⁺ + 2 e⁻'},{m:'Fe',s:'Cu²⁺',r:1,obs:'un dépôt rouge de cuivre recouvre le clou ; la solution verdit légèrement.',ox:'Cu²⁺ + 2 e⁻ → Cu',red:'Fe → Fe²⁺ + 2 e⁻'},{m:'Cu',s:'Zn²⁺',r:0,obs:'il ne se passe rien.'}];
+ADD('decouverte','Découvrir l’oxydoréduction',{title:'Métaux et ions métalliques : qui réagit ?',kick:'Paillasse virtuelle · lames métalliques et solutions',
+mission(){return{ord:SHUF([0,1,2,3]).slice(0,3)}},init(){return{k:0,seen:false,st:0}},
+missionHTML:()=>`<p><b>Mission :</b> plonge chaque métal dans la solution indiquée et observe. S’il y a réaction, indique l’espèce qui gagne des électrons (elle est <b>réduite</b>) et celle qui en perd (elle est <b>oxydée</b>).</p>`,
+objs(){return[]},
+draw(S,M){if(S.k>2)return T(300,200,'Les trois expériences sont interprétées.',{s:18,b:1});const e=EXP[M.ord[S.k]];const c=e.s.startsWith('Cu')?'#5aa0e0':'#eef4fb';let s=BOX(150,20,300,46,'Expérience '+(S.k+1)+' / 3','lame de '+e.m+' dans une solution de '+e.s)+BECH(200,130,200,180,S.seen&&e.r&&e.s==='Cu²⁺'?'#bcd5ea':S.seen&&e.s==='Ag⁺'?'#9cc3ea':c,.75);
+ s+=`<rect x="285" y="90" width="30" height="200" style="fill:${e.m==='Cu'?'#c97a43':e.m==='Fe'?'#888':'#b9bcc2'};stroke:var(--ink)"/>`;if(S.seen&&e.r)for(let i=0;i<14;i++)s+=`<circle cx="${287+(i*9)%26}" cy="${190+i*7}" r="4" style="fill:${e.s==='Ag⁺'?'#ddd':'#b5502a'}"/>`;return s},
+controls(){return[{label:'Expérience',items:[{t:'Plonger la lame et observer',a:'go'}]},{label:'Interprétation',items:[{t:'Pas de réaction',a:'non'},{t:'Le métal est oxydé, l’ion est réduit',a:'ox'},{t:'Le métal est réduit, l’ion est oxydé',a:'red'}]}]},
+act(a,S,M,E){if(S.k>2)return E.say('Terminé.');const e=EXP[M.ord[S.k]];if(a==='go'){S.seen=true;return E.say('Observation : '+e.obs)}if(!S.seen)return E.say('Fais d’abord l’expérience.');
+ const ok=e.r?a==='ox':a==='non';if(!ok)return E.err(e.r?'Le métal disparaît (il forme des ions) : il perd des électrons.':'Aucune transformation n’est observée.','int');S.k++;S.seen=false;return E.ok(e.r?'Exact : '+e.red+' (oxydation) et '+e.ox+' (réduction).':'Exact : pas de réaction entre ces deux espèces.')},
+hint(){return 'Un dépôt métallique signifie que des ions ont gagné des électrons.'},
+bilan(S,M,E){return{items:[[S.k>2,'Trois expériences interprétées'],[!E.has('int'),'Interprétations justes du premier coup']],html:'<p class="small">Oxydant : espèce qui capte des électrons ; réducteur : espèce qui en cède.</p>'}},
+demo:[0,1,2].map(i=>[['a','go'],['f',(S,M,B)=>B.act(EXP[M.ord[i]].r?'ox':'non')]]).flat()});
+}

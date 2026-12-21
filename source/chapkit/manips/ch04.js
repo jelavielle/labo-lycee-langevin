@@ -53,3 +53,18 @@ bilan(S,M,E){const ref=S.N2!=null&&S.bgN!=null?(S.N2-S.bgN)/60:null;
 demo:[['a','count'],['c','pin'],['c','src'],['c','sup'],['a','count'],['c','pap'],['c','sup'],['a','count'],['c','slot'],['c','al'],['c','sup'],['a','count'],['c','slot'],['c','pb'],['c','sup'],['a','count'],['c','slot'],['f',(S,M,B)=>B.act('t'+M.k)],['i','n',(S)=>String(((S.N2-S.bgN)/60).toFixed(2)).replace('.',',')],['a','check'],['c','pin'],['c','src'],['c','chat']]};
 const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
+{/* Terminale ch04 : TP 5 du professeur, décroissance de la mousse de bière (modèle de la décroissance radioactive) */
+//@include tpkit.js
+ADD('mousse','Décroissance de la mousse de bière',{title:'Modéliser la décroissance de la mousse de bière',kick:'Paillasse virtuelle · éprouvette et chronomètre',
+views:[{id:'graph',t:()=>'📈 ln h = f(t)',empty:'Note au moins 4 mesures.',draw:S=>S.pts.length<4?'':plot(80,40,440,290,[0,300],[0,2.5],[{pts:S.pts.map(p=>[p[0],Math.log(p[1])]),dots:1,c:'var(--matiere)'}],'t (s)','ln(h / 1 cm)',{tx:[0,60,120,180,240,300],ty:[0,.5,1,1.5,2,2.5]}).svg}],
+mission(){return{h0:PICK([8,10,12]),tau:PICK([90,110,130])}},init(){return{t:0,pts:[],ans:null}},
+missionHTML:M=>`<p><b>Mission :</b> la hauteur h de mousse dans une éprouvette diminue au cours du temps. Relève h toutes les 30 s, trace ln h = f(t) et vérifie que la décroissance est exponentielle comme celle des noyaux radioactifs. Déduis-en le « temps de demi-vie » t<sub>1/2</sub> de la mousse.</p>`,
+objs(){return[]},
+draw(S,M){const h=M.h0*Math.exp(-S.t/M.tau);return`<rect x="200" y="60" width="80" height="260" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><rect x="202" y="240" width="76" height="78" style="fill:#e0a640"/><rect x="202" y="${240-h*12}" width="76" height="${h*12}" style="fill:#fffaf0;stroke:#ddd"/>`+T(240,345,'t = '+S.t+' s · h = '+fr(h,1)+' cm',{s:14,b:1})+LOG(S.pts.map(p=>p[0]+' s : '+fr(p[1],1)+' cm'),400,60,10)},
+controls(){return[{label:'Mesure',items:[{t:'Noter h',a:'note'},{t:'Attendre 30 s',a:'w'}]},{label:'Résultat',items:[{inp:'t12',ph:'t½ =',u:'s'},{t:'Valider',a:'t'}]}]},
+act(a,S,M,E){if(a==='w'){S.t=Math.min(300,S.t+30);return true}if(a==='note'){const h=Math.round(M.h0*Math.exp(-S.t/M.tau)*10)/10;S.pts=S.pts.filter(p=>p[0]!==S.t);S.pts.push([S.t,h]);return true}
+ if(a==='t'){if(S.pts.length<5)return E.err('Fais au moins cinq relevés.','peu');const v=E.inp('t12'),r=M.tau*Math.log(2);S.ans=v;if(!E.cmp(v,r,Math.abs(v-r)<=r*.08))return E.err('ln h = ln h₀ − t/τ : la pente vaut −1/τ et t½ = τ × ln 2.','t');return E.ok('t½ ≈ '+fr(r,0)+' s : comme pour un échantillon radioactif, la moitié de la mousse disparaît en une durée constante.')}},
+hint(){return 'Si ln h est une fonction affine du temps, la décroissance est exponentielle.'},
+bilan(S,M,E){const r=M.tau*Math.log(2);return{items:[[S.pts.length>=5,'Relevés réguliers'],[S.ans!=null&&Math.abs(S.ans-r)<=r*.08,'Temps de demi-vie',fr(r,0)+' s']]}},
+demo:[...Array(7).fill(0).map(()=>[['a','note'],['a','w']]).flat(),['i','t12',(S,M)=>fr(M.tau*Math.log(2),1)],['a','t']]});
+}

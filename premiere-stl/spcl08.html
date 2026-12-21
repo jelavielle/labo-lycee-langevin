@@ -1355,6 +1355,35 @@ window.CHAP={num:6,level:'premiere',chip:'6',theme:'ondes',themeName:'Première 
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 
+{/* Première ch06 : TP 8 du professeur, relation de conjugaison */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+ADD('conjugaison','Relation de conjugaison',{title:'Vérifier la relation de conjugaison',kick:'Paillasse virtuelle · banc d’optique',
+views:[{id:'graph',t:()=>'📈 1/OA′ = f(1/OA)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[-6,0],[0,12],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'1/OA (m⁻¹)','1/OA′ (m⁻¹)',{tx:[-6,-5,-4,-3,-2,-1,0],ty:[0,2,4,6,8,10,12]}).svg}],
+mission(){return{f:PICK([.1,.125,.15])}},init(){return{OA:-.3,E:.3,pts:[],ans:null}},
+missionHTML:()=>`<p><b>Mission :</b> place l’objet à différentes distances OA de la lentille, cherche l’image nette sur l’écran et relève OA′. Trace 1/OA′ = f(1/OA) : la relation de conjugaison prévoit une droite de pente 1. Déduis-en la vergence C = 1/f′ de la lentille.</p>`,
+objs(){return[]},
+draw(S,M){const OAp=1/(1/M.f+1/S.OA),net=Math.abs(S.E-OAp)<.004,sc=600,o=280;let s=`<line x1="20" y1="180" x2="580" y2="180" style="stroke:var(--line)"/><line x1="${o}" y1="90" x2="${o}" y2="270" style="stroke:#3a7dbd;stroke-width:3"/>`;
+ s+=`<line x1="${o+S.OA*sc}" y1="180" x2="${o+S.OA*sc}" y2="140" style="stroke:#e8743b;stroke-width:4"/>`+T(o+S.OA*sc,128,'objet',{s:13,b:1,c:'#e8743b'})+`<rect x="${Math.min(570,o+S.E*sc)}" y="90" width="8" height="180" style="fill:#555"/>`;
+ const g=OAp/S.OA,blur=Math.min(1,Math.abs(S.E-OAp)*25);s+=`<line x1="${Math.min(565,o+S.E*sc)}" y1="180" x2="${Math.min(565,o+S.E*sc)}" y2="${180-40*g}" style="stroke:#e8743b;stroke-width:${4+blur*14};opacity:${1-blur*.8}"/>`;
+ return s+T(300,40,'OA = '+fr(S.OA*100,1)+' cm   ·   OA′ = '+fr(S.E*100,1)+' cm'+(net?'   ·   image nette':''),{s:14,b:1})+LOG(S.pts.map(p=>fr(-100/p[0],1)+' cm → '+fr(100/p[1],1)+' cm'),40,300,3)},
+controls(){return[{label:'Objet',items:[{t:'objet −5 cm',a:'o-'},{t:'objet +5 cm',a:'o+'}]},{label:'Écran',items:[{t:'écran −1 cm',a:'e-'},{t:'écran +1 cm',a:'e+'},{t:'écran −0,2 cm',a:'e--'},{t:'écran +0,2 cm',a:'e++'},{t:'Noter (OA ; OA′)',a:'note'}]},{label:'Résultat',items:[{inp:'C',ph:'C =',u:'δ'},{t:'Valider',a:'C'}]}]},
+act(a,S,M,E){const d={'o-':[-.05,0],'o+':[.05,0],'e-':[0,-.01],'e+':[0,.01],'e--':[0,-.002],'e++':[0,.002]}[a];if(d){S.OA=Math.max(-.6,Math.min(-M.f-.03,S.OA+d[0]));S.E=Math.max(.05,Math.min(.9,S.E+d[1]));S.OA=Math.round(S.OA*1000)/1000;S.E=Math.round(S.E*1000)/1000;return true}
+ const OAp=1/(1/M.f+1/S.OA);if(a==='note'){if(Math.abs(S.E-OAp)>.004)return E.err('L’image n’est pas nette : règle d’abord la position de l’écran.','net');S.pts=S.pts.filter(p=>Math.abs(p[0]-1/S.OA)>1e-6);S.pts.push([1/S.OA,1/S.E]);return E.say('Mesure notée.')}
+ if(a==='C'){if(S.pts.length<3)return E.err('Fais au moins trois mesures.','peu');const v=E.inp('C');S.ans=v;if(!E.cmp(v,1/M.f,Math.abs(v-1/M.f)<=.4))return E.err('L’ordonnée à l’origine de la droite vaut 1/f′ = C.','C');return E.ok('C = '+fr(1/M.f,1)+' δ, soit f′ = '+fr(M.f*100,1)+' cm : 1/OA′ − 1/OA = 1/f′.')}},
+hint(){return 'Déplace l’écran par petits pas jusqu’à l’image la plus nette.'},
+bilan(S,M,E){return{items:[[S.pts.length>=3,'Plusieurs positions de l’objet'],[S.ans!=null&&Math.abs(S.ans-1/M.f)<=.4,'Vergence',fr(1/M.f,1)+' δ']]}},
+demo:[-.3,-.4,-.5].map(oa=>['f',(S,M,B)=>{S.OA=oa;S.E=Math.round(1/(1/M.f+1/oa)*1000)/1000;B.act('note')}]).concat([['i','C',(S,M)=>fr(1/M.f,2)],['a','C']])});
+}
+
 const R=window.CHAP;window.CHAP=SAVE;return R})();
 const {t:T,ease,seg,arrow}=G;
 const fr=(x,d)=>Number(x).toFixed(d).replace('.',',');

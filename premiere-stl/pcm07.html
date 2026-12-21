@@ -1360,6 +1360,31 @@ demo:[['a','origin'],['p',(S,M)=>M.P[0]],['a','scale'],['p',()=>[RX,RT]],['p',()
 const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
 
+{/* Première ch10 : TP 13 du professeur, variation de vitesse et forces */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+ADD('deltav','Variation de vitesse et forces',{title:'Relier la variation de vitesse à la somme des forces',kick:'Paillasse virtuelle · chronophotographie d’une chute',
+mission(){return{m:PICK([.05,.1,.2]),tau:.04,i:PICK([3,4,5])}},init(){return{ans:{}}},
+missionHTML:M=>`<p><b>Mission :</b> une balle de masse m = ${fr(M.m*1000,0)} g tombe en chute libre ; les positions sont relevées toutes les τ = 40 ms. Calcule v<sub>${M.i-1}</sub> et v<sub>${M.i+1}</sub>, puis Δv = v<sub>${M.i+1}</sub> − v<sub>${M.i-1}</sub>. Compare m × Δv ÷ Δt à la valeur du poids P = m × g.</p>`,
+objs(){return[]},
+draw(S,M){const y=k=>.5*9.81*(k*M.tau)**2+.3*k*M.tau;let s='';for(let k=0;k<=8;k++){const Y=40+y(k)*600;s+=`<circle cx="220" cy="${Y}" r="7" style="fill:${Math.abs(k-M.i)<=2&&k!==M.i?'var(--acc)':'var(--mouvement)'}"/>`+T(250,Y+5,'M'+k+' : y = '+fr(y(k)*100,1)+' cm',{s:12,a:'start'})}return s},
+controls(){return[{label:'Vitesses',items:[{inp:'v1',ph:'v'+'₋ =',u:'m/s'},{inp:'v2',ph:'v₊ =',u:'m/s'},{t:'Valider les vitesses',a:'v'}]},{label:'Comparer',items:[{inp:'f',ph:'m·Δv/Δt =',u:'N'},{t:'Valider',a:'f'}]}]},
+act(a,S,M,E){const y=k=>.5*9.81*(k*M.tau)**2+.3*k*M.tau,vv=k=>(y(k+1)-y(k-1))/(2*M.tau);const v1=vv(M.i-1),v2=vv(M.i+1);
+ if(a==='v'){const x1=E.inp('v1'),x2=E.inp('v2');if(!E.cmp(x1,v1,Math.abs(x1-v1)<=.03)||!E.cmp(x2,v2,Math.abs(x2-v2)<=.03))return E.err('v_k = M(k−1)M(k+1) ÷ (2τ), avec les positions de part et d’autre du point.','v');S.ans.v=1;return E.ok('Δv = '+fr(v2-v1,2)+' m/s pendant Δt = 2τ = 0,080 s.')}
+ if(a==='f'){if(!S.ans.v)return E.say('Calcule d’abord les deux vitesses.');const r=M.m*(v2-v1)/(2*M.tau),x=E.inp('f');S.ans.f=x;if(!E.cmp(x,r,Math.abs(x-r)<=r*.05))return E.err('m × Δv ÷ Δt, avec m en kg et Δt = 2τ.','f');return E.ok('m·Δv/Δt = '+fr(r,2)+' N ≈ P = '+fr(M.m*9.81,2)+' N : la variation de vitesse a la direction et le sens de la somme des forces.')}},
+hint(S,M){return 'Pour v_'+(M.i-1)+', utilise M'+(M.i-2)+' et M'+M.i+'.'},
+bilan(S,M,E){return{items:[[!!S.ans.v,'Vitesses calculées'],[S.ans.f!=null&&!E.has('f'),'Lien Δv⃗ et ΣF⃗','m·Δv/Δt ≈ m·g']]}},
+demo:[['f',(S,M,B)=>{const y=k=>.5*9.81*(k*M.tau)**2+.3*k*M.tau,vv=k=>(y(k+1)-y(k-1))/(2*M.tau);B.input('v1',fr(vv(M.i-1),3));B.input('v2',fr(vv(M.i+1),3));B.act('v');B.input('f',fr(M.m*(vv(M.i+1)-vv(M.i-1))/(2*M.tau),3));B.act('f')}]]});
+}
+
 const R=window.CHAP;window.CHAP=SAVE;return R})();
 const B=(()=>{const SAVE=window.CHAP;
 {

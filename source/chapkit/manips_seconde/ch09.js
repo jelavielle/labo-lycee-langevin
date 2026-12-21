@@ -32,3 +32,20 @@ bilan(S,M,E){return{items:[[!!S.ans.f,'Distance focale mesurée','f′ = '+fr(M.
 demo:[['f',(S,M)=>{S.E=M.f}],['i','f',(S,M)=>fr(M.f,1)],['a','vf'],['a','obj'],['f',(S,M)=>{S.OA=-2*M.f;S.E=2*M.f}],['i','g',()=>'-1'],['a','vg']]};
 const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique 🖐',type:'manip',def:DEFL});
 }
+{/* Seconde ch09 : spectres d'étoiles (TP 20 du professeur) */
+//@include tpkit.js
+const RAIES={H:[410,434,486,656],He:[447,502,588,668],Na:[589,590],Ca:[393,397,423],Fe:[438,496,527]};
+const X=l=>60+(l-380)/(720-380)*480,hue=l=>l<440?270-(l-380)*1.2:l<490?200-(l-440)*1.4:l<580?130-(l-490)*.95:l<645?45-(l-580)*.6:0;
+const band=(y,lines,lab,abs)=>{let s=abs?'':`<rect x="${X(380)}" y="${y}" width="${X(720)-X(380)}" height="34" style="fill:#111"/>`;if(abs)for(let l=380;l<720;l+=4)s+=`<rect x="${X(l)}" y="${y}" width="${480/85+.5}" height="34" style="fill:${abs?`hsl(${hue(l)},85%,55%)`:'#111'}"/>`;lines.forEach(l=>s+=`<rect x="${X(l)-1.5}" y="${y}" width="3" height="34" style="fill:${abs?'#111':`hsl(${hue(l)},90%,60%)`}"/>`);return s+T(52,y+22,lab,{s:13,b:1,a:'end'})};
+ADD('etoiles','Spectres d’étoiles',{title:'Identifier les éléments présents dans une étoile',kick:'Paillasse virtuelle · spectroscope',
+mission(){const el=SHUF(Object.keys(RAIES)).slice(0,PICK([2,3]));return{el}},init(){return{ch:[],ans:null}},
+missionHTML:()=>`<p><b>Mission :</b> le spectre de la lumière d’une étoile présente des raies noires. Compare-les aux spectres d’émission des éléments de référence et sélectionne les éléments présents dans l’atmosphère de l’étoile.</p><p class="small">Une raie d’absorption et une raie d’émission d’un même élément ont la même longueur d’onde.</p>`,
+objs(){return[]},
+draw(S,M){const st=[].concat(...M.el.map(e=>RAIES[e]));let s=band(30,st,'étoile',1);Object.keys(RAIES).forEach((e,i)=>s+=band(95+i*48,RAIES[e],e+(S.ch.includes(e)?' ✓':''),0));for(let l=400;l<=700;l+=50)s+=T(X(l),350,l+' nm',{s:11,c:'var(--mut)'});return s},
+controls(){return[{label:'Éléments présents',items:Object.keys(RAIES).map(e=>({t:e,a:'e_'+e}))},{label:'Valider',items:[{t:'Valider ma sélection',a:'ok'}]}]},
+act(a,S,M,E){if(a.startsWith('e_')){const e=a.slice(2);S.ch=S.ch.includes(e)?S.ch.filter(x=>x!==e):[...S.ch,e];return true}
+ if(a==='ok'){const good=M.el.every(e=>S.ch.includes(e))&&S.ch.every(e=>M.el.includes(e));S.ans=good;if(!good)return E.err('Un élément est présent si toutes ses raies se retrouvent dans le spectre de l’étoile.','sel');return E.ok('L’atmosphère de l’étoile contient : '+M.el.join(', ')+'.')}},
+hint(){return 'Aligne chaque raie noire avec les raies colorées des spectres de référence.'},
+bilan(S,M,E){return{items:[[!!S.ans,'Éléments identifiés',M.el.join(', ')],[!E.has('sel'),'Du premier coup']]}},
+demo:[['f',(S,M,B)=>{M.el.forEach(e=>B.act('e_'+e));B.act('ok')}]]});
+}
