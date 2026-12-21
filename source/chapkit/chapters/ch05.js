@@ -1,3 +1,4 @@
+//@include mecakit.js
 {
 const {t:T,beaker,pipette,arrow,bubble,ease,seg,lerp,plot,spectro,meter}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
@@ -56,6 +57,7 @@ const EXO={kick:'Exercice guidé',vars:()=>{const th=PICK([40,50,60,75,80,90,100
 window.CHAP={num:5,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Évolution temporelle d’une transformation',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'suivi',label:'Réaliser un suivi cinétique',type:'slides',kick:'Animation',slides:SL_S},
+ MECASL.notionsTab,
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'labo',label:'Labos libres',type:'labs',kick:'Labos libres',title:'Expérimente librement',html:'Réalise toi-même les suivis et compare les facteurs cinétiques.',items:[{t:'Suivi cinétique et t½',d:'Absorbance, tangente, ordre 1.',href:'../labs/cinetique-suivi.html'},{t:'Facteurs cinétiques',d:'Température, concentration, catalyseur.',href:'../labs/cinetique-facteurs.html'}]}]};
 }

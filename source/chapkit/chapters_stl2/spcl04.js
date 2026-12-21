@@ -1,6 +1,7 @@
 {
 /* Terminale STL · SPCL · Chapitre 4 · Mécanismes réactionnels et stéréochimie */
 //@include stl2kit.js
+//@include mecakit.js
 //@use A chapters_stl1/pcm03.js
 function biot(p,c=.10){const L=[0,.05,.1,.15,.2].map(x=>[x,52.7*.2*x*10]);let s=`<rect x="60" y="150" width="70" height="70" rx="8" style="fill:#ffe08a"/>`+T(95,240,'lumière',{s:12})+`<rect x="160" y="160" width="40" height="50" style="fill:var(--soft);stroke:${INK}"/>`+T(180,240,'polariseur',{s:12})+`<rect x="230" y="165" width="140" height="40" rx="20" style="fill:#cfe8ff;stroke:${INK}"/>`+T(300,240,'tube ℓ, solution c',{s:12})+`<rect x="400" y="160" width="40" height="50" style="fill:var(--soft);stroke:${INK}"/>`+T(420,240,'analyseur',{s:12});
  const a=-p*.6;s+=`<line x1="420" y1="185" x2="${420+25*Math.sin(a)}" y2="${185-25*Math.cos(a)}" style="stroke:${C3};stroke-width:3"/><line x1="180" y1="160" x2="180" y2="210" style="stroke:${C3};stroke-width:3"/>`;
@@ -15,7 +16,7 @@ const EXO={vars:()=>({al:PICK([52.7,66.5,-39]),l:PICK([1,2]),c:PICK([.05,.1,.2])
  {title:'Concentration',kind:'num',html:v=>`<p>On mesure α = ${fr(v.al*v.l*v.c,2)}° avec ℓ = ${v.l} dm et [α] = ${fr(v.al,1)}.</p>`,q:'c (en g/mL) ?',u:'g/mL',a:v=>v.c,tol:.01,hints:['c = α / ([α] ℓ).'],frame:p=>biot(1)},
  {title:'Mécanisme',kind:'choice',html:'<p>Une substitution sur un carbone asymétrique donne un mélange racémique.</p>',q:'Quel mécanisme est le plus probable ?',opts:['SN1 (carbocation plan)','SN2 (une seule étape)','Addition','Élimination'],a:0,why:[,'SN2 donne une inversion de configuration, pas un racémique.','Ce n’est pas une addition.','Ce n’est pas une élimination.'],hints:['Un intermédiaire plan peut être attaqué des deux côtés.'],frame:NEW[1].frame},
  {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs, écrire des flèches courbes.</li><li>Relier SN1/SN2 et stéréochimie.</li><li>Utiliser la loi de Biot.</li></ul></div>',frame:p=>biot(1)}]};
-window.CHAP=ST2({n:4,f:'spcl',th:'matiere',t:'Mécanismes réactionnels et stéréochimie',cours:[...NEW.slice(0,2),...CRS(A),...NEW.slice(2)],tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},TB(A,'chiralite')]});
+window.CHAP=ST2({n:4,f:'spcl',th:'matiere',t:'Mécanismes réactionnels et stéréochimie',cours:[...NEW.slice(0,2),...CRS(A),...NEW.slice(2)],tabs:[MECASL.stlTab,{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},TB(A,'chiralite')]});
 }
 {/* paillasse ajoutée : loi de Biot au polarimètre de Laurent */
 //@include tpkit.js
