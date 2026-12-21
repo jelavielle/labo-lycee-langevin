@@ -1554,6 +1554,68 @@ const start=()=>{queue.add(document.body);run();mo.observe(document.body,{childL
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 window.TYPO={htmlify,fixHTML,fixSVG,fixFrac};
 })();
+/* Garde-contraste : quel que soit la palette, un texte posé sur un fond clair passe en noir, sur un fond sombre en blanc */
+(()=>{
+let cx=null;const CC=new Map();const ctx=()=>{if(!cx){const cv=document.createElement('canvas');cv.width=cv.height=1;cx=cv.getContext('2d',{willReadFrequently:true})}return cx};
+function rgba(s){if(!s||s==='none'||s==='transparent')return[0,0,0,0];if(/url\(/.test(s))return null;let v=CC.get(s);if(v)return v;const cx=ctx();if(!cx)return null;
+  cx.clearRect(0,0,1,1);cx.fillStyle='#000';cx.fillStyle=s;cx.fillRect(0,0,1,1);const d=cx.getImageData(0,0,1,1).data;v=[d[0],d[1],d[2],d[3]/255];if(CC.size>500)CC.clear();CC.set(s,v);return v}
+const lin=c=>(c/=255)<=.03928?c/12.92:((c+.055)/1.055)**2.4,L=c=>.2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2]);
+const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
+const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
+function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
+/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
+  const layers=[];let below=!svg;
+  for(const e of list){
+    if(svg&&e===svg){below=true;continue}
+    if(svg&&!below){if(!svg.contains(e))continue;if(e===el||el.contains(e)||e.closest('text'))continue;
+      if(!(el.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_PRECEDING)||e.contains(el))continue;
+      const t=e.nodeName;if(t==='image'||t==='foreignObject'||t==='use')return null;if(!/^(rect|circle|ellipse|path|polygon|polyline)$/.test(t))continue;
+      const cs=getComputedStyle(e);const c=rgba(cs.fill);if(c===null)return null;if(!c[3])continue;
+      const a=c[3]*(parseFloat(cs.fillOpacity)||0)*svgAlpha(e,svg);if(a>.02)layers.push([c,a]);if(a>.97)break;continue}
+    if(!svg&&(e===el||el.contains(e)))continue;
+    if(!svg&&!e.contains(el))continue;
+    const cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;const c=rgba(cs.backgroundColor);if(c===null)return null;
+    if(c[3]>.02)layers.push([c,c[3]]);if(c[3]>.97)break}
+  let col=rgba(getComputedStyle(document.body).backgroundColor)||[255,255,255,1];col=col.slice(0,3);
+  for(let i=layers.length-1;i>=0;i--)col=over(layers[i][0],layers[i][1],col);return col}
+const pick=bg=>ratio(BLACK,bg)>=ratio(WHITE,bg)?BLACK:WHITE;
+const css=c=>`rgb(${c.map(Math.round).join(',')})`;
+function undo(el,prop){if(el.dataset&&el.dataset.cg!==undefined){const o=el.dataset.cg;if(o)el.style.setProperty(prop,o);else el.style.removeProperty(prop);delete el.dataset.cg}}
+function checkSVGText(t){if(t.__cg===GEN)return;const r=t.getBoundingClientRect();if(!r.width||!r.height)return;
+  const x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)return;
+  undo(t,'fill');const cs=getComputedStyle(t);const tc=rgba(cs.fill);t.__cg=GEN;if(!tc||tc[3]<.5)return;
+  const bg=bgAt(x,y,t);if(!bg||ratio(tc,bg)>=MIN)return;const n=pick(bg);t.dataset.cg=t.style.getPropertyValue('fill');t.style.setProperty('fill',css(n),'important');
+  if(cs.stroke&&cs.stroke!=='none'&&parseFloat(cs.strokeWidth)>0)t.style.setProperty('stroke',css(bg),'important');
+  (t.__arrows||[]).forEach(p=>p.style.stroke=css(n))}
+const SKIPH=new Set(['SCRIPT','STYLE','INPUT','TEXTAREA','SELECT','OPTION','svg','CANVAS','VIDEO','IFRAME','IMG']);
+function checkHTML(e){if(e.__cg===GEN)return;const hasTxt=[...e.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());if(!hasTxt)return;
+  const r=e.getBoundingClientRect();if(!r.width||!r.height)return;e.__cg=GEN;undo(e,'color');const cs=getComputedStyle(e);if(cs.visibility==='hidden')return;const tc=rgba(cs.color);if(!tc||tc[3]<.5)return;
+  let bg=null,layers=[];for(let n=e;n&&n.nodeType===1;n=n.parentElement){const s=getComputedStyle(n);if(s.backgroundImage&&s.backgroundImage!=='none'){layers=null;break}const c=rgba(s.backgroundColor);if(c===null){layers=null;break}if(c[3]>.02)layers.push([c,c[3]]);if(c[3]>.97)break}
+  if(!layers)return;bg=[255,255,255];if(!layers.length||layers[layers.length-1][1]<=.97){const b=rgba(getComputedStyle(document.documentElement).backgroundColor);if(b&&b[3]>.5)bg=b.slice(0,3)}
+  for(let i=layers.length-1;i>=0;i--)bg=over(layers[i][0],layers[i][1],bg);
+  if(ratio(tc,bg)>=MIN)return;e.dataset.cg=e.style.getPropertyValue('color');e.style.setProperty('color',css(pick(bg)),'important')}
+let GEN=1;
+function sweep(root){root=root||document.body;if(!root||!root.isConnected&&root!==document.body)return;
+  const texts=root.nodeName==='text'?[root]:root.querySelectorAll?root.querySelectorAll('text'):[];for(const t of texts)try{checkSVGText(t)}catch(e){}
+  if(root.closest&&root.closest('svg'))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT,{acceptNode:n=>SKIPH.has(n.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n=root.nodeType===1&&!SKIPH.has(root.nodeName)?root:w.nextNode();for(;n;n=w.nextNode())try{checkHTML(n)}catch(e){}}
+const q=new Set();let pend=false;
+const flush=()=>{pend=false;const L=[...q];q.clear();for(const n of L)if(n.isConnected)sweep(n)};
+const mo=new MutationObserver(ms=>{for(const m of ms){let t=m.type==='characterData'?m.target.parentNode:m.target;if(!t)continue;if(t.closest){const tx=t.closest('text');if(tx)t=tx;else if(t.nodeType===1&&t.closest('svg'))t=t.closest('svg')}q.add(t)}
+  if(!pend){pend=true;Promise.resolve().then(()=>Promise.resolve()).then(flush)}});
+const regen=()=>{GEN++;document.querySelectorAll('[data-cg]').forEach(e=>{undo(e,e.closest('svg')?'fill':'color');e.style.removeProperty('stroke')});requestAnimationFrame(()=>sweep())};
+const start=()=>{sweep();mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+  new MutationObserver(regen).observe(document.documentElement,{attributes:true,attributeFilter:['data-pal','data-theme','class','style']});
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',regen)}catch(e){}
+  let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>sweep(),120)};
+  addEventListener('click',later,true);addEventListener('keyup',later,true);addEventListener('resize',later);addEventListener('scroll',later,true);
+  setInterval(()=>{if(!document.hidden)sweep()},1500)};
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+window.CONTRASTE={sweep,regen,ratio,rgba};
+})();
 
 /* Confort sur téléphone et tablette : figure collée en haut, navigation toujours visible,
    mise en page côte à côte en paysage, bouton pour agrandir la figure. */
