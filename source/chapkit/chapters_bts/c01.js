@@ -32,3 +32,17 @@ window.CHAP={num:1,level:'bts',drill:'bts-c01',chip:'1',theme:'mouvement',themeN
  STL.tab(E7,'exercice'),
  STL.tab(E7,'paillasse')]};
 }
+{/* paillasse ajoutée : incertitude de type B d'un multimètre */
+//@include tpkit.js
+const CAL=[{n:'calibre 20 V DC',p:.5,d:2,r:.01},{n:'calibre 2 V DC',p:.5,d:2,r:.001},{n:'calibre 200 mA DC',p:1,d:3,r:.1}];
+ADD('typeb','Incertitude d’un multimètre',{title:'Évaluer l’incertitude-type d’une mesure au multimètre',kick:'Paillasse virtuelle · notice du constructeur',
+mission(){const c=PICK([0,1,2]);const C=CAL[c];const v=C.r*Math.round(RND(.3,.9)*(c===2?2000:c===0?2000:2000));return{c,v}},init(){return{ans:{}}},
+missionHTML:M=>{const C=CAL[M.c];return`<p><b>Mission :</b> la notice indique pour le ${C.n} : précision ± (${fr(C.p,1)} % de la lecture + ${C.d} digits), résolution ${fr(C.r,3)}. Calcule l’incertitude Δ = p × lecture + d × résolution, puis l’incertitude-type u = Δ ÷ √3 et écris le résultat.</p>`},
+objs(){return[]},
+draw(S,M){const C=CAL[M.c];return`<rect x="180" y="60" width="240" height="260" rx="16" style="fill:#f0c419;stroke:var(--ink)"/><rect x="205" y="85" width="190" height="70" rx="6" style="fill:#cfe0c8"/>`+T(300,135,fr(M.v,M.c===1?3:M.c===0?2:1),{s:30,b:1})+T(300,190,C.n,{s:14,b:1})+`<circle cx="300" cy="250" r="40" style="fill:#333"/>`},
+controls(){return[{label:'Calcul',items:[{inp:'D',ph:'Δ =',u:''},{inp:'u',ph:'u =',u:''},{t:'Valider',a:'ok'}]}]},
+act(a,S,M,E){const C=CAL[M.c],D=C.p/100*M.v+C.d*C.r,u=D/Math.sqrt(3);const x=E.inp('D'),y=E.inp('u');S.ans={x,y};if(!E.cmp(x,D,Math.abs(x-D)<=D*.05))return E.err('Δ = (p/100) × lecture + digits × résolution.','D');if(!E.cmp(y,u,Math.abs(y-u)<=u*.05))return E.err('Pour une notice constructeur : u = Δ ÷ √3.','u');S.ans.ok=1;return E.ok('u = '+fr(u,4)+' : on écrit la mesure avec 1 ou 2 chiffres significatifs pour u.')},
+hint(){return '2 digits = 2 × la résolution du calibre.'},
+bilan(S,M,E){return{items:[[!!S.ans.ok,'Incertitude de type B'],[!E.has('D')&&!E.has('u'),'Du premier coup']]}},
+demo:[['f',(S,M,B)=>{const C=CAL[M.c],D=C.p/100*M.v+C.d*C.r;B.input('D',String(D).replace('.',','));B.input('u',String(D/Math.sqrt(3)).replace('.',','));B.act('ok')}]]});
+}

@@ -79,3 +79,21 @@ window.CHAP={num:1,level:'stl1',fam:'spcl',drill:'stl1-spcl1',chip:'1',theme:'ma
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
+{/* paillasse ajoutée : pictogrammes et stockage */
+//@include tpkit.js
+const PIC=[['inflammable','🔥'],['corrosif','🧪'],['toxique','☠'],['comburant','⭕'],['dangereux pour l’environnement','🐟'],['danger pour la santé','⚠']];
+const PR=[['éthanol',[0]],['acide chlorhydrique concentré',[1]],['soude concentrée',[1]],['eau oxygénée à 30 %',[3,1]],['dichlorométhane',[5]],['sulfate de cuivre',[5,4]],['acétone',[0]],['méthanol',[0,2,5]]];
+ADD('pictos','Pictogrammes et stockage',{title:'Lire les pictogrammes et ranger les produits',kick:'Paillasse virtuelle · armoire de stockage',
+mission(){return{ord:SHUF(PR.map((p,i)=>i)).slice(0,4)}},init(){return{k:0,sel:[],armoire:false}},
+missionHTML:()=>`<p><b>Mission :</b> pour chaque flacon, sélectionne tous les pictogrammes de danger qui figurent sur son étiquette (consulte la fiche de données de sécurité), puis valide. Termine par la règle de stockage.</p>`,
+objs(){return[]},
+draw(S,M){if(S.k>3)return T(300,200,'Les quatre flacons sont étiquetés.',{s:18,b:1});const p=PR[M.ord[S.k]];let s=`<rect x="220" y="60" width="160" height="230" rx="16" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+T(300,110,p[0],{s:14,b:1});
+ S.sel.forEach((i,j)=>{s+=`<rect x="${235+(j%3)*45}" y="${150+Math.floor(j/3)*50}" width="38" height="38" transform="rotate(45 ${254+(j%3)*45} ${169+Math.floor(j/3)*50})" style="fill:#fff;stroke:#c33;stroke-width:3"/>`+T(254+(j%3)*45,176+Math.floor(j/3)*50,PIC[i][1],{s:16})});return s},
+controls(S){return[{label:'Pictogrammes',items:PIC.map((p,i)=>({t:(S.sel.includes(i)?'✓ ':'')+p[1]+' '+p[0],a:'p'+i}))},{label:'Étiquette',items:[{t:'Valider l’étiquette',a:'ok'}]},{label:'Stockage',items:[{t:'Séparer acides et bases, inflammables en armoire ventilée',a:'s1'},{t:'Ranger par ordre alphabétique',a:'s2'}]}]},
+act(a,S,M,E){if(a[0]==='p'){const i=+a.slice(1);S.sel=S.sel.includes(i)?S.sel.filter(x=>x!==i):[...S.sel,i];return true}
+ if(a==='ok'){if(S.k>3)return E.say('Terminé.');const p=PR[M.ord[S.k]];const good=p[1].every(i=>S.sel.includes(i))&&S.sel.every(i=>p[1].includes(i));if(!good)return E.err('Relis la fiche de sécurité de « '+p[0]+' » : il manque ou il y a un pictogramme de trop.','pic');S.k++;S.sel=[];return E.ok(S.k>3?'Bravo ! Il reste à choisir la règle de stockage.':'Étiquette correcte. Flacon suivant.')}
+ if(a==='s1'||a==='s2'){if(S.k<4)return E.say('Termine d’abord les étiquettes.');S.armoire=a==='s1';return a==='s1'?E.ok('On sépare les produits incompatibles : jamais acides et bases ensemble, ni comburants et inflammables.'):E.err('L’ordre alphabétique peut placer côte à côte des produits incompatibles.','st')}},
+hint(){return 'Un produit peut porter plusieurs pictogrammes.'},
+bilan(S,M,E){return{items:[[S.k>3,'Quatre étiquettes complètes'],[!E.has('pic'),'Pictogrammes justes du premier coup'],[S.armoire,'Règle de stockage']]}},
+demo:[0,1,2,3].map(i=>['f',(S,M,B)=>{S.sel=PR[M.ord[i]][1].slice();B.act('ok')}]).concat([['a','s1']])});
+}

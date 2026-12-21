@@ -55,4 +55,7 @@ window.CHAP={num:4,level:'stl1',fam:'spcl',drill:'stl1-spcl4',chip:'4',theme:'ma
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Tests d’ions 🖐',type:'manip',def:DEF},
  STL.tab(B,'paillasse',{id:'ir',label:'Spectre IR 🖐'})]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(B,'groupes');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='groupes'))C.tabs.splice(k+1,0,t)}}
 }

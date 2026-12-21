@@ -74,3 +74,17 @@ window.CHAP={num:5,level:'bts',drill:'bts-c05',chip:'5',theme:'energie',themeNam
  STL.tab(E7,'trms',{label:'Pourquoi TRMS ?'}),
  {id:'paillasse',label:'Manipuler : analyseur de spectre 🖐',type:'manip',def:DEF2}]};
 }
+{/* paillasse ajoutée : rapport signal sur bruit et atténuation */
+//@include tpkit.js
+ADD('snr','Rapport signal sur bruit',{title:'Calculer un rapport signal sur bruit en décibels',kick:'Paillasse virtuelle · liaison avec atténuation',
+mission(){return{Pe:PICK([1,10,100]),att:PICK([3,6,10,20]),Pb:PICK([1e-6,1e-5])}},init(){return{ans:{}}},
+missionHTML:M=>`<p><b>Mission :</b> un émetteur envoie un signal de puissance P<sub>e</sub> = ${M.Pe} mW dans un câble qui l’atténue de A = ${M.att} dB. À la réception, le bruit a une puissance P<sub>b</sub> = ${String(M.Pb*1e6)} × 10⁻⁶ mW. Calcule la puissance reçue P<sub>r</sub> puis le rapport signal sur bruit en dB.</p><p class="small">A = 10 log(P<sub>e</sub> ÷ P<sub>r</sub>) ; RSB = 10 log(P<sub>r</sub> ÷ P<sub>b</sub>)</p>`,
+objs(){return[]},
+draw(S,M){const Pr=M.Pe/10**(M.att/10);return BOX(30,140,140,60,'émetteur',M.Pe+' mW')+`<path d="M170 170 H420" style="stroke:var(--ink);stroke-width:4"/>`+T(295,155,'câble : −'+M.att+' dB',{s:14,b:1})+BOX(430,140,140,60,'récepteur',S.ans.p?fr(Pr,3)+' mW':'P r = ?')+T(300,260,'bruit : '+String(M.Pb*1e6)+' × 10⁻⁶ mW',{s:13,c:'var(--mut)'})},
+controls(){return[{label:'Calculs',items:[{inp:'pr',ph:'P r =',u:'mW'},{t:'Valider P r',a:'p'},{inp:'snr',ph:'RSB =',u:'dB'},{t:'Valider le RSB',a:'s'}]}]},
+act(a,S,M,E){const Pr=M.Pe/10**(M.att/10),snr=10*Math.log10(Pr/M.Pb);if(a==='p'){const x=E.inp('pr');if(!E.cmp(x,Pr,Math.abs(x-Pr)<=Pr*.03))return E.err('P r = P e ÷ 10^(A/10).','p');S.ans.p=1;return E.ok('P r = '+fr(Pr,3)+' mW.')}
+ if(a==='s'){if(!S.ans.p)return E.say('Calcule d’abord P r.');const x=E.inp('snr');S.ans.s=x;if(!E.cmp(x,snr,Math.abs(x-snr)<=.5))return E.err('RSB = 10 log(P r ÷ P b), les deux puissances dans la même unité.','s');return E.ok('RSB = '+fr(snr,1)+' dB'+(snr>40?' : liaison de bonne qualité.':' : liaison médiocre.'))}},
+hint(){return '−3 dB divise la puissance par 2 ; −10 dB par 10.'},
+bilan(S,M,E){const Pr=M.Pe/10**(M.att/10);return{items:[[!!S.ans.p,'Puissance reçue',fr(Pr,3)+' mW'],[S.ans.s!=null&&!E.has('s'),'Rapport signal sur bruit',fr(10*Math.log10(Pr/M.Pb),1)+' dB']]}},
+demo:[['i','pr',(S,M)=>fr(M.Pe/10**(M.att/10),4)],['a','p'],['i','snr',(S,M)=>fr(10*Math.log10(M.Pe/10**(M.att/10)/M.Pb),2)],['a','s']]});
+}

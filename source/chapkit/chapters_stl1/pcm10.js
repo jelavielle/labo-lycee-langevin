@@ -19,4 +19,7 @@ window.CHAP={num:10,level:'stl1',fam:'pcm',drill:'stl1-pcm10',chip:'10',theme:'o
  {id:'decibels',label:'Exercice : décibels',type:'exo',...EXD},
  STL.tab(A,'paillasse'),
  STL.tab(B,'paillasse',{id:'oscillo',label:'Oscilloscope 🖐'})]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'celerite');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='celerite'))C.tabs.splice(k+1,0,t)}{const t=STL.tab(B,'vson');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='vson'))C.tabs.splice(k+1,0,t)}{const t=STL.tab(B,'arduino');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='arduino'))C.tabs.splice(k+1,0,t)}}
 }

@@ -1491,6 +1491,29 @@ window.CHAP={num:5,level:'bts',drill:'bts-c05',chip:'5',theme:'energie',themeNam
  STL.tab(E7,'trms',{label:'Pourquoi TRMS ?'}),
  {id:'paillasse',label:'Manipuler : analyseur de spectre 🖐',type:'manip',def:DEF2}]};
 }
+{/* paillasse ajoutée : rapport signal sur bruit et atténuation */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+ADD('snr','Rapport signal sur bruit',{title:'Calculer un rapport signal sur bruit en décibels',kick:'Paillasse virtuelle · liaison avec atténuation',
+mission(){return{Pe:PICK([1,10,100]),att:PICK([3,6,10,20]),Pb:PICK([1e-6,1e-5])}},init(){return{ans:{}}},
+missionHTML:M=>`<p><b>Mission :</b> un émetteur envoie un signal de puissance P<sub>e</sub> = ${M.Pe} mW dans un câble qui l’atténue de A = ${M.att} dB. À la réception, le bruit a une puissance P<sub>b</sub> = ${String(M.Pb*1e6)} × 10⁻⁶ mW. Calcule la puissance reçue P<sub>r</sub> puis le rapport signal sur bruit en dB.</p><p class="small">A = 10 log(P<sub>e</sub> ÷ P<sub>r</sub>) ; RSB = 10 log(P<sub>r</sub> ÷ P<sub>b</sub>)</p>`,
+objs(){return[]},
+draw(S,M){const Pr=M.Pe/10**(M.att/10);return BOX(30,140,140,60,'émetteur',M.Pe+' mW')+`<path d="M170 170 H420" style="stroke:var(--ink);stroke-width:4"/>`+T(295,155,'câble : −'+M.att+' dB',{s:14,b:1})+BOX(430,140,140,60,'récepteur',S.ans.p?fr(Pr,3)+' mW':'P r = ?')+T(300,260,'bruit : '+String(M.Pb*1e6)+' × 10⁻⁶ mW',{s:13,c:'var(--mut)'})},
+controls(){return[{label:'Calculs',items:[{inp:'pr',ph:'P r =',u:'mW'},{t:'Valider P r',a:'p'},{inp:'snr',ph:'RSB =',u:'dB'},{t:'Valider le RSB',a:'s'}]}]},
+act(a,S,M,E){const Pr=M.Pe/10**(M.att/10),snr=10*Math.log10(Pr/M.Pb);if(a==='p'){const x=E.inp('pr');if(!E.cmp(x,Pr,Math.abs(x-Pr)<=Pr*.03))return E.err('P r = P e ÷ 10^(A/10).','p');S.ans.p=1;return E.ok('P r = '+fr(Pr,3)+' mW.')}
+ if(a==='s'){if(!S.ans.p)return E.say('Calcule d’abord P r.');const x=E.inp('snr');S.ans.s=x;if(!E.cmp(x,snr,Math.abs(x-snr)<=.5))return E.err('RSB = 10 log(P r ÷ P b), les deux puissances dans la même unité.','s');return E.ok('RSB = '+fr(snr,1)+' dB'+(snr>40?' : liaison de bonne qualité.':' : liaison médiocre.'))}},
+hint(){return '−3 dB divise la puissance par 2 ; −10 dB par 10.'},
+bilan(S,M,E){const Pr=M.Pe/10**(M.att/10);return{items:[[!!S.ans.p,'Puissance reçue',fr(Pr,3)+' mW'],[S.ans.s!=null&&!E.has('s'),'Rapport signal sur bruit',fr(10*Math.log10(Pr/M.Pb),1)+' dB']]}},
+demo:[['i','pr',(S,M)=>fr(M.Pe/10**(M.att/10),4)],['a','p'],['i','snr',(S,M)=>fr(10*Math.log10(M.Pe/10**(M.att/10)/M.Pb),2)],['a','s']]});
+}
 
 window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "Intégrales", "d": "Fiche animée", "href": "../outils/maths-bts.html#integrales", "cta": "Ouvrir la fiche"}, {"t": "ln, exp, log", "d": "Fiche animée", "href": "../outils/maths-bts.html#ln", "cta": "Ouvrir la fiche"}, {"t": "Décibels", "d": "Fiche animée", "href": "../outils/maths-bts.html#decibels", "cta": "Ouvrir la fiche"}, {"t": "Exercices de maths 🎲", "d": "Fiche animée", "href": "../outils/maths-bts.html#exercice", "cta": "Ouvrir la fiche"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

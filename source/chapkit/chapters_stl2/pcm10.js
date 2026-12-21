@@ -9,4 +9,7 @@ const NEW=[
  {title:'Éclairement',dur:12,html:'<p>L’<b>éclairement</b> E (en W/m²) est la puissance reçue par unité de surface :</p><p class="f">E = \\frac{Φ}{S}</p><p>Il diminue comme 1 ÷ d² quand on s’éloigne d’une source ponctuelle.</p>',frame:eclair},
  SF('Le laser','<p>Un <b>laser</b> produit une lumière par <b>émission stimulée</b> : très monochromatique, très directive, cohérente, et très concentrée. Un laser de 5 mW peut abîmer la rétine : classes de danger et lunettes adaptées.</p>',['émission stimulée : un photon en déclenche un autre identique','puissance surfacique très élevée : P ÷ S',{p:['laser 1 mW, faisceau de 1 mm² : 1 000 W/m²'],n:'le Soleil au sol : environ 1 000 W/m² sur tout le corps'}])];
 window.CHAP=ST2({n:10,f:'pcm',th:'ondes',t:'Énergie et ondes',cours:[...CRS(A),...NEW],tabs:A.tabs.filter(t=>t.id!=='cours'&&t.id!=='labo')});
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'led');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='led'))C.tabs.splice(k+1,0,t)}}
 }

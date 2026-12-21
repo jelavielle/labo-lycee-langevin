@@ -19,3 +19,22 @@ const EXO={vars:()=>({k:PICK([0,1,2,3])}),stages:[
  {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Classer des substituants par les règles CIP.</li><li>Attribuer R/S et Z/E.</li><li>Distinguer énantiomères et diastéréoisomères.</li></ul></div>',frame:p=>ze(1,0)}]};
 window.CHAP=ST2({n:1,f:'pcm',th:'matiere',t:'Stéréochimie',cours:[...CRS(A),...NEW],tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},TB(A,'chiralite')]});
 }
+{/* paillasse ajoutée : configuration R ou S */
+//@include tpkit.js
+const MOLS=[{n:'butan-2-ol',g:['OH','C₂H₅','CH₃','H'],cw:true},{n:'acide lactique',g:['OH','COOH','CH₃','H'],cw:false},{n:'2-chlorobutane',g:['Cl','C₂H₅','CH₃','H'],cw:false},{n:'alanine',g:['NH₂','COOH','CH₃','H'],cw:true},{n:'1-bromo-1-chloroéthane',g:['Br','Cl','CH₃','H'],cw:true}];
+ADD('rs','Configuration R ou S',{title:'Attribuer la configuration R ou S d’un carbone asymétrique',kick:'Paillasse virtuelle · modèle moléculaire',
+mission(){return{ord:SHUF([0,1,2,3,4]).slice(0,3)}},init(){return{k:0,rk:[],turned:false}},
+missionHTML:()=>`<p><b>Mission :</b> pour chaque molécule, classe les quatre substituants du carbone asymétrique par priorité décroissante (règles CIP : numéro atomique), oriente le substituant de plus faible priorité vers l’arrière, puis donne la configuration.</p>`,
+objs(){return[]},
+draw(S,M){if(S.k>2)return T(300,200,'Les trois configurations sont attribuées.',{s:18,b:1});const m=MOLS[M.ord[S.k]];const pos=[[300,90],[190,250],[410,250],[300,215]];const perm=m.cw?[0,2,1]:[0,1,2];let s=BOX(170,10,260,40,m.n,'')+`<circle cx="300" cy="190" r="14" style="fill:#444"/>`+T(300,195,'C*',{s:11,b:1,c:'#fff'});
+ const P=[pos[perm[0]],pos[perm[1]],pos[perm[2]],pos[3]];m.g.forEach((g,i)=>{const p=i===3?(S.turned?[338,222]:[300,300]):P[i];s+=`<line x1="300" y1="190" x2="${p[0]}" y2="${p[1]}" style="stroke:var(--ink);stroke-width:${i===3&&S.turned?1:3};${i===3&&S.turned?'stroke-dasharray:4 3':''}"/><circle cx="${p[0]}" cy="${p[1]}" r="22" style="fill:var(--card);stroke:var(--ink)"/>`+T(p[0],p[1]+5,g,{s:13,b:1});const r=S.rk.indexOf(i);if(r>=0)s+=T(p[0]+26,p[1]-16,String(r+1),{s:14,b:1,c:'var(--acc)'})});
+ if(S.turned&&S.rk.length===4)s+=`<path d="M300 110 A80 80 0 0 ${m.cw?1:0} ${m.cw?370:230} 230" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4"/>`;return s},
+controls(S,M){const m=MOLS[M.ord[Math.min(S.k,2)]];return[{label:'Priorités (clique dans l’ordre 1 → 4)',items:m.g.map((g,i)=>({t:g,a:'g'+i})).concat([{t:'Effacer',a:'clr'}])},{label:'Modèle',items:[{t:'Tourner : priorité 4 vers l’arrière',a:'turn'}]},{label:'Configuration',items:[{t:'R',a:'R'},{t:'S',a:'S'}]}]},
+act(a,S,M,E){if(S.k>2)return E.say('Terminé.');const m=MOLS[M.ord[S.k]];if(a==='clr'){S.rk=[];return true}
+ if(a[0]==='g'){const i=+a[1];if(S.rk.includes(i))return true;if(i!==S.rk.length)return E.err('Compare les numéros atomiques des atomes directement liés au C* (puis le rang suivant si égalité).','cip');S.rk.push(i);return true}
+ if(a==='turn'){if(S.rk.length<4)return E.say('Classe d’abord les quatre substituants.');S.turned=true;return E.say('Le substituant 4 est vers l’arrière : regarde le sens 1 → 2 → 3.')}
+ if(a==='R'||a==='S'){if(!S.turned)return E.err('Oriente d’abord le substituant de plus faible priorité vers l’arrière.','turn');if((a==='R')!==m.cw)return E.err('Sens horaire : R ; sens antihoraire : S.','rs');S.k++;S.rk=[];S.turned=false;return E.ok('Exact : '+m.n+' ('+a+').')}},
+hint(){return 'Le numéro atomique le plus grand a la priorité 1.'},
+bilan(S,M,E){return{items:[[S.k>2,'Trois configurations attribuées'],[!E.has('cip'),'Règles CIP bien appliquées'],[!E.has('rs'),'Sens de rotation bien lu']]}},
+demo:[0,1,2].map(i=>[['a','g0'],['a','g1'],['a','g2'],['a','g3'],['a','turn'],['f',(S,M,B)=>B.act(MOLS[M.ord[i]].cw?'R':'S')]]).flat()});
+}

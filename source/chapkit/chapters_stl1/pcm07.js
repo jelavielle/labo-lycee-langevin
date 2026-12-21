@@ -23,4 +23,7 @@ window.CHAP={num:7,level:'stl1',fam:'pcm',drill:'stl1-pcm7',chip:'7',theme:'mouv
  {id:'euler',label:'Exercice : Euler',type:'exo',...EXE},
  STL.tab(B,'paillasse'),
  STL.tab(A,'labo')]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'deltav');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='deltav'))C.tabs.splice(k+1,0,t)}}
 }

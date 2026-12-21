@@ -9,4 +9,7 @@ window.CHAP={num:2,level:'stl1',fam:'pcm',drill:'stl1-pcm2',chip:'2',theme:'mati
  STL.tab(B,'exercice',{id:'exercice2',label:'Exercice : solubilité'}),
  STL.tab(A,'paillasse'),
  STL.tab(B,'paillasse',{id:'extraction',label:'Extraction 🖐'})]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'filet');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='filet'))C.tabs.splice(k+1,0,t)}{const t=STL.tab(B,'dissolution');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='dissolution'))C.tabs.splice(k+1,0,t)}}
 }

@@ -47,3 +47,20 @@ window.CHAP={num:0,level:'bts',drill:'bts-c00',chip:'0',theme:'mouvement',themeN
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
+{/* paillasse ajoutée : code couleur des résistances */
+//@include tpkit.js
+const CC=[['noir','#111'],['marron','#7b4a2a'],['rouge','#d22'],['orange','#f08a1c'],['jaune','#f2d21b'],['vert','#2a9a3c'],['bleu','#2554c7'],['violet','#7a3bb8'],['gris','#888'],['blanc','#f4f4f4']];
+const E12=[10,12,15,18,22,27,33,39,47,56,68,82];
+ADD('codecouleur','Code couleur des résistances',{title:'Lire le code couleur d’une résistance',kick:'Paillasse virtuelle · résistances et ohmmètre',
+mission(){return{L:[0,1,2].map(()=>({v:PICK(E12),e:PICK([1,2,3,4]),t:PICK([5,10])}))}},init(){return{k:0}},
+missionHTML:()=>`<p><b>Mission :</b> lis la valeur de trois résistances avec le code couleur (2 chiffres, multiplicateur, tolérance), puis vérifie que la mesure à l’ohmmètre est dans la tolérance.</p><table class="t">${CC.map((c,i)=>`<tr><td><span style="display:inline-block;width:14px;height:14px;background:${c[1]};border:1px solid #999"></span> ${c[0]}</td><td>${i}</td></tr>`).join('')}<tr><td>or / argent</td><td>± 5 % / ± 10 %</td></tr></table>`,
+objs(){return[]},
+draw(S,M){if(S.k>2)return T(300,200,'Les trois résistances sont lues.',{s:18,b:1});const r=M.L[S.k],d=String(r.v);const b=[+d[0],+d[1],r.e];let s=`<line x1="80" y1="180" x2="520" y2="180" style="stroke:#999;stroke-width:4"/><rect x="180" y="140" width="240" height="80" rx="30" style="fill:#e8d7b0;stroke:var(--ink)"/>`;
+ b.forEach((c,i)=>s+=`<rect x="${215+i*35}" y="141" width="18" height="78" style="fill:${CC[c][1]}"/>`);s+=`<rect x="370" y="141" width="18" height="78" style="fill:${r.t===5?'#d4af37':'#c0c0c0'}"/>`;
+ return s+T(300,280,'ohmmètre : '+fr(r.v*10**r.e*(1+(S.k%2?.012:-.018)),0)+' Ω',{s:15,b:1})},
+controls(){return[{label:'Valeur',items:[{inp:'R',ph:'R =',u:'Ω'},{t:'Valider',a:'ok'}]}]},
+act(a,S,M,E){if(S.k>2)return E.say('Terminé.');const r=M.L[S.k],R=r.v*10**r.e,x=E.inp('R');if(!E.cmp(x,R,Math.abs(x-R)<1e-6*R+.5))return E.err('Deux chiffres significatifs, puis × 10 puissance (3e anneau).','R');S.k++;return E.ok('R = '+fr(R,0)+' Ω ± '+r.t+' % : la mesure est bien dans la tolérance.')},
+hint(){return 'Exemple : jaune, violet, rouge = 47 × 10² = 4 700 Ω.'},
+bilan(S,M,E){return{items:[[S.k>2,'Trois valeurs lues'],[!E.has('R'),'Sans erreur']]}},
+demo:[0,1,2].map(i=>[['i','R',(S,M)=>String(M.L[i].v*10**M.L[i].e)],['a','ok']]).flat()});
+}

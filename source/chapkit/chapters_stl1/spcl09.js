@@ -65,3 +65,19 @@ window.CHAP={num:9,level:'stl1',fam:'spcl',drill:'stl1-spcl9',chip:'9',theme:'on
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
+{/* paillasse ajoutée : mise au point d'un appareil photo */
+//@include tpkit.js
+ADD('miseaupoint','Faire la mise au point',{title:'Faire la mise au point d’un appareil photo',kick:'Paillasse virtuelle · objectif et capteur',
+mission(){return{f:PICK([35,50,85]),ord:SHUF([.5,1,3,10]).slice(0,3)}},init(){return{k:0,e:0,ans:[]}},
+missionHTML:M=>`<p><b>Mission :</b> l’objectif (lentille convergente de focale f′ = ${M.f} mm) doit former une image nette sur le capteur. Pour chaque sujet, règle la distance objectif-capteur OA′, puis note sa valeur.</p><p class="small">1/OA′ − 1/OA = 1/f′ ; pour un sujet très éloigné, OA′ = f′.</p>`,
+objs(){return[]},
+draw(S,M){if(S.k>2)return T(300,200,'Les trois mises au point sont faites.',{s:18,b:1});const D=M.ord[S.k],OAp=1/(1/M.f-1/(-D*1000)),net=Math.abs(S.e-(OAp-M.f))<.25;let s=BOX(150,20,300,46,'Sujet à '+fr(D,1)+' m','tirage à régler');
+ s+=`<rect x="140" y="120" width="160" height="120" rx="10" style="fill:#333"/><ellipse cx="${300+S.e*8}" cy="180" rx="14" ry="56" style="fill:#bde;stroke:#36a"/><rect x="${360+S.e*8+M.f*1.2}" y="130" width="8" height="100" style="fill:#c33"/>`;
+ return s+T(300,290,'OA′ = '+fr(M.f+S.e,1)+' mm'+(net?' · image nette ✔':' · image floue'),{s:15,b:1,c:net?'#2e8b57':'#c33'})},
+controls(){return[{label:'Tirage',items:[{t:'+ 1 mm',a:'p'},{t:'+ 0,1 mm',a:'pp'},{t:'− 0,1 mm',a:'mm'},{t:'Remettre à f′',a:'z'}]},{label:'Valider',items:[{t:'Prendre la photo',a:'ok'}]}]},
+act(a,S,M,E){if(S.k>2)return E.say('Terminé.');const d={p:1,pp:.1,mm:-.1}[a];if(d){S.e=Math.max(0,Math.round((S.e+d)*10)/10);return true}if(a==='z'){S.e=0;return true}
+ const D=M.ord[S.k],OAp=1/(1/M.f-1/(-D*1000));if(Math.abs(S.e-(OAp-M.f))>=.25)return E.err('La photo est floue. OA′ = 1 ÷ (1/f′ + 1/OA), avec OA négatif.','flou');S.ans.push(OAp);S.k++;S.e=0;return E.ok('Net ! OA′ = '+fr(OAp,1)+' mm : plus le sujet est proche, plus il faut éloigner l’objectif du capteur.')},
+hint(S,M){return 'Calcule OA′ puis règle le tirage OA′ − f′.'},
+bilan(S,M,E){return{items:[[S.k>2,'Trois photos nettes'],[!E.has('flou'),'Réglages justes du premier coup']]}},
+demo:[0,1,2].map(i=>['f',(S,M,B)=>{const D=M.ord[i],OAp=1/(1/M.f-1/(-D*1000));S.e=Math.round((OAp-M.f)*10)/10;B.act('ok')}])});
+}

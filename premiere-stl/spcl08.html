@@ -1438,6 +1438,9 @@ window.CHAP={num:8,level:'stl1',fam:'spcl',drill:'stl1-spcl8',chip:'8',theme:'on
  STL.tab(A,'exercice'),
  STL.tab(A,'paillasse',{label:'Image nette 🖐'}),
  {id:'bessel',label:'Méthode de Bessel 🖐',type:'manip',def:DEF}]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'conjugaison');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='conjugaison'))C.tabs.splice(k+1,0,t)}}
 }
 
 window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "1/d², racines, inverses", "d": "Fiche animée", "href": "../outils/maths-premiere.html#inverses", "cta": "Ouvrir la fiche"}, {"t": "Isoler une grandeur", "d": "Fiche animée", "href": "../outils/maths-premiere.html#isoler", "cta": "Ouvrir la fiche"}, {"t": "Mesures et incertitudes", "d": "Fiche animée", "href": "../outils/maths-premiere.html#mesures", "cta": "Ouvrir la fiche"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).

@@ -1394,6 +1394,33 @@ window.CHAP={num:11,level:'premiere',chip:'11',theme:'energie',themeName:'Premi�
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 
+{/* Première ch11 : énergie d'un pendule */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+ADD('pendule','Énergies d’un pendule',{title:'Suivre les énergies d’un pendule',kick:'Paillasse virtuelle · pointage vidéo d’un pendule',
+mission(){return{L:PICK([.5,.8,1]),a0:PICK([20,30,40]),m:PICK([.1,.2]),fr:Math.random()<.5}},init(){return{k:0,pts:[],ans:null}},
+missionHTML:M=>`<p><b>Mission :</b> une bille de ${fr(M.m*1000,0)} g est suspendue à un fil de ${fr(M.L*100,0)} cm et lâchée avec un angle de ${M.a0}°. Fais défiler la vidéo, relève les énergies cinétique et potentielle de pesanteur, puis dis si l’énergie mécanique se conserve.</p>`,
+objs(){return[]},
+st(M,k){const t=k*.1,w=Math.sqrt(9.81/M.L),dmp=M.fr?Math.exp(-t*.12):1,a=M.a0*Math.PI/180*dmp*Math.cos(w*t),z=M.L*(1-Math.cos(a)),ep=M.m*9.81*z,em=M.m*9.81*M.L*(1-Math.cos(M.a0*Math.PI/180*dmp)),ec=Math.max(0,em-ep);return{a,ep,ec}},
+draw(S,M){const q=DP.st(M,S.k),x=300+220*Math.sin(q.a),y=40+220*Math.cos(q.a);let s=`<line x1="300" y1="40" x2="${x}" y2="${y}" style="stroke:var(--ink)"/><circle cx="${x}" cy="${y}" r="12" style="fill:var(--mouvement)"/>`;const em=q.ec+q.ep,mx=M.m*9.81*M.L*(1-Math.cos(M.a0*Math.PI/180));
+ [['Ec',q.ec,'#e8743b'],['Epp',q.ep,'#3a7dbd'],['Em',em,'#2e8b57']].forEach((b,i)=>{const h=b[1]/mx*90;s+=`<rect x="${470+i*40}" y="${340-h}" width="28" height="${h}" style="fill:${b[2]}"/>`+T(484+i*40,355,b[0],{s:12,b:1})});return s+T(150,340,'t = '+fr(S.k*.1,1)+' s',{s:14,b:1})},
+controls(){return[{label:'Vidéo',items:[{t:'Image suivante (+0,1 s)',a:'n'},{t:'+1 s',a:'n10'},{t:'Noter Ec, Epp, Em',a:'note'}]},{label:'Conclusion',items:[{t:'Em se conserve',a:'c1'},{t:'Em diminue',a:'c0'}]}]},
+act(a,S,M,E){if(a==='n'){S.k++;return true}if(a==='n10'){S.k+=10;return true}if(a==='note'){const q=DP.st(M,S.k);S.pts.push(S.k);return E.say('t = '+fr(S.k*.1,1)+' s : Ec = '+fr(q.ec*1000,1)+' mJ ; Epp = '+fr(q.ep*1000,1)+' mJ ; Em = '+fr((q.ec+q.ep)*1000,1)+' mJ.')}
+ if(a==='c1'||a==='c0'){if(S.pts.length<3||S.k<40)return E.err('Relève les énergies à plusieurs instants, sur au moins 4 s.','peu');S.ans=a;if((a==='c0')!==M.fr)return E.err('Compare Em au début et à la fin de tes relevés.','c');return E.ok(M.fr?'Em diminue : des frottements dissipent de l’énergie.':'Em reste constante : les frottements sont négligeables, Ec et Epp s’échangent.')}},
+hint(){return 'Em = Ec + Epp ; compare les valeurs relevées.'},
+bilan(S,M,E){return{items:[[S.pts.length>=3,'Énergies relevées à plusieurs instants'],[S.ans!=null&&(S.ans==='c0')===M.fr,'Conclusion sur Em',M.fr?'diminue (frottements)':'conservée']]}},
+demo:[['a','note'],['a','n10'],['a','n10'],['a','note'],['a','n10'],['a','n10'],['a','note'],['f',(S,M,B)=>B.act(M.fr?'c0':'c1')]]});
+const DP=window.CHAP.tabs.find(t=>t.id==='pendule').def;
+}
+
 const R=window.CHAP;window.CHAP=SAVE;return R})();
 function roue(p){const a=p*Math.PI*4,cx=300,cy=200,R=120,x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);
  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:var(--soft);stroke:${INK};stroke-width:2"/><circle cx="${cx}" cy="${cy}" r="5" style="fill:${INK}"/><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:${MUT};stroke-width:2"/>`;

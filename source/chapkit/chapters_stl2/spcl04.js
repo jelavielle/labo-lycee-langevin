@@ -17,3 +17,22 @@ const EXO={vars:()=>({al:PICK([52.7,66.5,-39]),l:PICK([1,2]),c:PICK([.05,.1,.2])
  {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs, écrire des flèches courbes.</li><li>Relier SN1/SN2 et stéréochimie.</li><li>Utiliser la loi de Biot.</li></ul></div>',frame:p=>biot(1)}]};
 window.CHAP=ST2({n:4,f:'spcl',th:'matiere',t:'Mécanismes réactionnels et stéréochimie',cours:[...NEW.slice(0,2),...CRS(A),...NEW.slice(2)],tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},TB(A,'chiralite')]});
 }
+{/* paillasse ajoutée : loi de Biot au polarimètre de Laurent */
+//@include tpkit.js
+ADD('biot','Polarimètre et loi de Biot',{title:'Vérifier la loi de Biot et doser du saccharose',kick:'Paillasse virtuelle · polarimètre de Laurent',
+views:[{id:'graph',t:()=>'📈 α = f(c)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,250],[0,35],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'c (g/L)','α (°)',{tx:[0,50,100,150,200,250],ty:[0,5,10,15,20,25,30,35]}).svg}],
+mission(){return{cx:PICK([65,90,135,170])}},init(){return{c:50,rot:0,pts:[],ans:null,x:false}},
+missionHTML:()=>`<p><b>Mission :</b> le saccharose est une espèce chirale : sa solution fait tourner le plan de polarisation de la lumière d’un angle α = [α] × ℓ × c (ℓ = 2,00 dm). Pour chaque solution étalon, tourne l’analyseur jusqu’à l’égalité d’éclairement des deux plages, relève α, puis dose la solution inconnue.</p><p class="small">[α] = 66,5 °·dm⁻¹·g⁻¹·mL ; c en g/mL dans la formule.</p>`,
+objs(){return[]},
+alpha(c){return 66.5*2*c/1000},
+draw(S,M){const c=S.x?M.cx:S.c,al=DB.alpha(c),d=S.rot-al,l=Math.max(0,Math.min(1,.5+d/6)),r=Math.max(0,Math.min(1,.5-d/6));return`<circle cx="200" cy="180" r="90" style="fill:#222"/><path d="M200 90 A90 90 0 0 0 200 270 Z" style="fill:rgba(255,220,120,${.15+.8*l})"/><path d="M200 90 A90 90 0 0 1 200 270 Z" style="fill:rgba(255,220,120,${.15+.8*r})"/>`+T(200,300,Math.abs(d)<.2?'égalité d’éclairement ✔':'plages inégales',{s:14,b:1})+T(430,150,(S.x?'solution inconnue':'c = '+c+' g/L'),{s:15,b:1})+T(430,185,'analyseur : '+fr(S.rot,1)+' °',{s:15,b:1})+LOG(S.pts.map(p=>p[0]+' g/L : '+fr(p[1],1)+' °'),380,220,5)},
+controls(){return[{label:'Solution',items:[{t:'Étalon suivant (+50 g/L)',a:'c'},{t:'Solution inconnue',a:'x'}]},{label:'Analyseur',items:[{t:'+ 1°',a:'r1'},{t:'+ 0,1°',a:'r01'},{t:'− 0,1°',a:'rm'},{t:'Noter α',a:'note'}]},{label:'Dosage',items:[{inp:'cx',ph:'c =',u:'g/L'},{t:'Valider',a:'v'}]}]},
+act(a,S,M,E){if(a==='c'){S.x=false;S.c=S.c>=250?50:S.c+50;S.rot=0;return true}if(a==='x'){S.x=true;S.rot=0;return true}
+ const st={r1:1,r01:.1,rm:-.1}[a];if(st){S.rot=Math.round((S.rot+st)*10)/10;return true}
+ const c=S.x?M.cx:S.c,al=DB.alpha(c);if(a==='note'){if(Math.abs(S.rot-al)>=.2)return E.err('Les deux plages n’ont pas le même éclairement : affine le réglage.','reg');if(S.x){S.ax=S.rot;return E.say('Solution inconnue : α = '+fr(S.rot,1)+' °.')}S.pts=S.pts.filter(p=>p[0]!==c);S.pts.push([c,S.rot]);return true}
+ if(a==='v'){if(S.pts.length<3||S.ax==null)return E.err('Mesure au moins trois étalons, puis la solution inconnue.','peu');const v=E.inp('cx');S.ans=v;if(!E.cmp(v,M.cx,Math.abs(v-M.cx)<=6))return E.err('Reporte α de la solution inconnue sur la droite d’étalonnage.','cx');return E.ok('c ≈ '+M.cx+' g/L : α est proportionnel à c (loi de Biot).')}},
+hint(){return 'Tourne l’analyseur par pas de 1°, puis de 0,1°.'},
+bilan(S,M,E){return{items:[[S.pts.length>=3,'Droite d’étalonnage'],[S.ans!=null&&Math.abs(S.ans-M.cx)<=6,'Concentration de la solution inconnue',M.cx+' g/L']]}},
+demo:[...[50,100,150].map(c=>[['f',(S,M,B)=>{S.x=false;S.c=c;S.rot=Math.round(DB.alpha(c)*10)/10;B.act('note')}]]).flat(),['f',(S,M,B)=>{B.act('x');S.rot=Math.round(DB.alpha(M.cx)*10)/10;B.act('note')}],['i','cx',(S,M)=>String(M.cx)],['a','v']]});
+const DB=window.CHAP.tabs.find(t=>t.id==='biot').def;
+}

@@ -75,3 +75,8 @@ bilan(S,M,E){return{items:[[!E.has('epi'),'Lunettes et gants portés avant de ma
 demo:[['c','lun'],['c','gan'],['c','ac'],['c','bal'],['c','al'],['c','bal'],['c','h2'],['c','bal'],['c','pp'],['c','bal'],['c','bal'],['c','ce'],['c','refr'],['c','ce'],['c','tuy'],['c','pb'],['a','water'],['a','heat'],['t',9],['a','heat'],['a','low'],['t',8],['a','water'],['c','bal'],['c','amp'],['c','sal'],['c','amp'],['a','bouch'],['a','ag'],['a','deg'],['a','bouch'],['t',3],['h','rob',10,(S)=>S.amp.lev>=.5],['c','fl'],['c','bala'],['c','fl'],['c','amp'],['c','bala'],['i','eta',(S)=>(S.m/13*100).toFixed(1).replace('.',',')],['a','check']]};
 const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
+{/* Terminale ch12 : rendement d'une synthèse */
+//@include tpkit.js
+//@include tpshared.js
+ADD('rendement','Rendement d’une synthèse',DR);
+}

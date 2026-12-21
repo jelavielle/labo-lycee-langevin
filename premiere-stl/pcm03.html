@@ -1410,6 +1410,9 @@ window.CHAP={num:3,level:'stl1',fam:'pcm',drill:'stl1-pcm3',chip:'3',theme:'mati
  STL.tab(A,'exercice',{label:'Exercice : nommer'}),
  {id:'chiralite',label:'Exercice : chiralité',type:'exo',...EXC},
  STL.tab(A,'paillasse')]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'groupes');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='groupes'))C.tabs.splice(k+1,0,t)}}
 }
 </script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).

@@ -69,3 +69,8 @@ window.CHAP={num:3,level:'stl1',fam:'spcl',drill:'stl1-spcl3',chip:'3',theme:'ma
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
+{/* paillasse ajoutée : rendement d'une synthèse */
+//@include tpkit.js
+//@include tpshared.js
+ADD('rendement','Rendement d’une synthèse',DR);
+}

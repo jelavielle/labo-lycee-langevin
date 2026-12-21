@@ -62,3 +62,19 @@ window.CHAP={num:11,level:'stl1',fam:'spcl',drill:'stl1-spcl11',chip:'11',theme:
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
+{/* paillasse ajoutée : identifier les éléments d'une boucle de régulation */
+//@include tpkit.js
+const SYS=[{n:'chauffage d’une salle de classe',e:{capteur:'sonde de température',comparateur:'thermostat (consigne 19 °C)',actionneur:'vanne du radiateur',grandeur:'température de la salle'}},{n:'niveau d’eau d’un château d’eau',e:{capteur:'flotteur',comparateur:'automate',actionneur:'pompe',grandeur:'niveau d’eau'}},{n:'pH d’un aquarium',e:{capteur:'électrode de pH',comparateur:'régulateur',actionneur:'électrovanne de CO₂',grandeur:'pH de l’eau'}}];
+const RO=['capteur','comparateur','actionneur','grandeur'],LB={capteur:'Capteur',comparateur:'Comparateur / régulateur',actionneur:'Actionneur',grandeur:'Grandeur réglée'};
+ADD('boucle','Une boucle de régulation',{title:'Identifier les éléments d’une boucle de régulation',kick:'Paillasse virtuelle · schéma-bloc',
+mission(){return{s:PICK([0,1,2])}},init(){return{r:0,map:{}}},
+missionHTML:M=>`<p><b>Mission :</b> système étudié : <b>${SYS[M.s].n}</b>. Pour chaque case du schéma-bloc, choisis l’élément qui convient.</p>`,
+objs(){return[]},
+draw(S,M){let s='';RO.forEach((r,i)=>{const x=30+i*145;s+=`<rect x="${x}" y="140" width="130" height="80" rx="10" style="fill:${S.r===i?'var(--soft)':'var(--card)'};stroke:${S.r===i?'var(--acc)':'var(--line)'};stroke-width:2"/>`+T(x+65,165,LB[r],{s:12,b:1})+T(x+65,195,S.map[r]||'?',{s:11});if(i<3)s+=`<path d="M${x+130} 180 h15" style="stroke:var(--ink);stroke-width:2"/>`});
+ return s+`<path d="M555 220 v40 H95 v-40" style="fill:none;stroke:var(--ink);stroke-dasharray:5 4"/>`+T(325,280,'retour : mesure de la grandeur réglée',{s:12,c:'var(--mut)'})},
+controls(S,M){const el=SHUF(Object.values(SYS[M.s].e));return[{label:'Case : '+LB[RO[Math.min(S.r,3)]],items:Object.values(SYS[M.s].e).map(v=>({t:v,a:'v_'+v}))}]},
+act(a,S,M,E){if(S.r>3)return E.say('Le schéma est complet.');const r=RO[S.r],v=a.slice(2);if(SYS[M.s].e[r]!==v)return E.err('Quel élément joue le rôle de « '+LB[r].toLowerCase()+' » ?','v');S.map[r]=v;S.r++;return E.ok(S.r>3?'Boucle complète : le capteur mesure, le régulateur compare à la consigne, l’actionneur agit sur la grandeur.':'Exact. Case suivante.')},
+hint(){return 'Le capteur mesure, le comparateur décide, l’actionneur agit.'},
+bilan(S,M,E){return{items:[[S.r>3,'Schéma-bloc complet'],[!E.has('v'),'Sans erreur']]}},
+demo:[0,1,2,3].map(i=>['f',(S,M,B)=>B.act('v_'+SYS[M.s].e[RO[i]])])});
+}

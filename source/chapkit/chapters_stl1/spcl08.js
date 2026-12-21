@@ -54,4 +54,7 @@ window.CHAP={num:8,level:'stl1',fam:'spcl',drill:'stl1-spcl8',chip:'8',theme:'on
  STL.tab(A,'exercice'),
  STL.tab(A,'paillasse',{label:'Image nette 🖐'}),
  {id:'bessel',label:'Méthode de Bessel 🖐',type:'manip',def:DEF}]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'conjugaison');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='conjugaison'))C.tabs.splice(k+1,0,t)}}
 }

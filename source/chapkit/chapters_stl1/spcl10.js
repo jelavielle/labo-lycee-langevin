@@ -66,3 +66,20 @@ window.CHAP={num:10,level:'stl1',fam:'spcl',drill:'stl1-spcl10',chip:'10',theme:
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
+{/* paillasse ajoutée : étalonner un capteur de pression */
+//@include tpkit.js
+ADD('pression','Étalonner un capteur de pression',{title:'Étalonner un capteur de pression',kick:'Paillasse virtuelle · seringue, manomètre et voltmètre',
+views:[{id:'graph',t:()=>'📈 U = f(P)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[60,200],[0,4.5],[{pts:S.pts,dots:1,c:'var(--energie)'}],'P (kPa)','U (V)',{tx:[60,100,140,180],ty:[0,1,2,3,4]}).svg}],
+mission(){return{a:PICK([.02,.022,.025]),b:PICK([.1,.2]),px:PICK([85,125,160])}},init(){return{P:100,pts:[],ans:{}}},
+missionHTML:()=>`<p><b>Mission :</b> la tension U délivrée par le capteur est une fonction affine de la pression : U = a × P + b. Fais varier la pression avec la seringue, relève U et P (manomètre de référence), détermine a, puis mesure la pression inconnue d’un ballon.</p>`,
+objs(){return[]},
+draw(S,M){return`<rect x="60" y="150" width="200" height="40" rx="6" style="fill:var(--card);stroke:var(--ink)"/><rect x="${60+(200-S.P)*1.2}" y="152" width="12" height="36" style="fill:#888"/>`+T(160,215,'seringue',{s:13})+`<rect x="300" y="90" width="120" height="60" rx="8" style="fill:#333"/>`+T(360,128,fr(S.P,0)+' kPa',{s:16,b:1,c:'#ffd23f'})+T(360,170,'manomètre',{s:12})+`<rect x="440" y="90" width="120" height="60" rx="8" style="fill:#333"/>`+T(500,128,fr(M.a*S.P+M.b,3)+' V',{s:16,b:1,c:'#7fffb0'})+T(500,170,'capteur',{s:12})+LOG(S.pts.map(p=>fr(p[0],0)+' kPa : '+fr(p[1],3)+' V'),300,220,6)},
+controls(){return[{label:'Seringue',items:[{t:'Comprimer (+20 kPa)',a:'p'},{t:'Détendre (−20 kPa)',a:'m'},{t:'Noter (P ; U)',a:'note'}]},{label:'Étalonnage',items:[{inp:'a',ph:'a =',u:'V/kPa'},{t:'Valider a',a:'va'}]},{label:'Ballon',items:[{t:'Brancher le ballon',a:'x'},{inp:'px',ph:'P =',u:'kPa'},{t:'Valider',a:'vx'}]}]},
+act(a,S,M,E){if(a==='p'){S.P=Math.min(200,S.P+20);return true}if(a==='m'){S.P=Math.max(60,S.P-20);return true}if(a==='note'){S.pts=S.pts.filter(p=>p[0]!==S.P);S.pts.push([S.P,Math.round((M.a*S.P+M.b)*1000)/1000]);S.pts.sort((x,y)=>x[0]-y[0]);return true}
+ if(a==='va'){if(S.pts.length<4)return E.err('Fais au moins quatre mesures.','peu');const x=E.inp('a');if(!E.cmp(x,M.a,Math.abs(x-M.a)<=M.a*.04))return E.err('a est la pente de la droite U = f(P).','a');S.ans.a=1;return E.ok('a = '+fr(M.a,3)+' V/kPa ; b = '+fr(M.b,1)+' V.')}
+ if(a==='x'){if(!S.ans.a)return E.say('Termine d’abord l’étalonnage.');S.ux=M.a*M.px+M.b;return E.say('Avec le ballon : U = '+fr(S.ux,3)+' V.')}
+ if(a==='vx'){if(!S.ux)return E.say('Branche d’abord le ballon.');const x=E.inp('px');S.ans.px=x;if(!E.cmp(x,M.px,Math.abs(x-M.px)<=2))return E.err('P = (U − b) ÷ a.','px');return E.ok('P(ballon) = '+M.px+' kPa.')}},
+hint(){return 'Relève au moins quatre couples (P ; U).'},
+bilan(S,M,E){return{items:[[!!S.ans.a,'Courbe d’étalonnage exploitée'],[S.ans.px!=null&&Math.abs(S.ans.px-M.px)<=2,'Pression du ballon',M.px+' kPa']]}},
+demo:[['a','m'],['a','m'],['a','note'],['a','p'],['a','note'],['a','p'],['a','note'],['a','p'],['a','note'],['a','p'],['a','note'],['i','a',(S,M)=>fr(M.a,3)],['a','va'],['a','x'],['i','px',(S,M)=>String(M.px)],['a','vx']]});
+}

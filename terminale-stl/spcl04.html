@@ -1475,6 +1475,9 @@ window.CHAP={num:3,level:'stl1',fam:'pcm',drill:'stl1-pcm3',chip:'3',theme:'mati
  STL.tab(A,'exercice',{label:'Exercice : nommer'}),
  {id:'chiralite',label:'Exercice : chiralité',type:'exo',...EXC},
  STL.tab(A,'paillasse')]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'groupes');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='groupes'))C.tabs.splice(k+1,0,t)}}
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();
@@ -1492,6 +1495,34 @@ const EXO={vars:()=>({al:PICK([52.7,66.5,-39]),l:PICK([1,2]),c:PICK([.05,.1,.2])
  {title:'Mécanisme',kind:'choice',html:'<p>Une substitution sur un carbone asymétrique donne un mélange racémique.</p>',q:'Quel mécanisme est le plus probable ?',opts:['SN1 (carbocation plan)','SN2 (une seule étape)','Addition','Élimination'],a:0,why:[,'SN2 donne une inversion de configuration, pas un racémique.','Ce n’est pas une addition.','Ce n’est pas une élimination.'],hints:['Un intermédiaire plan peut être attaqué des deux côtés.'],frame:NEW[1].frame},
  {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs, écrire des flèches courbes.</li><li>Relier SN1/SN2 et stéréochimie.</li><li>Utiliser la loi de Biot.</li></ul></div>',frame:p=>biot(1)}]};
 window.CHAP=ST2({n:4,f:'spcl',th:'matiere',t:'Mécanismes réactionnels et stéréochimie',cours:[...NEW.slice(0,2),...CRS(A),...NEW.slice(2)],tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},TB(A,'chiralite')]});
+}
+{/* paillasse ajoutée : loi de Biot au polarimètre de Laurent */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+ADD('biot','Polarimètre et loi de Biot',{title:'Vérifier la loi de Biot et doser du saccharose',kick:'Paillasse virtuelle · polarimètre de Laurent',
+views:[{id:'graph',t:()=>'📈 α = f(c)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,250],[0,35],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'c (g/L)','α (°)',{tx:[0,50,100,150,200,250],ty:[0,5,10,15,20,25,30,35]}).svg}],
+mission(){return{cx:PICK([65,90,135,170])}},init(){return{c:50,rot:0,pts:[],ans:null,x:false}},
+missionHTML:()=>`<p><b>Mission :</b> le saccharose est une espèce chirale : sa solution fait tourner le plan de polarisation de la lumière d’un angle α = [α] × ℓ × c (ℓ = 2,00 dm). Pour chaque solution étalon, tourne l’analyseur jusqu’à l’égalité d’éclairement des deux plages, relève α, puis dose la solution inconnue.</p><p class="small">[α] = 66,5 °·dm⁻¹·g⁻¹·mL ; c en g/mL dans la formule.</p>`,
+objs(){return[]},
+alpha(c){return 66.5*2*c/1000},
+draw(S,M){const c=S.x?M.cx:S.c,al=DB.alpha(c),d=S.rot-al,l=Math.max(0,Math.min(1,.5+d/6)),r=Math.max(0,Math.min(1,.5-d/6));return`<circle cx="200" cy="180" r="90" style="fill:#222"/><path d="M200 90 A90 90 0 0 0 200 270 Z" style="fill:rgba(255,220,120,${.15+.8*l})"/><path d="M200 90 A90 90 0 0 1 200 270 Z" style="fill:rgba(255,220,120,${.15+.8*r})"/>`+T(200,300,Math.abs(d)<.2?'égalité d’éclairement ✔':'plages inégales',{s:14,b:1})+T(430,150,(S.x?'solution inconnue':'c = '+c+' g/L'),{s:15,b:1})+T(430,185,'analyseur : '+fr(S.rot,1)+' °',{s:15,b:1})+LOG(S.pts.map(p=>p[0]+' g/L : '+fr(p[1],1)+' °'),380,220,5)},
+controls(){return[{label:'Solution',items:[{t:'Étalon suivant (+50 g/L)',a:'c'},{t:'Solution inconnue',a:'x'}]},{label:'Analyseur',items:[{t:'+ 1°',a:'r1'},{t:'+ 0,1°',a:'r01'},{t:'− 0,1°',a:'rm'},{t:'Noter α',a:'note'}]},{label:'Dosage',items:[{inp:'cx',ph:'c =',u:'g/L'},{t:'Valider',a:'v'}]}]},
+act(a,S,M,E){if(a==='c'){S.x=false;S.c=S.c>=250?50:S.c+50;S.rot=0;return true}if(a==='x'){S.x=true;S.rot=0;return true}
+ const st={r1:1,r01:.1,rm:-.1}[a];if(st){S.rot=Math.round((S.rot+st)*10)/10;return true}
+ const c=S.x?M.cx:S.c,al=DB.alpha(c);if(a==='note'){if(Math.abs(S.rot-al)>=.2)return E.err('Les deux plages n’ont pas le même éclairement : affine le réglage.','reg');if(S.x){S.ax=S.rot;return E.say('Solution inconnue : α = '+fr(S.rot,1)+' °.')}S.pts=S.pts.filter(p=>p[0]!==c);S.pts.push([c,S.rot]);return true}
+ if(a==='v'){if(S.pts.length<3||S.ax==null)return E.err('Mesure au moins trois étalons, puis la solution inconnue.','peu');const v=E.inp('cx');S.ans=v;if(!E.cmp(v,M.cx,Math.abs(v-M.cx)<=6))return E.err('Reporte α de la solution inconnue sur la droite d’étalonnage.','cx');return E.ok('c ≈ '+M.cx+' g/L : α est proportionnel à c (loi de Biot).')}},
+hint(){return 'Tourne l’analyseur par pas de 1°, puis de 0,1°.'},
+bilan(S,M,E){return{items:[[S.pts.length>=3,'Droite d’étalonnage'],[S.ans!=null&&Math.abs(S.ans-M.cx)<=6,'Concentration de la solution inconnue',M.cx+' g/L']]}},
+demo:[...[50,100,150].map(c=>[['f',(S,M,B)=>{S.x=false;S.c=c;S.rot=Math.round(DB.alpha(c)*10)/10;B.act('note')}]]).flat(),['f',(S,M,B)=>{B.act('x');S.rot=Math.round(DB.alpha(M.cx)*10)/10;B.act('note')}],['i','cx',(S,M)=>String(M.cx)],['a','v']]});
+const DB=window.CHAP.tabs.find(t=>t.id==='biot').def;
 }
 
 window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "Isoler une grandeur", "d": "Fiche animée", "href": "../outils/maths-premiere.html#isoler", "cta": "Ouvrir la fiche"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).

@@ -1439,6 +1439,9 @@ demo:[0,2,4].map(i=>[['a','l'+i],['f',(S,M,B)=>{const us=1240/LED[i][1];S.U=Math
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();
 window.CHAP={num:11,level:'stl1',fam:'pcm',drill:'stl1-pcm11',chip:'11',theme:'ondes',themeName:'Première STL · Physique-chimie et mathématiques',title:'Ondes électromagnétiques et photons',tabs:A.tabs.map(t=>({...t}))};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'led');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='led'))C.tabs.splice(k+1,0,t)}}
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();

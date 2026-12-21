@@ -44,4 +44,7 @@ window.CHAP={num:3,level:'stl1',fam:'pcm',drill:'stl1-pcm3',chip:'3',theme:'mati
  STL.tab(A,'exercice',{label:'Exercice : nommer'}),
  {id:'chiralite',label:'Exercice : chiralité',type:'exo',...EXC},
  STL.tab(A,'paillasse')]};
+
+/* paillasses ajoutées dans les pages sources */
+{const C=window.CHAP;{const t=STL.tab(A,'groupes');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='groupes'))C.tabs.splice(k+1,0,t)}}
 }

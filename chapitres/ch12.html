@@ -1422,6 +1422,51 @@ bilan(S,M,E){return{items:[[!E.has('epi'),'Lunettes et gants portés avant de ma
 demo:[['c','lun'],['c','gan'],['c','ac'],['c','bal'],['c','al'],['c','bal'],['c','h2'],['c','bal'],['c','pp'],['c','bal'],['c','bal'],['c','ce'],['c','refr'],['c','ce'],['c','tuy'],['c','pb'],['a','water'],['a','heat'],['t',9],['a','heat'],['a','low'],['t',8],['a','water'],['c','bal'],['c','amp'],['c','sal'],['c','amp'],['a','bouch'],['a','ag'],['a','deg'],['a','bouch'],['t',3],['h','rob',10,(S)=>S.amp.lev>=.5],['c','fl'],['c','bala'],['c','fl'],['c','amp'],['c','bala'],['i','eta',(S)=>(S.m/13*100).toFixed(1).replace('.',',')],['a','check']]};
 const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
+{/* Terminale ch12 : rendement d'une synthèse */
+/* outils communs des paillasses ajoutées (TP du professeur) */
+const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
+const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
+const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
+const BOX=(x,y,w,h,lab,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--soft);stroke:var(--line)"/>`+T(x+w/2,y+h/2-(sub?4:-5),lab,{s:14,b:1})+(sub?T(x+w/2,y+h/2+16,sub,{s:12,c:'var(--mut)'}):'');
+const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).map((r,i)=>T(x,y+22+i*20,r,{s:12})).join(''):'';
+const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* paillasses partagées entre plusieurs niveaux (à inclure après tpkit.js) */
+const SYN=[{n:'acétate d’isoamyle (arôme de banane)',a:['alcool isoamylique',88.1,.81,10],b:['acide acétique',60.1,1.05,15],p:['acétate d’isoamyle',130.2],r:.7},{n:'acide acétylsalicylique (aspirine)',a:['acide salicylique',138.1,0,3],b:['anhydride acétique',102.1,1.08,8],p:['aspirine',180.2],r:.75},{n:'benzoate de méthyle',a:['acide benzoïque',122.1,0,6],b:['méthanol',32.0,.79,20],p:['benzoate de méthyle',136.1],r:.6}];
+const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle · pesées et tableau d’avancement',
+mission(){return{s:PICK([0,1,2]),r:RND(.55,.85,2)}},init(){return{st:0,ans:{}}},
+missionHTML:M=>{const s=SYN[M.s],q=x=>x[2]?`V = ${x[3]} mL (ρ = ${fr(x[2],2)} g/mL)`:`m = ${x[3]} g`;return`<p><b>Mission :</b> synthèse de l’${s.n}. Réactifs : ${s.a[0]} (M = ${fr(s.a[1],1)} g/mol), ${q(s.a)} ; ${s.b[0]} (M = ${fr(s.b[1],1)} g/mol), ${q(s.b)}. Équation : réactif 1 + réactif 2 → produit + … (proportions 1 : 1).</p><p>Calcule les quantités de matière, trouve le réactif limitant, puis pèse le produit sec et calcule le rendement.</p>`},
+objs(){return[]},
+nq(x){return(x[2]?x[2]*x[3]:x[3])/x[1]},
+draw(S,M){const s=SYN[M.s];let t=BOX(40,30,240,60,'réactif 1',s.a[0])+BOX(320,30,240,60,'réactif 2',s.b[0]);if(S.st>=1)t+=`<path d="M300 110 v40" style="stroke:var(--ink);stroke-width:2"/>`+BOX(180,160,240,60,'produit',s.p[0]);if(S.st>=2)t+=`<rect x="200" y="260" width="200" height="40" rx="8" style="fill:#444"/>`+T(300,286,fr(DR.nq(s.a)<DR.nq(s.b)?DR.nq(s.a)*M.r*s.p[1]:DR.nq(s.b)*M.r*s.p[1],2)+' g',{s:16,b:1,c:'#7fffb0'});return t},
+controls(){return[{label:'Quantités',items:[{inp:'n1',ph:'n₁ =',u:'mol'},{inp:'n2',ph:'n₂ =',u:'mol'},{t:'Valider',a:'n'}]},{label:'Réactif limitant',items:[{t:'réactif 1',a:'l1'},{t:'réactif 2',a:'l2'}]},{label:'Rendement',items:[{t:'Peser le produit sec',a:'pes'},{inp:'r',ph:'η =',u:'%'},{t:'Valider',a:'r'}]}]},
+act(a,S,M,E){const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b),lim=n1<n2?1:2,nmax=Math.min(n1,n2);
+ if(a==='n'){const x=E.inp('n1'),y=E.inp('n2');if(!E.cmp(x,n1,Math.abs(x-n1)<=n1*.03)||!E.cmp(y,n2,Math.abs(y-n2)<=n2*.03))return E.err('n = m ÷ M, avec m = ρ × V pour un liquide.','n');S.ans.n=1;return E.ok('n₁ = '+fr(n1,3)+' mol ; n₂ = '+fr(n2,3)+' mol.')}
+ if(a==='l1'||a==='l2'){if(!S.ans.n)return E.say('Calcule d’abord les quantités de matière.');if(+a[1]!==lim)return E.err('Proportions 1 : 1 : le limitant est celui dont la quantité est la plus faible.','l');S.ans.l=1;S.st=1;return E.ok('Le réactif '+lim+' est limitant : n(produit)max = '+fr(nmax,3)+' mol.')}
+ if(a==='pes'){if(!S.ans.l)return E.say('Trouve d’abord le réactif limitant.');S.st=2;return E.say('Masse de produit sec : '+fr(nmax*M.r*s.p[1],2)+' g.')}
+ if(a==='r'){if(S.st<2)return E.say('Pèse d’abord le produit.');const x=E.inp('r');S.ans.r=x;const mp=Math.round(nmax*M.r*s.p[1]*100)/100,rr=mp/(nmax*s.p[1])*100;if(!E.cmp(x,rr,Math.abs(x-rr)<=1.5))return E.err('η = m(obtenue) ÷ m(max), avec m(max) = n(max) × M(produit).','r');return E.ok('η ≈ '+fr(rr,0)+' % : pertes lors des étapes, réaction parfois limitée.')}},
+hint(){return 'Trois étapes : quantités initiales, réactif limitant, masse maximale de produit.'},
+bilan(S,M,E){return{items:[[!!S.ans.n,'Quantités de matière'],[!!S.ans.l,'Réactif limitant'],[S.ans.r!=null&&!E.has('r'),'Rendement calculé du premier coup']]}},
+demo:[['f',(S,M,B)=>{const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b);B.input('n1',fr(n1,4));B.input('n2',fr(n2,4));B.act('n');B.act(n1<n2?'l1':'l2');B.act('pes');const nmax=Math.min(n1,n2),mp=Math.round(nmax*M.r*s.p[1]*100)/100;B.input('r',fr(mp/(nmax*s.p[1])*100,2));B.act('r')}]]});
+const DR=D_RDT();
+const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle · capteur de pression dans une colonne de liquide',
+views:[{id:'graph',t:()=>'📈 p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
+mission(){return{rho:PICK([1000,1030,1260]),p0:PICK([101300,101500])}},init(){return{h:0,pts:[],ans:null}},
+missionHTML:()=>`<p><b>Mission :</b> descends la sonde d’un capteur de pression dans une éprouvette remplie d’un liquide inconnu. Relève p pour plusieurs profondeurs h, trace p = f(h) puis déduis la masse volumique ρ du liquide (g = 9,81 N/kg).</p><p class="small">p = p₀ + ρ × g × h</p>`,
+objs(){return[]},
+draw(S,M){const p=M.p0+M.rho*9.81*S.h;return`<rect x="200" y="40" width="120" height="300" style="fill:#e7f0fb;stroke:var(--ink);stroke-width:2"/><line x1="260" y1="20" x2="260" y2="${60+S.h*560}" style="stroke:#555;stroke-width:3"/><circle cx="260" cy="${60+S.h*560}" r="8" style="fill:#c33"/>`+T(330,60+S.h*280,'h = '+fr(S.h*100,0)+' cm',{s:13,a:'start'})+`<rect x="380" y="60" width="170" height="60" rx="8" style="fill:#333"/>`+T(465,98,fr(p/100,1)+' hPa',{s:18,b:1,c:'#7fffb0'})+LOG(S.pts.map(q=>fr(q[0]*100,0)+' cm : '+fr(q[1]/100,1)+' hPa'),380,150,8)},
+controls(){return[{label:'Sonde',items:[{t:'Descendre de 5 cm',a:'d'},{t:'Remonter de 5 cm',a:'u'},{t:'Noter (h ; p)',a:'note'}]},{label:'Résultat',items:[{inp:'rho',ph:'ρ =',u:'kg/m³'},{t:'Valider',a:'r'}]}]},
+act(a,S,M,E){if(a==='d'){S.h=Math.min(.5,Math.round((S.h+.05)*100)/100);return true}if(a==='u'){S.h=Math.max(0,Math.round((S.h-.05)*100)/100);return true}
+ if(a==='note'){S.pts=S.pts.filter(p=>p[0]!==S.h);S.pts.push([S.h,M.p0+M.rho*9.81*S.h]);S.pts.sort((x,y)=>x[0]-y[0]);return true}
+ if(a==='r'){if(S.pts.length<4)return E.err('Fais au moins quatre mesures à des profondeurs différentes.','peu');const x=E.inp('rho');S.ans=x;if(!E.cmp(x,M.rho,Math.abs(x-M.rho)<=M.rho*.04))return E.err('La pente de p = f(h) vaut ρ × g : attention, hPa → Pa.','r');return E.ok('ρ = '+M.rho+' kg/m³'+(M.rho===1000?' : c’est de l’eau.':M.rho===1030?' : eau salée.':' : glycérol.'))}},
+hint(){return 'Pente = Δp ÷ Δh, en Pa/m ; ρ = pente ÷ g.'},
+bilan(S,M,E){return{items:[[S.pts.length>=4,'Mesures à plusieurs profondeurs'],[S.ans!=null&&Math.abs(S.ans-M.rho)<=M.rho*.04,'Masse volumique',M.rho+' kg/m³']]}},
+demo:[...Array(5).fill(0).map(()=>[['a','note'],['a','d'],['a','d']]).flat(),['i','rho',(S,M)=>String(M.rho)],['a','r']]});
+
+ADD('rendement','Rendement d’une synthèse',DR);
+}
 
 window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "Mesures et incertitudes", "d": "Fiche animée", "href": "../outils/maths-premiere.html#mesures", "cta": "Ouvrir la fiche"}, {"t": "Isoler une grandeur", "d": "Fiche animée", "href": "../outils/maths-premiere.html#isoler", "cta": "Ouvrir la fiche"}, {"t": "Quel outil pour quel chapitre ?", "d": "La carte des outils de Terminale", "href": "../outils/maths.html#carte", "cta": "Ouvrir"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
