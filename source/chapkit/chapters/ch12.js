@@ -1,4 +1,3 @@
-//@include mecakit.js
 {
 const {t:T,beaker,arrow,bubble,ease,seg,lerp,plot}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
@@ -97,7 +96,6 @@ window.CHAP={num:12,theme:'matiere',themeName:'Constitution et transformations d
  {id:'nommer',label:'Exercice : nommer',type:'exo',...EXN},
  {id:'formule',label:'Exercice : du nom à la formule',type:'exo',...EXF},
  {id:'synthese',label:'Synthèse et isolement',type:'slides',kick:'Animation',slides:SL_I},
- MECASL.esterTab,
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Optimise toi-même la synthèse de l’arôme de banane.',items:[{t:'Optimiser une synthèse',d:'Excès, catalyseur, reflux, Dean-Stark.',href:'../labs/synthese-ester.html'}]}]};
 }

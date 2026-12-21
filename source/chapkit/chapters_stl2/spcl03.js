@@ -1,6 +1,7 @@
 {
 /* Terminale STL · SPCL · Chapitre 3 · Synthèses, chimie verte et spectroscopies */
 //@include stl2kit.js
+//@include mecakit.js
 //@use A chapters/ch12.js
 //@use B chapters_stl1/spcl04.js
 //@use C chapters_stl1/spcl02.js
@@ -11,5 +12,5 @@ const NEW=[
  SF('Chimie verte','<p>Les 12 principes de la chimie verte visent à limiter déchets, dangers et énergie. Indicateurs : <b>rendement</b>, <b>économie d’atomes</b>, facteur environnemental.</p>',[{p:['économie d’atomes = ',{f:['M(produit)','Σ M(réactifs)']}]},'solvants moins toxiques, catalyseurs, chauffage par micro-ondes']),
  SF('Spectroscopie UV-visible','<p>Une espèce absorbe dans l’UV-visible si elle possède des doubles liaisons <b>conjuguées</b>. Plus la conjugaison est étendue, plus λ<sub>max</sub> est grande : au-delà de 400 nm, l’espèce est colorée.</p>',['loi de Beer-Lambert : A = ε ℓ c','couleur perçue : complémentaire de la couleur absorbée']),
  {title:'Spectroscopie de RMN du proton',dur:16,html:'<p>Chaque groupe de protons équivalents donne un signal :</p><ul><li>son <b>déplacement chimique</b> δ renseigne sur l’environnement (proche d’un O : δ élevé) ;</li><li>son <b>intégration</b> donne le nombre de protons ;</li><li>sa <b>multiplicité</b> suit la règle des n + 1 : n protons voisins donnent n + 1 pics.</li></ul>',frame:rmn}];
-window.CHAP=ST2({n:3,f:'spcl',th:'matiere',t:'Synthèses, chimie verte et spectroscopies',cours:[...CRS(C),...NEW],tabs:[TB(A,'synthese'),TB(A,'mecanisme'),TB(C,'ester'),TB(B,'ir'),TB(C,'exercice2')]});
+window.CHAP=ST2({n:3,f:'spcl',th:'matiere',t:'Synthèses, chimie verte et spectroscopies',cours:[...CRS(C),...NEW],tabs:[TB(A,'synthese'),MECASL.esterTab,TB(C,'ester'),TB(B,'ir'),TB(C,'exercice2')]});
 }

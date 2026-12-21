@@ -1320,7 +1320,7 @@ const A=(()=>{const SAVE=window.CHAP;
 {
 const {t:T,arrow,bubble,ease,seg,lerp,plot,meter}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
-function rope(p){let s='';const x0=p*700-100;let d='M20 200';for(let x=20;x<=580;x+=4){const u=(x-x0)/60;const y=200-70*Math.exp(-u*u);d+=`L${x} ${y.toFixed(1)}`}s+=`<path d="${d}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`;const yx=200-70*Math.exp(-(((300-x0)/60)**2));s+=`<circle cx="300" cy="${yx}" r="9" style="fill:var(--ink)"/>`+T(300,300,'le point rouge monte puis redescend : il ne se déplace pas avec l’onde',{s:14,b:1});s+=arrow(x0-20,90,x0+40,90,'var(--ink)')+T(x0+10,80,'v',{b:1});return s}
+function rope(p){let s='';const x0=p*700-100;let d='M20 200';for(let x=20;x<=580;x+=4){const u=(x-x0)/60;const y=200-70*Math.exp(-u*u);d+=`L${x} ${y.toFixed(1)}`}s+=`<path d="${d}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`;const yx=200-70*Math.exp(-(((300-x0)/60)**2));s+=`<circle cx="300" cy="${yx}" r="9" style="fill:var(--matiere)"/>`+T(300,300,'le point rouge monte puis redescend : il ne se déplace pas avec l’onde',{s:14,b:1});s+=arrow(x0-20,90,x0+40,90,'var(--ink)')+T(x0+10,80,'v',{b:1});return s}
 function periodic(p){let s='';const ph=p*Math.PI*4;let d='M30 200';for(let x=30;x<=570;x+=3)d+=`L${x} ${(200-60*Math.sin(2*Math.PI*(x-30)/180-ph)).toFixed(1)}`;s+=`<path d="${d}" style="fill:none;stroke:var(--acc);stroke-width:4"/>`;
   s+=`<path d="M${30+180*.25} 120h180" style="stroke:var(--ink);stroke-width:2"/><path d="M${30+180*.25} 112v16M${30+180*1.25} 112v16" style="stroke:var(--ink);stroke-width:2"/>`+T(30+180*.75,108,'λ',{b:1,s:20});s+=T(300,330,'λ = v × T = v / f',{b:1,s:22});return s}
 function level(p){const I=10**lerp(-12,0,p);const L=10*Math.log10(I/1e-12);let s=meter(180,60,240,110,fr(L,0)+' dB','sonomètre');s+=`<rect x="80" y="230" width="440" height="30" rx="15" style="fill:var(--soft)"/><rect x="80" y="230" width="${440*L/120}" height="30" rx="15" style="fill:var(--acc)"/>`;
@@ -1849,7 +1849,7 @@ const start=()=>{sweep();mo.observe(document.body,{childList:true,subtree:true,c
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',regen)}catch(e){}
   let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>sweep(),120)};
   addEventListener('click',later,true);addEventListener('keyup',later,true);addEventListener('resize',later);addEventListener('scroll',later,true);
-  setInterval(()=>{if(!document.hidden)sweep()},1500)};
+  if(!/jsdom/i.test(navigator.userAgent||''))setInterval(()=>{if(!document.hidden)sweep()},1500)};
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 window.CONTRASTE={sweep,regen,ratio,rgba};
 })();

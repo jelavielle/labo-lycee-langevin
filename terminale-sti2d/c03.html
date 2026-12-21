@@ -1836,7 +1836,7 @@ const start=()=>{sweep();mo.observe(document.body,{childList:true,subtree:true,c
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',regen)}catch(e){}
   let tm=0;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>sweep(),120)};
   addEventListener('click',later,true);addEventListener('keyup',later,true);addEventListener('resize',later);addEventListener('scroll',later,true);
-  setInterval(()=>{if(!document.hidden)sweep()},1500)};
+  if(!/jsdom/i.test(navigator.userAgent||''))setInterval(()=>{if(!document.hidden)sweep()},1500)};
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 window.CONTRASTE={sweep,regen,ratio,rgba};
 })();
