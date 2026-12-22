@@ -173,7 +173,7 @@ function render(l){{LV=l;D=DATA[l];document.body.classList.toggle('bts',l==='bts
  const sb=document.getElementById('sub');sb.innerHTML=GR[G].length>1?GR[G].map(k=>`<button role="tab" data-l="${{k}}" aria-selected="${{k===l}}">${{SUBL[k]}}</button>`).join(''):'';sb.querySelectorAll('button').forEach(b=>b.onclick=()=>render(b.dataset.l));document.getElementById('kick').textContent='Physique-chimie · '+LN[l]+' · Lycée Paul Langevin';try{{localStorage.setItem('niveau',l)}}catch(e){{}};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
 g.innerHTML=(D.length?'':`<p class="prep"><b>${{LN[l]}} : en préparation.</b><br>Les cours animés, paillasses et exercices de ce niveau arrivent bientôt.</p>`)+D.map((c,i)=>(c.fam&&(i===0||D[i-1].fam!==c.fam)?`<h2 class="sec">${{FAM[c.fam]}}</h2>`:'')+`<button class="tile${{c.page||c.labs.length?'':' soon'}}" data-i="${{i}}" style="--acc:var(--${{c.th}})"${{c.page||c.labs.length?'':' aria-disabled="true"'}}><span class="n num">${{c.n}}</span><b>${{c.t}}</b>${{c.page?'<span class="new">cours + paillasse</span>':(c.labs.length?'':'<span class="new" style="background:var(--mut)">bientôt</span>')}}<small>${{c.page?'cours animé'+((c.acts||[]).some(x=>x[0]==='manip')?' · paillasse':'')+' · exercices'+(c.labs.length?' · '+c.labs.length+' labo'+(c.labs.length>1?'s':''):''):(c.labs.length?c.labs.length+' labo'+(c.labs.length>1?'s':'')+' · cours bientôt':'bientôt disponible')}}</small></button>`).join('')+
  `<h2 class="sec">Boîte à outils</h2>`+
- (['terminale','premiere','stl1','stl2'].includes(l)?`<a class="tile ece" href="labolycee/index.html#${{l}}" style="text-decoration:none;--acc:var(--ondes)"><span class="n num">L</span><b>LaboLycée</b><small>annales du bac triées par chapitre, sujets et corrigés, révisions en ligne</small></a>`:'')+
+ (['terminale','premiere','stl1','stl2'].includes(l)?`<a class="tile ece" href="labolycee/${{l}}.html" style="text-decoration:none;--acc:var(--ondes)"><span class="n num">L</span><b>LaboLycée</b><small>annales du bac triées par chapitre, sujets et corrigés, révisions en ligne</small></a>`:'')+
  (l==='terminale'?`<a class="tile ece" href="ece/index.html" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE</b><small>{NTS} sujets : matériel à choisir, appels, grille de compétences</small></a>`:'')+(l==='stl2'?`<a class="tile ece" href="ece/index.html#stl" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE de SPCL</b><small>{NST} sujets : matériel, appels, grille de compétences</small></a>`:'')+
  (l==='bts'?'':`<a class="tile ece" href="outils/gestes.html" style="text-decoration:none"><span class="n num">⚗</span><b>Les gestes du labo en vidéo</b><small>Dissolution, dilution, burette, pH-mètre</small></a>`+
  `<a class="tile ece" href="outils/atelier.html" style="text-decoration:none"><span class="n num">✓</span><b>Atelier verrerie</b><small>Choisis exactement ta pipette et ta fiole : missions au hasard</small></a>`)+
@@ -264,8 +264,9 @@ for lv,name,chs in _LBV:
         if d.get('rec'):body+='<p class="sub">Recueils</p><ul>'+''.join(f'<li><span class="t">{_h.escape(x)}</span><a class="pdf" href="{u}" target="_blank" rel="noopener">Ouvrir ↗</a></li>' for x,u in d['rec'])+'</ul>'
         cnt=f'{len(ex)} exercice{"s" if len(ex)>1 else ""} du bac' if ex else 'thèmes et révisions'
         blocks.append(f'<details id="{lv}-{key}"><summary><b>Chapitre {n}</b> · {_h.escape(t)} <small>{cnt}</small></summary>{body}</details>')
-    if blocks:_nav.append(f'<a href="#{lv}">{name}</a>');_secs.append(f'<section id="{lv}"><h2>{name}</h2>{"".join(blocks)}</section>')
-_LI=f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LaboLycée · Labo Lycée Langevin</title><style>{open('../chapkit/theme.css').read().replace('__FONTS__','../fonts')}
+    if blocks:_secs.append((lv,name,''.join(blocks)))
+for lv,name,body in _secs:
+  _LI=f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LaboLycée · {name} · Labo Lycée Langevin</title><style>{open('../chapkit/theme.css').read().replace('__FONTS__','../fonts')}
 .wrap{{max-width:1000px;margin:0 auto;padding:18px 16px 40px}}a.back{{display:inline-block;margin-bottom:10px;color:var(--ink);font-weight:700;text-decoration:none}}
 h1{{margin:4px 0 6px;font-size:26px}}p.lead{{color:var(--mut);margin:0 0 14px;line-height:1.5}}
 nav.lv{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}}nav.lv a,a.free{{padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}}
@@ -278,11 +279,11 @@ ul{{list-style:none;margin:0 0 10px;padding:0}}li{{display:flex;gap:10px;align-i
 li .y{{flex:none;font-weight:700;color:var(--mut);min-width:3em}}li .t{{flex:1}}li em{{font-style:normal;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:4px}}
 a.pdf{{flex:none;padding:5px 10px;border:1.5px solid var(--line);border-radius:9px;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}}a.pdf:hover{{background:var(--soft)}}
 p.cr{{color:var(--mut);font-size:13px;margin-top:22px;line-height:1.5}}
-</style></head><body><div class="wrap"><a class="back" href="../index.html">← Accueil</a><h1>LaboLycée</h1>
+</style></head><body><div class="wrap"><a class="back" href="../index.html#{lv}">← Accueil · {name}</a><h1>LaboLycée · {name}</h1>
 <p class="lead">Les exercices du bac de physique-chimie de LaboLycée, triés par chapitre de ton cours, avec les révisions en ligne (cartes, QCM, défis). Ouvre un chapitre, puis choisis un exercice.</p>
 <a class="free" href="https://www.labolycee.org/" target="_blank" rel="noopener">labolycee.org ↗</a>
-<nav class="lv">{''.join(_nav)}</nav>{''.join(_secs)}
+{body}
 <p class="cr">Sujets et corrigés : © LaboLycée (labolycee.org). Ce site ne fait que les trier par chapitre.</p></div>
 <script>{open('../chapkit/mobile.js').read()}
 (()=>{{const h=location.hash.slice(1);const d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS')d.open=true}})();</script></body></html>"""
-os.makedirs('../site/labolycee',exist_ok=True);open('../site/labolycee/index.html','w').write(_LI);print('labolycee ok',sum(b.count('<details') for b in _secs))
+  os.makedirs('../site/labolycee',exist_ok=True);open(f'../site/labolycee/{lv}.html','w').write(_LI);print('labolycee',lv,body.count('<details'))
