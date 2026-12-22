@@ -10,6 +10,15 @@ def chapsrc(f):
     if md and os.path.exists(mp):src+='\n'+inc(open(mp).read())
     return src
 def use(t):return re.sub(r'^//@use (\w+) (\S+)\s*$',lambda m:f'const {m.group(1)}=(()=>{{const SAVE=window.CHAP;\n'+use(chapsrc(m.group(2)))+f'\nconst R=window.CHAP;window.CHAP=SAVE;return R}})();',t,flags=re.M)
+
+def pytab(src,lv,key,back):
+    L=json.load(open('pymap.json')).get(lv,{}).get(key,[])
+    if not L:return src
+    from urllib.parse import quote
+    K={'anim':(0,'Animation interactive : curseurs et boutons'),'expl':(1,'Version expliquée pas à pas (lecture auto)'),'prog':(2,'Programme à étudier ou à compléter')}
+    L=sorted(L,key=lambda x:K[x['k']][0])
+    items=[{'t':x['t'],'d':K[x['k']][1],'href':'../py/run.html?f='+quote(x['f'],safe='/')+'&t='+quote(x['t'],safe='')+'&r='+quote(back+'#python',safe='/#')+('&d='+quote('|'.join(x['d']),safe='|') if x['d'] else ''),'cta':'Lancer'} for x in L]
+    return src+'\nwindow.CHAP.tabs.push('+json.dumps({'id':'python','label':'Python','type':'labs','kick':'Python','title':'Les programmes Python du chapitre','html':'Ces animations tournent directement dans le navigateur, sans rien installer. Le code est visible et téléchargeable pour Thonny ou EduPython.','items':items},ensure_ascii=False)+');'
 STLK=open('stlkit.js').read()
 for f,out,md in [(f,'chapitres','manips') for f in sorted(glob.glob('chapters/ch*.js'))]+[(f,'premiere','manips_premiere') for f in sorted(glob.glob('chapters_premiere/ch*.js'))]+[(f,'seconde','manips_seconde') for f in sorted(glob.glob('chapters_seconde/ch*.js'))]:
     n=os.path.basename(f)[:-3];src=chapsrc(f)
@@ -22,6 +31,7 @@ for f,out,md in [(f,'chapitres','manips') for f in sorted(glob.glob('chapters/ch
         MM=json.load(open('mathsmap.json'))[out].get(num,[]);pg='maths-premiere' if out=='premiere' else 'maths-seconde'
         items=[{'t':l,'d':'Fiche animée','href':f'../outils/{pg}.html#{i}','cta':'Ouvrir la fiche'} for i,l in MM]+[{'t':'Toutes les fiches de maths','d':'Avec des exercices à valeurs aléatoires','href':f'../outils/{pg}.html#exercice','cta':'Ouvrir'}]
         src+='\nwindow.CHAP.tabs.push('+json.dumps({'id':'maths','label':'Outils maths ∫','type':'labs','kick':'Boîte à outils','title':'Les outils mathématiques de ce chapitre','html':'Ces fiches rappellent les outils de maths utilisés dans ce chapitre.','items':items},ensure_ascii=False)+');'
+    src=pytab(src,{'chapitres':'terminale'}.get(out,out),f'{int(num):02d}',f'../{out}/{n}.html')
     title=re.search(r"title:'([^']*)',tabs",src).group(1)
     html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,6 +49,7 @@ for lv,(out,lab) in STLN.items():
         if MM:
             items=[{'t':l,'d':'Fiche animée','href':f'../outils/{pg}.html#{i}','cta':'Ouvrir la fiche'} for pg,i,l in MM]
             src+='\nwindow.CHAP.tabs.push('+json.dumps({'id':'maths','label':'Outils maths ∫','type':'labs','kick':'Boîte à outils','title':'Les outils mathématiques de ce chapitre','html':'Ces fiches rappellent les outils de maths utilisés dans ce chapitre.','items':items},ensure_ascii=False)+');'
+        if lv in('bts','sti2'):src=pytab(src,lv,n[1:],f'../{out}/{n}.html')
         title=(re.search(r"window\.CHAP=(?:ST2|S2D)\(\{n:\d+,(?:f:'\w+',)?th:'\w+',t:'([^']*)'",src) or re.search(r"title:'([^']*)',tabs",src.split('window.CHAP={')[-1] if 'window.CHAP={' in src else src)).group(1)
         fam={'pcm':'PCM','spcl':'SPCL','elec':'','sig':'','c':''}[re.sub(r'\d','',n)];num=int(re.search(r"num:(\d+)",src.split('window.CHAP={')[-1]).group(1)) if lv=='bts' else int(re.sub(r'\D','',n))
         html=f'''<!DOCTYPE html>
@@ -47,3 +58,7 @@ for lv,(out,lab) in STLN.items():
 <noscript>Cette page nécessite JavaScript.</noscript>
 <script>{g}</script><script>{k}</script><script>{src}</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>{TY}</script></body></html>'''
         os.makedirs(f'../site/{out}',exist_ok=True);open(f'../site/{out}/{n}.html','w').write(html);print('built',out,n)
+
+# Lanceur Python (Pyodide auto-hébergé dans site/py/pyodide)
+os.makedirs('../site/py',exist_ok=True)
+open('../site/py/run.html','w').write(open('pyrun.tpl.html').read().replace('__THEME__',open('theme.css').read().replace('__FONTS__','../fonts')));print('built py/run')

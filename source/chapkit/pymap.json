@@ -1,0 +1,1659 @@
+{
+ "terminale": {
+  "01": [
+   {
+    "t": "Transfert de proton",
+    "k": "anim",
+    "f": "codes/terminale/01/1-Animation-Transfert-de-proton.py",
+    "d": []
+   },
+   {
+    "t": "PH et ions oxonium",
+    "k": "anim",
+    "f": "codes/terminale/01/2-Animation-pH-et-ions-oxonium.py",
+    "d": []
+   },
+   {
+    "t": "Dilution et pH",
+    "k": "anim",
+    "f": "codes/terminale/01/3-Animation-Dilution-et-pH.py",
+    "d": []
+   },
+   {
+    "t": "Transfert de proton",
+    "k": "expl",
+    "f": "codes/terminale/01/Explication-Transfert-de-proton.py",
+    "d": []
+   }
+  ],
+  "10": [
+   {
+    "t": "Acide fort et acide faible",
+    "k": "anim",
+    "f": "codes/terminale/10/Animation-Acide-fort-et-acide-faible.py",
+    "d": []
+   },
+   {
+    "t": "Solution tampon",
+    "k": "anim",
+    "f": "codes/terminale/10/Animation-Solution-tampon.py",
+    "d": []
+   },
+   {
+    "t": "Diagramme de prédominance 2",
+    "k": "prog",
+    "f": "codes/terminale/10/Diag-predominance-2.py",
+    "d": []
+   },
+   {
+    "t": "Diagramme de prédominance 3",
+    "k": "prog",
+    "f": "codes/terminale/10/Diag-predominance-3.py",
+    "d": []
+   },
+   {
+    "t": "Diagramme de prédominance 1",
+    "k": "prog",
+    "f": "codes/terminale/10/Diag-predominance-1.py",
+    "d": []
+   },
+   {
+    "t": "Acide fort et acide faible",
+    "k": "expl",
+    "f": "codes/terminale/10/Explication-Acide-fort-et-acide-faible.py",
+    "d": []
+   },
+   {
+    "t": "Solution tampon",
+    "k": "expl",
+    "f": "codes/terminale/10/Explication-Solution-tampon.py",
+    "d": []
+   },
+   {
+    "t": "Diagramme de distribution",
+    "k": "prog",
+    "f": "codes/terminale/10/Diagramme-distribution.py",
+    "d": []
+   },
+   {
+    "t": "Acide faible : concentrations finales",
+    "k": "prog",
+    "f": "codes/terminale/10/Concentration-finale.py",
+    "d": []
+   },
+   {
+    "t": "Acide faible : taux d’avancement",
+    "k": "prog",
+    "f": "codes/terminale/10/Taux-avancement.py",
+    "d": []
+   }
+  ],
+  "11": [
+   {
+    "t": "Diffraction Formes",
+    "k": "anim",
+    "f": "codes/terminale/11/Animation-Diffraction-Formes.py",
+    "d": []
+   },
+   {
+    "t": "Diffraction",
+    "k": "anim",
+    "f": "codes/terminale/11/Animation-Diffraction.py",
+    "d": []
+   },
+   {
+    "t": "Effet Doppler",
+    "k": "anim",
+    "f": "codes/terminale/11/Animation-Effet-Doppler.py",
+    "d": []
+   },
+   {
+    "t": "Interférences deux sources",
+    "k": "anim",
+    "f": "codes/terminale/11/Animation-Interferences-deux-sources.py",
+    "d": []
+   },
+   {
+    "t": "Interférences",
+    "k": "anim",
+    "f": "codes/terminale/11/Animation-Interferences.py",
+    "d": []
+   },
+   {
+    "t": "Onde progressive",
+    "k": "anim",
+    "f": "codes/terminale/11/Animation-Onde-progressive.py",
+    "d": []
+   },
+   {
+    "t": "Diffraction",
+    "k": "expl",
+    "f": "codes/terminale/11/Explication-Diffraction.py",
+    "d": []
+   },
+   {
+    "t": "Effet Doppler",
+    "k": "expl",
+    "f": "codes/terminale/11/Explication-Effet-Doppler.py",
+    "d": []
+   },
+   {
+    "t": "Interférences deux sources",
+    "k": "expl",
+    "f": "codes/terminale/11/Explication-Interferences-deux-sources.py",
+    "d": []
+   },
+   {
+    "t": "Onde progressive",
+    "k": "expl",
+    "f": "codes/terminale/11/Explication-Onde-progressive.py",
+    "d": []
+   },
+   {
+    "t": "Signaux sinusoïdaux",
+    "k": "prog",
+    "f": "codes/terminale/11/Signaux-sinusoidaux.py",
+    "d": []
+   },
+   {
+    "t": "Signaux sinusoïdaux (à compléter)",
+    "k": "prog",
+    "f": "codes/terminale/11/Signaux-sinusoidaux-eleve.py",
+    "d": []
+   }
+  ],
+  "12": [
+   {
+    "t": "Chocs efficaces",
+    "k": "anim",
+    "f": "codes/terminale/12/1-Animation-Chocs-efficaces.py",
+    "d": []
+   },
+   {
+    "t": "Rendement estérification",
+    "k": "anim",
+    "f": "codes/terminale/12/2-Animation-Rendement-esterification.py",
+    "d": []
+   },
+   {
+    "t": "Chromatographie CCM",
+    "k": "anim",
+    "f": "codes/terminale/12/3-Animation-Chromatographie-CCM.py",
+    "d": []
+   },
+   {
+    "t": "Mécanismes réactionnels",
+    "k": "anim",
+    "f": "codes/terminale/12/Animation-Mecanismes-reactionnels.py",
+    "d": []
+   },
+   {
+    "t": "Chocs efficaces",
+    "k": "expl",
+    "f": "codes/terminale/12/Explication-Chocs-efficaces.py",
+    "d": []
+   },
+   {
+    "t": "Chromatographie CCM",
+    "k": "expl",
+    "f": "codes/terminale/12/Explication-Chromatographie-CCM.py",
+    "d": []
+   },
+   {
+    "t": "Mécanismes réactionnels",
+    "k": "expl",
+    "f": "codes/terminale/12/Explication-Mecanismes-reactionnels.py",
+    "d": []
+   },
+   {
+    "t": "Rendement estérification",
+    "k": "expl",
+    "f": "codes/terminale/12/Explication-Rendement-esterification.py",
+    "d": []
+   }
+  ],
+  "13": [
+   {
+    "t": "Bilan radiatif de la Terre",
+    "k": "anim",
+    "f": "codes/terminale/13/Animation-Bilan-radiatif-de-la-Terre.py",
+    "d": []
+   },
+   {
+    "t": "Calorimétrie",
+    "k": "anim",
+    "f": "codes/terminale/13/Animation-Calorimetrie.py",
+    "d": []
+   },
+   {
+    "t": "Loi Gaz Parfait Piston",
+    "k": "anim",
+    "f": "codes/terminale/13/Animation-Loi-Gaz-Parfait-Piston.py",
+    "d": []
+   },
+   {
+    "t": "Refroidissement Newton",
+    "k": "anim",
+    "f": "codes/terminale/13/Animation-Refroidissement-Newton.py",
+    "d": []
+   },
+   {
+    "t": "Résistance thermique",
+    "k": "anim",
+    "f": "codes/terminale/13/Animation-Resistance-thermique.py",
+    "d": []
+   },
+   {
+    "t": "Bilan radiatif de la Terre",
+    "k": "expl",
+    "f": "codes/terminale/13/Explication-Bilan-radiatif-de-la-Terre.py",
+    "d": []
+   },
+   {
+    "t": "Calorimétrie",
+    "k": "expl",
+    "f": "codes/terminale/13/Explication-Calorimetrie.py",
+    "d": []
+   },
+   {
+    "t": "Résistance thermique",
+    "k": "expl",
+    "f": "codes/terminale/13/Explication-Resistance-thermique.py",
+    "d": []
+   }
+  ],
+  "14": [
+   {
+    "t": "Capteur capacitif",
+    "k": "anim",
+    "f": "codes/terminale/14/Animation-Capteur-capacitif.py",
+    "d": []
+   },
+   {
+    "t": "Circuit RC",
+    "k": "anim",
+    "f": "codes/terminale/14/Animation-Circuit-RC.py",
+    "d": []
+   },
+   {
+    "t": "Capteur capacitif",
+    "k": "expl",
+    "f": "codes/terminale/14/Explication-Capteur-capacitif.py",
+    "d": []
+   },
+   {
+    "t": "Histogramme de mesures de capacité",
+    "k": "prog",
+    "f": "codes/terminale/14/Histogramme-capa.py",
+    "d": [
+     "Donnees.txt"
+    ]
+   }
+  ],
+  "15": [
+   {
+    "t": "Lentilles",
+    "k": "anim",
+    "f": "codes/terminale/15/Animation-Lentilles.py",
+    "d": []
+   },
+   {
+    "t": "Lunette astronomique",
+    "k": "anim",
+    "f": "codes/terminale/15/Animation-Lunette-astronomique.py",
+    "d": []
+   },
+   {
+    "t": "Lunette astronomique",
+    "k": "expl",
+    "f": "codes/terminale/15/Explication-Lunette-astronomique.py",
+    "d": []
+   }
+  ],
+  "16": [
+   {
+    "t": "Cellule photovoltaïque",
+    "k": "anim",
+    "f": "codes/terminale/16/Animation-Cellule-photovoltaique.py",
+    "d": []
+   },
+   {
+    "t": "DEL et constante de Planck",
+    "k": "anim",
+    "f": "codes/terminale/16/Animation-DEL-et-constante-de-Planck.py",
+    "d": []
+   },
+   {
+    "t": "Effet photoélectrique",
+    "k": "anim",
+    "f": "codes/terminale/16/Animation-Effet-photoelectrique.py",
+    "d": []
+   },
+   {
+    "t": "Cellule photovoltaïque",
+    "k": "expl",
+    "f": "codes/terminale/16/Explication-Cellule-photovoltaique.py",
+    "d": []
+   },
+   {
+    "t": "DEL et constante de Planck",
+    "k": "expl",
+    "f": "codes/terminale/16/Explication-DEL-et-constante-de-Planck.py",
+    "d": []
+   }
+  ],
+  "17": [
+   {
+    "t": "Loi de Bernoulli",
+    "k": "anim",
+    "f": "codes/terminale/17/Animation-Loi-de-Bernoulli.py",
+    "d": []
+   },
+   {
+    "t": "Poussée d'Archimède",
+    "k": "anim",
+    "f": "codes/terminale/17/Animation-Poussee-dArchimede.py",
+    "d": []
+   },
+   {
+    "t": "Torricelli",
+    "k": "anim",
+    "f": "codes/terminale/17/Animation-Torricelli.py",
+    "d": []
+   },
+   {
+    "t": "Débit et loi de Bernoulli",
+    "k": "expl",
+    "f": "codes/terminale/17/Explication-Debit-et-loi-de-Bernoulli.py",
+    "d": []
+   },
+   {
+    "t": "Formule de Torricelli",
+    "k": "expl",
+    "f": "codes/terminale/17/Explication-Formule-de-Torricelli.py",
+    "d": []
+   },
+   {
+    "t": "Poussée d'Archimède",
+    "k": "expl",
+    "f": "codes/terminale/17/Explication-Poussee-dArchimede.py",
+    "d": []
+   }
+  ],
+  "02": [
+   {
+    "t": "Spectres infrarouges",
+    "k": "anim",
+    "f": "codes/terminale/02/Animation-Spectres-infrarouges.py",
+    "d": []
+   },
+   {
+    "t": "Spectrophotométrie Beer-Lambert",
+    "k": "anim",
+    "f": "codes/terminale/02/Animation-Spectrophotometrie-Beer-Lambert.py",
+    "d": []
+   },
+   {
+    "t": "Spectres infrarouges",
+    "k": "expl",
+    "f": "codes/terminale/02/Explication-Spectres-infrarouges.py",
+    "d": []
+   },
+   {
+    "t": "Spectrophotométrie Beer-Lambert",
+    "k": "expl",
+    "f": "codes/terminale/02/Explication-Spectrophotometrie-Beer-Lambert.py",
+    "d": []
+   },
+   {
+    "t": "Régression linéaire",
+    "k": "prog",
+    "f": "codes/terminale/02/Regression-lineaire.py",
+    "d": []
+   }
+  ],
+  "03": [
+   {
+    "t": "Colorimétrie pH",
+    "k": "anim",
+    "f": "codes/terminale/03/Animation-Colorimetrie-pH.py",
+    "d": []
+   },
+   {
+    "t": "Conductimétrie",
+    "k": "anim",
+    "f": "codes/terminale/03/Animation-Conductimetrie.py",
+    "d": []
+   },
+   {
+    "t": "Suivi pHmétrique",
+    "k": "anim",
+    "f": "codes/terminale/03/Animation-suivi-pHmetrique.py",
+    "d": []
+   },
+   {
+    "t": "Suivi conductimétrique",
+    "k": "expl",
+    "f": "codes/terminale/03/Explication-Suivi-conductimetrique.py",
+    "d": []
+   },
+   {
+    "t": "Suivi pH-métrique",
+    "k": "expl",
+    "f": "codes/terminale/03/Explication-Suivi-pH-metrique.py",
+    "d": []
+   },
+   {
+    "t": "Suivi pH-métrique",
+    "k": "prog",
+    "f": "codes/terminale/03/Suivi-pH-metrique.py",
+    "d": []
+   }
+  ],
+  "04": [
+   {
+    "t": "Lois de Soddy",
+    "k": "anim",
+    "f": "codes/terminale/04/Animation-Lois-de-Soddy.py",
+    "d": []
+   },
+   {
+    "t": "Radioactivité",
+    "k": "anim",
+    "f": "codes/terminale/04/Animation-Radioactivite.py",
+    "d": []
+   },
+   {
+    "t": "Lois de Soddy",
+    "k": "expl",
+    "f": "codes/terminale/04/Explication-Lois-de-Soddy.py",
+    "d": []
+   },
+   {
+    "t": "Radioactivité",
+    "k": "expl",
+    "f": "codes/terminale/04/Explication-Radioactivite.py",
+    "d": []
+   },
+   {
+    "t": "Décroissance radioactive",
+    "k": "prog",
+    "f": "codes/terminale/04/Decroissance-radioactive.py",
+    "d": []
+   }
+  ],
+  "05": [
+   {
+    "t": "Cinétique chimique",
+    "k": "anim",
+    "f": "codes/terminale/05/Animation-Cinetique-chimique.py",
+    "d": []
+   },
+   {
+    "t": "Cinétique chimique",
+    "k": "expl",
+    "f": "codes/terminale/05/Explication-Cinetique-chimique.py",
+    "d": []
+   },
+   {
+    "t": "Suivi cinétique",
+    "k": "prog",
+    "f": "codes/terminale/05/Suivi-cinetique.py",
+    "d": [
+     "Donnees.txt"
+    ]
+   }
+  ],
+  "06": [
+   {
+    "t": "Construction vecteur",
+    "k": "anim",
+    "f": "codes/terminale/06/Animation-Construction-vecteur.py",
+    "d": []
+   },
+   {
+    "t": "Mouvement rectiligne et primitives",
+    "k": "anim",
+    "f": "codes/terminale/06/Animation-Mouvement-rectiligne-et-primitives.py",
+    "d": []
+   },
+   {
+    "t": "Repère de Frenet",
+    "k": "anim",
+    "f": "codes/terminale/06/Animation-Repere-de-Frenet.py",
+    "d": []
+   },
+   {
+    "t": "Mouvement rectiligne et primitives",
+    "k": "expl",
+    "f": "codes/terminale/06/Explication-Mouvement-rectiligne-et-primitives.py",
+    "d": []
+   },
+   {
+    "t": "Repère de Frenet",
+    "k": "expl",
+    "f": "codes/terminale/06/Explication-Repere-de-Frenet.py",
+    "d": []
+   },
+   {
+    "t": "Accélération d’une centrifugeuse",
+    "k": "prog",
+    "f": "codes/terminale/06/centrifugeuse-acceleration.py",
+    "d": [
+     "Donnees.txt"
+    ]
+   },
+   {
+    "t": "Accélération d’une centrifugeuse (à compléter)",
+    "k": "prog",
+    "f": "codes/terminale/06/centrifugeuse-acceleration-eleve.py",
+    "d": [
+     "Donnees.txt"
+    ]
+   }
+  ],
+  "07": [
+   {
+    "t": "Chute",
+    "k": "anim",
+    "f": "codes/terminale/07/Animation-Chute.py",
+    "d": []
+   },
+   {
+    "t": "Lancer",
+    "k": "anim",
+    "f": "codes/terminale/07/Animation-Lancer.py",
+    "d": []
+   },
+   {
+    "t": "Mouvement avec frottements",
+    "k": "anim",
+    "f": "codes/terminale/07/Animation-Mouvement-avec-frottements.py",
+    "d": []
+   },
+   {
+    "t": "Mouvement dans le champ de pesanteur",
+    "k": "anim",
+    "f": "codes/terminale/07/Animation-Mouvement-dans-le-champ-de-pesanteur.py",
+    "d": []
+   },
+   {
+    "t": "Particule dans un condensateur",
+    "k": "anim",
+    "f": "codes/terminale/07/Animation-Particule-dans-un-condensateur.py",
+    "d": []
+   },
+   {
+    "t": "Mouvement avec frottements",
+    "k": "expl",
+    "f": "codes/terminale/07/Explication-Mouvement-avec-frottements.py",
+    "d": []
+   },
+   {
+    "t": "Mouvement dans le champ de pesanteur",
+    "k": "expl",
+    "f": "codes/terminale/07/Explication-Mouvement-dans-le-champ-de-pesanteur.py",
+    "d": []
+   },
+   {
+    "t": "Particule dans un condensateur",
+    "k": "expl",
+    "f": "codes/terminale/07/Explication-Particule-dans-un-condensateur.py",
+    "d": []
+   },
+   {
+    "t": "Aspects énergétiques d’un rebond",
+    "k": "prog",
+    "f": "codes/terminale/07/Aspects-energetiques.py",
+    "d": [
+     "PointageRebondLift.csv",
+     "PointageRebondPlat.csv"
+    ]
+   }
+  ],
+  "08": [
+   {
+    "t": "Kepler 1",
+    "k": "anim",
+    "f": "codes/terminale/08/Animation-Kepler-1.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 2 applications",
+    "k": "anim",
+    "f": "codes/terminale/08/Animation-Kepler-2-applications.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 2",
+    "k": "anim",
+    "f": "codes/terminale/08/Animation-Kepler-2.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 3 Jupiter",
+    "k": "anim",
+    "f": "codes/terminale/08/Animation-Kepler-3-Jupiter.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 3 Système solaire",
+    "k": "anim",
+    "f": "codes/terminale/08/Animation-Kepler-3-Systeme-solaire.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 3 applications",
+    "k": "anim",
+    "f": "codes/terminale/08/Animation-Kepler-3-applications.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 1",
+    "k": "expl",
+    "f": "codes/terminale/08/Explication-Kepler-1.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 2 applications",
+    "k": "expl",
+    "f": "codes/terminale/08/Explication-Kepler-2-applications.py",
+    "d": []
+   },
+   {
+    "t": "Kepler 3 applications",
+    "k": "expl",
+    "f": "codes/terminale/08/Explication-Kepler-3-applications.py",
+    "d": []
+   },
+   {
+    "t": "Troisième loi de Kepler",
+    "k": "prog",
+    "f": "codes/terminale/08/Loi-Kepler.py",
+    "d": []
+   }
+  ],
+  "09": [
+   {
+    "t": "Pile et accumulateur",
+    "k": "anim",
+    "f": "codes/terminale/09/Animation-Pile-et-accumulateur.py",
+    "d": []
+   },
+   {
+    "t": "Pile vs Electrolyse",
+    "k": "anim",
+    "f": "codes/terminale/09/Animation-Pile-vs-Electrolyse.py",
+    "d": []
+   },
+   {
+    "t": "Équilibre dynamique",
+    "k": "anim",
+    "f": "codes/terminale/09/Animation-Equilibre-dynamique.py",
+    "d": []
+   },
+   {
+    "t": "Pile et accumulateur",
+    "k": "expl",
+    "f": "codes/terminale/09/Explication-Pile-et-accumulateur.py",
+    "d": []
+   },
+   {
+    "t": "Équilibre dynamique",
+    "k": "expl",
+    "f": "codes/terminale/09/Explication-Equilibre-dynamique.py",
+    "d": []
+   }
+  ]
+ },
+ "premiere": {
+  "01": [
+   {
+    "t": "Quantité de matière",
+    "k": "anim",
+    "f": "codes/premiere/01/Animation-Quantite-de-matiere.py",
+    "d": []
+   },
+   {
+    "t": "Quantité de matière",
+    "k": "expl",
+    "f": "codes/premiere/01/Explication-Quantite-de-matiere.py",
+    "d": []
+   }
+  ],
+  "02": [
+   {
+    "t": "Tableau d'avancement",
+    "k": "anim",
+    "f": "codes/premiere/02/Animation-Tableau-davancement.py",
+    "d": []
+   },
+   {
+    "t": "Tableau d'avancement",
+    "k": "expl",
+    "f": "codes/premiere/02/Explication-Tableau-davancement.py",
+    "d": []
+   },
+   {
+    "t": "Avancement et état final",
+    "k": "prog",
+    "f": "codes/premiere/02/Avancement.py",
+    "d": []
+   },
+   {
+    "t": "Modéliser l’état final",
+    "k": "prog",
+    "f": "codes/premiere/02/Modelisation.py",
+    "d": []
+   },
+   {
+    "t": "Modéliser l’état final (à compléter)",
+    "k": "prog",
+    "f": "codes/premiere/02/Modelisation-eleve.py",
+    "d": []
+   }
+  ],
+  "03": [
+   {
+    "t": "Titrage d'oxydoréduction",
+    "k": "anim",
+    "f": "codes/premiere/03/Animation-Titrage-doxydoreduction.py",
+    "d": []
+   },
+   {
+    "t": "Titrage d'oxydoréduction",
+    "k": "expl",
+    "f": "codes/premiere/03/Explication-Titrage-doxydoreduction.py",
+    "d": []
+   }
+  ],
+  "04": [
+   {
+    "t": "Synthèses des couleurs",
+    "k": "anim",
+    "f": "codes/premiere/04/Animation-Syntheses-des-couleurs.py",
+    "d": []
+   },
+   {
+    "t": "Synthèses des couleurs",
+    "k": "expl",
+    "f": "codes/premiere/04/Explication-Syntheses-des-couleurs.py",
+    "d": []
+   }
+  ],
+  "05": [
+   {
+    "t": "Photon et niveaux d'énergie",
+    "k": "anim",
+    "f": "codes/premiere/05/Animation-Photon-et-niveaux-denergie.py",
+    "d": []
+   },
+   {
+    "t": "Photon et niveaux d'énergie",
+    "k": "expl",
+    "f": "codes/premiere/05/Explication-Photon-et-niveaux-denergie.py",
+    "d": []
+   }
+  ],
+  "06": [
+   {
+    "t": "Relation de conjugaison",
+    "k": "anim",
+    "f": "codes/premiere/06/Animation-Relation-de-conjugaison.py",
+    "d": []
+   },
+   {
+    "t": "Relation de conjugaison",
+    "k": "expl",
+    "f": "codes/premiere/06/Explication-Relation-de-conjugaison.py",
+    "d": []
+   }
+  ],
+  "07": [
+   {
+    "t": "Géométrie et polarité",
+    "k": "anim",
+    "f": "codes/premiere/07/Animation-Geometrie-et-polarite.py",
+    "d": []
+   },
+   {
+    "t": "Géométrie et polarité",
+    "k": "expl",
+    "f": "codes/premiere/07/Explication-Geometrie-et-polarite.py",
+    "d": []
+   }
+  ],
+  "08": [
+   {
+    "t": "Nomenclature et familles",
+    "k": "anim",
+    "f": "codes/premiere/08/Animation-Nomenclature-et-familles.py",
+    "d": []
+   },
+   {
+    "t": "Nomenclature et familles",
+    "k": "expl",
+    "f": "codes/premiere/08/Explication-Nomenclature-et-familles.py",
+    "d": []
+   }
+  ],
+  "09": [
+   {
+    "t": "Ondes progressives",
+    "k": "anim",
+    "f": "codes/premiere/09/Animation-Ondes-progressives.py",
+    "d": []
+   },
+   {
+    "t": "Ondes progressives",
+    "k": "expl",
+    "f": "codes/premiere/09/Explication-Ondes-progressives.py",
+    "d": []
+   },
+   {
+    "t": "Signal périodique : amplitude",
+    "k": "prog",
+    "f": "codes/premiere/09/amplitude.py",
+    "d": []
+   },
+   {
+    "t": "Signal périodique : période",
+    "k": "prog",
+    "f": "codes/premiere/09/periode.py",
+    "d": []
+   },
+   {
+    "t": "Simulation d’une propagation",
+    "k": "prog",
+    "f": "codes/premiere/09/simulation-propagation.py",
+    "d": []
+   }
+  ],
+  "10": [
+   {
+    "t": "Forces et variation de vitesse",
+    "k": "anim",
+    "f": "codes/premiere/10/Animation-Forces-et-variation-de-vitesse.py",
+    "d": []
+   },
+   {
+    "t": "Forces et variation de vitesse",
+    "k": "expl",
+    "f": "codes/premiere/10/Explication-Forces-et-variation-de-vitesse.py",
+    "d": []
+   },
+   {
+    "t": "Construire un vecteur",
+    "k": "anim",
+    "f": "codes/premiere/10/Animation-Construction-vecteur.py",
+    "d": []
+   },
+   {
+    "t": "Vecteur variation de vitesse (qualitatif)",
+    "k": "prog",
+    "f": "codes/premiere/10/vvv-qualitatif.py",
+    "d": []
+   },
+   {
+    "t": "Vecteur variation de vitesse (qualitatif, à compléter)",
+    "k": "prog",
+    "f": "codes/premiere/10/vvv-qualitatif-eleve.py",
+    "d": []
+   },
+   {
+    "t": "Vecteur variation de vitesse (quantitatif)",
+    "k": "prog",
+    "f": "codes/premiere/10/vvv-quantitatif.py",
+    "d": []
+   },
+   {
+    "t": "Vecteur variation de vitesse (quantitatif, à compléter)",
+    "k": "prog",
+    "f": "codes/premiere/10/vvv-quantitatif-eleve.py",
+    "d": []
+   }
+  ],
+  "11": [
+   {
+    "t": "Énergie mécanique du skateur",
+    "k": "anim",
+    "f": "codes/premiere/11/Animation-Energie-mecanique-du-skateur.py",
+    "d": []
+   },
+   {
+    "t": "Énergie mécanique du skateur",
+    "k": "expl",
+    "f": "codes/premiere/11/Explication-Energie-mecanique-du-skateur.py",
+    "d": []
+   },
+   {
+    "t": "Bilan énergétique",
+    "k": "prog",
+    "f": "codes/premiere/11/Bilan-energetique.py",
+    "d": []
+   },
+   {
+    "t": "Bilan énergétique (à compléter)",
+    "k": "prog",
+    "f": "codes/premiere/11/Bilan-energetique-eleve.py",
+    "d": []
+   }
+  ],
+  "12": [
+   {
+    "t": "Énergie de combustion",
+    "k": "anim",
+    "f": "codes/premiere/12/Animation-Energie-de-combustion.py",
+    "d": []
+   },
+   {
+    "t": "Énergie de combustion",
+    "k": "expl",
+    "f": "codes/premiere/12/Explication-Energie-de-combustion.py",
+    "d": []
+   }
+  ],
+  "13": [
+   {
+    "t": "Dissolution d'un solide ionique",
+    "k": "anim",
+    "f": "codes/premiere/13/Animation-Dissolution-dun-solide-ionique.py",
+    "d": []
+   },
+   {
+    "t": "Dissolution d'un solide ionique",
+    "k": "expl",
+    "f": "codes/premiere/13/Explication-Dissolution-dun-solide-ionique.py",
+    "d": []
+   }
+  ],
+  "14": [
+   {
+    "t": "Synthèse et rendement",
+    "k": "anim",
+    "f": "codes/premiere/14/Animation-Synthese-et-rendement.py",
+    "d": []
+   },
+   {
+    "t": "Synthèse et rendement",
+    "k": "expl",
+    "f": "codes/premiere/14/Explication-Synthese-et-rendement.py",
+    "d": []
+   }
+  ],
+  "15": [
+   {
+    "t": "Interactions et champs",
+    "k": "anim",
+    "f": "codes/premiere/15/Animation-Interactions-et-champs.py",
+    "d": []
+   },
+   {
+    "t": "Interactions et champs",
+    "k": "expl",
+    "f": "codes/premiere/15/Explication-Interactions-et-champs.py",
+    "d": []
+   }
+  ],
+  "16": [
+   {
+    "t": "Source réelle et rendement",
+    "k": "anim",
+    "f": "codes/premiere/16/Animation-Source-reelle-et-rendement.py",
+    "d": []
+   },
+   {
+    "t": "Source réelle et rendement",
+    "k": "expl",
+    "f": "codes/premiere/16/Explication-Source-reelle-et-rendement.py",
+    "d": []
+   }
+  ],
+  "17": [
+   {
+    "t": "Pression des fluides",
+    "k": "anim",
+    "f": "codes/premiere/17/Animation-Pression-des-fluides.py",
+    "d": []
+   },
+   {
+    "t": "Pression des fluides",
+    "k": "expl",
+    "f": "codes/premiere/17/Explication-Pression-des-fluides.py",
+    "d": []
+   }
+  ]
+ },
+ "seconde": {
+  "01": [
+   {
+    "t": "Identifier une espèce chimique",
+    "k": "anim",
+    "f": "codes/seconde/01/Animation-Identifier-une-espece-chimique.py",
+    "d": []
+   },
+   {
+    "t": "Identifier une espèce chimique",
+    "k": "expl",
+    "f": "codes/seconde/01/Explication-Identifier-une-espece-chimique.py",
+    "d": []
+   }
+  ],
+  "10": [
+   {
+    "t": "Circuits électriques",
+    "k": "anim",
+    "f": "codes/seconde/10/Animation-Circuits-electriques.py",
+    "d": []
+   },
+   {
+    "t": "Circuits électriques",
+    "k": "expl",
+    "f": "codes/seconde/10/Explication-Circuits-electriques.py",
+    "d": []
+   },
+   {
+    "t": "Loi d’Ohm",
+    "k": "prog",
+    "f": "codes/seconde/10/Loi-d-Ohm.py",
+    "d": []
+   },
+   {
+    "t": "Loi d’Ohm (à compléter)",
+    "k": "prog",
+    "f": "codes/seconde/10/Loi-d-Ohm-eleve.py",
+    "d": []
+   }
+  ],
+  "02": [
+   {
+    "t": "Dissolution et dilution",
+    "k": "anim",
+    "f": "codes/seconde/02/Animation-Dissolution-et-dilution.py",
+    "d": []
+   },
+   {
+    "t": "Dissolution et dilution",
+    "k": "expl",
+    "f": "codes/seconde/02/Explication-Dissolution-et-dilution.py",
+    "d": []
+   },
+   {
+    "t": "Précision de la verrerie",
+    "k": "prog",
+    "f": "codes/seconde/02/Precision-verrerie.py",
+    "d": []
+   },
+   {
+    "t": "Précision de la verrerie (à compléter)",
+    "k": "prog",
+    "f": "codes/seconde/02/Precision-verrerie-eleve.py",
+    "d": []
+   }
+  ],
+  "03": [
+   {
+    "t": "Chronophotographie et vecteur vitesse",
+    "k": "anim",
+    "f": "codes/seconde/03/Animation-Chronophotographie-et-vecteur-vitesse.py",
+    "d": []
+   },
+   {
+    "t": "Chronophotographie et vecteur vitesse",
+    "k": "expl",
+    "f": "codes/seconde/03/Explication-Chronophotographie-et-vecteur-vitesse.py",
+    "d": []
+   },
+   {
+    "t": "Construire un vecteur",
+    "k": "anim",
+    "f": "codes/seconde/03/Animation-Construction-vecteur.py",
+    "d": []
+   },
+   {
+    "t": "Vecteurs vitesse : mouvement parabolique",
+    "k": "prog",
+    "f": "codes/seconde/03/mvt-parabolique.py",
+    "d": []
+   },
+   {
+    "t": "Vecteurs vitesse : mouvement parabolique (à compléter)",
+    "k": "prog",
+    "f": "codes/seconde/03/mvt-parabolique-eleve.py",
+    "d": []
+   },
+   {
+    "t": "Vecteurs vitesse : mouvement rectiligne",
+    "k": "prog",
+    "f": "codes/seconde/03/mvt-rectiligne.py",
+    "d": [
+     "pointage.csv"
+    ]
+   },
+   {
+    "t": "Vecteurs vitesse : mouvement rectiligne (à compléter)",
+    "k": "prog",
+    "f": "codes/seconde/03/mvt-rectiligne-eleve.py",
+    "d": [
+     "pointage.csv"
+    ]
+   }
+  ],
+  "04": [
+   {
+    "t": "Forces et principe d'inertie",
+    "k": "anim",
+    "f": "codes/seconde/04/Animation-Forces-et-principe-dinertie.py",
+    "d": []
+   },
+   {
+    "t": "Forces et principe d'inertie",
+    "k": "expl",
+    "f": "codes/seconde/04/Explication-Forces-et-principe-dinertie.py",
+    "d": []
+   }
+  ],
+  "05": [
+   {
+    "t": "Construire un atome",
+    "k": "anim",
+    "f": "codes/seconde/05/Animation-Construire-un-atome.py",
+    "d": []
+   },
+   {
+    "t": "Construire un atome",
+    "k": "expl",
+    "f": "codes/seconde/05/Explication-Construire-un-atome.py",
+    "d": []
+   }
+  ],
+  "06": [
+   {
+    "t": "Structure électronique et Lewis",
+    "k": "anim",
+    "f": "codes/seconde/06/Animation-Structure-electronique-et-Lewis.py",
+    "d": []
+   },
+   {
+    "t": "Structure électronique et Lewis",
+    "k": "expl",
+    "f": "codes/seconde/06/Explication-Structure-electronique-et-Lewis.py",
+    "d": []
+   },
+   {
+    "t": "Schémas de Lewis",
+    "k": "anim",
+    "f": "codes/seconde/06/Animation-Lewis.py",
+    "d": []
+   }
+  ],
+  "07": [
+   {
+    "t": "Réactif limitant",
+    "k": "anim",
+    "f": "codes/seconde/07/Animation-Reactif-limitant.py",
+    "d": []
+   },
+   {
+    "t": "Réactif limitant",
+    "k": "expl",
+    "f": "codes/seconde/07/Explication-Reactif-limitant.py",
+    "d": []
+   }
+  ],
+  "08": [
+   {
+    "t": "Le son",
+    "k": "anim",
+    "f": "codes/seconde/08/Animation-Le-son.py",
+    "d": []
+   },
+   {
+    "t": "Le son",
+    "k": "expl",
+    "f": "codes/seconde/08/Explication-Le-son.py",
+    "d": []
+   }
+  ],
+  "09": [
+   {
+    "t": "Réfraction et lentilles",
+    "k": "anim",
+    "f": "codes/seconde/09/Animation-Refraction-et-lentilles.py",
+    "d": []
+   },
+   {
+    "t": "Réfraction et lentilles",
+    "k": "expl",
+    "f": "codes/seconde/09/Explication-Refraction-et-lentilles.py",
+    "d": []
+   },
+   {
+    "t": "Lentilles",
+    "k": "anim",
+    "f": "codes/seconde/09/Animation-Lentilles.py",
+    "d": []
+   }
+  ]
+ },
+ "sti2": {
+  "01": [
+   {
+    "t": "Puissance énergie rendement",
+    "k": "anim",
+    "f": "codes/sti2/01/Animation-Puissance-energie-rendement.py",
+    "d": []
+   },
+   {
+    "t": "Puissance énergie rendement",
+    "k": "expl",
+    "f": "codes/sti2/01/Explication-Puissance-energie-rendement.py",
+    "d": []
+   }
+  ],
+  "10": [
+   {
+    "t": "Spectre et transmission d'un signal",
+    "k": "anim",
+    "f": "codes/sti2/10/Animation-Spectre-et-transmission-dun-signal.py",
+    "d": []
+   },
+   {
+    "t": "Spectre et transmission d'un signal",
+    "k": "expl",
+    "f": "codes/sti2/10/Explication-Spectre-et-transmission-dun-signal.py",
+    "d": []
+   },
+   {
+    "t": "Signal et spectre",
+    "k": "anim",
+    "f": "codes/sti2/10/Animation-Signal-spectre.py",
+    "d": []
+   },
+   {
+    "t": "Superposition de deux ondes",
+    "k": "anim",
+    "f": "codes/sti2/10/superposition-ondes.py",
+    "d": []
+   },
+   {
+    "t": "Superposition d’ondes (barres)",
+    "k": "anim",
+    "f": "codes/sti2/10/supondesbarres.py",
+    "d": []
+   }
+  ],
+  "11": [
+   {
+    "t": "Niveau sonore et distance",
+    "k": "anim",
+    "f": "codes/sti2/11/Animation-Niveau-sonore-et-distance.py",
+    "d": []
+   },
+   {
+    "t": "Niveau sonore et distance",
+    "k": "expl",
+    "f": "codes/sti2/11/Explication-Niveau-sonore-et-distance.py",
+    "d": []
+   },
+   {
+    "t": "Niveau sonore dans une salle de classe",
+    "k": "anim",
+    "f": "codes/sti2/11/Animation-Salle-de-classe.py",
+    "d": []
+   }
+  ],
+  "12": [
+   {
+    "t": "Antennes modulation et fibre optique",
+    "k": "anim",
+    "f": "codes/sti2/12/Animation-Antennes-modulation-et-fibre-optique.py",
+    "d": []
+   },
+   {
+    "t": "Antennes modulation et fibre optique",
+    "k": "expl",
+    "f": "codes/sti2/12/Explication-Antennes-modulation-et-fibre-optique.py",
+    "d": []
+   }
+  ],
+  "13": [
+   {
+    "t": "Puissances en régime sinusoïdal",
+    "k": "anim",
+    "f": "codes/sti2/13/Animation-Puissances-en-regime-sinusoidal.py",
+    "d": []
+   },
+   {
+    "t": "Puissances en régime sinusoïdal",
+    "k": "expl",
+    "f": "codes/sti2/13/Explication-Puissances-en-regime-sinusoidal.py",
+    "d": []
+   }
+  ],
+  "14": [
+   {
+    "t": "Décroissance radioactive et datation",
+    "k": "anim",
+    "f": "codes/sti2/14/Animation-Decroissance-radioactive-et-datation.py",
+    "d": []
+   },
+   {
+    "t": "Décroissance radioactive et datation",
+    "k": "expl",
+    "f": "codes/sti2/14/Explication-Decroissance-radioactive-et-datation.py",
+    "d": []
+   }
+  ],
+  "15": [
+   {
+    "t": "Fission fusion et défaut de masse",
+    "k": "anim",
+    "f": "codes/sti2/15/Animation-Fission-fusion-et-defaut-de-masse.py",
+    "d": []
+   },
+   {
+    "t": "Fission fusion et défaut de masse",
+    "k": "expl",
+    "f": "codes/sti2/15/Explication-Fission-fusion-et-defaut-de-masse.py",
+    "d": []
+   }
+  ],
+  "16": [
+   {
+    "t": "Transport haute tension et pertes Joule",
+    "k": "anim",
+    "f": "codes/sti2/16/Animation-Transport-haute-tension-et-pertes-Joule.py",
+    "d": []
+   },
+   {
+    "t": "Transport haute tension et pertes Joule",
+    "k": "expl",
+    "f": "codes/sti2/16/Explication-Transport-haute-tension-et-pertes-Joule.py",
+    "d": []
+   }
+  ],
+  "17": [
+   {
+    "t": "Pression des fluides et vérin",
+    "k": "anim",
+    "f": "codes/sti2/17/Animation-Pression-des-fluides-et-verin.py",
+    "d": []
+   },
+   {
+    "t": "Pression des fluides et vérin",
+    "k": "expl",
+    "f": "codes/sti2/17/Explication-Pression-des-fluides-et-verin.py",
+    "d": []
+   }
+  ],
+  "02": [
+   {
+    "t": "Résistance thermique d'un mur",
+    "k": "anim",
+    "f": "codes/sti2/02/Animation-Resistance-thermique-dun-mur.py",
+    "d": []
+   },
+   {
+    "t": "Résistance thermique d'un mur",
+    "k": "expl",
+    "f": "codes/sti2/02/Explication-Resistance-thermique-dun-mur.py",
+    "d": []
+   }
+  ],
+  "03": [
+   {
+    "t": "Courbe de chauffage de l'eau",
+    "k": "anim",
+    "f": "codes/sti2/03/Animation-Courbe-de-chauffage-de-leau.py",
+    "d": []
+   },
+   {
+    "t": "Courbe de chauffage de l'eau",
+    "k": "expl",
+    "f": "codes/sti2/03/Explication-Courbe-de-chauffage-de-leau.py",
+    "d": []
+   }
+  ],
+  "04": [
+   {
+    "t": "Panneau photovoltaïque",
+    "k": "anim",
+    "f": "codes/sti2/04/Animation-Panneau-photovoltaique.py",
+    "d": []
+   },
+   {
+    "t": "Panneau photovoltaïque",
+    "k": "expl",
+    "f": "codes/sti2/04/Explication-Panneau-photovoltaique.py",
+    "d": []
+   }
+  ],
+  "05": [
+   {
+    "t": "Rotation moment et moteur",
+    "k": "anim",
+    "f": "codes/sti2/05/Animation-Rotation-moment-et-moteur.py",
+    "d": []
+   },
+   {
+    "t": "Rotation moment et moteur",
+    "k": "expl",
+    "f": "codes/sti2/05/Explication-Rotation-moment-et-moteur.py",
+    "d": []
+   }
+  ],
+  "06": [
+   {
+    "t": "Véhicule PFD et frottements",
+    "k": "anim",
+    "f": "codes/sti2/06/Animation-Vehicule-PFD-et-frottements.py",
+    "d": []
+   },
+   {
+    "t": "Véhicule PFD et frottements",
+    "k": "expl",
+    "f": "codes/sti2/06/Explication-Vehicule-PFD-et-frottements.py",
+    "d": []
+   }
+  ],
+  "07": [
+   {
+    "t": "Pile accumulateur et pile à combustible",
+    "k": "anim",
+    "f": "codes/sti2/07/Animation-Pile-accumulateur-et-pile-a-combustible.py",
+    "d": []
+   },
+   {
+    "t": "Pile accumulateur et pile à combustible",
+    "k": "expl",
+    "f": "codes/sti2/07/Explication-Pile-accumulateur-et-pile-a-combustible.py",
+    "d": []
+   }
+  ],
+  "08": [
+   {
+    "t": "PH et dilution",
+    "k": "anim",
+    "f": "codes/sti2/08/Animation-pH-et-dilution.py",
+    "d": []
+   },
+   {
+    "t": "PH et dilution",
+    "k": "expl",
+    "f": "codes/sti2/08/Explication-pH-et-dilution.py",
+    "d": []
+   }
+  ],
+  "09": [
+   {
+    "t": "Combustion et pouvoir calorifique",
+    "k": "anim",
+    "f": "codes/sti2/09/Animation-Combustion-et-pouvoir-calorifique.py",
+    "d": []
+   },
+   {
+    "t": "Combustion et pouvoir calorifique",
+    "k": "expl",
+    "f": "codes/sti2/09/Explication-Combustion-et-pouvoir-calorifique.py",
+    "d": []
+   }
+  ]
+ },
+ "bts": {
+  "00": [
+   {
+    "t": "Préfixes et puissances de dix",
+    "k": "anim",
+    "f": "codes/bts/00/Animation-Prefixes-et-puissances-de-dix.py",
+    "d": []
+   },
+   {
+    "t": "Préfixes et puissances de dix",
+    "k": "expl",
+    "f": "codes/bts/00/Explication-Prefixes-et-puissances-de-dix.py",
+    "d": []
+   }
+  ],
+  "01": [
+   {
+    "t": "Mesures et incertitudes",
+    "k": "anim",
+    "f": "codes/bts/01/Animation-Mesures-et-incertitudes.py",
+    "d": []
+   },
+   {
+    "t": "Mesures et incertitudes",
+    "k": "expl",
+    "f": "codes/bts/01/Explication-Mesures-et-incertitudes.py",
+    "d": []
+   }
+  ],
+  "10": [
+   {
+    "t": "Échantillonnage et CAN",
+    "k": "anim",
+    "f": "codes/bts/10/Animation-Echantillonnage-et-CAN.py",
+    "d": []
+   },
+   {
+    "t": "Échantillonnage et CAN",
+    "k": "expl",
+    "f": "codes/bts/10/Explication-Echantillonnage-et-CAN.py",
+    "d": []
+   }
+  ],
+  "02": [
+   {
+    "t": "Pont diviseur et Thévenin",
+    "k": "anim",
+    "f": "codes/bts/02/Animation-Pont-diviseur-et-Thevenin.py",
+    "d": []
+   },
+   {
+    "t": "Pont diviseur et Thévenin",
+    "k": "expl",
+    "f": "codes/bts/02/Explication-Pont-diviseur-et-Thevenin.py",
+    "d": []
+   }
+  ],
+  "03": [
+   {
+    "t": "Oscilloscope",
+    "k": "anim",
+    "f": "codes/bts/03/Animation-Oscilloscope.py",
+    "d": []
+   },
+   {
+    "t": "Oscilloscope",
+    "k": "expl",
+    "f": "codes/bts/03/Explication-Oscilloscope.py",
+    "d": []
+   }
+  ],
+  "04": [
+   {
+    "t": "Fourier et filtrage",
+    "k": "anim",
+    "f": "codes/bts/04/Animation-Fourier-et-filtrage.py",
+    "d": []
+   },
+   {
+    "t": "Fourier et filtrage",
+    "k": "expl",
+    "f": "codes/bts/04/Explication-Fourier-et-filtrage.py",
+    "d": []
+   }
+  ],
+  "05": [
+   {
+    "t": "Valeur efficace et puissance",
+    "k": "anim",
+    "f": "codes/bts/05/Animation-Valeur-efficace-et-puissance.py",
+    "d": []
+   },
+   {
+    "t": "Valeur efficace et puissance",
+    "k": "expl",
+    "f": "codes/bts/05/Explication-Valeur-efficace-et-puissance.py",
+    "d": []
+   }
+  ],
+  "06": [
+   {
+    "t": "Impédance complexe",
+    "k": "anim",
+    "f": "codes/bts/06/Animation-Impedance-complexe.py",
+    "d": []
+   },
+   {
+    "t": "Impédance complexe",
+    "k": "expl",
+    "f": "codes/bts/06/Explication-Impedance-complexe.py",
+    "d": []
+   }
+  ],
+  "07": [
+   {
+    "t": "Fonction de transfert",
+    "k": "anim",
+    "f": "codes/bts/07/Animation-Fonction-de-transfert.py",
+    "d": []
+   },
+   {
+    "t": "Fonction de transfert",
+    "k": "expl",
+    "f": "codes/bts/07/Explication-Fonction-de-transfert.py",
+    "d": []
+   }
+  ],
+  "08": [
+   {
+    "t": "Diagramme de Bode",
+    "k": "anim",
+    "f": "codes/bts/08/Animation-Diagramme-de-Bode.py",
+    "d": []
+   },
+   {
+    "t": "Diagramme de Bode",
+    "k": "expl",
+    "f": "codes/bts/08/Explication-Diagramme-de-Bode.py",
+    "d": []
+   }
+  ],
+  "09": [
+   {
+    "t": "Systèmes à ALI",
+    "k": "anim",
+    "f": "codes/bts/09/Animation-Systemes-a-ALI.py",
+    "d": []
+   },
+   {
+    "t": "Systèmes à ALI",
+    "k": "expl",
+    "f": "codes/bts/09/Explication-Systemes-a-ALI.py",
+    "d": []
+   }
+  ]
+ }
+}
