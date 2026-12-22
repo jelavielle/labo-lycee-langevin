@@ -12,7 +12,8 @@ mkdir -p site/chapitres site/premiere site/seconde site/premiere-stl site/termin
 rm -f site/labs/rc-2d.html
 rm -rf ../assets && cp -r assets ../assets
 cp -r site/index.html site/chapitres site/premiere site/seconde site/premiere-stl site/terminale-stl site/terminale-sti2d site/bts site/labs site/ece site/outils ..
-rm -rf ../docs && cp -r docs ../docs
-rm -rf ../py && mkdir -p ../py && cp -r py/pyodide py/codes ../py/ && cp site/py/run.html site/py/index.html ../py/
+# Les PDF (docs/) et Pyodide + codes (py/) ne sont gardés qu'une fois, à la racine du dépôt.
+mkdir -p ../docs && cp site/docs/lire.html ../docs/
+mkdir -p ../py && cp site/py/run.html site/py/index.html ../py/
 rm -rf ../labolycee && mkdir -p ../labolycee && cp site/labolycee/*.html ../labolycee/
 echo "Site reconstruit."
