@@ -1418,7 +1418,8 @@ window.CHAP={num:3,level:'stl1',fam:'pcm',drill:'stl1-pcm3',chip:'3',theme:'mati
 /* paillasses ajoutées dans les pages sources */
 {const C=window.CHAP;{const t=STL.tab(A,'groupes');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='groupes'))C.tabs.splice(k+1,0,t)}}
 }
-</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
+
+window.CHAP.tabs.push({"id": "python", "label": "Python", "type": "labs", "kick": "Python", "title": "Les programmes Python du chapitre", "html": "Ouvre un programme pour le lire, le modifier et l’exécuter directement dans le navigateur, comme dans Thonny, sans rien installer. Tu peux aussi le télécharger pour Thonny.", "items": [{"t": "Nomenclature et familles", "d": "Animation interactive : curseurs et boutons", "href": "../py/run.html?f=codes/premiere/08/Animation-Nomenclature-et-familles.py&t=Nomenclature%20et%20familles&r=../premiere-stl/pcm03.html#python", "cta": "Ouvrir"}, {"t": "Nomenclature et familles", "d": "Version expliquée pas à pas (lecture auto)", "href": "../py/run.html?f=codes/premiere/08/Explication-Nomenclature-et-familles.py&t=Nomenclature%20et%20familles&r=../premiere-stl/pcm03.html#python", "cta": "Ouvrir"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).
    Laisse intacts les unités (mol/L, m/s²), les couples (CH₃COOH/CH₃COO⁻), les exposants (e^{−t/τ}).
    Écriture explicite possible : \frac{a}{b}. */
 window.FRAC=window.FRAC||(()=>{

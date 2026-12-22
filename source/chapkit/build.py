@@ -50,6 +50,7 @@ for lv,(out,lab) in STLN.items():
             items=[{'t':l,'d':'Fiche animée','href':f'../outils/{pg}.html#{i}','cta':'Ouvrir la fiche'} for pg,i,l in MM]
             src+='\nwindow.CHAP.tabs.push('+json.dumps({'id':'maths','label':'Outils maths ∫','type':'labs','kick':'Boîte à outils','title':'Les outils mathématiques de ce chapitre','html':'Ces fiches rappellent les outils de maths utilisés dans ce chapitre.','items':items},ensure_ascii=False)+');'
         if lv in('bts','sti2'):src=pytab(src,lv,n[1:],f'../{out}/{n}.html')
+        elif lv in('stl1','stl2'):src=pytab(src,lv,n,f'../{out}/{n}.html')
         title=(re.search(r"window\.CHAP=(?:ST2|S2D)\(\{n:\d+,(?:f:'\w+',)?th:'\w+',t:'([^']*)'",src) or re.search(r"title:'([^']*)',tabs",src.split('window.CHAP={')[-1] if 'window.CHAP={' in src else src)).group(1)
         fam={'pcm':'PCM','spcl':'SPCL','elec':'','sig':'','c':''}[re.sub(r'\d','',n)];num=int(re.search(r"num:(\d+)",src.split('window.CHAP={')[-1]).group(1)) if lv=='bts' else int(re.sub(r'\D','',n))
         html=f'''<!DOCTYPE html>
