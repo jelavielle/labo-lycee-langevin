@@ -17,8 +17,8 @@ def pytab(src,lv,key,back):
     from urllib.parse import quote
     K={'anim':(0,'Animation interactive : curseurs et boutons'),'expl':(1,'Version expliquée pas à pas (lecture auto)'),'prog':(2,'Programme à étudier ou à compléter')}
     L=sorted(L,key=lambda x:K[x['k']][0])
-    items=[{'t':x['t'],'d':K[x['k']][1],'href':'../py/run.html?f='+quote(x['f'],safe='/')+'&t='+quote(x['t'],safe='')+'&r='+quote(back+'#python',safe='/#')+('&d='+quote('|'.join(x['d']),safe='|') if x['d'] else ''),'cta':'Lancer'} for x in L]
-    return src+'\nwindow.CHAP.tabs.push('+json.dumps({'id':'python','label':'Python','type':'labs','kick':'Python','title':'Les programmes Python du chapitre','html':'Ces animations tournent directement dans le navigateur, sans rien installer. Le code est visible et téléchargeable pour Thonny ou EduPython.','items':items},ensure_ascii=False)+');'
+    items=[{'t':x['t'],'d':K[x['k']][1],'href':'../py/run.html?f='+quote(x['f'],safe='/')+'&t='+quote(x['t'],safe='')+'&r='+quote(back+'#python',safe='/#')+('&d='+quote('|'.join(x['d']),safe='|') if x['d'] else ''),'cta':'Ouvrir'} for x in L]
+    return src+'\nwindow.CHAP.tabs.push('+json.dumps({'id':'python','label':'Python','type':'labs','kick':'Python','title':'Les programmes Python du chapitre','html':'Ouvre un programme pour le lire, le modifier et l’exécuter directement dans le navigateur, comme dans Thonny, sans rien installer. Tu peux aussi le télécharger pour Thonny.','items':items},ensure_ascii=False)+');'
 STLK=open('stlkit.js').read()
 for f,out,md in [(f,'chapitres','manips') for f in sorted(glob.glob('chapters/ch*.js'))]+[(f,'premiere','manips_premiere') for f in sorted(glob.glob('chapters_premiere/ch*.js'))]+[(f,'seconde','manips_seconde') for f in sorted(glob.glob('chapters_seconde/ch*.js'))]:
     n=os.path.basename(f)[:-3];src=chapsrc(f)

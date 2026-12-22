@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Python · Labo Lycée Langevin</title>
+<title>Atelier Python · Labo Lycée Langevin</title>
 <style>/*
 VOICE: labo de classe vivant, clair, encourageant — pour des élèves de terminale
 IDEA: un classeur de TP à intercalaires colorés, un par grand thème du programme
@@ -70,64 +70,126 @@ sub,sup{font-size:.7em;line-height:0}
 
 .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
 .bar h1{flex:1;font-size:17px;margin:0 6px;min-width:160px}
-.bar a.btn,.bar button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;font-size:15px;cursor:pointer}
+.bar a.btn,.bar button,.bar label.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;font-size:15px;cursor:pointer}
 .bar button.go{border-color:var(--ondes);background:var(--ondes);color:#fff}
+.bar button:disabled{opacity:.5;cursor:default}
+.bar input[type=file]{display:none}
 .wrap{max-width:1500px;margin:0 auto;padding:14px}
-.info{color:var(--mut);font-size:14px;margin:4px 2px 12px}
-#stage{background:#0b0b14;border-radius:12px;min-height:120px;overflow:auto;display:none}
-#stage.on{display:block}
-#stage canvas{max-width:none}
-#msg{padding:26px 18px;text-align:center;color:var(--mut);font-size:16px;border:1.5px dashed var(--line);border-radius:12px}
+.info{color:var(--mut);font-size:14px;margin:4px 2px 10px}
+.edhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 2px 6px;font-size:14px;color:var(--mut)}
+.edhead b{color:var(--ink)}
+.edhead .mod{display:none;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.edhead .mod.on{display:inline-block}
+.edhead button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;font-weight:700;cursor:pointer}
+.ed{position:relative;display:flex;height:46vh;min-height:220px;resize:vertical;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ed.off{display:none}
+.ed pre,.ed textarea{margin:0;font:14px/1.55 Consolas,"Cascadia Mono","Courier New",monospace;tab-size:4;white-space:pre;letter-spacing:0}
+#gut{flex:none;padding:12px 8px 12px 10px;text-align:right;color:var(--mut);background:var(--soft);border-right:1px solid var(--line);overflow:hidden;user-select:none;min-width:2.6em}
+#gut .err{color:#fff;background:#c0392b;border-radius:4px;padding:0 3px}
+.area{position:relative;flex:1;overflow:hidden}
+#hl,#ta{position:absolute;inset:0;padding:12px 14px;border:0;overflow:hidden}
+#ta{overflow:auto;background:transparent;color:transparent;caret-color:var(--ink);resize:none;outline:none}
+#ta::selection{background:color-mix(in srgb,var(--ondes) 30%,transparent);color:transparent}
+#hl{pointer-events:none;color:var(--ink)}
+#hl .c{color:var(--mut);font-style:italic}#hl .s{color:light-dark(#a3471b,#ffb08a)}#hl .k{color:light-dark(#1d56b8,#8fb6ff);font-weight:700}#hl .n{color:light-dark(#7a3fa0,#d6a8ff)}#hl .f{color:light-dark(#0f766e,#6ee7d8)}
+#msg{display:none;padding:18px;text-align:center;color:var(--mut);font-size:15px;border:1.5px dashed var(--line);border-radius:12px;margin-top:12px}
+#msg.on{display:block}
 #bar2{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px auto 0;max-width:380px}
 #bar2 i{display:block;height:100%;width:0;background:var(--ondes);transition:width .3s}
-#out{display:none;white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.45 Consolas,"Courier New",monospace;margin-top:12px;max-height:260px;overflow:auto}
+#stage{background:#0b0b14;border-radius:12px;min-height:60px;overflow:auto;display:none;margin-top:12px}
+#stage.on{display:block}
+#stage canvas{max-width:none}
+#out{display:none;white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.45 Consolas,"Courier New",monospace;margin-top:12px;max-height:300px;overflow:auto}
 #out.on{display:block}
-#code{display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:70vh}
-#code.on{display:block}
-#code pre{margin:0;padding:12px 14px;font:13px/1.5 Consolas,"Courier New",monospace;tab-size:4;counter-reset:l}
-#code .c{color:var(--mut);font-style:italic}#code .s{color:light-dark(#a3471b,#ffb08a)}#code .k{color:light-dark(#1d56b8,#8fb6ff);font-weight:700}
-.tip{font-size:13px;color:var(--mut);margin-top:10px}
+#out .e{color:#c0392b;font-weight:700}
+.tip{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.5}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:12px;background:var(--card)}
 </style></head><body>
-<div class="bar"><a class="btn" href="../index.html" id="back">← Retour</a><h1 id="ttl">Python</h1>
-<button type="button" class="go" id="run">▶ Lancer l'animation</button>
-<button type="button" id="see" aria-pressed="false">Voir le code</button>
-<a class="btn" id="dl" download>Télécharger le .py</a></div>
+<div class="bar"><a class="btn" href="index.html" id="back">← Retour</a><h1 id="ttl">Atelier Python</h1>
+<button type="button" class="go" id="run" title="Ctrl + Entrée">▶ Exécuter</button>
+<button type="button" id="stop" disabled>■ Arrêter</button>
+<button type="button" id="see" aria-pressed="true">Masquer le code</button>
+<a class="btn" id="dl" href="#">Télécharger le .py</a>
+<label class="btn" for="file">Ouvrir un .py<input type="file" id="file" accept=".py,text/x-python,text/plain"></label></div>
 <div class="wrap">
-<p class="info" id="info">Le programme Python s'exécute directement dans ton navigateur : rien n'est installé ni envoyé. Le premier lancement télécharge Python (environ 25 Mo), ensuite il démarre plus vite.</p>
-<div id="msg"><span id="mt">Clique sur <b>▶ Lancer l'animation</b> pour démarrer.</span><div id="bar2"><i></i></div></div>
+<p class="info" id="info">Python tourne directement dans ton navigateur : rien n'est installé ni envoyé. Le premier lancement télécharge Python (environ 25 Mo), ensuite il démarre plus vite.</p>
+<div class="edhead"><b id="fname">programme.py</b><span class="mod" id="mod">modifié</span><button type="button" id="reset" hidden>↺ Revenir au code d'origine</button><span style="flex:1"></span><span><kbd>Ctrl</kbd> + <kbd>Entrée</kbd> exécute · <kbd>Tab</kbd> indente</span></div>
+<div class="ed" id="ed"><pre id="gut">1</pre><div class="area"><pre id="hl" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code Python"></textarea></div></div>
+<div id="msg"><span id="mt">Chargement…</span><div id="bar2"><i></i></div></div>
 <div id="stage"></div>
 <div id="out" aria-live="polite"></div>
-<div id="code"><pre id="src"></pre></div>
-<p class="tip">À la maison ou au lycée, tu peux aussi télécharger le fichier et l'ouvrir dans Thonny ou EduPython (il faut numpy et matplotlib).</p>
+<p class="tip">Tu peux modifier le code puis cliquer sur <b>▶ Exécuter</b> : ta version reste enregistrée dans ce navigateur. Les programmes sont écrits pour <b>Thonny</b> : pour les utiliser chez toi ou au lycée, télécharge le fichier et ouvre-le dans Thonny (avec les paquets numpy et matplotlib installés). Dans le site, seuls numpy, matplotlib et scipy sont disponibles. Une boucle qui ne s'arrête jamais bloque la page : recharge-la.</p>
 </div>
 <script>
-(()=>{const Q=new URLSearchParams(location.search),F=Q.get('f')||'',T=Q.get('t')||'Python',R=Q.get('r'),D=(Q.get('d')||'').split('|').filter(Boolean);
+(()=>{const Q=new URLSearchParams(location.search),F=Q.get('f')||'',R=Q.get('r'),D=(Q.get('d')||'').split('|').filter(Boolean);
 const $=id=>document.getElementById(id);
-if(!/^codes\/[\w\-\/]+\.py$/.test(F)){$('mt').textContent='Programme introuvable.';$('run').disabled=true;return}
-document.title=T+' · Python · Labo Lycée Langevin';$('ttl').textContent=T;
+const free=!F;let T=Q.get('t')||(free?'Éditeur libre':'Python');
+if(F&&!/^codes\/[\w\-\/]+\.py$/.test(F)){$('info').textContent='Programme introuvable.';$('run').disabled=true;return}
+document.title=T+' · Atelier Python · Labo Lycée Langevin';$('ttl').textContent=T;
 if(R&&/^\.\.\/[\w\-\/]+\.html(#[\w\-]*)?$/.test(R))$('back').href=R;
-$('dl').href=F;$('dl').setAttribute('download',F.split('/').pop());
+let fname=free?'programme.py':F.split('/').pop();$('fname').textContent=fname;
+const KEY='py.edit.'+(F||'libre');
+const ls={get(){try{return localStorage.getItem(KEY)}catch(e){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}},del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const STARTER=`# Éditeur libre : écris ton programme puis clique sur ▶ Exécuter\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 2, 200)          # temps en s\nx = 0.05 * np.cos(2 * np.pi * 1.5 * t)  # position en m\n\nplt.plot(t, x)\nplt.xlabel("t (s)")\nplt.ylabel("x (m)")\nplt.title("Oscillation")\nplt.grid()\nplt.show()\n`;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const KW=/\b(def|class|return|if|elif|else|for|while|in|import|from|as|with|try|except|finally|lambda|and|or|not|None|True|False|pass|break|continue|global|nonlocal|yield|raise|is|del|assert)\b/g;
-function hl(code){return code.split('\n').map(l=>{let out='',i=0,m;const re=/(#.*$)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g;let last=0;
- while((m=re.exec(l))){out+=esc(l.slice(last,m.index)).replace(KW,'<span class="k">$1</span>');out+=m[1]?'<span class="c">'+esc(m[1])+'</span>':'<span class="s">'+esc(m[2])+'</span>';last=re.lastIndex}
- return out+esc(l.slice(last)).replace(KW,'<span class="k">$1</span>')}).join('\n')}
-let SRC='';const ready=fetch(F).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{SRC=t;$('src').innerHTML=hl(t)}).catch(()=>{$('mt').textContent='Programme introuvable.';$('run').disabled=true});
-$('see').onclick=()=>{const on=$('code').classList.toggle('on');$('see').setAttribute('aria-pressed',on);$('see').textContent=on?'Masquer le code':'Voir le code';if(on)$('code').scrollIntoView({behavior:'smooth'})};
-const bar=p=>$('bar2').firstElementChild.style.width=p+'%';
-let started=false;
-async function go(){if(started){location.search=location.search.replace(/&?run=1/,'')+'&run=1';return}started=true;$('run').textContent='↻ Relancer';
- await ready;if(!SRC)return;$('mt').textContent='Chargement de Python…';bar(8);
+const tok=s=>esc(s).replace(/\b(\d+\.?\d*(?:e[+-]?\d+)?)\b/gi,'<span class="n">$1</span>').replace(KW,'<span class="k">$1</span>').replace(/\b(print|range|len|input|float|int|str|abs|round|min|max|sum|list|dict|tuple|zip|enumerate)\b(?=\()/g,'<span class="f">$1</span>');
+function hl(code){let ins=null;return code.split('\n').map(l=>{let out='',m,last=0;
+ if(ins){const j=l.indexOf(ins);if(j<0)return '<span class="s">'+esc(l)+'</span>';out='<span class="s">'+esc(l.slice(0,j+3))+'</span>';last=j+3;ins=null}
+ const re=/(#.*$)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|("""|''')/g;re.lastIndex=last;
+ while((m=re.exec(l))){out+=tok(l.slice(last,m.index));if(m[1])out+='<span class="c">'+esc(m[1])+'</span>';else if(m[2])out+='<span class="s">'+esc(m[2])+'</span>';else{out+='<span class="s">'+esc(l.slice(m.index))+'</span>';ins=m[3];last=l.length;break}last=re.lastIndex}
+ return out+tok(l.slice(last))}).join('\n')}
+const ta=$('ta'),hlb=$('hl'),gut=$('gut');let ORIG='',errLine=0;
+function paint(){const v=ta.value;hlb.innerHTML=hl(v)+'\n ';const n=v.split('\n').length;let g='';for(let i=1;i<=n;i++)g+=(i===errLine?'<span class="err">'+i+'</span>':i)+'\n';gut.innerHTML=g+' ';sync();
+ const mod=!free&&v!==ORIG;$('mod').classList.toggle('on',mod);$('reset').hidden=!mod}
+function sync(){hlb.style.transform=`translate(${-ta.scrollLeft}px,${-ta.scrollTop}px)`;gut.scrollTop=ta.scrollTop}
+let saveT;ta.addEventListener('input',()=>{errLine=0;paint();clearTimeout(saveT);saveT=setTimeout(()=>{if(free||ta.value!==ORIG)ls.set(ta.value);else ls.del()},400)});
+ta.addEventListener('scroll',sync);
+function edit(s,e,txt,sel0,sel1){ta.setRangeText(txt,s,e,'end');if(sel0!=null)ta.setSelectionRange(sel0,sel1);ta.dispatchEvent(new Event('input'))}
+ta.addEventListener('keydown',ev=>{const v=ta.value,s=ta.selectionStart,e=ta.selectionEnd;
+ if((ev.ctrlKey||ev.metaKey)&&ev.key==='Enter'){ev.preventDefault();run();return}
+ if(ev.key==='Tab'){ev.preventDefault();const ls0=v.lastIndexOf('\n',s-1)+1;
+  if(s===e&&!ev.shiftKey){edit(s,e,'    ');return}
+  const le=v.indexOf('\n',e-(e>s&&v[e-1]==='\n'?1:0));const end=le<0?v.length:le;const block=v.slice(ls0,end);
+  const nb=ev.shiftKey?block.replace(/^( {1,4}|\t)/gm,''):block.replace(/^/gm,'    ');edit(ls0,end,nb,ls0,ls0+nb.length);return}
+ if(ev.key==='Enter'){ev.preventDefault();const ls0=v.lastIndexOf('\n',s-1)+1;const line=v.slice(ls0,s);let ind=(line.match(/^[ \t]*/)||[''])[0];if(/:\s*(#.*)?$/.test(line))ind+='    ';edit(s,e,'\n'+ind);return}
+ if(ev.key==='Backspace'&&s===e&&s>0){const ls0=v.lastIndexOf('\n',s-1)+1;const before=v.slice(ls0,s);if(before.length&&/^ +$/.test(before)){ev.preventDefault();const k=((before.length-1)%4)+1;edit(s-k,s,'')}}});
+function setCode(c){ta.value=c;errLine=0;paint();ta.scrollTop=0}
+$('reset').onclick=()=>{if(!confirm('Revenir au code d’origine ? Tes modifications seront effacées.'))return;ls.del();setCode(ORIG)};
+$('see').onclick=()=>{const off=$('ed').classList.toggle('off');$('see').setAttribute('aria-pressed',!off);$('see').textContent=off?'Afficher le code':'Masquer le code'};
+$('dl').onclick=ev=>{ev.preventDefault();const b=new Blob([ta.value],{type:'text/x-python;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setCode(String(r.result).replace(/\r\n?/g,'\n'));fname=f.name;$('fname').textContent=fname;ls.set(ta.value)};r.readAsText(f,'utf-8');$('file').value=''};
+const ready=(free?Promise.resolve(STARTER):fetch(F).then(r=>{if(!r.ok)throw 0;return r.text()})).then(t=>{ORIG=t.replace(/\r\n?/g,'\n');const saved=ls.get();setCode(saved!=null?saved:ORIG)}).catch(()=>{$('info').textContent='Programme introuvable.';$('run').disabled=true});
+const bar=p=>$('bar2').firstElementChild.style.width=p+'%';const msg=t=>{$('msg').classList.add('on');$('mt').textContent=t};
+let py=null,loading=null,sci=false;const out=$('out'),st=$('stage');
+const print=(t,cls)=>{out.classList.add('on');if(cls){const s=document.createElement('span');s.className=cls;s.textContent=t+'\n';out.appendChild(s)}else out.appendChild(document.createTextNode(t+'\n'));out.scrollTop=1e9};
+async function boot(){msg('Chargement de Python…');bar(8);
  const s=document.createElement('script');s.src='pyodide/pyodide.js';document.head.appendChild(s);await new Promise((ok,ko)=>{s.onload=ok;s.onerror=ko});
- const py=await loadPyodide({indexURL:'pyodide/'});bar(45);$('mt').textContent='Chargement de numpy et matplotlib…';
- await py.loadPackage(['numpy','matplotlib'],{messageCallback:()=>{}});if(/\bscipy\b/.test(SRC)){$('mt').textContent='Chargement de scipy…';await py.loadPackage(['scipy'],{messageCallback:()=>{}})}bar(85);
- const out=$('out');py.setStdout({batched:t=>{if(/font cache/.test(t))return;out.classList.add('on');out.textContent+=t+'\n';out.scrollTop=1e9}});py.setStderr({batched:t=>{if(/Warning|warn\(|font cache/.test(t))return;out.classList.add('on');out.textContent+=t+'\n'}});
- const base=F.replace(/[^\/]+$/,'');for(const d of D){if(!/^[\w\-.]+$/.test(d))continue;try{const b=await (await fetch(base+d)).arrayBuffer();const u=new Uint8Array(b);py.FS.writeFile(d,u);if(d.toLowerCase()!==d)py.FS.writeFile(d.toLowerCase(),u)}catch(e){}}
- const st=$('stage');st.classList.add('on');document.pyodideMplTarget=st;const W=Math.max(320,Math.min(1480,st.clientWidth-4));
- py.runPython(`import os\nos.environ["MPLBACKEND"]="module://matplotlib_pyodide.wasm_backend"\nfrom matplotlib_pyodide import browser_backend as _bb\n_bb.TimerWasm._timer=None\nimport matplotlib as _mpl, matplotlib.pyplot as _plt\n_W=${W}\n_of=_plt.figure\ndef _fig(*a,**k):\n    fs=k.get('figsize') or _mpl.rcParams['figure.figsize']\n    k['dpi']=max(30,min(120,_W/float(fs[0])))\n    return _of(*a,**k)\n_plt.figure=_fig\nimport warnings\nwarnings.filterwarnings('ignore')\nimport builtins as _bi, js as _js\ndef _inp(m=''):\n    r=_js.window.prompt(str(m))\n    if r is None: raise KeyboardInterrupt('saisie annulée')\n    print(str(m)+str(r))\n    return r\n_bi.input=_inp`);
- bar(100);$('msg').style.display='none';
- try{await py.runPythonAsync(SRC.split('\\underline{').join('\\mathbf{'));if(!st.querySelector('canvas'))py.runPython('import matplotlib.pyplot as _p\nif _p.get_fignums(): _p.show()')}catch(e){out.classList.add('on');const t=String(e),m=t.split('\n').filter(l=>l.trim()).slice(-3).join('\n');out.textContent+=/ellipsis|Ellipsis/.test(t)?'Ce programme est à compléter : remplace les « ... » par ton code (télécharge-le pour l\'ouvrir dans Thonny ou EduPython).\n':'Le programme s\'est arrêté : '+m+'\n'}
- st.scrollIntoView({behavior:'smooth',block:'start'})}
-$('run').onclick=go;if(Q.get('run')==='1')go();
+ const p=await loadPyodide({indexURL:'pyodide/'});bar(45);msg('Chargement de numpy et matplotlib…');
+ await p.loadPackage(['numpy','matplotlib'],{messageCallback:()=>{}});bar(85);
+ p.setStdout({batched:t=>{if(/font cache/.test(t))return;print(t)}});p.setStderr({batched:t=>{if(/Warning|warn\(|font cache/.test(t))return;print(t)}});
+ const base=F.replace(/[^\/]+$/,'');for(const d of D){if(!/^[\w\-.]+$/.test(d))continue;try{const b=await (await fetch(base+d)).arrayBuffer();const u=new Uint8Array(b);p.FS.writeFile(d,u);if(d.toLowerCase()!==d)p.FS.writeFile(d.toLowerCase(),u)}catch(e){}}
+ document.pyodideMplTarget=st;
+ p.runPython(`import os\nos.environ["MPLBACKEND"]="module://matplotlib_pyodide.wasm_backend"\nfrom matplotlib_pyodide import browser_backend as _bb\n_bb.TimerWasm._timer=None\n_TIM=[]\n_ots=_bb.TimerWasm._timer_start\ndef _ts(self):\n    _TIM.append(self)\n    _ots(self)\n_bb.TimerWasm._timer_start=_ts\nimport matplotlib as _mpl, matplotlib.pyplot as _plt\n_W=900\n_of=_plt.figure\ndef _fig(*a,**k):\n    fs=k.get('figsize') or _mpl.rcParams['figure.figsize']\n    k['dpi']=max(30,min(120,_W/float(fs[0])))\n    return _of(*a,**k)\n_plt.figure=_fig\ndef _stop_all():\n    for t in _TIM:\n        try: t._timer_stop()\n        except Exception: pass\n    _TIM.clear()\n    _plt.close('all')\nimport warnings\nwarnings.filterwarnings('ignore')\nimport builtins as _bi, js as _js\ndef _inp(m=''):\n    r=_js.window.prompt(str(m))\n    if r is None: raise KeyboardInterrupt('saisie annulée')\n    print(str(m)+str(r))\n    return r\n_bi.input=_inp`);
+ bar(100);$('msg').classList.remove('on');py=p}
+function stopAll(){if(py){try{py.runPython('_stop_all()')}catch(e){}}st.innerHTML='';$('stop').disabled=true}
+let busy=false;
+async function run(){if(busy)return;busy=true;$('run').disabled=true;
+ try{await ready;if(!loading)loading=boot();try{await loading}catch(e){msg('Python n’a pas pu se charger. Recharge la page.');return}
+ const code=ta.value;stopAll();out.textContent='';out.classList.remove('on');errLine=0;paint();
+ if(!sci&&/\bscipy\b/.test(code)){msg('Chargement de scipy…');await py.loadPackage(['scipy'],{messageCallback:()=>{}});sci=true;$('msg').classList.remove('on')}
+ st.classList.add('on');py.globals.set('_W',Math.max(320,Math.min(1480,st.clientWidth-4)));
+ const g=py.globals.get('dict')();g.set('__name__','__main__');
+ try{await py.runPythonAsync(code.split('\\underline{').join('\\mathbf{'),{globals:g});if(!st.querySelector('canvas'))py.runPython('import matplotlib.pyplot as _p\nif _p.get_fignums(): _p.show()')}
+ catch(e){const t=String(e);const L=[...t.matchAll(/File "<exec>", line (\d+)/g)];const last=t.split('\n').filter(l=>l.trim()).pop()||t;
+  if(L.length){errLine=+L[L.length-1][1];paint();const lh=parseFloat(getComputedStyle(ta).lineHeight)||21;ta.scrollTop=Math.max(0,(errLine-4)*lh)}
+  if(/ellipsis|Ellipsis/.test(t))print('Ce programme est à compléter : remplace les « ... » par ton code'+(errLine?' (ligne '+errLine+')':'')+'.','e');
+  else if(/ModuleNotFoundError/.test(t))print('Ce module n’est pas disponible dans le site (seuls numpy, matplotlib et scipy le sont). Utilise Thonny pour ce programme.\n'+last,'e');
+  else if(/KeyboardInterrupt/.test(t))print('Saisie annulée : programme arrêté.','e');
+  else print((errLine?'Erreur ligne '+errLine+' : ':'Erreur : ')+last,'e')}
+ if(st.querySelector('canvas')){$('stop').disabled=false;st.scrollIntoView({behavior:'smooth',block:'start'})}else{st.classList.remove('on');if(out.classList.contains('on'))out.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+ finally{busy=false;$('run').disabled=false}}
+$('run').onclick=run;$('stop').onclick=stopAll;
+if(Q.get('run')==='1')run();
 })();
 </script></body></html>

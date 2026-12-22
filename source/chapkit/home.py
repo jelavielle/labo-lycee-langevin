@@ -162,7 +162,7 @@ g.innerHTML=(D.length?'':`<p class="prep"><b>${{LN[l]}} : en préparation.</b><b
  (l==='terminale'?`<a class="tile ece" href="ece/index.html" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE</b><small>{NTS} sujets : matériel à choisir, appels, grille de compétences</small></a>`:'')+(l==='stl2'?`<a class="tile ece" href="ece/index.html#stl" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE de SPCL</b><small>{NST} sujets : matériel, appels, grille de compétences</small></a>`:'')+
  (l==='bts'?'':`<a class="tile ece" href="outils/gestes.html" style="text-decoration:none"><span class="n num">⚗</span><b>Les gestes du labo en vidéo</b><small>Dissolution, dilution, burette, pH-mètre</small></a>`+
  `<a class="tile ece" href="outils/atelier.html" style="text-decoration:none"><span class="n num">✓</span><b>Atelier verrerie</b><small>Choisis exactement ta pipette et ta fiole : missions au hasard</small></a>`)+
- (l==='bts'?`<a class="tile ece" href="outils/maths-bts.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du technicien</b><small>rappels de Seconde à Terminale : fonctions, dérivées, ln et exp, suites, intégrales, complexes, décibels, équations différentielles</small></a>`:(l==='premiere'||l==='stl1')?`<a class="tile ece" href="outils/maths-premiere.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>vecteurs, projections, fonctions affines, puissances de 10, isoler une grandeur</small></a>`:(l==='terminale'||l==='stl2')?`<a class="tile ece" href="outils/maths.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>ln, exp, dérivées, primitives, linéarisation, équations différentielles, mécanique</small></a>`:`<a class="tile ece" href="outils/maths-seconde.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>proportionnalité, puissances de 10, conversions, isoler, graphiques, vecteurs, sinus, mesures</small></a>`);
+ (['seconde','premiere','terminale','sti2','bts'].includes(l)?`<a class="tile ece" href="py/index.html#${{l}}" style="text-decoration:none;--acc:var(--ondes)"><span class="n num">Py</span><b>Atelier Python</b><small>tous les programmes du niveau, à modifier et exécuter dans le navigateur, comme dans Thonny</small></a>`:'')+(l==='bts'?`<a class="tile ece" href="outils/maths-bts.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du technicien</b><small>rappels de Seconde à Terminale : fonctions, dérivées, ln et exp, suites, intégrales, complexes, décibels, équations différentielles</small></a>`:(l==='premiere'||l==='stl1')?`<a class="tile ece" href="outils/maths-premiere.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>vecteurs, projections, fonctions affines, puissances de 10, isoler une grandeur</small></a>`:(l==='terminale'||l==='stl2')?`<a class="tile ece" href="outils/maths.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>ln, exp, dérivées, primitives, linéarisation, équations différentielles, mécanique</small></a>`:`<a class="tile ece" href="outils/maths-seconde.html" style="text-decoration:none;--acc:var(--maths)"><span class="n num">∫</span><b>Les maths du physicien</b><small>proportionnalité, puissances de 10, conversions, isoler, graphiques, vecteurs, sinus, mesures</small></a>`);
  g.querySelectorAll('button.tile').forEach(b=>{{if(b.classList.contains('soon'))return;b.onclick=()=>{{last=b;open(+b.dataset.i)}}}})}}
 const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
 function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`);
@@ -190,3 +190,35 @@ json.dump(m,open('../labkit/chapmap.json','w'),ensure_ascii=False)
 
 _L=open('../chapkit/lire.tpl.html').read().replace('__LOCK__',json.dumps(LOCK)).replace('__THEME__',open('../chapkit/theme.css').read().replace('__FONTS__','../fonts')).replace('__TY__',open('../chapkit/mobile.js').read())
 os.makedirs('../site/docs',exist_ok=True);open('../site/docs/lire.html','w').write(_L);print('lire ok')
+
+# ---------- Atelier Python : catalogue de tous les programmes ----------
+from urllib.parse import quote as _q
+_PM=json.load(open('../chapkit/pymap.json'))
+_KD={'anim':(0,'Animation'),'expl':(1,'Explication pas à pas'),'prog':(2,'À étudier ou compléter')}
+_LV=[('seconde','Seconde',[(n,t) for n,th,t in P2],'seconde/ch{:02d}.html'),('premiere','Première spécialité',[(n,t) for n,th,t in P1],'premiere/ch{:02d}.html'),('terminale','Terminale spécialité',[(n,t) for n,th,t,l in CH],'chapitres/ch{:02d}.html'),('sti2','Terminale STI2D',[(n,t) for f_,n,th,t in SI2],'terminale-sti2d/c{:02d}.html'),('bts','BTS Ciel',[(n,t) for f_,n,th,t in SB],'bts/c{:02d}.html')]
+_secs=[];_nav=[]
+for lv,name,chs,pg in _LV:
+    blocks=[]
+    for n,t in chs:
+        L=sorted(_PM.get(lv,{}).get(f'{n:02d}',[]),key=lambda x:_KD[x['k']][0])
+        if not L:continue
+        back='../'+pg.format(n)
+        li=''.join(f'<li><a href="run.html?f={_q(x["f"],safe="/")}&amp;t={_q(x["t"],safe="")}&amp;r={_q(back+"#python",safe="/#")}'+(f'&amp;d={_q("|".join(x["d"]),safe="|")}' if x['d'] else '')+f'"><span class="k">{_KD[x["k"]][1]}</span>{x["t"]}</a></li>' for x in L)
+        blocks.append(f'<details><summary><b>Chapitre {n}</b> · {t} <small>{len(L)} programme{"s" if len(L)>1 else ""}</small></summary><ul>{li}</ul></details>')
+    if blocks:
+        _nav.append(f'<a href="#{lv}">{name}</a>');_secs.append(f'<section id="{lv}"><h2>{name}</h2>{"".join(blocks)}</section>')
+_PI=f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier Python · Labo Lycée Langevin</title><style>{open('../chapkit/theme.css').read().replace('__FONTS__','../fonts')}
+.wrap{{max-width:1000px;margin:0 auto;padding:18px 16px 40px}}a.back{{display:inline-block;margin-bottom:10px;color:var(--ink);font-weight:700;text-decoration:none}}
+h1{{margin:4px 0 6px;font-size:26px}}p.lead{{color:var(--mut);margin:0 0 14px;line-height:1.5}}
+nav.lv{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}}nav.lv a,a.free{{padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}}
+a.free{{display:inline-block;border-color:var(--ondes);background:var(--ondes);color:#fff;margin:0 0 18px}}
+h2{{font-size:20px;margin:22px 0 8px}}details{{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:0 14px}}
+summary{{cursor:pointer;padding:12px 0;font-size:15px}}summary small{{color:var(--mut);margin-left:6px}}
+ul{{list-style:none;margin:0 0 12px;padding:0}}li a{{display:flex;gap:10px;align-items:baseline;padding:7px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}}li a:hover{{background:var(--soft)}}
+.k{{flex:none;min-width:170px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}}
+</style></head><body><div class="wrap"><a class="back" href="../index.html">← Accueil</a><h1>Atelier Python</h1>
+<p class="lead">Tous les programmes Python du site, rangés par niveau et par chapitre. Chacun s'ouvre dans l'atelier : tu peux le lire, le modifier et l'exécuter directement dans le navigateur, comme dans Thonny, puis télécharger ta version.</p>
+<a class="free" href="run.html">▶ Éditeur libre : écrire mon propre programme</a>
+<nav class="lv">{''.join(_nav)}</nav>{''.join(_secs)}</div>
+<script>{open('../chapkit/mobile.js').read()}</script></body></html>"""
+os.makedirs('../site/py',exist_ok=True);open('../site/py/index.html','w').write(_PI);print('py index ok')
