@@ -21,6 +21,14 @@
    "docs/bts/Cours-chapitre-02.pdf"
   ],
   [
+   "TD : énoncé",
+   "docs/bts/TD02-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD02-corrige.pdf"
+  ],
+  [
    "TP : Mesurages de grandeurs et incertitudes – Loi des mailles",
    "docs/bts/TP02-Mesurages-de-grandeurs-et-incertitudes-Loi-des-mailles.pdf"
   ],
@@ -33,6 +41,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-03.pdf"
+  ],
+  [
+   "TD : énoncé",
+   "docs/bts/TD03-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD03-corrige.pdf"
   ],
   [
    "TP : Signaux sinusoïdaux : mesurages de grandeurs caractéristiques",
@@ -49,6 +65,14 @@
    "docs/bts/Cours-chapitre-04.pdf"
   ],
   [
+   "TD : énoncé",
+   "docs/bts/TD04-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD04-corrige.pdf"
+  ],
+  [
    "TP : Représentation fréquentielle de signaux",
    "docs/bts/TP06-Representation-frequentielle-de-signaux.pdf"
   ],
@@ -61,6 +85,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-05.pdf"
+  ],
+  [
+   "TD : énoncé",
+   "docs/bts/TD05-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD05-corrige.pdf"
   ],
   [
    "TP : Valeur efficace d’un signal périodique",
@@ -85,6 +117,14 @@
    "docs/bts/Cours-chapitre-06.pdf"
   ],
   [
+   "TD : énoncé",
+   "docs/bts/TD06-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD06-corrige.pdf"
+  ],
+  [
    "TP : Mesurages de l’impédance complexe d’un condensateur",
    "docs/bts/TP11-Mesurages-de-limpedance-complexe-dun-condensateur.pdf"
   ],
@@ -99,6 +139,14 @@
    "docs/bts/Cours-chapitre-07.pdf"
   ],
   [
+   "TD : énoncé",
+   "docs/bts/TD07-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD07-corrige.pdf"
+  ],
+  [
    "TP : Détermination d’une transmittance isochrone – passe-bas d’ordre 2",
    "docs/bts/TP13-Determination-dune-transmittance-isochrone-passe-bas-dordre-2.pdf"
   ],
@@ -111,6 +159,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-08.pdf"
+  ],
+  [
+   "TD : énoncé",
+   "docs/bts/TD08-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD08-corrige.pdf"
   ],
   [
    "TP : Diagramme de Bode d’un système linéaire",
@@ -131,6 +187,14 @@
    "docs/bts/Cours-chapitre-09.pdf"
   ],
   [
+   "TD : énoncé",
+   "docs/bts/TD09-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD09-corrige.pdf"
+  ],
+  [
    "TP : Étude du système sommateur",
    "docs/bts/TP17-Etude-du-systeme-sommateur.pdf"
   ],
@@ -143,6 +207,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-10.pdf"
+  ],
+  [
+   "TD : énoncé",
+   "docs/bts/TD10-enonce.pdf"
+  ],
+  [
+   "TD : corrigé",
+   "docs/bts/TD10-corrige.pdf"
   ],
   [
    "TP : Échantillonner correctement un signal analogique",

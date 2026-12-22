@@ -1,188 +1,400 @@
 {
-"1": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-01.pdf"
-],
-[
-"TP : Mesure du pH et concentration en ion oxonium",
-"docs/terminale/TP01-Mesure-du-pH-et-concentration-en-ion-oxonium.pdf"
-]
-],
-"2": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-02.pdf"
-],
-[
-"TP : Sérum physiologique par étalonnage",
-"docs/terminale/TP02-Serum-physiologique-par-etalonnage.pdf"
-]
-],
-"3": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-03.pdf"
-],
-[
-"TP : Suivi pH-métrique d’un vinaigre",
-"docs/terminale/TP03-Suivi-pH-metrique-dun-vinaigre.pdf"
-],
-[
-"TP : Titrage conductimétrique d’un vinaigre",
-"docs/terminale/TP04-Titrage-conductimetrique-dun-vinaigre.pdf"
-]
-],
-"4": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-04.pdf"
-],
-[
-"TP : Décroissance de la mousse de bière",
-"docs/terminale/TP05-Decroissance-de-la-mousse-de-biere.pdf"
-]
-],
-"5": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-05.pdf"
-],
-[
-"TP : Cinétique chimique",
-"docs/terminale/TP06-Cinetique-chimique.pdf"
-]
-],
-"6": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-06.pdf"
-],
-[
-"TP : Mobile et plan incliné",
-"docs/terminale/TP07-Mobile-et-plan-incline.pdf"
-],
-[
-"TP : Mouvement parabolique",
-"docs/terminale/TP08-Mouvement-parabolique.pdf"
-]
-],
-"7": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-07.pdf"
-]
-],
-"8": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-08.pdf"
-],
-[
-"TP : Lois de Kepler",
-"docs/terminale/TP10-Lois-de-Kepler.pdf"
-]
-],
-"9": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-09.pdf"
-],
-[
-"TP : Fabrication d’une pile",
-"docs/terminale/TP11-Fabrication-dune-pile.pdf"
-]
-],
-"10": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-10.pdf"
-],
-[
-"TP : Diagrammes de distribution et pKi du BBT",
-"docs/terminale/TP12-Diagrammes-de-distribution-et-pKi-du-BBT.pdf"
-]
-],
-"11": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-11.pdf"
-],
-[
-"TP : Mesure de la vitesse par effet Doppler",
-"docs/terminale/TP13-Mesure-de-la-vitesse-par-effet-Doppler.pdf"
-],
-[
-"TP : Phénomène de diffraction",
-"docs/terminale/TP14-Phenomene-de-diffraction.pdf"
-],
-[
-"TP : Étude des interférences lumineuses",
-"docs/terminale/TP15-Etude-des-interferences-lumineuses.pdf"
-]
-],
-"12": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-12.pdf"
-]
-],
-"13": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-13.pdf"
-],
-[
-"TP : Calorimétrie",
-"docs/terminale/TP16-Calorimetrie.pdf"
-],
-[
-"TP : Transferts thermiques, loi de Newton",
-"docs/terminale/TP17-Transferts-thermiques-loi-de-Newton.pdf"
-]
-],
-"14": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-14.pdf"
-],
-[
-"TP : Étude d’un condensateur",
-"docs/terminale/TP18-Etude-dun-condensateur.pdf"
-],
-[
-"TP : Cuivrage d’une pièce en étain par électrolyse",
-"docs/terminale/TP-Cuivrage-dune-piece-en-etain-par-electrolyse.pdf"
-]
-],
-"15": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-15.pdf"
-],
-[
-"TP : La lunette astronomique",
-"docs/terminale/TP19-La-lunette-astronomique.pdf"
-]
-],
-"16": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-16.pdf"
-],
-[
-"TP : Générateur photovoltaïque",
-"docs/terminale/TP20-Generateur-photovoltaique.pdf"
-]
-],
-"17": [
-[
-"Cours",
-"docs/terminale/Cours-chapitre-17.pdf"
-],
-[
-"TP : Mécanique des fluides",
-"docs/terminale/TP21-Mecanique-des-fluides.pdf"
-]
-]
+ "1": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-01.pdf"
+  ],
+  [
+   "Fiche méthode : Acides, bases et pH : écrire une réaction acide-base",
+   "docs/terminale/fiches/Fiche-ch01-1-Acides-bases-et-pH.pdf"
+  ],
+  [
+   "TP : Mesure du pH et concentration en ion oxonium",
+   "docs/terminale/TP01-Mesure-du-pH-et-concentration-en-ion-oxonium.pdf"
+  ]
+ ],
+ "2": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-02.pdf"
+  ],
+  [
+   "Fiche méthode : Méthodes physiques d’analyse : doser par étalonnage",
+   "docs/terminale/fiches/Fiche-ch02-1-Methodes-physiques-d-analyse.pdf"
+  ],
+  [
+   "TP : Sérum physiologique par étalonnage",
+   "docs/terminale/TP02-Serum-physiologique-par-etalonnage.pdf"
+  ]
+ ],
+ "3": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-03.pdf"
+  ],
+  [
+   "Fiche méthode : Méthodes chimiques d’analyse : réaliser et exploiter un titrage",
+   "docs/terminale/fiches/Fiche-ch03-1-Dosage-par-titrage.pdf"
+  ],
+  [
+   "Fiche méthode : Exploiter une étiquette : de la densité à la concentration",
+   "docs/terminale/fiches/Fiche-ch03-2-Exploiter-une-etiquette.pdf"
+  ],
+  [
+   "TP : Suivi pH-métrique d’un vinaigre",
+   "docs/terminale/TP03-Suivi-pH-metrique-dun-vinaigre.pdf"
+  ],
+  [
+   "TP : Titrage conductimétrique d’un vinaigre",
+   "docs/terminale/TP04-Titrage-conductimetrique-dun-vinaigre.pdf"
+  ],
+  [
+   "DS1 · sujet (2 h)",
+   "docs/terminale/ds/DS1-DS_2h_sujet.pdf"
+  ],
+  [
+   "DS1 · corrigé (2 h)",
+   "docs/terminale/ds/DS1-DS_2h_corrige.pdf"
+  ],
+  [
+   "DS1 · sujet D",
+   "docs/terminale/ds/DS1-DS1_D_sujet.pdf"
+  ],
+  [
+   "DS1 · corrigé D",
+   "docs/terminale/ds/DS1-DS1_D_corrige.pdf"
+  ],
+  [
+   "DS1 · rattrapage : sujet",
+   "docs/terminale/ds/DS1-DS1ratt_sujet.pdf"
+  ],
+  [
+   "DS1 · rattrapage : corrigé",
+   "docs/terminale/ds/DS1-DS1ratt_corrige.pdf"
+  ]
+ ],
+ "4": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-04.pdf"
+  ],
+  [
+   "Fiche méthode : Radioactivité : écrire une équation de désintégration",
+   "docs/terminale/fiches/Fiche-ch04-1-Equation-de-desintegration.pdf"
+  ],
+  [
+   "Fiche méthode : Décroissance radioactive : demi-vie et datation",
+   "docs/terminale/fiches/Fiche-ch04-2-Decroissance-radioactive-et-datation.pdf"
+  ],
+  [
+   "TP : Décroissance de la mousse de bière",
+   "docs/terminale/TP05-Decroissance-de-la-mousse-de-biere.pdf"
+  ]
+ ],
+ "5": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-05.pdf"
+  ],
+  [
+   "Fiche méthode : Cinétique chimique : vitesse volumique et loi d’ordre 1",
+   "docs/terminale/fiches/Fiche-ch05-1-Vitesse-volumique-et-ordre-1.pdf"
+  ],
+  [
+   "Fiche méthode : Accélérer une réaction : facteurs cinétiques, catalyse, mécanisme",
+   "docs/terminale/fiches/Fiche-ch05-2-Facteurs-cinetiques-catalyse-mecanisme.pdf"
+  ],
+  [
+   "TP : Cinétique chimique",
+   "docs/terminale/TP06-Cinetique-chimique.pdf"
+  ],
+  [
+   "DS2 · sujet A",
+   "docs/terminale/ds/DS2-DS2_A_sujet.pdf"
+  ],
+  [
+   "DS2 · corrigé A",
+   "docs/terminale/ds/DS2-DS2_A_corrige.pdf"
+  ],
+  [
+   "DS2 · sujet B",
+   "docs/terminale/ds/DS2-DS2_B_sujet.pdf"
+  ],
+  [
+   "DS2 · corrigé B",
+   "docs/terminale/ds/DS2-DS2_B_corrige.pdf"
+  ],
+  [
+   "DS2 · sujet C",
+   "docs/terminale/ds/DS2-DS2_C_sujet.pdf"
+  ],
+  [
+   "DS2 · corrigé C",
+   "docs/terminale/ds/DS2-DS2_C_corrige.pdf"
+  ]
+ ],
+ "6": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-06.pdf"
+  ],
+  [
+   "Fiche méthode : Cinématique du point : de la position à l’accélération",
+   "docs/terminale/fiches/Fiche-ch06-1-Position-vitesse-acceleration.pdf"
+  ],
+  [
+   "Fiche méthode : Tracer les vecteurs vitesse et accélération sur une chronophotographie",
+   "docs/terminale/fiches/Fiche-ch06-2-Vecteurs-sur-une-chronophotographie.pdf"
+  ],
+  [
+   "TP : Mobile et plan incliné",
+   "docs/terminale/TP07-Mobile-et-plan-incline.pdf"
+  ],
+  [
+   "TP : Mouvement parabolique",
+   "docs/terminale/TP08-Mouvement-parabolique.pdf"
+  ]
+ ],
+ "7": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-07.pdf"
+  ],
+  [
+   "Fiche méthode : Établir les équations horaires dans un champ uniforme",
+   "docs/terminale/fiches/Fiche-ch07-1-Equations-horaires-champ-uniforme.pdf"
+  ],
+  [
+   "Fiche méthode : Lois de Newton et approche énergétique",
+   "docs/terminale/fiches/Fiche-ch07-2-Lois-de-Newton-et-energie.pdf"
+  ],
+  [
+   "DS3 · sujet A",
+   "docs/terminale/ds/DS3-DS3_A_sujet.pdf"
+  ],
+  [
+   "DS3 · corrigé A",
+   "docs/terminale/ds/DS3-DS3_A_corrige.pdf"
+  ],
+  [
+   "DS3 · sujet B",
+   "docs/terminale/ds/DS3-DS3_B_sujet.pdf"
+  ],
+  [
+   "DS3 · corrigé B",
+   "docs/terminale/ds/DS3-DS3_B_corrige.pdf"
+  ],
+  [
+   "DS3 · sujet C",
+   "docs/terminale/ds/DS3-DS3_C_sujet.pdf"
+  ],
+  [
+   "DS3 · corrigé C",
+   "docs/terminale/ds/DS3-DS3_C_corrige.pdf"
+  ]
+ ],
+ "8": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-08.pdf"
+  ],
+  [
+   "Fiche méthode : Mouvement des planètes et des satellites : lois de Kepler",
+   "docs/terminale/fiches/Fiche-ch08-1-Lois-de-Kepler-et-satellites.pdf"
+  ],
+  [
+   "TP : Lois de Kepler",
+   "docs/terminale/TP10-Lois-de-Kepler.pdf"
+  ]
+ ],
+ "9": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-09.pdf"
+  ],
+  [
+   "Fiche méthode : Prévoir le sens d’évolution spontanée d’un système",
+   "docs/terminale/fiches/Fiche-ch09-1-Sens-d-evolution-spontanee.pdf"
+  ],
+  [
+   "Fiche méthode : Pile électrochimique : fonctionnement et capacité",
+   "docs/terminale/fiches/Fiche-ch09-2-Pile-electrochimique.pdf"
+  ],
+  [
+   "TP : Fabrication d’une pile",
+   "docs/terminale/TP11-Fabrication-dune-pile.pdf"
+  ]
+ ],
+ "10": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-10.pdf"
+  ],
+  [
+   "Fiche méthode : Force des acides et des bases : Ka, pKa et prédominance",
+   "docs/terminale/fiches/Fiche-ch10-1-Ka-pKa-et-predominance.pdf"
+  ],
+  [
+   "Fiche méthode : Indicateurs colorés, acides α-aminés et solutions tampons",
+   "docs/terminale/fiches/Fiche-ch10-2-Indicateurs-colores-et-tampons.pdf"
+  ],
+  [
+   "TP : Diagrammes de distribution et pKi du BBT",
+   "docs/terminale/TP12-Diagrammes-de-distribution-et-pKi-du-BBT.pdf"
+  ]
+ ],
+ "11": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-11.pdf"
+  ],
+  [
+   "Fiche méthode : Ondes sonores : intensité, niveau sonore et atténuation",
+   "docs/terminale/fiches/Fiche-ch11-1-Intensite-sonore-et-attenuation.pdf"
+  ],
+  [
+   "Fiche méthode : Effet Doppler : mesurer une vitesse avec une fréquence",
+   "docs/terminale/fiches/Fiche-ch11-2-Effet-Doppler.pdf"
+  ],
+  [
+   "Fiche méthode : Diffraction et interférences",
+   "docs/terminale/fiches/Fiche-ch11-3-Diffraction-et-interferences.pdf"
+  ],
+  [
+   "TP : Mesure de la vitesse par effet Doppler",
+   "docs/terminale/TP13-Mesure-de-la-vitesse-par-effet-Doppler.pdf"
+  ],
+  [
+   "TP : Phénomène de diffraction",
+   "docs/terminale/TP14-Phenomene-de-diffraction.pdf"
+  ],
+  [
+   "TP : Étude des interférences lumineuses",
+   "docs/terminale/TP15-Etude-des-interferences-lumineuses.pdf"
+  ]
+ ],
+ "12": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-12.pdf"
+  ],
+  [
+   "Fiche méthode : Structure des molécules : nommer et représenter",
+   "docs/terminale/fiches/Fiche-ch12-1-Nommer-et-representer-une-molecule.pdf"
+  ],
+  [
+   "Fiche méthode : Synthèse organique : étapes, rendement et optimisation",
+   "docs/terminale/fiches/Fiche-ch12-2-Synthese-organique-et-rendement.pdf"
+  ],
+  [
+   "Fiche méthode : Réactions organiques et mécanismes réactionnels",
+   "docs/terminale/fiches/Fiche-ch12-3-Reactions-et-mecanismes.pdf"
+  ]
+ ],
+ "13": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-13.pdf"
+  ],
+  [
+   "Fiche méthode : Thermodynamique : gaz parfait et premier principe",
+   "docs/terminale/fiches/Fiche-ch13-1-Gaz-parfait-et-premier-principe.pdf"
+  ],
+  [
+   "Fiche méthode : Transferts thermiques : flux et résistance thermique",
+   "docs/terminale/fiches/Fiche-ch13-2-Transferts-thermiques-et-resistance-thermique.pdf"
+  ],
+  [
+   "Fiche méthode : Évolution de la température : loi phénoménologique de Newton",
+   "docs/terminale/fiches/Fiche-ch13-3-Loi-de-Newton-et-evolution-de-la-temperature.pdf"
+  ],
+  [
+   "Fiche méthode : Bilan radiatif de la Terre : albédo et effet de serre",
+   "docs/terminale/fiches/Fiche-ch13-4-Bilan-radiatif-de-la-Terre.pdf"
+  ],
+  [
+   "TP : Calorimétrie",
+   "docs/terminale/TP16-Calorimetrie.pdf"
+  ],
+  [
+   "TP : Transferts thermiques, loi de Newton",
+   "docs/terminale/TP17-Transferts-thermiques-loi-de-Newton.pdf"
+  ]
+ ],
+ "14": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-14.pdf"
+  ],
+  [
+   "Fiche méthode : Circuit RC : établir et résoudre l’équation différentielle",
+   "docs/terminale/fiches/Fiche-ch14-1-Circuit-RC-charge-et-decharge.pdf"
+  ],
+  [
+   "Fiche méthode : Le condensateur : capacité, courant et mesure de τ",
+   "docs/terminale/fiches/Fiche-ch14-2-Condensateur-et-determination-de-tau.pdf"
+  ],
+  [
+   "TP : Étude d’un condensateur",
+   "docs/terminale/TP18-Etude-dun-condensateur.pdf"
+  ],
+  [
+   "TP : Cuivrage d’une pièce en étain par électrolyse",
+   "docs/terminale/TP-Cuivrage-dune-piece-en-etain-par-electrolyse.pdf"
+  ]
+ ],
+ "15": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-15.pdf"
+  ],
+  [
+   "Fiche méthode : Lentille convergente : construire et calculer une image",
+   "docs/terminale/fiches/Fiche-ch15-1-Lentille-convergente.pdf"
+  ],
+  [
+   "Fiche méthode : La lunette astronomique afocale et son grossissement",
+   "docs/terminale/fiches/Fiche-ch15-2-Lunette-astronomique-afocale.pdf"
+  ],
+  [
+   "TP : La lunette astronomique",
+   "docs/terminale/TP19-La-lunette-astronomique.pdf"
+  ]
+ ],
+ "16": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-16.pdf"
+  ],
+  [
+   "Fiche méthode : Le photon et l’effet photoélectrique",
+   "docs/terminale/fiches/Fiche-ch16-1-Effet-photoelectrique.pdf"
+  ],
+  [
+   "Fiche méthode : Échanges d’énergie lumière-matière : atomes, cellules, DEL",
+   "docs/terminale/fiches/Fiche-ch16-2-Niveaux-d-energie-photovoltaique-DEL.pdf"
+  ],
+  [
+   "TP : Générateur photovoltaïque",
+   "docs/terminale/TP20-Generateur-photovoltaique.pdf"
+  ]
+ ],
+ "17": [
+  [
+   "Cours",
+   "docs/terminale/Cours-chapitre-17.pdf"
+  ],
+  [
+   "Fiche méthode : Fluides au repos : pression et poussée d’Archimède",
+   "docs/terminale/fiches/Fiche-ch17-1-Statique-des-fluides-et-Archimede.pdf"
+  ],
+  [
+   "Fiche méthode : Fluides en mouvement : débit et théorème de Bernoulli",
+   "docs/terminale/fiches/Fiche-ch17-2-Ecoulements-debit-et-Bernoulli.pdf"
+  ],
+  [
+   "TP : Mécanique des fluides",
+   "docs/terminale/TP21-Mecanique-des-fluides.pdf"
+  ]
+ ]
 }
