@@ -1,0 +1,7066 @@
+{
+"10": {
+"themes": [
+[
+"Acide-Base",
+"https://www.labolycee.org/themas/acide-base?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Acide Base Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/acide-base-cartes-de-revisions"
+],
+[
+"Acide-base",
+"https://www.labolycee.org/outils-de-revision/acide-base"
+],
+[
+"Bronsted-CouplesAcideBase-Lewis-QCM1",
+"https://www.labolycee.org/outils-de-revision/qcm-acide-base-1"
+],
+[
+"Comparer la force des acides et des bases. Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/comparer-la-force-des-acides-et-des-bases-cartes-de-revisions"
+],
+[
+"L'équilibre acide-base — QCM 2",
+"https://www.labolycee.org/outils-de-revision/qcm-acide-base-2"
+],
+[
+"Théma Acide-Base",
+"https://www.labolycee.org/outils-de-revision/thema-acide-base"
+]
+],
+"ex": [
+{
+"y": "2020",
+"c": "Métropole",
+"t": "Capture géologique du dioxyde de carbone",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/capture-geologique-du-dioxyde-de-carbone"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "L’acide lactique et le lactate d’éthyle",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-acide-lactique-et-le-lactate-d-ethyle"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Traitement anti-acarien",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/traitement-anti-acarien"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "L'aquarium récifal",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-aquarium-recifal"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse de l'acide caprylique par sonochimie",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-acide-caprylique-par-sonochimie"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Un indicateur coloré naturel issu du chou rouge",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/un-indicateur-colore-naturel-issu-du-chou-rouge"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Une boisson de réhydratation",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/une-boisson-de-rehydratation"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Vers la synthèse du plexiglas",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/vers-la-synthese-du-plexiglas"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "L’acide lactique à la base de composés «verts»",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-acide-lactique-a-la-base-de-composes-verts"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Indigo et carmin d'indigo",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/indigo-et-carmin-d-indigo"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "La vitamine C sans sucre",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/la-vitamine-c-sans-sucre"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Le PLA ou acide polylactique",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/le-pla-ou-acide-polylactique"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Solution désinfectante",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/solution-desinfectante"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Dissolution d'une coquille d'oeuf",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/dissolution-d-une-coquille-d-oeuf"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Dégradation d'un produit de contraste",
+"py": true,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/degradation-d-un-produit-de-contraste"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "L'acide formique",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-acide-formique"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Arôme de vanille",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/arome-de-vanille"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Fermentation de la pâte à pizza napolitaine",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/fermentation-de-la-pate-a-pizza-napolitaine"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "L'acide méthanoïque",
+"py": true,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-acide-methanoique"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Le colorant E 127",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/le-colorant-e-127"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Nettoyage des plaques de cuisson",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/nettoyage-des-plaques-de-cuisson"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Étude de l’acide benzoïque et du benzoate de sodium",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/etude-de-l-acide-benzoique-et-du-benzoate-de-sodium"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Le sel d'oseille",
+"py": true,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/le-sel-d-oseille"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Synthèse d'un ester à odeur florale",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-ester-a-odeur-florale"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Nettoyage d'une paroi de douche",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/nettoyage-d-une-paroi-de-douche"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "L'importance de la vitamine C",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-importance-de-la-vitamine-c"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Teneur en ions salicylate dans une crème",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/teneur-en-ions-salicylate-dans-une-creme"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Contrôle de la qualité d'un biberon",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/controle-de-la-qualite-d-un-biberon"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "L'acide butyrique",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-acide-butyrique"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "L'eau de boisson des poules",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-eau-de-boisson-des-poules"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Préparation du chlorure de tertiobutyle",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/preparation-du-chlorure-de-tertiobutyle"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Stockage dangereux du peroxyde d'hydrogène",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/stockage-dangereux-du-peroxyde-d-hydrogene"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Synthèse et recyclage du PET en vanilline",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/synthese-et-recyclage-du-pet-en-vanilline"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Un assouplissant fait maison",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/un-assouplissant-fait-maison"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "étude de la vitamine C contenue dans les kiwis",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/etude-de-la-vitamine-c-contenue-dans-les-kiwis"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Juste une impression gustative",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/juste-une-impression-gustative"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Une formulation de l'aspirine",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/une-formulation-de-l-aspirine"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Autour de la biosynthèse de la mélanine",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/autour-de-la-biosynthese-de-la-melanine"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Acidité totale d'un vin",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/acidite-totale-d-un-vin"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Ne jamais mélanger eau de Javel et acide",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/ne-jamais-melanger-eau-de-javel-et-acide"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "certification d'un vin",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/certification-d-un-vin"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'ammoniac un futur carburant pour les transports",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-ammoniac-un-futur-carburant-pour-les-transports"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "L’acide citrique comme produit ménager",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-acide-citrique-comme-produit-menager"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Suivi cinétique d’une décoloration",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/suivi-cinetique-d-une-decoloration"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Traitement contre le varroa",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/traitement-contre-le-varroa"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Un champignon parfumé",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/un-champignon-parfume"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Vers le bleu de thymol",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/vers-le-bleu-de-thymol"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Coloration capillaire",
+"py": true,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/coloration-capillaire"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "L'atropine",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-atropine"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Infusion à la framboise",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/infusion-a-la-framboise"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Batteries au lithium",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/batteries-au-lithium"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Pollution ammoniacale",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/pollution-ammoniacale"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Étude d’une lessive « multi-usages »",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/etude-d-une-lessive-multi-usages"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Les pluies acides",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/les-pluies-acides"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un emballage intelligent au rayon poissonnerie",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/un-emballage-intelligent-au-rayon-poissonnerie"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "De l'aspirine pour faciliter l'écoulement sanguin",
+"py": true,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/de-l-aspirine-pour-faciliter-l-ecoulement-sanguin"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Synthèse d'un édulcorant l'aspartame",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-edulcorant-l-aspartame"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "étude d'un produit ménager fait maison",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/etude-d-un-produit-menager-fait-maison"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "La lessive de cendre",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/la-lessive-de-cendre"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "Valorisation du dioxyde de carbone dans les cimenteries",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/valorisation-du-dioxyde-de-carbone-dans-les-cimenteries"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Les 200 ans de la pastille de Vichy",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/les-200-ans-de-la-pastille-de-vichy"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Traitement de l’eau d’une piscine",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/traitement-de-l-eau-d-une-piscine"
+},
+{
+"y": "2026",
+"c": "Asie",
+"t": "Acidité des sols",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/acidite-des-sols"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "L'acide azélaïque dans les cosmétiques",
+"py": false,
+"cor": true,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/l-acide-azelaique-dans-les-cosmetiques"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "De l’acide salicylique à l’aspirine",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/de-l-acide-salicylique-a-l-aspirine"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Loi de dilution d'Ostwald",
+"py": true,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/loi-de-dilution-d-ostwald"
+},
+{
+"y": "2026",
+"c": "Polynésie",
+"t": "Synthèse d’une Coumarine",
+"py": false,
+"cor": false,
+"th": "Acide-Base",
+"u": "https://www.labolycee.org/exercices/synthese-d-une-coumarine"
+}
+]
+},
+"11": {
+"themes": [
+[
+"Diffraction",
+"https://www.labolycee.org/themas/diffraction?cursus=tale-specialite-physique-chimie"
+],
+[
+"Effet Doppler",
+"https://www.labolycee.org/themas/effet-doppler?cursus=tale-specialite-physique-chimie"
+],
+[
+"Intensité sonore",
+"https://www.labolycee.org/themas/intensite-sonore?cursus=tale-specialite-physique-chimie"
+],
+[
+"Interférences",
+"https://www.labolycee.org/themas/interferences?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [
+[
+"ondes-sonores-et-effet-doppler",
+"https://www.labolycee.org/cours/ondes-sonores-et-effet-doppler"
+]
+],
+"rev": [
+[
+"Diffraction Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/diffraction-cartes-de-revisions"
+],
+[
+"Diffraction",
+"https://www.labolycee.org/outils-de-revision/diffraction"
+],
+[
+"Effet Doppler",
+"https://www.labolycee.org/outils-de-revision/effet-doppler"
+],
+[
+"Ondes",
+"https://www.labolycee.org/outils-de-revision/qcm-effet-doppler-1"
+],
+[
+"Intensité sonore Cartes de révision",
+"https://www.labolycee.org/outils-de-revision/intensite-sonore-cartes-de-revision"
+],
+[
+"Intensité sonore. Atténuation",
+"https://www.labolycee.org/outils-de-revision/intensite-sonore-attenuation"
+],
+[
+"Interférences Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/interferences-cartes-de-revisions"
+],
+[
+"Interférences",
+"https://www.labolycee.org/outils-de-revision/interferences"
+],
+[
+"Théma Interférences",
+"https://www.labolycee.org/outils-de-revision/thema-interferences"
+]
+],
+"ex": [
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Appareil photographique",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/appareil-photographique"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Quelle taille pour les mailles d'un tamis",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/quelle-taille-pour-les-mailles-d-un-tamis"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Dimension d'une microalgue",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/dimension-d-une-microalgue"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Granulométrie du lactose",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/granulometrie-du-lactose"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Contrôle de la largeur d'un fil de suture",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/controle-de-la-largeur-d-un-fil-de-suture"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Mesure de la taille des mailles d’un masque respiratoire",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/mesure-de-la-taille-des-mailles-d-un-masque-respiratoire"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Acoustique d'une salle",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/acoustique-d-une-salle"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Photographie de l'étoile Albiréo au télescope 200 mm",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/photographie-de-l-etoile-albireo-au-telescope-200-mm"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Autour de Saturne",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/autour-de-saturne"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Étude d'un analyseur d'hématologie",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/etude-d-un-analyseur-d-hematologie"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Acoustique d'une salle de spectacle",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/acoustique-d-une-salle-de-spectacle"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Utilisation d'un laser comme instrument de mesure",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/utilisation-d-un-laser-comme-instrument-de-mesure"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "étude de la caléfaction",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/etude-de-la-calefaction"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Une brosse à dents",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/une-brosse-a-dents"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Mostiglass®, le vitrage moustiquaire rafraichissant",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/mostiglass-le-vitrage-moustiquaire-rafraichissant"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un brin en matière synthétique",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/un-brin-en-matiere-synthetique"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Les ondes lumineuses",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/les-ondes-lumineuses"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Etude d’une harpe électrique au service des abeilles domestiques",
+"py": false,
+"cor": true,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/etude-d-une-harpe-electrique-au-service-des-abeilles-domestiques"
+},
+{
+"y": "2026",
+"c": "Polynésie",
+"t": "Mesure du diamètre d’un fil de pêche",
+"py": false,
+"cor": false,
+"th": "Diffraction",
+"u": "https://www.labolycee.org/exercices/mesure-du-diametre-d-un-fil-de-peche"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Points de règlement au tennis de table",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/points-de-reglement-au-tennis-de-table"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Galaxie d'Andromède",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/galaxie-d-andromede"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Observation d'un avion en vol",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/observation-d-un-avion-en-vol"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "écoulement du sang dans une artère",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/ecoulement-du-sang-dans-une-artere"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Slam dunk au golf",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/slam-dunk-au-golf"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Radar pédagogique équipé d'un panneau solaire",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/radar-pedagogique-equipe-d-un-panneau-solaire"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Installation d'un panneau routier",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/installation-d-un-panneau-routier"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Exploration du ciel profond par le télescope James WEBB",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/exploration-du-ciel-profond-par-le-telescope-james-webb"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "L'effet Doppler au service des bateaux",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/l-effet-doppler-au-service-des-bateaux"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Etude de l’effet Doppler à l’aide de deux téléphones",
+"py": false,
+"cor": true,
+"th": "Effet Doppler",
+"u": "https://www.labolycee.org/exercices/etude-de-l-effet-doppler-a-l-aide-de-deux-telephones"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Un sport traditionnel le lancer de gerbe de paille",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/un-sport-traditionnel-le-lancer-de-gerbe-de-paille"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Cave à vin",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/cave-a-vin"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Apprentissage du saut en parachute",
+"py": false,
+"cor": false,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/apprentissage-du-saut-en-parachute"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "De la musique dans le calme",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/de-la-musique-dans-le-calme"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Niveaux d'intensité sonore",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/niveaux-d-intensite-sonore"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Nuisances sonores d’un drone",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/nuisances-sonores-d-un-drone"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Pollution acoustique dans une web radio",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/pollution-acoustique-dans-une-web-radio"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "Nuisances sonores d’un aéroport",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/nuisances-sonores-d-un-aeroport"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Utilisation d'un avertisseur sonore",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/utilisation-d-un-avertisseur-sonore"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Nos oreilles on y tient !",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/nos-oreilles-on-y-tient"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Bicycle Moto cross",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/bicycle-moto-cross"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Comprendre les nuages",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/comprendre-les-nuages"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Un jet de 7 mètres au hand-ball",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/un-jet-de-7-metres-au-hand-ball"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "La méduse radar anti-bruit",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/la-meduse-radar-anti-bruit"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Comment s’entendre le jour de la fête de la musique",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/comment-s-entendre-le-jour-de-la-fete-de-la-musique"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Fête de la musique",
+"py": false,
+"cor": false,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/fete-de-la-musique"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Microphone électrostatique",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/microphone-electrostatique"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Pompe à chaleur et habitation",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/pompe-a-chaleur-et-habitation"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Sécurité acoustique",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/securite-acoustique"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Autour du basket-ball",
+"py": true,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/autour-du-basket-ball"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Une brosse à dents",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/une-brosse-a-dents"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Ariane 6 un déluge d’eau pour se protéger du bruit",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/ariane-6-un-deluge-d-eau-pour-se-proteger-du-bruit"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Sécurité incendie",
+"py": false,
+"cor": false,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/securite-incendie"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Un camping confortable",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/un-camping-confortable"
+},
+{
+"y": "2026",
+"c": "Asie",
+"t": "Sécurité acoustique",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/securite-acoustique"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Des nuisances sonores autour des festivals",
+"py": false,
+"cor": false,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/des-nuisances-sonores-autour-des-festivals"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Niveau sonore dans une salle de classe",
+"py": false,
+"cor": true,
+"th": "Intensité sonore",
+"u": "https://www.labolycee.org/exercices/niveau-sonore-dans-une-salle-de-classe"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "La mission GRACE-FO",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/la-mission-grace-fo"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Apprentissage du saut en parachute",
+"py": false,
+"cor": false,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/apprentissage-du-saut-en-parachute"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "De la musique dans le calme",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/de-la-musique-dans-le-calme"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Enregistrement sonore en stéréophonie",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/enregistrement-sonore-en-stereophonie"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Étude d'un film de savon",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/etude-d-un-film-de-savon"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Quelle taille pour les mailles d'un tamis",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/quelle-taille-pour-les-mailles-d-un-tamis"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "L'expérience des trous de Young",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/l-experience-des-trous-de-young"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Intervalle entre les buses d’une tête d’impression",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/intervalle-entre-les-buses-d-une-tete-d-impression"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La physique du son sur un mobile multifonction (téléphone portable)",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/la-physique-du-son-sur-un-mobile-multifonction-telephone-portable"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Mesure de la taille des mailles d’un masque respiratoire",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/mesure-de-la-taille-des-mailles-d-un-masque-respiratoire"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Les ondes gravitationnelles détectées par interférométrie",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/les-ondes-gravitationnelles-detectees-par-interferometrie"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Observation ornithologique d'une oie cendrée",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/observation-ornithologique-d-une-oie-cendree"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Dorothy Crowfoot, femme de sciences",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/dorothy-crowfoot-femme-de-sciences"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Observation d'un volcan par interférométrie satellitaire radar",
+"py": true,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/observation-d-un-volcan-par-interferometrie-satellitaire-radar"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Tissage d'une voile de bateau",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/tissage-d-une-voile-de-bateau"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Acoustique d'une salle de spectacle",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/acoustique-d-une-salle-de-spectacle"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Résolution d'un écran de smartphone",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/resolution-d-un-ecran-de-smartphone"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Utilisation d'un laser comme instrument de mesure",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/utilisation-d-un-laser-comme-instrument-de-mesure"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Micro-usinage par interférences laser",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/micro-usinage-par-interferences-laser"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Le trombone de Koenig",
+"py": true,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/le-trombone-de-koenig"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "La couleur des scarabées",
+"py": true,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/la-couleur-des-scarabees"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Mesure de l'épaisseur d'un film alimentaire",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/mesure-de-l-epaisseur-d-un-film-alimentaire"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "La physique au service de l'aérogommage",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/la-physique-au-service-de-l-aerogommage"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Les ondes lumineuses",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/les-ondes-lumineuses"
+},
+{
+"y": "2026",
+"c": "Asie",
+"t": "Jeu d'évasion",
+"py": false,
+"cor": true,
+"th": "Interférences",
+"u": "https://www.labolycee.org/exercices/jeu-d-evasion"
+}
+],
+"rec": [
+[
+"Sujets Bac diffraction",
+"https://www.labolycee.org/themas/diffraction?cursus=tale-specialite-physique-chimie"
+],
+[
+"Sujets Bac Effet Doppler",
+"https://www.labolycee.org/themas/effet-doppler?cursus=tale-specialite-physique-chimie"
+],
+[
+"Qualité d’écoute d’une enceinte bl",
+"https://www.labolycee.org/themas/interferences?cursus=tale-specialite-physique-chimie"
+],
+[
+"Sujets Bac Interférences",
+"https://www.labolycee.org/themas/interferences?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"12": {
+"themes": [
+[
+"Synthèse organique",
+"https://www.labolycee.org/themas/synthese-organique?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Déterminer la catogérie d'une réaction",
+"https://www.labolycee.org/outils-de-revision/determiner-la-catogerie-d-une-reaction"
+],
+[
+"Groupes caractéristiques en chimie organique",
+"https://www.labolycee.org/outils-de-revision/groupes-caracteristiques-en-chimie-organique"
+],
+[
+"Préfixes en chimie organique",
+"https://www.labolycee.org/outils-de-revision/prefixes-en-chimie-organique"
+],
+[
+"Reconnaitre les familles en chimie organique",
+"https://www.labolycee.org/outils-de-revision/reconnaitre-les-familles-en-chimie-organique"
+],
+[
+"Synthèse organique Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/synthese-organique-cartes-de-revisions"
+],
+[
+"Théma Transformation en chimie organique",
+"https://www.labolycee.org/outils-de-revision/thema-transformation-en-chimie-organique"
+]
+],
+"ex": [
+{
+"y": "2021",
+"c": "Asie",
+"t": "L'urée et la synthèse de l'acide barbiturique",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-uree-et-la-synthese-de-l-acide-barbiturique"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Synthèse d'un biocarburant",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-biocarburant"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Préparation d’une bière brune aromatisée",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/preparation-d-une-biere-brune-aromatisee"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Synthèse d’un arôme alimentaire",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome-alimentaire"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Dépolluer une eau avec des carapaces de crevettes",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/depolluer-une-eau-avec-des-carapaces-de-crevettes"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Four à micro-ondes pour synthèse organique",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/four-a-micro-ondes-pour-synthese-organique"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "L'aquarium récifal",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-aquarium-recifal"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse d’un arôme",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse de Cannizaro",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-de-cannizaro"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse de l'acide caprylique par sonochimie",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-acide-caprylique-par-sonochimie"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Vers la synthèse du plexiglas",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/vers-la-synthese-du-plexiglas"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "L’acide lactique à la base de composés «verts»",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-acide-lactique-a-la-base-de-composes-verts"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Indigo et carmin d'indigo",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/indigo-et-carmin-d-indigo"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "La vitamine C sans sucre",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/la-vitamine-c-sans-sucre"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Le vin et ses composants",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/le-vin-et-ses-composants"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Savon de Marseille",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/savon-de-marseille"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "L'acide formique",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-acide-formique"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Synthèse d'un arôme d'orange",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome-d-orange"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "L'acide méthanoïque",
+"py": true,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-acide-methanoique"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "L'arôme de vanille",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-arome-de-vanille"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Le colorant E 127",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/le-colorant-e-127"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Synthèse d'un conservateur",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-conservateur"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Étude de l’acide benzoïque et du benzoate de sodium",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/etude-de-l-acide-benzoique-et-du-benzoate-de-sodium"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Synthèse du polycarbonate de bisphénol A",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-du-polycarbonate-de-bisphenol-a"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Synthèse d'un ester à odeur florale",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-ester-a-odeur-florale"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Fabrication de la bière",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/fabrication-de-la-biere"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Optimisation de la synthèse de l'éthanoate de benzyle",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/optimisation-de-la-synthese-de-l-ethanoate-de-benzyle"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "L'acétanilide, médicament antipyrétique",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-acetanilide-medicament-antipyretique"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "L'acide butyrique",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-acide-butyrique"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Préparation du chlorure de tertiobutyle",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/preparation-du-chlorure-de-tertiobutyle"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Synthèse et recyclage du PET en vanilline",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-et-recyclage-du-pet-en-vanilline"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Synthèse de l'arome de banane",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-arome-de-banane"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Un savon fait maison",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/un-savon-fait-maison"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Le miel et les abeilles",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/le-miel-et-les-abeilles"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Un chimiste qui mérite d'être connu Karl Friedrich Mohr",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/un-chimiste-qui-merite-d-etre-connu-karl-friedrich-mohr"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Le gallate de propyle",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/le-gallate-de-propyle"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'arôme d'ananas",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-arome-d-ananas"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Un champignon parfumé",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/un-champignon-parfume"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Vers le bleu de thymol",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/vers-le-bleu-de-thymol"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Etude d'un vernis à ongles",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/etude-d-un-vernis-a-ongles"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "L'atropine",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-atropine"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Infusion à la framboise",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/infusion-a-la-framboise"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Arôme de poire",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/arome-de-poire"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Autour du géranium Rosat",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/autour-du-geranium-rosat"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Fabrication et aromatisation d'un yaourt maison",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/fabrication-et-aromatisation-d-un-yaourt-maison"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Savon parfum, synthèse et utilisation",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/savon-parfum-synthese-et-utilisation"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un emballage intelligent au rayon poissonnerie",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/un-emballage-intelligent-au-rayon-poissonnerie"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un parfum de rose",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/un-parfum-de-rose"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "De l'aspirine pour faciliter l'écoulement sanguin",
+"py": true,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/de-l-aspirine-pour-faciliter-l-ecoulement-sanguin"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Synthèse d'un édulcorant l'aspartame",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-edulcorant-l-aspartame"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Traitement de l’eau d’une piscine",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/traitement-de-l-eau-d-une-piscine"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Une synthèse non totale, l'estérification",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/une-synthese-non-totale-l-esterification"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Coloration de la laine",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/coloration-de-la-laine"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "De l’acide salicylique à l’aspirine",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/de-l-acide-salicylique-a-l-aspirine"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "L'odeur de Jasmin",
+"py": true,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/l-odeur-de-jasmin"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "La tomate, un fruit plein de ressources",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/la-tomate-un-fruit-plein-de-ressources"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Le kéfir de fruit",
+"py": false,
+"cor": true,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/le-kefir-de-fruit"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Synthèse de l’alcool de champignon",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-alcool-de-champignon"
+},
+{
+"y": "2026",
+"c": "Polynésie",
+"t": "Synthèse d’une Coumarine",
+"py": false,
+"cor": false,
+"th": "Synthèse organique",
+"u": "https://www.labolycee.org/exercices/synthese-d-une-coumarine"
+}
+],
+"rec": [
+[
+"Synthèse de la benzocaïne",
+"https://www.labolycee.org/themas/synthese-organique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"13": {
+"themes": [
+[
+"Thermodynamique",
+"https://www.labolycee.org/themas/thermodynamique?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Étude d’une éruption volcanique",
+"https://www.labolycee.org/exercices/etude-d-une-eruption-volcanique"
+],
+[
+"Thermodynamique Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/thermodynamique-cartes-de-revisions"
+],
+[
+"Thermodynamique",
+"https://www.labolycee.org/outils-de-revision/thermodynamique"
+]
+],
+"ex": [
+{
+"y": "2020",
+"c": "Métropole",
+"t": "Un vol inaugural un peu particulier",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/un-vol-inaugural-un-peu-particulier"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Cave à vin",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/cave-a-vin"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Parker Solar Probe",
+"py": true,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/parker-solar-probe"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "La congélation de l'eau",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/la-congelation-de-l-eau"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Analyse énergétique d’une bouilloire",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/analyse-energetique-d-une-bouilloire"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Autonomie et confort d’une voiture électrique",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/autonomie-et-confort-d-une-voiture-electrique"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Influence d’un écoulement d’air sur le refroidissement d’un bloc de métal",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/influence-d-un-ecoulement-d-air-sur-le-refroidissement-d-un-bloc-de-metal"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Isolation thermique",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/isolation-thermique"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Préparer un thé",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/preparer-un-the"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Puissance rayonnée par la Lune",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/puissance-rayonnee-par-la-lune"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Valoriser la « chaleur fatale » des centres de stockage de données",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/valoriser-la-chaleur-fatale-des-centres-de-stockage-de-donnees"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Vol d'une montgolfière",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/vol-d-une-montgolfiere"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Capteurs solaires passifs, le mur Trombe-Michel",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/capteurs-solaires-passifs-le-mur-trombe-michel"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Capacité thermique massique du cuivre",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/capacite-thermique-massique-du-cuivre"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Eau chaude sanitaire",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/eau-chaude-sanitaire"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Isolation thermique du rover Persévérance",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/isolation-thermique-du-rover-perseverance"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Lunette astronomique et observations de Mars",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/lunette-astronomique-et-observations-de-mars"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Rafraîchir une boisson",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/rafraichir-une-boisson"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Etude d'un système de refroidissement pour microprocesseur",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/etude-d-un-systeme-de-refroidissement-pour-microprocesseur"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La fermentation lactique du yaourt",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/la-fermentation-lactique-du-yaourt"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La physique de la plongée",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/la-physique-de-la-plongee"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Le spa gonflable",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/le-spa-gonflable"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Protection des pompiers par leur manteau",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/protection-des-pompiers-par-leur-manteau"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Refroidissement d'un fer à cheval",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/refroidissement-d-un-fer-a-cheval"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "L'intérêt énergétique d'une PAC",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/l-interet-energetique-d-une-pac"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "La thalassothermie",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/la-thalassothermie"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Solarisation d’une piscine hors sol",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/solarisation-d-une-piscine-hors-sol"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Combien de temps un parapentiste peut-il rester en vol avant d'être en danger d'hypothermie",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/combien-de-temps-un-parapentiste-peut-il-rester-en-vol-avant-d-etre-en-danger-d-hypothermie"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Dispositif de chauffage par roto moulage solaire",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/dispositif-de-chauffage-par-roto-moulage-solaire"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Bicycle Moto cross",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/bicycle-moto-cross"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Etude thermique d'une construction",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/etude-thermique-d-une-construction"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Four à céramique",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/four-a-ceramique"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Transfert thermique et gastronomie",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/transfert-thermique-et-gastronomie"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "évolution de la température d'un vaccin",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/evolution-de-la-temperature-d-un-vaccin"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Installation d'une fenêtre de toit",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/installation-d-une-fenetre-de-toit"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Etude thermique d'un méthanier",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/etude-thermique-d-un-methanier"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Combien de temps avant l’hypothermie",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/combien-de-temps-avant-l-hypothermie"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Pompe à chaleur et habitation",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/pompe-a-chaleur-et-habitation"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Au bonheur des hippocampes",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/au-bonheur-des-hippocampes"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Couverture de survie ou couverture en laine",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/couverture-de-survie-ou-couverture-en-laine"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Étude d’une bouteille isotherme",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/etude-d-une-bouteille-isotherme"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Vol en montgolfière",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/vol-en-montgolfiere"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Évolution de la température dans une bouteille isotherme",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/evolution-de-la-temperature-dans-une-bouteille-isotherme"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Chauffe-eau thermodynamique d’un chalet",
+"py": false,
+"cor": false,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/chauffe-eau-thermodynamique-d-un-chalet"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Tour Montparnasse",
+"py": true,
+"cor": false,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/tour-montparnasse"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Installation sanitaire",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/installation-sanitaire"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Préparation d’un biberon",
+"py": false,
+"cor": false,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/preparation-d-un-biberon"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Température au sein d'un igloo",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/temperature-au-sein-d-un-igloo"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "La physique au service du vigneron",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/la-physique-au-service-du-vigneron"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Le réfrigérateur",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/le-refrigerateur"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Un bon liquide de refroidissement",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/un-bon-liquide-de-refroidissement"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Performances des bolomètres de Planck",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/performances-des-bolometres-de-planck"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "« J'ai froid aux pieds sur le carrelage, je préfère le parquet ! »",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/j-ai-froid-aux-pieds-sur-le-carrelage-je-prefere-le-parquet"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Centrale solaire",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/centrale-solaire"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Sécurité incendie",
+"py": false,
+"cor": false,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/securite-incendie"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Une histoire de briques",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/une-histoire-de-briques"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Bilan thermique d’un avion en altitude de croisière",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/bilan-thermique-d-un-avion-en-altitude-de-croisiere"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Etude d'un lave-linge",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/etude-d-un-lave-linge"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "La yaourtière",
+"py": false,
+"cor": true,
+"th": "Thermodynamique",
+"u": "https://www.labolycee.org/exercices/la-yaourtiere"
+}
+],
+"rec": [
+[
+"Sujets Bac Transferts thermiques",
+"https://www.labolycee.org/themas/thermodynamique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"14": {
+"themes": [
+[
+"Circuits RC",
+"https://www.labolycee.org/themas/circuits-rc?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"circuits RC",
+"https://www.labolycee.org/outils-de-revision/circuits-rc"
+],
+[
+"Le condensateur. Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/le-condensateur-cartes-de-revisions"
+],
+[
+"QCM RC",
+"https://www.labolycee.org/outils-de-revision/test-qcm"
+]
+],
+"ex": [
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "La mission GRACE-FO",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/la-mission-grace-fo"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Un sport traditionnel le lancer de gerbe de paille",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/un-sport-traditionnel-le-lancer-de-gerbe-de-paille"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Les supercondensateurs",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/les-supercondensateurs"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Mesures d'épaisseur",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/mesures-d-epaisseur"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Un microaccéléromètre capacitif",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/un-microaccelerometre-capacitif"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Un système de détection de passager",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/un-systeme-de-detection-de-passager"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Des supercondensateurs pour recharger un bus électrique",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/des-supercondensateurs-pour-recharger-un-bus-electrique"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Un radar de contrôle de vitesses",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/un-radar-de-controle-de-vitesses"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Défibrillateur cardiaque implantable",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/defibrillateur-cardiaque-implantable"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "L'airbag",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/l-airbag"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Quelques utilisations du condensateur",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/quelques-utilisations-du-condensateur"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Défibrillateur cardiaque",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/defibrillateur-cardiaque"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Anatomie d’un condensateur",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/anatomie-d-un-condensateur"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Un capteur capacitif",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/un-capteur-capacitif"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Le street - une pratique olympique",
+"py": true,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/le-street-une-pratique-olympique"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Extraction du gaz de schiste par électro-fracturation",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/extraction-du-gaz-de-schiste-par-electro-fracturation"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Mouvement d'une goutte d'encre dans une imprimante à jet d'encre",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/mouvement-d-une-goutte-d-encre-dans-une-imprimante-a-jet-d-encre"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Modélisation d'un détecteur capacitif d'humidité",
+"py": true,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/modelisation-d-un-detecteur-capacitif-d-humidite"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Capteur d'arrosage capacitif",
+"py": true,
+"cor": false,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/capteur-d-arrosage-capacitif"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "L’expérience de Millikan revisitée par des chercheurs suédois",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/l-experience-de-millikan-revisitee-par-des-chercheurs-suedois"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Microphone électrostatique",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/microphone-electrostatique"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Paiement sans contact",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/paiement-sans-contact"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "La physique au service du vigneron",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/la-physique-au-service-du-vigneron"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Mesure de l'épaisseur d'un film alimentaire",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/mesure-de-l-epaisseur-d-un-film-alimentaire"
+},
+{
+"y": "2026",
+"c": "Asie",
+"t": "Jeu d'évasion",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/jeu-d-evasion"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Etude d’une harpe électrique au service des abeilles domestiques",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/etude-d-une-harpe-electrique-au-service-des-abeilles-domestiques"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Etude d'un lave-linge",
+"py": false,
+"cor": true,
+"th": "Circuits RC",
+"u": "https://www.labolycee.org/exercices/etude-d-un-lave-linge"
+}
+],
+"rec": [
+[
+"Sujets Bac Circuit RC",
+"https://www.labolycee.org/themas/circuits-rc?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"15": {
+"themes": [
+[
+"Lunette astronomique",
+"https://www.labolycee.org/themas/lunette-astronomique?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Lunette astronomique Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/lunette-astronomique-cartes-de-revisions"
+],
+[
+"Lunette astronomique",
+"https://www.labolycee.org/outils-de-revision/lunette-astronomique"
+]
+],
+"ex": [
+{
+"y": "2021",
+"c": "Asie",
+"t": "Une lunette d'amateur pour voir des étoiles doubles",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/une-lunette-d-amateur-pour-voir-des-etoiles-doubles"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Mesures d'épaisseur",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/mesures-d-epaisseur"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Observer les cratères lunaires Messier",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observer-les-crateres-lunaires-messier"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Puissance rayonnée par la Lune",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/puissance-rayonnee-par-la-lune"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "La «Grande Lunette» de Meudon",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/la-grande-lunette-de-meudon"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "La pente d'eau de Montech",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/la-pente-d-eau-de-montech"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Une exoplanète 51PEG_b",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/une-exoplanete-51pegb"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Observation de la Lune depuis la Terre",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observation-de-la-lune-depuis-la-terre"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Observations de la division de Cassini",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observations-de-la-division-de-cassini"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Détermination du diamètre de Jupiter",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/determination-du-diametre-de-jupiter"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Lunette astronomique et observations de Mars",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/lunette-astronomique-et-observations-de-mars"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Observation d'un satellite",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observation-d-un-satellite"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Observation de la planète Mars",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observation-de-la-planete-mars"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Observer les anneaux de Saturne",
+"py": false,
+"cor": false,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observer-les-anneaux-de-saturne"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "éclipse solaire du 10 juin 2021",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/eclipse-solaire-du-10-juin-2021"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Autour de Saturne",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/autour-de-saturne"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "A la découverte de Saturne",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/a-la-decouverte-de-saturne"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Mars vue sous l'œil de Kepler",
+"py": true,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/mars-vue-sous-l-il-de-kepler"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Observation ornithologique d'une oie cendrée",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observation-ornithologique-d-une-oie-cendree"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "L'observation de Saturne",
+"py": false,
+"cor": false,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/l-observation-de-saturne"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Observation distante",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observation-distante"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "La découverte de Neptune",
+"py": false,
+"cor": false,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/la-decouverte-de-neptune"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Observation d'un avion en vol",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observation-d-un-avion-en-vol"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Une jeune astronome",
+"py": false,
+"cor": true,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/une-jeune-astronome"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "L’astéroïde 2024 PT5",
+"py": false,
+"cor": false,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/l-asteroide-2024-pt5"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "L'astroscope",
+"py": false,
+"cor": false,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/l-astroscope"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Observer l’ISS",
+"py": false,
+"cor": false,
+"th": "Lunette astronomique",
+"u": "https://www.labolycee.org/exercices/observer-l-iss"
+}
+],
+"rec": [
+[
+"Sujets Bac Lunette astronomique",
+"https://www.labolycee.org/themas/lunette-astronomique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"16": {
+"themes": [
+[
+"Effet photoélectrique",
+"https://www.labolycee.org/themas/effet-photoelectrique?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Effet photoélectrique — QCM",
+"https://www.labolycee.org/outils-de-revision/qcm-effet-photoelectrique-1"
+],
+[
+"Effet photoélectrique",
+"https://www.labolycee.org/outils-de-revision/effet-photoelectrique"
+],
+[
+"La lumière un flux de photons. Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/la-lumiere-un-flux-de-photons-cartes-de-revisions"
+]
+],
+"ex": [
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Chargeur solaire",
+"py": false,
+"cor": true,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/chargeur-solaire"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Tour Montparnasse",
+"py": true,
+"cor": false,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/tour-montparnasse"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Radar pédagogique équipé d'un panneau solaire",
+"py": false,
+"cor": true,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/radar-pedagogique-equipe-d-un-panneau-solaire"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Transition énergétique",
+"py": false,
+"cor": true,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/transition-energetique"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Installation d'un panneau routier",
+"py": false,
+"cor": true,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/installation-d-un-panneau-routier"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "L'effet photoélectrique et ses applications",
+"py": false,
+"cor": true,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/l-effet-photoelectrique-et-ses-applications"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Centrale solaire",
+"py": false,
+"cor": true,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/centrale-solaire"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Etude d’une harpe électrique au service des abeilles domestiques",
+"py": false,
+"cor": true,
+"th": "Effet photoélectrique",
+"u": "https://www.labolycee.org/exercices/etude-d-une-harpe-electrique-au-service-des-abeilles-domestiques"
+}
+]
+},
+"17": {
+"themes": [
+[
+"Fluide",
+"https://www.labolycee.org/themas/fluide?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"écoulement d'un fluide. Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/ecoulement-d-un-fluide-cartes-de-revisions"
+],
+[
+"Modéliser l’écoulement d’un fluide",
+"https://www.labolycee.org/outils-de-revision/modeliser-l-ecoulement-d-un-fluide"
+],
+[
+"Théma mécanique des fluides",
+"https://www.labolycee.org/outils-de-revision/thema-mecanique-des-fluides"
+]
+],
+"ex": [
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Vol en montgolfière",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/vol-en-montgolfiere"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "écoulement du sang dans une artère",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/ecoulement-du-sang-dans-une-artere"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Mostiglass®, le vitrage moustiquaire rafraichissant",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/mostiglass-le-vitrage-moustiquaire-rafraichissant"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Traitement des eaux d'un bassin d'orage",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/traitement-des-eaux-d-un-bassin-d-orage"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Cargo dirigeable",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/cargo-dirigeable"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Tour Montparnasse",
+"py": true,
+"cor": false,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/tour-montparnasse"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Installation sanitaire",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/installation-sanitaire"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "La physique au service du vigneron",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/la-physique-au-service-du-vigneron"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Des écoulements sanguins",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/des-ecoulements-sanguins"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Sécurité incendie",
+"py": false,
+"cor": false,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/securite-incendie"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Etude d'un lave-linge",
+"py": false,
+"cor": true,
+"th": "Fluide",
+"u": "https://www.labolycee.org/exercices/etude-d-un-lave-linge"
+}
+],
+"rec": [
+[
+"Mécanique des fluides 12 exercices",
+"https://www.labolycee.org/themas/fluide?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"02": {
+"themes": [
+[
+"Beer-Lambert",
+"https://www.labolycee.org/themas/beer-lambert?cursus=tale-specialite-physique-chimie"
+],
+[
+"Kohlrausch",
+"https://www.labolycee.org/themas/kohlrausch?cursus=tale-specialite-physique-chimie"
+],
+[
+"Spectroscopie",
+"https://www.labolycee.org/themas/spectroscopie?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [
+[
+"analyse-physique-d-un-systeme-chimique",
+"https://www.labolycee.org/cours/analyse-physique-d-un-systeme-chimique"
+]
+],
+"rev": [
+[
+"Analyser un système chimique par des méthodes physiques Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/analyser-un-systeme-chimique-par-des-methodes-physiques-cartes-de-revisions"
+],
+[
+"Beer-Lambert",
+"https://www.labolycee.org/outils-de-revision/qcm-beer-lambert-1"
+],
+[
+"Théma Dosage par étalonnage",
+"https://www.labolycee.org/outils-de-revision/thema-dosage-par-etalonnage"
+],
+[
+"Loi de Kohlrausch",
+"https://www.labolycee.org/outils-de-revision/loi-de-kohlrausch"
+],
+[
+"Spectroscopie IR",
+"https://www.labolycee.org/outils-de-revision/spectroscopie-ir"
+],
+[
+"Spectroscopie UV",
+"https://www.labolycee.org/outils-de-revision/spectroscopie-ir-copie"
+],
+[
+"Théma Spectroscopie IR",
+"https://www.labolycee.org/outils-de-revision/thema-spectroscopie-ir"
+]
+],
+"ex": [
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Analyse d'un pigment à base d'oxyde de fer",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/analyse-d-un-pigment-a-base-d-oxyde-de-fer"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Dépolluer une eau avec des carapaces de crevettes",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/depolluer-une-eau-avec-des-carapaces-de-crevettes"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "L'aquarium récifal",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/l-aquarium-recifal"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "L'encre et son effaceur",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/l-encre-et-son-effaceur"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Une boisson de réhydratation",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/une-boisson-de-rehydratation"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Indigo et carmin d'indigo",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/indigo-et-carmin-d-indigo"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Le vin et ses composants",
+"py": false,
+"cor": false,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/le-vin-et-ses-composants"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "La spiruline",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/la-spiruline"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Arôme de vanille",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/arome-de-vanille"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Encre et effaceur",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/encre-et-effaceur"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Etude de colorants dans une boisson",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/etude-de-colorants-dans-une-boisson"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Le colorant E 127",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/le-colorant-e-127"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Synthèse d'un ester à odeur florale",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-ester-a-odeur-florale"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Technique de dosage de l'urée",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/technique-de-dosage-de-l-uree"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Teneur en ions salicylate dans une crème",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/teneur-en-ions-salicylate-dans-une-creme"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Contrôle de la qualité d'un biberon",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/controle-de-la-qualite-d-un-biberon"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "L'érythrosine, colorant alimentaire",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/l-erythrosine-colorant-alimentaire"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Analyse d'un sol",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/analyse-d-un-sol"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Une formulation de l'aspirine",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/une-formulation-de-l-aspirine"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Santé alimentaire - ne pas abuser des nitrites",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/sante-alimentaire-ne-pas-abuser-des-nitrites"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "certification d'un vin",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/certification-d-un-vin"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Coloration capillaire",
+"py": true,
+"cor": false,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/coloration-capillaire"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Etude d'un vernis à ongles",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/etude-d-un-vernis-a-ongles"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Le schweppes ® un bon antipaludique sans risque pour la santé",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/le-schweppes-un-bon-antipaludique-sans-risque-pour-la-sante"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Autour de la glace",
+"py": false,
+"cor": true,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/autour-de-la-glace"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "De l’acide salicylique à l’aspirine",
+"py": false,
+"cor": false,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/de-l-acide-salicylique-a-l-aspirine"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "La tomate, un fruit plein de ressources",
+"py": false,
+"cor": false,
+"th": "Beer-Lambert",
+"u": "https://www.labolycee.org/exercices/la-tomate-un-fruit-plein-de-ressources"
+},
+{
+"y": "2011",
+"c": "Métropole",
+"t": "Le sel dans les larmes artificielles",
+"py": false,
+"cor": true,
+"th": "Kohlrausch",
+"u": "https://www.labolycee.org/exercices/le-sel-dans-les-larmes-artificielles"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Degré d'hydratation du chlorure de magnésium",
+"py": false,
+"cor": true,
+"th": "Kohlrausch",
+"u": "https://www.labolycee.org/exercices/degre-d-hydratation-du-chlorure-de-magnesium"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "L'aquarium récifal",
+"py": false,
+"cor": true,
+"th": "Kohlrausch",
+"u": "https://www.labolycee.org/exercices/l-aquarium-recifal"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "L'acide formique pour stocker le dihydrogène",
+"py": false,
+"cor": true,
+"th": "Kohlrausch",
+"u": "https://www.labolycee.org/exercices/l-acide-formique-pour-stocker-le-dihydrogene"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "L'importance de la vitamine C",
+"py": false,
+"cor": true,
+"th": "Kohlrausch",
+"u": "https://www.labolycee.org/exercices/l-importance-de-la-vitamine-c"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "L'acide butanoïque",
+"py": false,
+"cor": true,
+"th": "Kohlrausch",
+"u": "https://www.labolycee.org/exercices/l-acide-butanoique"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Suivi cinétique par conductimétrie de l'hydrolyse du chlorure de tertiobutyle",
+"py": false,
+"cor": false,
+"th": "Kohlrausch",
+"u": "https://www.labolycee.org/exercices/suivi-cinetique-par-conductimetrie-de-l-hydrolyse-du-chlorure-de-tertiobutyle"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Traitement anti-acarien",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/traitement-anti-acarien"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Préparation d’une bière brune aromatisée",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/preparation-d-une-biere-brune-aromatisee"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Synthèse d’un arôme alimentaire",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome-alimentaire"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse d’un arôme",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse de l'acide caprylique par sonochimie",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-acide-caprylique-par-sonochimie"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Vers la synthèse du plexiglas",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/vers-la-synthese-du-plexiglas"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "L’acide lactique à la base de composés «verts»",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-acide-lactique-a-la-base-de-composes-verts"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "La vitamine C sans sucre",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/la-vitamine-c-sans-sucre"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Solution désinfectante",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/solution-desinfectante"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Dissolution d'une coquille d'oeuf",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/dissolution-d-une-coquille-d-oeuf"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "L'acide formique",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-acide-formique"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Synthèse d'un arôme d'orange",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome-d-orange"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Fermentation de la pâte à pizza napolitaine",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/fermentation-de-la-pate-a-pizza-napolitaine"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "L'acide méthanoïque",
+"py": true,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-acide-methanoique"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Synthèse du polycarbonate de bisphénol A",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-du-polycarbonate-de-bisphenol-a"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Synthèse d'un ester à odeur florale",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-ester-a-odeur-florale"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Fabrication de la bière",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/fabrication-de-la-biere"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Technique de dosage de l'urée",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/technique-de-dosage-de-l-uree"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "L'acétanilide, médicament antipyrétique",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-acetanilide-medicament-antipyretique"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "L'acide butyrique",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-acide-butyrique"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Préparation du chlorure de tertiobutyle",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/preparation-du-chlorure-de-tertiobutyle"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "étude de la vitamine C contenue dans les kiwis",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/etude-de-la-vitamine-c-contenue-dans-les-kiwis"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Synthèse de l'arome de banane",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-arome-de-banane"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Un polymère biodégradable, le PLA",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/un-polymere-biodegradable-le-pla"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Contrôle d'un médicament",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/controle-d-un-medicament"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'arôme d'ananas",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-arome-d-ananas"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "L’acide citrique comme produit ménager",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-acide-citrique-comme-produit-menager"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "L'atropine",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/l-atropine"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Arôme de poire",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/arome-de-poire"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Fabrication et aromatisation d'un yaourt maison",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/fabrication-et-aromatisation-d-un-yaourt-maison"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un parfum de rose",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/un-parfum-de-rose"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "étude d'un soin capillaire",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/etude-d-un-soin-capillaire"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "La tomate, un fruit plein de ressources",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/la-tomate-un-fruit-plein-de-ressources"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Le kéfir de fruit",
+"py": false,
+"cor": true,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/le-kefir-de-fruit"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Synthèse de l’alcool de champignon",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-alcool-de-champignon"
+},
+{
+"y": "2026",
+"c": "Polynésie",
+"t": "Synthèse d’une Coumarine",
+"py": false,
+"cor": false,
+"th": "Spectroscopie",
+"u": "https://www.labolycee.org/exercices/synthese-d-une-coumarine"
+}
+]
+},
+"03": {
+"themes": [
+[
+"Titrage conductimétrique",
+"https://www.labolycee.org/themas/titrage-conductimetrique?cursus=tale-specialite-physique-chimie"
+],
+[
+"Titrage pH-métrique",
+"https://www.labolycee.org/themas/titrage-ph-metrique?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Analyser un système par des méthodes chimiques Conductimétrie",
+"https://www.labolycee.org/outils-de-revision/analyser-un-systeme-par-des-methodes-chimiques-cartes-de-revisions"
+],
+[
+"Théma Dosage par titrage",
+"https://www.labolycee.org/outils-de-revision/thema-dosage-par-titrage"
+],
+[
+"Titrages conductimétriques",
+"https://www.labolycee.org/outils-de-revision/titrages-conductimetriques"
+],
+[
+"Analyser un système par des méthodes chimiques pH-métrie",
+"https://www.labolycee.org/outils-de-revision/analyser-un-systeme-par-des-methodes-chimiques-cartes-de-revisions-copie"
+],
+[
+"Théma Dosage par titrage",
+"https://www.labolycee.org/outils-de-revision/thema-dosage-par-titrage-copie"
+],
+[
+"Titrages pH-métriques",
+"https://www.labolycee.org/outils-de-revision/titrages"
+]
+],
+"ex": [
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Additif alimentaire pour les agneaux",
+"py": true,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/additif-alimentaire-pour-les-agneaux"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Décapage d'une pièce en aluminium",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/decapage-d-une-piece-en-aluminium"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Préparation d’une bière brune aromatisée",
+"py": false,
+"cor": false,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/preparation-d-une-biere-brune-aromatisee"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Degré d'hydratation du chlorure de magnésium",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/degre-d-hydratation-du-chlorure-de-magnesium"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "La vitamine C sans sucre",
+"py": false,
+"cor": false,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/la-vitamine-c-sans-sucre"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Besoin en magnésium",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/besoin-en-magnesium"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Solution désinfectante",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/solution-desinfectante"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Arôme de vanille",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/arome-de-vanille"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Synthèse du 2-méthylpropan-2-ol",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/synthese-du-2-methylpropan-2-ol"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Qualité des eaux souterraines sur le littoral",
+"py": true,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/qualite-des-eaux-souterraines-sur-le-littoral"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "L'importance de la vitamine C",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/l-importance-de-la-vitamine-c"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Contrôle de la qualité d'un biberon",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/controle-de-la-qualite-d-un-biberon"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "étude d'une chaufferette",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/etude-d-une-chaufferette"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Un chimiste qui mérite d'être connu Karl Friedrich Mohr",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/un-chimiste-qui-merite-d-etre-connu-karl-friedrich-mohr"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Pollution ammoniacale",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/pollution-ammoniacale"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Fabrication et aromatisation d'un yaourt maison",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/fabrication-et-aromatisation-d-un-yaourt-maison"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Eau de Quinton",
+"py": true,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/eau-de-quinton"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Le paracétamol",
+"py": false,
+"cor": false,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/le-paracetamol"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Le kéfir de fruit",
+"py": false,
+"cor": true,
+"th": "Titrage conductimétrique",
+"u": "https://www.labolycee.org/exercices/le-kefir-de-fruit"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Un apport de magnésium",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/un-apport-de-magnesium"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "L'urée et la synthèse de l'acide barbiturique",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-uree-et-la-synthese-de-l-acide-barbiturique"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Traitement anti-acarien",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/traitement-anti-acarien"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "« L’ammoniaque » un produit ménager courant",
+"py": false,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-ammoniaque-un-produit-menager-courant"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Le pomelo",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/le-pomelo"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse d’un arôme",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Un indicateur coloré naturel issu du chou rouge",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/un-indicateur-colore-naturel-issu-du-chou-rouge"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Besoin en magnésium",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/besoin-en-magnesium"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Dissolution d'une coquille d'oeuf",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/dissolution-d-une-coquille-d-oeuf"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Le vin et ses composants",
+"py": false,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/le-vin-et-ses-composants"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "L'acide formique",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-acide-formique"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "L'acide méthanoïque",
+"py": true,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-acide-methanoique"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "L'arôme de vanille",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-arome-de-vanille"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Nettoyage des plaques de cuisson",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/nettoyage-des-plaques-de-cuisson"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Le sel d'oseille",
+"py": true,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/le-sel-d-oseille"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Un assouplissant fait maison",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/un-assouplissant-fait-maison"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Juste une impression gustative",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/juste-une-impression-gustative"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Le miel et les abeilles",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/le-miel-et-les-abeilles"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Un polymère biodégradable, le PLA",
+"py": false,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/un-polymere-biodegradable-le-pla"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Etude d'un traitement contre les verrues",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/etude-d-un-traitement-contre-les-verrues"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Acidité totale d'un vin",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/acidite-totale-d-un-vin"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Contrôle d'un médicament",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/controle-d-un-medicament"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Ne jamais mélanger eau de Javel et acide",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/ne-jamais-melanger-eau-de-javel-et-acide"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'ammoniac un futur carburant pour les transports",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-ammoniac-un-futur-carburant-pour-les-transports"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'arôme d'ananas",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-arome-d-ananas"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "L’acide citrique comme produit ménager",
+"py": false,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-acide-citrique-comme-produit-menager"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Traitement contre le varroa",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/traitement-contre-le-varroa"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Une série d’expériences historiques la réaction d’estérification étudiée par marcellin berthe",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/une-serie-d-experiences-historiques-la-reaction-d-esterification-etudiee-par-marcellin-berthe"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Le schweppes ® un bon antipaludique sans risque pour la santé",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/le-schweppes-un-bon-antipaludique-sans-risque-pour-la-sante"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Étude d’un herbicide",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/etude-d-un-herbicide"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Infusion à la framboise",
+"py": false,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/infusion-a-la-framboise"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Autour du géranium Rosat",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/autour-du-geranium-rosat"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Étude d’une lessive « multi-usages »",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/etude-d-une-lessive-multi-usages"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un emballage intelligent au rayon poissonnerie",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/un-emballage-intelligent-au-rayon-poissonnerie"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un parfum de rose",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/un-parfum-de-rose"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "De l'aspirine pour faciliter l'écoulement sanguin",
+"py": true,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/de-l-aspirine-pour-faciliter-l-ecoulement-sanguin"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Synthèse d'un édulcorant l'aspartame",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-edulcorant-l-aspartame"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "étude d'un soin capillaire",
+"py": false,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/etude-d-un-soin-capillaire"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "La lessive de cendre",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/la-lessive-de-cendre"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "Valorisation du dioxyde de carbone dans les cimenteries",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/valorisation-du-dioxyde-de-carbone-dans-les-cimenteries"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Les 200 ans de la pastille de Vichy",
+"py": false,
+"cor": false,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/les-200-ans-de-la-pastille-de-vichy"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Analyse d'un comprimé",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/analyse-d-un-comprime"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "L'acide azélaïque dans les cosmétiques",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/l-acide-azelaique-dans-les-cosmetiques"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Coloration de la laine",
+"py": false,
+"cor": true,
+"th": "Titrage pH-métrique",
+"u": "https://www.labolycee.org/exercices/coloration-de-la-laine"
+}
+]
+},
+"04": {
+"themes": [
+[
+"Nucléaire",
+"https://www.labolycee.org/themas/nucleaire?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Nucléaire. Cartes de révision",
+"https://www.labolycee.org/outils-de-revision/nucleaire-cartes-de-revision"
+],
+[
+"Nucléaire",
+"https://www.labolycee.org/outils-de-revision/nucleaire"
+]
+],
+"ex": [
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Combustible MOX pour limiter les déchets radioactifs",
+"py": false,
+"cor": true,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/combustible-mox-pour-limiter-les-dechets-radioactifs"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "La face cachée de la Lune",
+"py": false,
+"cor": true,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/la-face-cachee-de-la-lune"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Datation d'une roche",
+"py": false,
+"cor": true,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/datation-d-une-roche"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Utilisation médicale du technétium",
+"py": false,
+"cor": true,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/utilisation-medicale-du-technetium"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Autour de la glace",
+"py": false,
+"cor": true,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/autour-de-la-glace"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Le césium 137 et l’essai Trinity",
+"py": true,
+"cor": false,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/le-cesium-137-et-l-essai-trinity"
+},
+{
+"y": "2026",
+"c": "Asie",
+"t": "datation",
+"py": false,
+"cor": true,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/datation"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Le cyclotron Arronax",
+"py": false,
+"cor": true,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/le-cyclotron-arronax"
+},
+{
+"y": "2026",
+"c": "Polynésie",
+"t": "La scintigraphie cardiaque",
+"py": false,
+"cor": false,
+"th": "Nucléaire",
+"u": "https://www.labolycee.org/exercices/la-scintigraphie-cardiaque"
+}
+],
+"rec": [
+[
+"Transformations nucléaires Bac 200",
+"https://www.labolycee.org/themas/nucleaire?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"05": {
+"themes": [
+[
+"Cinétique",
+"https://www.labolycee.org/themas/cinetique?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Cinétique Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/cinetique-cartes-de-revisions"
+],
+[
+"Cinétique",
+"https://www.labolycee.org/outils-de-revision/cinetique"
+]
+],
+"ex": [
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "L’acide lactique et le lactate d’éthyle",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-acide-lactique-et-le-lactate-d-ethyle"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "L'eau oxygénée d'une solution hydroalcoolique",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-eau-oxygenee-d-une-solution-hydroalcoolique"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "L'urée et la synthèse de l'acide barbiturique",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-uree-et-la-synthese-de-l-acide-barbiturique"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Évolution du sucre dans une boisson gazeuse",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/evolution-du-sucre-dans-une-boisson-gazeuse"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Dépolluer une eau avec des carapaces de crevettes",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/depolluer-une-eau-avec-des-carapaces-de-crevettes"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "L'encre et son effaceur",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-encre-et-son-effaceur"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Synthèse d’un arôme",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/synthese-d-un-arome"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Vers la synthèse du plexiglas",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/vers-la-synthese-du-plexiglas"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "L’acide lactique à la base de composés «verts»",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-acide-lactique-a-la-base-de-composes-verts"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Le PLA ou acide polylactique",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/le-pla-ou-acide-polylactique"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Le vin et ses composants",
+"py": false,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/le-vin-et-ses-composants"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Dégradation d'un produit de contraste",
+"py": true,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/degradation-d-un-produit-de-contraste"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Fermentation de la pâte à pizza napolitaine",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/fermentation-de-la-pate-a-pizza-napolitaine"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Synthèse du 2-méthylpropan-2-ol",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/synthese-du-2-methylpropan-2-ol"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Le colorant E 127",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/le-colorant-e-127"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Nettoyage des plaques de cuisson",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/nettoyage-des-plaques-de-cuisson"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Synthèse du polycarbonate de bisphénol A",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/synthese-du-polycarbonate-de-bisphenol-a"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Optimisation de la synthèse de l'éthanoate de benzyle",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/optimisation-de-la-synthese-de-l-ethanoate-de-benzyle"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Contrôle de l'ordre d'une réaction",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/controle-de-l-ordre-d-une-reaction"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "L'importance de la vitamine C",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-importance-de-la-vitamine-c"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Contrôle de la qualité d'un biberon",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/controle-de-la-qualite-d-un-biberon"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "L'érythrosine, colorant alimentaire",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-erythrosine-colorant-alimentaire"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Stockage dangereux du peroxyde d'hydrogène",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/stockage-dangereux-du-peroxyde-d-hydrogene"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "étude de la vitamine C contenue dans les kiwis",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/etude-de-la-vitamine-c-contenue-dans-les-kiwis"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Synthèse de l'arome de banane",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/synthese-de-l-arome-de-banane"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Le miel et les abeilles",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/le-miel-et-les-abeilles"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Un polymère biodégradable, le PLA",
+"py": false,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/un-polymere-biodegradable-le-pla"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Autour de la biosynthèse de la mélanine",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/autour-de-la-biosynthese-de-la-melanine"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Un chimiste qui mérite d'être connu Karl Friedrich Mohr",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/un-chimiste-qui-merite-d-etre-connu-karl-friedrich-mohr"
+},
+{
+"y": "2024",
+"c": "Asie",
+"t": "Ne jamais mélanger eau de Javel et acide",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/ne-jamais-melanger-eau-de-javel-et-acide"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'arôme d'ananas",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-arome-d-ananas"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Suivi cinétique d’une décoloration",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/suivi-cinetique-d-une-decoloration"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Vers le bleu de thymol",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/vers-le-bleu-de-thymol"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Coloration capillaire",
+"py": true,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/coloration-capillaire"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Suivi cinétique par conductimétrie de l'hydrolyse du chlorure de tertiobutyle",
+"py": false,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/suivi-cinetique-par-conductimetrie-de-l-hydrolyse-du-chlorure-de-tertiobutyle"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Une série d’expériences historiques la réaction d’estérification étudiée par marcellin berthe",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/une-serie-d-experiences-historiques-la-reaction-d-esterification-etudiee-par-marcellin-berthe"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Etude d'un vernis à ongles",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/etude-d-un-vernis-a-ongles"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "L'atropine",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/l-atropine"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Fabrication et aromatisation d'un yaourt maison",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/fabrication-et-aromatisation-d-un-yaourt-maison"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Les pluies acides",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/les-pluies-acides"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Savon parfum, synthèse et utilisation",
+"py": false,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/savon-parfum-synthese-et-utilisation"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un emballage intelligent au rayon poissonnerie",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/un-emballage-intelligent-au-rayon-poissonnerie"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Un parfum de rose",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/un-parfum-de-rose"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "De l'aspirine pour faciliter l'écoulement sanguin",
+"py": true,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/de-l-aspirine-pour-faciliter-l-ecoulement-sanguin"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Le paracétamol",
+"py": false,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/le-paracetamol"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "La tomate, un fruit plein de ressources",
+"py": false,
+"cor": false,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/la-tomate-un-fruit-plein-de-ressources"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Le kéfir de fruit",
+"py": false,
+"cor": true,
+"th": "Cinétique",
+"u": "https://www.labolycee.org/exercices/le-kefir-de-fruit"
+}
+],
+"rec": [
+[
+"Sujets Bac cinétique chimique",
+"https://www.labolycee.org/themas/cinetique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"07": {
+"themes": [
+[
+"2nde loi de Newton",
+"https://www.labolycee.org/themas/2nde-loi-de-newton?cursus=tale-specialite-physique-chimie"
+],
+[
+"Mouvement dans un champ de pesanteur uniforme",
+"https://www.labolycee.org/themas/mouvement-dans-un-champ-de-pesanteur-uniforme?cursus=tale-specialite-physique-chimie"
+],
+[
+"Mouvement dans un champ électrique uniforme",
+"https://www.labolycee.org/themas/mouvement-dans-un-champ-electrique-uniforme?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [
+[
+"deuxieme-loi-de-newton",
+"https://www.labolycee.org/cours/deuxieme-loi-de-newton"
+]
+],
+"rev": [
+[
+"2nde loi de Newton — QCM 1",
+"https://www.labolycee.org/outils-de-revision/qcm-2nde-loi-de-newton-1"
+],
+[
+"Dériver",
+"https://www.labolycee.org/outils-de-revision/deriver"
+],
+[
+"Maitriser les vecteurs",
+"https://www.labolycee.org/outils-de-revision/physique-et-sport-copie"
+],
+[
+"Mouvement et 2e loi de Newton Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/mouvement-et-2e-loi-de-newton-cartes-de-revisions"
+],
+[
+"Mouvement et 2e loi de Newton",
+"https://www.labolycee.org/outils-de-revision/mouvement-et-2e-loi-de-newton"
+],
+[
+"Mouvements et 2e loi de Newton",
+"https://www.labolycee.org/outils-de-revision/mouvements-et-2e-loi-de-newton"
+],
+[
+"Référentiel, centre de masse, lois de Newton",
+"https://www.labolycee.org/outils-de-revision/qcm-2nde-loi-de-newton-2"
+],
+[
+"énergies et travail",
+"https://www.labolycee.org/outils-de-revision/qcm-mouvement-dans-un-champ-de-pesanteur-uniforme-2"
+],
+[
+"Étude d’une éruption volcanique",
+"https://www.labolycee.org/exercices/etude-d-une-eruption-volcanique"
+],
+[
+"Mouvement dans un champ de pesanteur uniforme",
+"https://www.labolycee.org/outils-de-revision/mouvement-dans-un-champ-uniforme"
+],
+[
+"Mouvement dans un champ uniforme",
+"https://www.labolycee.org/outils-de-revision/mouvement-dans-un-champ-uniforme-2"
+],
+[
+"Physique et Coupe du monde de football",
+"https://www.labolycee.org/outils-de-revision/physique-et-coupe-du-monde-de-football"
+],
+[
+"Physique et sport",
+"https://www.labolycee.org/outils-de-revision/physique-et-sport"
+],
+[
+"Révisions du bac En route vers Mars",
+"https://www.labolycee.org/outils-de-revision/revisions-du-bac-en-route-vers-mars"
+],
+[
+"Mouvement dans un champ électrique uniforme",
+"https://www.labolycee.org/outils-de-revision/mouvement-dans-un-champ-uniforme-copie"
+]
+],
+"ex": [
+{
+"y": "2020",
+"c": "Métropole",
+"t": "Un vol inaugural un peu particulier",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/un-vol-inaugural-un-peu-particulier"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Water bottle flip",
+"py": true,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/water-bottle-flip"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Détermination de la masse de la Lune",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/determination-de-la-masse-de-la-lune"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Accélérateur linéaire Linac2 du CERN",
+"py": false,
+"cor": false,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/accelerateur-lineaire-linac2-du-cern"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Le jeu du cornhole",
+"py": true,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/le-jeu-du-cornhole"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Performance d’une voiture électrique au démarrage",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/performance-d-une-voiture-electrique-au-demarrage"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Un saut stratosphérique",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/un-saut-stratospherique"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Vol d'une montgolfière",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/vol-d-une-montgolfiere"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "L’installation de l’Homme sur la Lune",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/l-installation-de-l-homme-sur-la-lune"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "La pente d'eau de Montech",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/la-pente-d-eau-de-montech"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Atterrissage du premier étage d'une fusée",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/atterrissage-du-premier-etage-d-une-fusee"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "L'airbag",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/l-airbag"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Formule 1 Freinage en ligne droite",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/formule-1-freinage-en-ligne-droite"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Télémètre à ultrasons",
+"py": true,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/telemetre-a-ultrasons"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Mission Mars 2020 le portrait - robot de « Persévérance »",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/mission-mars-2020-le-portrait-robot-de-perseverance"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Vers l'ISS",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/vers-l-iss"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Étude d’une frappe au football",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/etude-d-une-frappe-au-football"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La physique de la plongée",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/la-physique-de-la-plongee"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La physique du jonglage",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/la-physique-du-jonglage"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Etudes de manoeuvres avec un gyropode",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/etudes-de-manoeuvres-avec-un-gyropode"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Ingenuity, le premier hélicoptère à voler sur Mars",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/ingenuity-le-premier-helicoptere-a-voler-sur-mars"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Des panneaux photovoltaïques pour résister à la grêle",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/des-panneaux-photovoltaiques-pour-resister-a-la-grele"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Vol droit d'équilibre d'un parapentiste",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/vol-droit-d-equilibre-d-un-parapentiste"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Comprendre les nuages",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/comprendre-les-nuages"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "L’expérience de Millikan revisitée par des chercheurs suédois",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/l-experience-de-millikan-revisitee-par-des-chercheurs-suedois"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Accéléromètre d'un mobile multifonction",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/accelerometre-d-un-mobile-multifonction"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Le curling",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/le-curling"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Vol en montgolfière",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/vol-en-montgolfiere"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Émilie du châtelet, madame pompon Newton",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/emilie-du-chatelet-madame-pompon-newton"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Physique et raccordement routier",
+"py": true,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/physique-et-raccordement-routier"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Tour Montparnasse",
+"py": true,
+"cor": false,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/tour-montparnasse"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "La viscosité du glycérol",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/la-viscosite-du-glycerol"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Radar pédagogique équipé d'un panneau solaire",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/radar-pedagogique-equipe-d-un-panneau-solaire"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Saut de puce",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/saut-de-puce"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Viscosimètre à chute de bille",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/viscosimetre-a-chute-de-bille"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Lancer de marteau",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/lancer-de-marteau"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Mouvement sur un plan incliné",
+"py": false,
+"cor": true,
+"th": "2nde loi de Newton",
+"u": "https://www.labolycee.org/exercices/mouvement-sur-un-plan-incline"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Un sport traditionnel le lancer de gerbe de paille",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/un-sport-traditionnel-le-lancer-de-gerbe-de-paille"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Water bottle flip",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/water-bottle-flip"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Apprentissage du saut en parachute",
+"py": false,
+"cor": false,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/apprentissage-du-saut-en-parachute"
+},
+{
+"y": "2021",
+"c": "Étranger",
+"t": "Détermination de la masse de la Lune",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/determination-de-la-masse-de-la-lune"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Cesta punta",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/cesta-punta"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Etude de la panne d'un drône en plein vol",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/etude-de-la-panne-d-un-drone-en-plein-vol"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Le jeu du cornhole",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/le-jeu-du-cornhole"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Missions sur la Lune",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/missions-sur-la-lune"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Saut à l'élastique",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/saut-a-l-elastique"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Un saut stratosphérique",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/un-saut-stratospherique"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "L’installation de l’Homme sur la Lune",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/l-installation-de-l-homme-sur-la-lune"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "L'épaisseur du matelas du saut à la perche",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/l-epaisseur-du-matelas-du-saut-a-la-perche"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "La pente d'eau de Montech",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/la-pente-d-eau-de-montech"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Atterrissage du premier étage d'une fusée",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/atterrissage-du-premier-etage-d-une-fusee"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "Télémètre à ultrasons",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/telemetre-a-ultrasons"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Mission Mars 2020 le portrait - robot de « Persévérance »",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/mission-mars-2020-le-portrait-robot-de-perseverance"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Une table de tennis de table connectée",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/une-table-de-tennis-de-table-connectee"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La panenka",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/la-panenka"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La physique du jonglage",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/la-physique-du-jonglage"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Valoriser l'énergie cinétique d'une rame de métro",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/valoriser-l-energie-cinetique-d-une-rame-de-metro"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Ingenuity, le premier hélicoptère à voler sur Mars",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/ingenuity-le-premier-helicoptere-a-voler-sur-mars"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Modélisation d’un service au tennis",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/modelisation-d-un-service-au-tennis"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Des panneaux photovoltaïques pour résister à la grêle",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/des-panneaux-photovoltaiques-pour-resister-a-la-grele"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Bicycle Moto cross",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/bicycle-moto-cross"
+},
+{
+"y": "2023",
+"c": "Amérique du Nord",
+"t": "Le street - une pratique olympique",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/le-street-une-pratique-olympique"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Un saut parfait",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/un-saut-parfait"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Plongeon de haut vol",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/plongeon-de-haut-vol"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Le tweener-lob ou le coup entre les jambes",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/le-tweener-lob-ou-le-coup-entre-les-jambes"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Peser un corps céleste",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/peser-un-corps-celeste"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Un jet de 7 mètres au hand-ball",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/un-jet-de-7-metres-au-hand-ball"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Forces aérodynamiques sur un volant de badminton",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/forces-aerodynamiques-sur-un-volant-de-badminton"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Protection des crapauds",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/protection-des-crapauds"
+},
+{
+"y": "2023",
+"c": "Nouvelle-Calédonie",
+"t": "Tir à l'arc à la perche verticale",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/tir-a-l-arc-a-la-perche-verticale"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Étude du vol d'une balle de golf",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/etude-du-vol-d-une-balle-de-golf"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Points de règlement au tennis de table",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/points-de-reglement-au-tennis-de-table"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Détermination de la valeur du champ de pesanteur à la surface de la Lune",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/determination-de-la-valeur-du-champ-de-pesanteur-a-la-surface-de-la-lune"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'homme canon",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/l-homme-canon"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "La tour de la terreur",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/la-tour-de-la-terreur"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "Vol du drone Ingenuity sur Mars",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/vol-du-drone-ingenuity-sur-mars"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Accéléromètre d'un mobile multifonction",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/accelerometre-d-un-mobile-multifonction"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Autour du basket-ball",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/autour-du-basket-ball"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Le jeu du palet",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/le-jeu-du-palet"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Vol en montgolfière",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/vol-en-montgolfiere"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Émilie du châtelet, madame pompon Newton",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/emilie-du-chatelet-madame-pompon-newton"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "Raven Saunders, la lanceuse de poids américaine",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/raven-saunders-la-lanceuse-de-poids-americaine"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Slam dunk au golf",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/slam-dunk-au-golf"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "La viscosité du glycérol",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/la-viscosite-du-glycerol"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Saut de puce",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/saut-de-puce"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Jeu de billes et gravité",
+"py": true,
+"cor": false,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/jeu-de-billes-et-gravite"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "La physique s'invite sur un terrain de rugby",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/la-physique-s-invite-sur-un-terrain-de-rugby"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Entraînement des spationautes",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/entrainement-des-spationautes"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Le mölkky",
+"py": true,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/le-molkky"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "La wemba-mania",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/la-wemba-mania"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Sécurité incendie",
+"py": false,
+"cor": false,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/securite-incendie"
+},
+{
+"y": "2026",
+"c": "Asie",
+"t": "Jeu d'évasion",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/jeu-d-evasion"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Jeu du Hornuss",
+"py": false,
+"cor": false,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/jeu-du-hornuss"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Un champion du monde inattendu",
+"py": true,
+"cor": false,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/un-champion-du-monde-inattendu"
+},
+{
+"y": "2026",
+"c": "Polynésie",
+"t": "Vol zéro G",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ de pesanteur uniforme",
+"u": "https://www.labolycee.org/exercices/vol-zero-g"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Accélérateur linéaire Linac2 du CERN",
+"py": false,
+"cor": false,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/accelerateur-lineaire-linac2-du-cern"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Quelques utilisations du condensateur",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/quelques-utilisations-du-condensateur"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Impression 3D d'objets métalliques",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/impression-3d-d-objets-metalliques"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "étude des agrégats d'eau",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/etude-des-agregats-d-eau"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Le scanner à rayons X",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/le-scanner-a-rayons-x"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Mouvement d'une goutte d'encre dans une imprimante à jet d'encre",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/mouvement-d-une-goutte-d-encre-dans-une-imprimante-a-jet-d-encre"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Imprimante à jet d'encre continu",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/imprimante-a-jet-d-encre-continu"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Dorothy Crowfoot, femme de sciences",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/dorothy-crowfoot-femme-de-sciences"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "L’expérience de Millikan revisitée par des chercheurs suédois",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/l-experience-de-millikan-revisitee-par-des-chercheurs-suedois"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "Principe de l'accélérateur de Van de Graaff",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/principe-de-l-accelerateur-de-van-de-graaff"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Les accélérateurs de particules au service de la médecine",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/les-accelerateurs-de-particules-au-service-de-la-medecine"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "La protonthérapie sauve la vue",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/la-protontherapie-sauve-la-vue"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Banc de test d’un moteur ionique à iode",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/banc-de-test-d-un-moteur-ionique-a-iode"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "Le cyclotron Arronax",
+"py": false,
+"cor": true,
+"th": "Mouvement dans un champ électrique uniforme",
+"u": "https://www.labolycee.org/exercices/le-cyclotron-arronax"
+}
+]
+},
+"08": {
+"themes": [
+[
+"Satellites, lois de Kepler",
+"https://www.labolycee.org/themas/satellites-lois-de-kepler?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [
+[
+"mouvement-dans-un-champ-de-gravitation",
+"https://www.labolycee.org/cours/mouvement-dans-un-champ-de-gravitation"
+]
+],
+"rev": [
+[
+"La saga de la découverte des trous noirs",
+"https://www.labolycee.org/exercices/la-saga-de-la-decouverte-des-trous-noirs"
+],
+[
+"Satellites Kepler Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/satellites-kepler-cartes-de-revisions"
+],
+[
+"Satellites, lois de Kepler — QCM",
+"https://www.labolycee.org/outils-de-revision/qcm-satellites-lois-de-kepler-1"
+],
+[
+"Satellites, lois de Kepler",
+"https://www.labolycee.org/outils-de-revision/satellites-lois-de-kepler"
+]
+],
+"ex": [
+{
+"y": "2020",
+"c": "Métropole",
+"t": "Un vol inaugural un peu particulier",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/un-vol-inaugural-un-peu-particulier"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "La mission GRACE-FO",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/la-mission-grace-fo"
+},
+{
+"y": "2021",
+"c": "Asie",
+"t": "Parker Solar Probe",
+"py": true,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/parker-solar-probe"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Au plus près du Soleil et de sa couronne",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/au-plus-pres-du-soleil-et-de-sa-couronne"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Embouteillages et collisions dans l'espace",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/embouteillages-et-collisions-dans-l-espace"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "En orbite autour de la Lune",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/en-orbite-autour-de-la-lune"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "étude de la deuxième loi de Kepler",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/etude-de-la-deuxieme-loi-de-kepler"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Le déploiement des satellites Starlink",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/le-deploiement-des-satellites-starlink"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Missions sur la Lune",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/missions-sur-la-lune"
+},
+{
+"y": "2021",
+"c": "Polynésie",
+"t": "L’installation de l’Homme sur la Lune",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/l-installation-de-l-homme-sur-la-lune"
+},
+{
+"y": "2022",
+"c": "Amérique du Nord",
+"t": "Une exoplanète 51PEG_b",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/une-exoplanete-51pegb"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "Observation de la Lune depuis la Terre",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/observation-de-la-lune-depuis-la-terre"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Mesure de la masse de Jupiter et du Soleil",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/mesure-de-la-masse-de-jupiter-et-du-soleil"
+},
+{
+"y": "2022",
+"c": "Étranger",
+"t": "Vers l'ISS",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/vers-l-iss"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Observation d'un satellite",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/observation-d-un-satellite"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "La trajectoire du satellite SOHO",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/la-trajectoire-du-satellite-soho"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Observation de la planète Mars",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/observation-de-la-planete-mars"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Valoriser l'énergie cinétique d'une rame de métro",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/valoriser-l-energie-cinetique-d-une-rame-de-metro"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Vitesse de la station spatiale internationale",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/vitesse-de-la-station-spatiale-internationale"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "Des satellites pour mieux connaître les océans",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/des-satellites-pour-mieux-connaitre-les-oceans"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "La planète Mercure",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/la-planete-mercure"
+},
+{
+"y": "2022",
+"c": "Polynésie",
+"t": "Un tracteur gravitationnel pour dévier un astéroïde",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/un-tracteur-gravitationnel-pour-devier-un-asteroide"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Autour de Saturne",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/autour-de-saturne"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "à la recherche d'une autre Terre",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/a-la-recherche-d-une-autre-terre"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Combien de g dans l'essoreuse à salade",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/combien-de-g-dans-l-essoreuse-a-salade"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "Correction de la trajectoire d'un nanosatellite",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/correction-de-la-trajectoire-d-un-nanosatellite"
+},
+{
+"y": "2023",
+"c": "Liban",
+"t": "Comprendre les nuages",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/comprendre-les-nuages"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "A la découverte de Saturne",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/a-la-decouverte-de-saturne"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Mars vue sous l'œil de Kepler",
+"py": true,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/mars-vue-sous-l-il-de-kepler"
+},
+{
+"y": "2023",
+"c": "Métropole",
+"t": "Sagittarius A",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/sagittarius-a"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Observation d'un volcan par interférométrie satellitaire radar",
+"py": true,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/observation-d-un-volcan-par-interferometrie-satellitaire-radar"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "à la découverte des lunes glacées de Jupiter",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/a-la-decouverte-des-lunes-glacees-de-jupiter"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "La découverte de Neptune",
+"py": false,
+"cor": false,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/la-decouverte-de-neptune"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "La masse de la Terre",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/la-masse-de-la-terre"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "La protonthérapie sauve la vue",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/la-protontherapie-sauve-la-vue"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Mouvement du télescope James-Webb dans un champ de gravitation satellite",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/mouvement-du-telescope-james-webb-dans-un-champ-de-gravitation-satellite"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "La face cachée de la Lune",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/la-face-cachee-de-la-lune"
+},
+{
+"y": "2025",
+"c": "Étranger",
+"t": "Mouvement de la sonde TGO autour de Mars",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/mouvement-de-la-sonde-tgo-autour-de-mars"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Le destin funeste de la planète Kepler-1658b",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/le-destin-funeste-de-la-planete-kepler-1658b"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Les satellites artificiels Météosat",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/les-satellites-artificiels-meteosat"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Position de l’ISS en temps réel",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/position-de-l-iss-en-temps-reel"
+},
+{
+"y": "2025",
+"c": "Nouvelle-Calédonie",
+"t": "Métis, un satellite en sursis",
+"py": false,
+"cor": false,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/metis-un-satellite-en-sursis"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Entraînement des spationautes",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/entrainement-des-spationautes"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Exploration du ciel profond par le télescope James WEBB",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/exploration-du-ciel-profond-par-le-telescope-james-webb"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "L’astéroïde 2024 PT5",
+"py": false,
+"cor": false,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/l-asteroide-2024-pt5"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Neptune et Triton",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/neptune-et-triton"
+},
+{
+"y": "2026",
+"c": "Asie",
+"t": "Satellites de communication",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/satellites-de-communication"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Le satellite TESS",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/le-satellite-tess"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Mission Juice percer les secrets des lunes glacées de Jupiter",
+"py": false,
+"cor": true,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/mission-juice-percer-les-secrets-des-lunes-glacees-de-jupiter"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Observer l’ISS",
+"py": false,
+"cor": false,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/observer-l-iss"
+},
+{
+"y": "2026",
+"c": "Métropole",
+"t": "Surveillance de la fonte des glaces",
+"py": false,
+"cor": false,
+"th": "Satellites, lois de Kepler",
+"u": "https://www.labolycee.org/exercices/surveillance-de-la-fonte-des-glaces"
+}
+],
+"rec": [
+[
+"Sujets Bac Satellites et lois de K",
+"https://www.labolycee.org/themas/satellites-lois-de-kepler?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"09": {
+"themes": [
+[
+"Électrolyse",
+"https://www.labolycee.org/themas/electrolyse?cursus=tale-specialite-physique-chimie"
+],
+[
+"Piles et constante d'équilibre",
+"https://www.labolycee.org/themas/piles-et-constante-d-equilibre?cursus=tale-specialite-physique-chimie"
+]
+],
+"cours": [],
+"rev": [
+[
+"Forcer le sens d'évolution d'un système",
+"https://www.labolycee.org/outils-de-revision/forcer-le-sens-d-evolution-d-un-systeme"
+],
+[
+"Forcer le sens d'évolution, électrolyse. Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/forcer-le-sens-d-evolution-electrolyse-cartes-de-revisions"
+],
+[
+"Piles et constante d'équilibre",
+"https://www.labolycee.org/outils-de-revision/piles-et-constante-d-equilibre"
+],
+[
+"Prévoir le sens d'évolution spontanée (piles) Cartes de révisions",
+"https://www.labolycee.org/outils-de-revision/prevoir-le-sens-d-evolution-spontanee-piles-cartes-de-revisions"
+]
+],
+"ex": [
+{
+"y": "2020",
+"c": "Métropole",
+"t": "Pile « zinc-air »",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/pile-zinc-air"
+},
+{
+"y": "2021",
+"c": "Amérique du Nord",
+"t": "Protection des fondations en acier des éoliennes de mer",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/protection-des-fondations-en-acier-des-eoliennes-de-mer"
+},
+{
+"y": "2021",
+"c": "Métropole",
+"t": "Etude d'une pile au laboratoire",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/etude-d-une-pile-au-laboratoire"
+},
+{
+"y": "2022",
+"c": "Amérique du Sud",
+"t": "La batterie au lithium-fer-phosphate d'une automobile",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/la-batterie-au-lithium-fer-phosphate-d-une-automobile"
+},
+{
+"y": "2022",
+"c": "Asie",
+"t": "L'acide formique pour stocker le dihydrogène",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/l-acide-formique-pour-stocker-le-dihydrogene"
+},
+{
+"y": "2022",
+"c": "Liban",
+"t": "Défibrillateur cardiaque implantable",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/defibrillateur-cardiaque-implantable"
+},
+{
+"y": "2022",
+"c": "Métropole",
+"t": "Des piles historiques",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/des-piles-historiques"
+},
+{
+"y": "2022",
+"c": "Nouvelle-Calédonie",
+"t": "La pile au méthanol",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/la-pile-au-methanol"
+},
+{
+"y": "2023",
+"c": "Asie",
+"t": "Teneur en ions salicylate dans une crème",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/teneur-en-ions-salicylate-dans-une-creme"
+},
+{
+"y": "2023",
+"c": "Étranger",
+"t": "L'acétanilide, médicament antipyrétique",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/l-acetanilide-medicament-antipyretique"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "Analyse d'un sol",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/analyse-d-un-sol"
+},
+{
+"y": "2023",
+"c": "La Réunion",
+"t": "L'eau de boisson des poules",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/l-eau-de-boisson-des-poules"
+},
+{
+"y": "2023",
+"c": "Polynésie",
+"t": "L'acide butanoïque",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/l-acide-butanoique"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Des batteries à flux redox organiques",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/des-batteries-a-flux-redox-organiques"
+},
+{
+"y": "2024",
+"c": "Amérique du Nord",
+"t": "Une batterie comestible",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/une-batterie-comestible"
+},
+{
+"y": "2024",
+"c": "Métropole",
+"t": "Batterie Lithium - Soufre",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/batterie-lithium-soufre"
+},
+{
+"y": "2024",
+"c": "Polynésie",
+"t": "Une série d’expériences historiques la réaction d’estérification étudiée par marcellin berthe",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/une-serie-d-experiences-historiques-la-reaction-d-esterification-etudiee-par-marcellin-berthe"
+},
+{
+"y": "2025",
+"c": "Amérique du Nord",
+"t": "L'atropine",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/l-atropine"
+},
+{
+"y": "2025",
+"c": "Amérique du Sud",
+"t": "Recharge des voitures électriques",
+"py": false,
+"cor": false,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/recharge-des-voitures-electriques"
+},
+{
+"y": "2025",
+"c": "Asie",
+"t": "Batteries au lithium",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/batteries-au-lithium"
+},
+{
+"y": "2025",
+"c": "Polynésie",
+"t": "Autour de la glace",
+"py": false,
+"cor": true,
+"th": "Piles et constante d'équilibre",
+"u": "https://www.labolycee.org/exercices/autour-de-la-glace"
+},
+{
+"y": "2024",
+"c": "Étranger",
+"t": "L'ammoniac un futur carburant pour les transports",
+"py": false,
+"cor": true,
+"th": "Électrolyse",
+"u": "https://www.labolycee.org/exercices/l-ammoniac-un-futur-carburant-pour-les-transports"
+},
+{
+"y": "2025",
+"c": "Métropole",
+"t": "Traitement de surface d’une pièce de jeu d’échecs",
+"py": false,
+"cor": true,
+"th": "Électrolyse",
+"u": "https://www.labolycee.org/exercices/traitement-de-surface-d-une-piece-de-jeu-d-echecs"
+},
+{
+"y": "2026",
+"c": "Amérique du Nord",
+"t": "HOPE, l’espoir du dihydrogène vert",
+"py": false,
+"cor": true,
+"th": "Électrolyse",
+"u": "https://www.labolycee.org/exercices/hope-l-espoir-du-dihydrogene-vert"
+},
+{
+"y": "2026",
+"c": "Antilles-Guyane",
+"t": "Traitement de l’eau d’une piscine",
+"py": false,
+"cor": false,
+"th": "Électrolyse",
+"u": "https://www.labolycee.org/exercices/traitement-de-l-eau-d-une-piscine"
+},
+{
+"y": "2026",
+"c": "Étranger",
+"t": "La dépollution par les plantes pour extraire du nickel",
+"py": false,
+"cor": true,
+"th": "Électrolyse",
+"u": "https://www.labolycee.org/exercices/la-depollution-par-les-plantes-pour-extraire-du-nickel"
+}
+],
+"rec": [
+[
+"Sujets Bac électrolyse",
+"https://www.labolycee.org/themas/electrolyse?cursus=tale-specialite-physique-chimie"
+],
+[
+"Sujets Bac Piles",
+"https://www.labolycee.org/themas/piles-et-constante-d-equilibre?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"06": {
+"themes": [],
+"cours": [
+[
+"decrire-un-mouvement",
+"https://www.labolycee.org/cours/decrire-un-mouvement"
+]
+],
+"rev": [],
+"ex": []
+}
+}

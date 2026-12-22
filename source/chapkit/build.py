@@ -12,6 +12,7 @@ def chapsrc(f):
 def use(t):return re.sub(r'^//@use (\w+) (\S+)\s*$',lambda m:f'const {m.group(1)}=(()=>{{const SAVE=window.CHAP;\n'+use(chapsrc(m.group(2)))+f'\nconst R=window.CHAP;window.CHAP=SAVE;return R}})();',t,flags=re.M)
 
 def pytab(src,lv,key,back):
+    return src  # onglet Python retiré : les programmes sont listés dans le panneau du chapitre (accueil)
     L=json.load(open('pymap.json')).get(lv,{}).get(key,[])
     if not L:return src
     from urllib.parse import quote

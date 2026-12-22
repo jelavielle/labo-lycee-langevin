@@ -1,0 +1,342 @@
+{
+"stl1": {
+"pcm02": {
+"themes": [
+[
+"Polarité",
+"https://www.labolycee.org/themas/polarite?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm03": {
+"themes": [
+[
+"Synthèse organique",
+"https://www.labolycee.org/themas/synthese-organique?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm04": {
+"themes": [
+[
+"Solubilité",
+"https://www.labolycee.org/themas/solubilite?cursus=1ere-ec-specialite-physique-chimie"
+],
+[
+"Quantité de matière",
+"https://www.labolycee.org/themas/quantite-de-matiere?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm05": {
+"themes": [
+[
+"Acide-Base",
+"https://www.labolycee.org/themas/acide-base?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm06": {
+"themes": [
+[
+"Cinétique",
+"https://www.labolycee.org/themas/cinetique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm07": {
+"themes": [
+[
+"Vecteur variation de vitesse",
+"https://www.labolycee.org/themas/vecteur-variation-de-vitesse?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm08": {
+"themes": [
+[
+"2nde loi de Newton",
+"https://www.labolycee.org/themas/2nde-loi-de-newton?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm09": {
+"themes": [
+[
+"Théorème de l'énergie cinétique",
+"https://www.labolycee.org/themas/theoreme-de-l-energie-cinetique?cursus=1ere-ec-specialite-physique-chimie"
+],
+[
+"Énergie mécanique",
+"https://www.labolycee.org/themas/energie-mecanique?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm10": {
+"themes": [
+[
+"Ondes mécaniques",
+"https://www.labolycee.org/themas/ondes-mecaniques?cursus=1ere-ec-specialite-physique-chimie"
+],
+[
+"Intensité sonore",
+"https://www.labolycee.org/themas/intensite-sonore?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm11": {
+"themes": [
+[
+"Photon",
+"https://www.labolycee.org/themas/photon?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"spcl02": {
+"themes": [
+[
+"Synthèse organique",
+"https://www.labolycee.org/themas/synthese-organique?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"spcl03": {
+"themes": [
+[
+"Synthèse organique",
+"https://www.labolycee.org/themas/synthese-organique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl04": {
+"themes": [
+[
+"Spectroscopie IR",
+"https://www.labolycee.org/themas/spectroscopie-ir?cursus=1ere-ec-specialite-physique-chimie"
+],
+[
+"Spectroscopie",
+"https://www.labolycee.org/themas/spectroscopie?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl05": {
+"themes": [
+[
+"Loi de Beer-Lambert",
+"https://www.labolycee.org/themas/loi-de-beer-lambert?cursus=1ere-ec-specialite-physique-chimie"
+],
+[
+"Kohlrausch",
+"https://www.labolycee.org/themas/kohlrausch?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl06": {
+"themes": [
+[
+"Titrage",
+"https://www.labolycee.org/themas/titrage?cursus=1ere-ec-specialite-physique-chimie"
+],
+[
+"Titrage conductimétrique",
+"https://www.labolycee.org/themas/titrage-conductimetrique?cursus=tale-specialite-physique-chimie"
+],
+[
+"Titrage pH-métrique",
+"https://www.labolycee.org/themas/titrage-ph-metrique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl07": {
+"themes": [
+[
+"Images et couleurs",
+"https://www.labolycee.org/themas/images-et-couleurs?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"spcl08": {
+"themes": [
+[
+"Images et couleurs",
+"https://www.labolycee.org/themas/images-et-couleurs?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+}
+},
+"stl2": {
+"pcm02": {
+"themes": [
+[
+"Acide-Base",
+"https://www.labolycee.org/themas/acide-base?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm03": {
+"themes": [
+[
+"Électrolyse",
+"https://www.labolycee.org/themas/electrolyse?cursus=tale-specialite-physique-chimie"
+],
+[
+"Piles et constante d'équilibre",
+"https://www.labolycee.org/themas/piles-et-constante-d-equilibre?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm04": {
+"themes": [
+[
+"Cinétique",
+"https://www.labolycee.org/themas/cinetique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm05": {
+"themes": [
+[
+"Nucléaire",
+"https://www.labolycee.org/themas/nucleaire?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm06": {
+"themes": [
+[
+"2nde loi de Newton",
+"https://www.labolycee.org/themas/2nde-loi-de-newton?cursus=tale-specialite-physique-chimie"
+],
+[
+"Mouvement dans un champ de pesanteur uniforme",
+"https://www.labolycee.org/themas/mouvement-dans-un-champ-de-pesanteur-uniforme?cursus=tale-specialite-physique-chimie"
+],
+[
+"Mouvement dans un champ électrique uniforme",
+"https://www.labolycee.org/themas/mouvement-dans-un-champ-electrique-uniforme?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"pcm07": {
+"themes": [
+[
+"Énergie mécanique",
+"https://www.labolycee.org/themas/energie-mecanique?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm08": {
+"themes": [
+[
+"Combustions",
+"https://www.labolycee.org/themas/combustions?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm09": {
+"themes": [
+[
+"Électricité",
+"https://www.labolycee.org/themas/electricite?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"pcm10": {
+"themes": [
+[
+"Effet photoélectrique",
+"https://www.labolycee.org/themas/effet-photoelectrique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl01": {
+"themes": [
+[
+"Titrage conductimétrique",
+"https://www.labolycee.org/themas/titrage-conductimetrique?cursus=tale-specialite-physique-chimie"
+],
+[
+"Titrage pH-métrique",
+"https://www.labolycee.org/themas/titrage-ph-metrique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl02": {
+"themes": [
+[
+"Solubilité",
+"https://www.labolycee.org/themas/solubilite?cursus=1ere-ec-specialite-physique-chimie"
+]
+]
+},
+"spcl03": {
+"themes": [
+[
+"Synthèse organique",
+"https://www.labolycee.org/themas/synthese-organique?cursus=tale-specialite-physique-chimie"
+],
+[
+"Spectroscopie",
+"https://www.labolycee.org/themas/spectroscopie?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl04": {
+"themes": [
+[
+"Synthèse organique",
+"https://www.labolycee.org/themas/synthese-organique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl05": {
+"themes": [
+[
+"Intensité sonore",
+"https://www.labolycee.org/themas/intensite-sonore?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl06": {
+"themes": [
+[
+"Effet Doppler",
+"https://www.labolycee.org/themas/effet-doppler?cursus=tale-specialite-physique-chimie"
+],
+[
+"Interférences",
+"https://www.labolycee.org/themas/interferences?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl07": {
+"themes": [
+[
+"Diffraction",
+"https://www.labolycee.org/themas/diffraction?cursus=tale-specialite-physique-chimie"
+],
+[
+"Lunette astronomique",
+"https://www.labolycee.org/themas/lunette-astronomique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl10": {
+"themes": [
+[
+"Thermodynamique",
+"https://www.labolycee.org/themas/thermodynamique?cursus=tale-specialite-physique-chimie"
+]
+]
+},
+"spcl11": {
+"themes": [
+[
+"Fluide",
+"https://www.labolycee.org/themas/fluide?cursus=tale-specialite-physique-chimie"
+]
+]
+}
+}
+}
