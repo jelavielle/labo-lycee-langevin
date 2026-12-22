@@ -1,5 +1,30 @@
 {
- "_mode_emploi": "Verrou d'affichage : un document reste grisé jusqu'à la date indiquée (AAAA-MM-JJ). Clé = numéro de chapitre (tous ses PDF) ou nom du fichier PDF (un seul document).",
- "terminale": {},
- "bts": {}
+ "_mode_emploi": "Verrou d'affichage : un document reste grisé jusqu'à la date indiquée (AAAA-MM-JJ). Clé = numéro de chapitre (tous ses PDF) ou nom du fichier PDF (un seul document). Dates calculées d'après les progressions de Dje : Terminale spé = progression 2025-2026 recalée sur le calendrier 2026-2027 (zone B) + 2 semaines de retard ; BTS Ciel = progression 2026-2027, arrêt au C05 avant Noël, donc +1 semaine à partir du C06. Le corrigé se débloque le lundi qui suit la semaine du TP.",
+ "terminale": {
+  "TP11-Fabrication-dune-pile.pdf": "2027-01-11",
+  "TP-Cuivrage-dune-piece-en-etain-par-electrolyse.pdf": "2027-01-18",
+  "TP12-Diagrammes-de-distribution-et-pKi-du-BBT.pdf": "2027-01-25",
+  "TP15-Etude-des-interferences-lumineuses.pdf": "2027-02-08",
+  "TP13-Mesure-de-la-vitesse-par-effet-Doppler.pdf": "2027-02-15",
+  "TP14-Phenomene-de-diffraction.pdf": "2027-02-22",
+  "TP16-Calorimetrie.pdf": "2027-03-29",
+  "TP17-Transferts-thermiques-loi-de-Newton.pdf": "2027-04-05",
+  "TP18-Etude-dun-condensateur.pdf": "2027-04-19",
+  "TP19-La-lunette-astronomique.pdf": "2027-05-10",
+  "TP20-Generateur-photovoltaique.pdf": "2027-05-24",
+  "TP21-Mecanique-des-fluides.pdf": "2027-05-31"
+ },
+ "bts": {
+  "TP11-Mesurages-de-limpedance-complexe-dun-condensateur.pdf": "2027-01-18",
+  "TP12-Adaptations-dimpedances.pdf": "2027-01-25",
+  "TP13-Determination-dune-transmittance-isochrone-passe-bas-dordre-2.pdf": "2027-02-01",
+  "TP14-Determination-dune-transmittance-isochrone-passe-haut-dordre-2.pdf": "2027-02-08",
+  "TP15-Diagramme-de-Bode-dun-systeme-lineaire.pdf": "2027-02-22",
+  "TP16-Diagramme-de-Bode-de-systemes-passifs-dordre-2.pdf": "2027-03-15",
+  "TP16bis-Diagramme-de-Bode-de-systemes-dordre-n.pdf": "2027-03-22",
+  "TP17-Etude-du-systeme-sommateur.pdf": "2027-04-05",
+  "TP18-Filtres-actifs.pdf": "2027-04-12",
+  "TP19-Echantillonner-correctement-un-signal-analogique.pdf": "2027-05-10",
+  "TP20-Conversion-analogique-numerique.pdf": "2027-05-17"
+ }
 }
