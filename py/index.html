@@ -172,4 +172,58 @@ const ui=()=>{if(document.querySelector('.palbtn'))return;
  document.body.append(box,b)};
 if(document.body)ui();else document.addEventListener('DOMContentLoaded',ui);
 })();
+/* --- Signaler une erreur / faire une suggestion (par courriel, aucun service extérieur) --- */
+(()=>{if(window.__fbk)return;window.__fbk=1;
+const TO=['jelavielle','gmail.com'].join('@');
+const LV={chapitres:'Terminale spécialité',premiere:'Première spécialité',seconde:'Seconde','premiere-stl':'Première STL','terminale-stl':'Terminale STL','terminale-sti2d':'Terminale STI2D',bts:'BTS Ciel',ece:'ECE',labs:'Labos libres',outils:'Outils maths',docs:'Documents PDF'};
+const css=`.fbbtn{position:fixed;left:66px;bottom:12px;z-index:60;height:46px;padding:0 14px;border-radius:23px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;line-height:1;font-family:inherit;box-shadow:0 4px 14px -4px rgb(0 0 0/.35);cursor:pointer;display:flex;align-items:center;gap:7px}
+.fbbtn svg{width:18px;height:18px}
+.fbwrap{position:fixed;inset:0;z-index:80;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:12px}
+.fbwrap[hidden]{display:none}
+.fbbox{width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;box-shadow:0 20px 50px -10px rgb(0 0 0/.5)}
+.fbbox h2{margin:0 0 4px;font-size:19px}.fbbox p.fbi{margin:0 0 12px;color:var(--mut);font-size:13.5px;line-height:1.45}
+.fbtabs{display:flex;gap:6px;margin:0 0 12px}.fbtabs button{flex:1;min-height:40px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer}
+.fbtabs button[aria-pressed=true]{background:var(--acc,#0f766e);border-color:var(--acc,#0f766e);color:#fff}
+.fbbox label{display:block;font-size:13px;font-weight:700;margin:8px 0 3px}
+.fbbox input,.fbbox textarea,.fbbox select{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:9px 10px;font:inherit;font-size:15px}
+.fbbox textarea{min-height:110px;resize:vertical}
+.fbrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.fbrow{grid-template-columns:1fr}}
+.fbact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.fbact button,.fbact a{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.fbact .go{background:var(--acc,#0f766e);border-color:var(--acc,#0f766e);color:#fff}
+.fbnote{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.45}.fbmsg{font-size:13px;margin-top:8px;font-weight:700}`;
+const ui=()=>{if(document.querySelector('.fbbtn'))return;
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
+ const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
+ const seg=(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0])||'';const lv=LV[seg]||'';
+ const tab=(document.querySelector('[role=tab][aria-selected=true]')||{}).textContent||'';
+ const chap=(document.title||'').replace(/\s*·\s*Labo Lycée Langevin.*$/,'');
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Ton message part par courriel vers le professeur, depuis ta propre messagerie. Rien n'est envoyé tant que tu ne cliques pas sur « Envoyer » dans ta messagerie.</p>
+ <div class="fbtabs"><button type="button" data-m="bug" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="idee" aria-pressed="false">Suggestion, idée, info</button></div>
+ <form>
+ <div data-for="bug"><div class="fbrow"><div><label for="fb-lv">Niveau</label><input id="fb-lv" value=""></div><div><label for="fb-ch">Chapitre</label><input id="fb-ch" value=""></div></div>
+ <div class="fbrow"><div><label for="fb-ti">Titre (onglet, animation, TP, fiche…)</label><input id="fb-ti" value=""></div><div><label for="fb-nu">Numéro de la fiche ou de l'étape</label><input id="fb-nu" placeholder="ex. fiche 2, étape 3/7"></div></div>
+ <label for="fb-er">L'erreur ou le bug</label><textarea id="fb-er" placeholder="Ce qui ne va pas, ce que tu attendais, sur quel appareil (ordinateur, téléphone)…" required></textarea></div>
+ <div data-for="idee" hidden><label for="fb-id">Ton idée ou ton information</label><textarea id="fb-id" placeholder="Une animation à ajouter, un exercice, un lien utile, une remarque…"></textarea></div>
+ <label for="fb-qui">Prénom et classe (facultatif)</label><input id="fb-qui" placeholder="facultatif">
+ <div class="fbact"><button type="submit" class="go">Ouvrir ma messagerie</button><button type="button" data-c="copy">Copier le message</button><button type="button" data-c="close">Fermer</button></div>
+ <p class="fbmsg" aria-live="polite"></p>
+ <p class="fbnote">Si ta messagerie ne s'ouvre pas (au lycée, sur une tablette…), clique sur « Copier le message » puis colle-le dans un courriel à <b>${TO}</b>. N'indique pas de données personnelles inutiles.</p></form></div>`;
+ const $=s=>w.querySelector(s);$('#fb-lv').value=lv;$('#fb-ch').value=chap;$('#fb-ti').value=tab.trim();
+ let mode='bug';
+ w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));w.querySelectorAll('[data-for]').forEach(x=>x.hidden=x.dataset.for!==mode);$('#fb-er').required=mode==='bug';$('#fb-id').required=mode==='idee'});
+ const build=()=>{const q=$('#fb-qui').value.trim(),url=location.href.split('#')[0]+(location.hash||'');
+  if(mode==='bug'){const s=`[Labo Langevin] Erreur · ${$('#fb-lv').value} · ${$('#fb-ch').value}`.slice(0,150);
+   return [s,`Type : erreur ou bug\nNiveau : ${$('#fb-lv').value}\nChapitre : ${$('#fb-ch').value}\nTitre : ${$('#fb-ti').value}\nNuméro de fiche ou étape : ${$('#fb-nu').value}\n\nErreur :\n${$('#fb-er').value}\n\nPage : ${url}\nDe : ${q||'(anonyme)'}\nNavigateur : ${navigator.userAgent}`]}
+  return [`[Labo Langevin] Suggestion · ${lv||'site'}`,`Type : suggestion\nPage : ${url}\n\n${$('#fb-id').value}\n\nDe : ${q||'(anonyme)'}`]};
+ const open=()=>{w.hidden=false;$('#fb-er').focus()},close=()=>{w.hidden=true;b.focus()};
+ b.onclick=()=>{const t=(document.querySelector('[role=tab][aria-selected=true]')||{}).textContent;if(t&&!$('#fb-ti').value)$('#fb-ti').value=t.trim();open()};
+ $('[data-c=close]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!w.hidden)close()});
+ $('form').onsubmit=e=>{e.preventDefault();const [s,t]=build();location.href='mailto:'+TO+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(t);$('.fbmsg').textContent='Ta messagerie devrait s’ouvrir avec le message prêt : il ne reste qu’à cliquer sur Envoyer. Merci !'};
+ $('[data-c=copy]').onclick=async()=>{const [s,t]=build(),all='À : '+TO+'\nObjet : '+s+'\n\n'+t;try{await navigator.clipboard.writeText(all);$('.fbmsg').textContent='Message copié : colle-le dans un courriel à '+TO+'.'}catch(e){$('.fbmsg').textContent='Copie impossible : sélectionne le texte à la main.'}};
+ document.body.append(w,b)};
+if(document.body)ui();else document.addEventListener('DOMContentLoaded',ui);
+})();
 </script></body></html>
