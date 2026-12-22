@@ -5,6 +5,10 @@
    "docs/sti2/Cours-chapitre-01.pdf"
   ],
   [
+   "Fiche méthode : Énergie, puissance, chaîne énergétique et rendement",
+   "docs/sti2/fiches/Fiche-ch01-1.pdf"
+  ],
+  [
    "Activité : Puissance et énergie",
    "docs/sti2/Activite-01-Puissance-et-energie.pdf"
   ],
@@ -17,6 +21,10 @@
   [
    "Cours",
    "docs/sti2/Cours-chapitre-02.pdf"
+  ],
+  [
+   "Fiche méthode : Flux thermique, résistance thermique et isolation d’une paroi",
+   "docs/sti2/fiches/Fiche-ch02-1.pdf"
   ],
   [
    "Activité : Bilan thermique",
@@ -33,6 +41,10 @@
    "docs/sti2/Cours-chapitre-03.pdf"
   ],
   [
+   "Fiche méthode : Chaleur massique, chaleur latente et bilan d’énergie thermique",
+   "docs/sti2/fiches/Fiche-ch03-1.pdf"
+  ],
+  [
    "Activité : Pompe à chaleur et fluide frigorigène",
    "docs/sti2/Activite-03-Pompe-a-chaleur-et-fluide-frigorigene.pdf"
   ],
@@ -47,6 +59,10 @@
    "docs/sti2/Cours-chapitre-04.pdf"
   ],
   [
+   "Fiche méthode : Photon, éclairement et rendement d’un panneau photovoltaïque",
+   "docs/sti2/fiches/Fiche-ch04-1.pdf"
+  ],
+  [
    "TP : Caractéristique et rendement d’une cellule photovoltaïque",
    "docs/sti2/TP-04-Caracteristique-et-rendement-dune-cellule-photovoltaique.pdf"
   ]
@@ -57,6 +73,10 @@
    "docs/sti2/Cours-chapitre-05.pdf"
   ],
   [
+   "Fiche méthode : Énergie cinétique de translation et de rotation, couple et puissance",
+   "docs/sti2/fiches/Fiche-ch05-1.pdf"
+  ],
+  [
    "Activité : Vitesses lors d’une rotation",
    "docs/sti2/Activite-05-Vitesses-lors-dune-rotation.pdf"
   ]
@@ -65,6 +85,10 @@
   [
    "Cours",
    "docs/sti2/Cours-chapitre-06.pdf"
+  ],
+  [
+   "Fiche méthode : Bilan des forces, principe fondamental de la dynamique et frottements",
+   "docs/sti2/fiches/Fiche-ch06-1.pdf"
   ],
   [
    "TP : Modèle de la chute libre",
@@ -81,6 +105,10 @@
    "docs/sti2/Cours-chapitre-07.pdf"
   ],
   [
+   "Fiche méthode : Pile, accumulateur : réactions aux électrodes et capacité",
+   "docs/sti2/fiches/Fiche-ch07-1.pdf"
+  ],
+  [
    "TP : Piles et convertisseurs électrochimiques",
    "docs/sti2/TP-07-Piles-et-convertisseurs-electrochimiques.pdf"
   ]
@@ -89,6 +117,10 @@
   [
    "Cours",
    "docs/sti2/Cours-chapitre-08.pdf"
+  ],
+  [
+   "Fiche méthode : pH, couples acide/base et réaction acido-basique",
+   "docs/sti2/fiches/Fiche-ch08-1.pdf"
   ],
   [
    "TP : Mesure du pH et concentration en ion oxonium",
@@ -101,6 +133,10 @@
    "docs/sti2/Cours-chapitre-09.pdf"
   ],
   [
+   "Fiche méthode : Combustion, pouvoir calorifique et émissions de dioxyde de carbone",
+   "docs/sti2/fiches/Fiche-ch09-1.pdf"
+  ],
+  [
    "Activité : Combustion et énergie thermique",
    "docs/sti2/Activite-09-Combustion-et-energie-thermique.pdf"
   ]
@@ -109,12 +145,20 @@
   [
    "Cours",
    "docs/sti2/Cours-chapitre-10.pdf"
+  ],
+  [
+   "Fiche méthode : Célérité, période, fréquence et longueur d’onde",
+   "docs/sti2/fiches/Fiche-ch10-1.pdf"
   ]
  ],
  "11": [
   [
    "Cours",
    "docs/sti2/Cours-chapitre-11.pdf"
+  ],
+  [
+   "Fiche méthode : Intensité sonore, niveau en décibels et atténuation",
+   "docs/sti2/fiches/Fiche-ch11-1.pdf"
   ],
   [
    "TP : Ondes sonores et timbre",
@@ -127,6 +171,10 @@
    "docs/sti2/Cours-chapitre-12.pdf"
   ],
   [
+   "Fiche méthode : Spectre électromagnétique, transmission et atténuation d’un signal",
+   "docs/sti2/fiches/Fiche-ch12-1.pdf"
+  ],
+  [
    "Activité : Transmission d’informations par ondes électromagnétiques",
    "docs/sti2/Activite-12-Transmission-dinformations-par-ondes-electromagnetiques.pdf"
   ]
@@ -137,6 +185,10 @@
    "docs/sti2/Cours-chapitre-13.pdf"
   ],
   [
+   "Fiche méthode : Signal alternatif : période, valeur efficace et puissance",
+   "docs/sti2/fiches/Fiche-ch13-1.pdf"
+  ],
+  [
    "TP : Mesure de grandeurs caractéristiques de signaux sinusoïdaux",
    "docs/sti2/TP-13-Mesure-de-grandeurs-caracteristiques-de-signaux-sinusoidaux.pdf"
   ]
@@ -145,18 +197,30 @@
   [
    "Cours",
    "docs/sti2/Cours-chapitre-14.pdf"
+  ],
+  [
+   "Fiche méthode : Désintégrations, lois de conservation et demi-vie",
+   "docs/sti2/fiches/Fiche-ch14-1.pdf"
   ]
  ],
  "15": [
   [
    "Cours",
    "docs/sti2/Cours-chapitre-15.pdf"
+  ],
+  [
+   "Fiche méthode : Fission, fusion, défaut de masse et énergie libérée",
+   "docs/sti2/fiches/Fiche-ch15-1.pdf"
   ]
  ],
  "16": [
   [
    "Cours",
    "docs/sti2/Cours-chapitre-16.pdf"
+  ],
+  [
+   "Fiche méthode : Pertes en ligne, haute tension et transformateur",
+   "docs/sti2/fiches/Fiche-ch16-1.pdf"
   ],
   [
    "Activité : Comment est transportée l’énergie électrique ?",
@@ -175,6 +239,10 @@
   [
    "Cours",
    "docs/sti2/Cours-chapitre-17.pdf"
+  ],
+  [
+   "Fiche méthode : Pression, principe fondamental de l’hydrostatique et transmission des pressions",
+   "docs/sti2/fiches/Fiche-ch17-1.pdf"
   ]
  ]
 }

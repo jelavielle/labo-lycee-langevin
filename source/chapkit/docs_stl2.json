@@ -1,0 +1,128 @@
+{
+ "pcm01": [
+  [
+   "Fiche méthode : Stéréoisomérie : énantiomères, diastéréoisomères et isomérie Z/E",
+   "docs/stl2/fiches/Fiche-pcm01-1.pdf"
+  ]
+ ],
+ "pcm02": [
+  [
+   "Fiche méthode : Couples acide/base, pH et diagramme de prédominance",
+   "docs/stl2/fiches/Fiche-pcm02-1.pdf"
+  ]
+ ],
+ "pcm03": [
+  [
+   "Fiche méthode : Pile, accumulateur : réactions aux électrodes et capacité",
+   "docs/stl2/fiches/Fiche-pcm03-1.pdf"
+  ]
+ ],
+ "pcm04": [
+  [
+   "Fiche méthode : Vitesse volumique, loi de vitesse d’ordre 1 et temps de demi-réaction",
+   "docs/stl2/fiches/Fiche-pcm04-1.pdf"
+  ]
+ ],
+ "pcm05": [
+  [
+   "Fiche méthode : Désintégrations, lois de conservation et demi-vie",
+   "docs/stl2/fiches/Fiche-pcm05-1.pdf"
+  ]
+ ],
+ "pcm06": [
+  [
+   "Fiche méthode : Deuxième loi de Newton et mouvement dans un champ uniforme",
+   "docs/stl2/fiches/Fiche-pcm06-1.pdf"
+  ]
+ ],
+ "pcm07": [
+  [
+   "Fiche méthode : Énergie cinétique, travail d’une force et conservation de l’énergie mécanique",
+   "docs/stl2/fiches/Fiche-pcm07-1.pdf"
+  ]
+ ],
+ "pcm08": [
+  [
+   "Fiche méthode : Équation de combustion, énergie libérée et énergie de liaison",
+   "docs/stl2/fiches/Fiche-pcm08-1.pdf"
+  ]
+ ],
+ "pcm09": [
+  [
+   "Fiche méthode : Puissance, énergie, effet Joule et rendement d’un convertisseur",
+   "docs/stl2/fiches/Fiche-pcm09-1.pdf"
+  ]
+ ],
+ "pcm10": [
+  [
+   "Fiche méthode : Effet photoélectrique, énergie des photons et rendement d’une cellule",
+   "docs/stl2/fiches/Fiche-pcm10-1.pdf"
+  ]
+ ],
+ "spcl01": [
+  [
+   "Fiche méthode : Titrages suivis par pH-métrie, conductimétrie et potentiométrie",
+   "docs/stl2/fiches/Fiche-spcl01-1.pdf"
+  ]
+ ],
+ "spcl02": [
+  [
+   "Fiche méthode : Produit de solubilité, solubilité et condition de précipitation",
+   "docs/stl2/fiches/Fiche-spcl02-1.pdf"
+  ]
+ ],
+ "spcl03": [
+  [
+   "Fiche méthode : Identifier une molécule par spectroscopies IR et RMN",
+   "docs/stl2/fiches/Fiche-spcl03-1.pdf"
+  ]
+ ],
+ "spcl04": [
+  [
+   "Fiche méthode : Mécanismes réactionnels : sites donneurs, sites accepteurs et flèches courbes",
+   "docs/stl2/fiches/Fiche-spcl04-1.pdf"
+  ]
+ ],
+ "spcl05": [
+  [
+   "Fiche méthode : Oscillateurs : période propre, amortissement et résonance",
+   "docs/stl2/fiches/Fiche-spcl05-1.pdf"
+  ]
+ ],
+ "spcl06": [
+  [
+   "Fiche méthode : Mesurer avec les ondes : écho, interférences et effet Doppler",
+   "docs/stl2/fiches/Fiche-spcl06-1.pdf"
+  ]
+ ],
+ "spcl07": [
+  [
+   "Fiche méthode : Observer : diffraction, pouvoir de résolution et lunette astronomique",
+   "docs/stl2/fiches/Fiche-spcl07-1.pdf"
+  ]
+ ],
+ "spcl08": [
+  [
+   "Fiche méthode : Numérisation, débit binaire et transmission de l’information",
+   "docs/stl2/fiches/Fiche-spcl08-1.pdf"
+  ]
+ ],
+ "spcl09": [
+  [
+   "Fiche méthode : Régulation : boucle fermée, erreur statique et correction proportionnelle",
+   "docs/stl2/fiches/Fiche-spcl09-1.pdf"
+  ]
+ ],
+ "spcl10": [
+  [
+   "Fiche méthode : Flux thermique, résistance thermique et isolation d’une paroi",
+   "docs/stl2/fiches/Fiche-spcl10-1.pdf"
+  ]
+ ],
+ "spcl11": [
+  [
+   "Fiche méthode : Écoulement des fluides et distillation fractionnée",
+   "docs/stl2/fiches/Fiche-spcl11-1.pdf"
+  ]
+ ]
+}

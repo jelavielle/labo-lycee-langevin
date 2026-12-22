@@ -1,0 +1,69 @@
+% ===================================================================
+%  Fiche méthode — Terminale STI2D — physique-chimie
+%  Compilation : lualatex   (fichier autonome)
+% ===================================================================
+\documentclass[11pt]{article}
+\usepackage[a4paper,landscape,margin=0.5cm]{geometry}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.symbols,shapes.geometric,shapes.misc,calc,decorations.pathreplacing}
+\IfFileExists{french.ldf}{\usetikzlibrary{babel}}{}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\ce}[1]{\ensuremath{\mathrm{#1}}}
+\tikzset{
+  cadre/.style   ={draw=black!65, line width=1.3pt, rounded corners=14pt},
+  titre/.style   ={draw=black, line width=0.9pt, double, double distance=1.4pt, fill=white, font=\large\bfseries\scshape, inner sep=6pt},
+  onglet/.style  ={draw=black, line width=1pt, rounded corners=9pt, fill=white, font=\bfseries\scshape, inner sep=5pt},
+  num/.style     ={circle, draw=black, line width=1pt, fill=white, font=\bfseries, minimum size=0.62cm, inner sep=0pt},
+  txt/.style     ={align=flush left, font=\small},
+  ctxt/.style    ={align=flush center, font=\small},
+  boite/.style   ={draw=black!70, line width=0.9pt, rounded corners=8pt, fill=white, align=flush center, font=\small, inner sep=5pt},
+  fl/.style      ={-{Stealth[length=3mm]}, line width=1.1pt, black!75},
+  danger/.style  ={starburst, starburst points=11, starburst point height=0.16cm, fill=black, draw=black, minimum size=0.75cm, inner sep=0pt, text=white, font=\bfseries},
+}
+\newcommand{\Titre}[1]{\node[titre] at (14,19.0) {#1};}
+\newcommand{\Cadre}[5]{\draw[cadre] (#1,#2) rectangle (#3,#4);\if\relax\detokenize{#5}\relax\else\node[onglet] at ({(#1+#3)/2},#4) {#5};\fi}
+\newcommand{\Num}[2]{\node[num] at #1 {#2};}
+\newcommand{\Attention}[4]{\node[boite, text width=#2] (#4) at #1 {#3};\node[danger] at (#4.north west) {!};\node[fill=white, font=\scriptsize\bfseries, inner sep=1pt] at ($(#4.north)+(0,0.02)$) {ATTENTION !!!};}
+\newcommand{\Astuce}[5]{\draw[line width=1.1pt, black!70] #1 ellipse (#2 and #3);\node[font=\bfseries, fill=white, inner sep=2pt] at ($#1+(0,#3)$) {Astuce :};\node[ctxt, text width=#4] at #1 {#5};}
+\newcommand{\Pied}[3]{\node[anchor=west, font=\scriptsize\itshape, black!70] at (0,-0.28) {Fiche méthode n\textsuperscript{o}\,#1};\node[anchor=east, font=\scriptsize\itshape, black!70] at (28,-0.28) {#3 -- #2};}
+\begin{document}
+\centering
+\begin{tikzpicture}
+\useasboundingbox (0,-0.45) rectangle (28,19.55);
+%% NOM: Energie nucleaire
+\Titre{Fission, fusion, défaut de masse et énergie libérée}
+\Cadre{0}{14.3}{28}{18.35}{}
+\Num{(0.65,17.75)}{1}
+\node[txt, anchor=west, text width=8cm] at (1.1,17.75) {on reconnaît la \textbf{réaction}};
+\node[ctxt, text width=8.4cm] at (4.6,15.85) {\textbf{fission} : un noyau lourd se casse\\ (ex. uranium 235 + neutron)\\ \textbf{fusion} : deux noyaux légers s'unissent};
+\Num{(9.65,17.75)}{2}
+\node[txt, anchor=west, text width=8cm] at (10.1,17.75) {on calcule la \textbf{perte de masse}};
+\node[ctxt, text width=8.4cm] at (13.6,15.85) {$\Delta m=m_{réactifs}-m_{produits}>0$\\[3pt]{\footnotesize masses des noyaux, en kg}};
+\Num{(18.65,17.75)}{3}
+\node[txt, anchor=west, text width=8cm] at (19.1,17.75) {on calcule l'\textbf{énergie libérée}};
+\node[ctxt, text width=8.4cm] at (22.6,15.85) {\fbox{$E=\Delta m\times c^2$}\\[3pt] $c=3{,}00\times10^8\ \mathrm{m\cdot s^{-1}}$};
+\draw[fl] (8.6,16.3) to[bend left=25] (9.4,17.35);
+\draw[fl] (17.6,16.3) to[bend left=25] (18.4,17.35);
+\Attention{(3.85,12.95)}{6.6cm}{masses souvent en unité de masse atomique : $1\ \mathrm{u}=1{,}66\times10^{-27}$ kg ; convertir avant $E=\Delta m\,c^2$}{at1}
+\Attention{(3.85,10.75)}{6.6cm}{une fission libère des \textbf{neutrons} qui peuvent provoquer d'autres fissions : \textbf{réaction en chaîne}, contrôlée dans un réacteur}{at2}
+\Astuce{(14,11.85)}{6.0}{1.85}{10.4cm}{énergie par fission\\ d'un noyau d'uranium :\\ environ 200 MeV\\[3pt]{\footnotesize $1\ \mathrm{MeV}=1{,}60\times10^{-13}$ J}}
+\node[boite, text width=6.4cm, align=flush left] (cle) at (24.3,11.85) {\textbf{Centrale nucléaire}\\[2pt] énergie nucléaire $\to$ thermique $\to$ mécanique (turbine) $\to$ électrique (alternateur)};
+\draw[fl] (20.05,11.85) -- (cle.west);
+\draw[fl] (9.2,10.5) to[bend right=15] (6.8,9.75);
+\draw[fl] (18.8,10.5) to[bend left=15] (21.2,9.75);
+\Cadre{0}{0}{13.7}{9.4}{Exemple : énergie d'une fusion}
+\node[align=flush left, font=\normalsize, text width=12.4cm] at (6.85,4.55) {$^{2}_{1}\mathrm{H}+{}^{3}_{1}\mathrm{H}\rightarrow{}^{4}_{2}\mathrm{He}+{}^{1}_{0}n$ ; la perte de masse vaut $\Delta m=3{,}13\times10^{-29}$ kg.\\[4pt]\textbf{1.} $E=3{,}13\times10^{-29}\times(3{,}00\times10^8)^2$\\[3pt]\textbf{2.} $E=2{,}82\times10^{-12}$ J\\[3pt]\textbf{3.} en MeV : $\dfrac{2{,}82\times10^{-12}}{1{,}60\times10^{-13}}=17{,}6$ MeV\\[3pt]\textbf{4.} soit des millions de fois plus qu'une réaction chimique.};
+\Cadre{14.3}{0}{28}{9.4}{Méthode : masse de combustible consommée}
+\node[draw=black, line width=1pt, rounded corners=5pt, inner sep=6pt, align=center] at (21.15,7.75) {$m=\dfrac{E_{totale}}{E_{1\ noyau}}\times m_{noyau}$};
+\node[boite, text width=3.6cm] (c1) at (16.9,5.0) {on calcule l'énergie électrique produite};
+\node[boite, text width=3.6cm] (c2) at (21.15,5.0) {on divise par le rendement (thermique)};
+\node[boite, text width=3.6cm] (c3) at (25.4,5.0) {on divise par l'énergie d'une réaction};
+\draw[fl] (c1) -- (c2); \draw[fl] (c2) -- (c3);
+\Attention{(21.15,1.7)}{11.6cm}{le rendement d'une centrale est d'environ \textbf{33 \%} : il faut 3 fois plus d'énergie nucléaire que d'énergie électrique}{at3}
+\Pied{1}{Chapitre 15 : énergie nucléaire}{Terminale STI2D}
+\end{tikzpicture}
+\end{document}

@@ -78,11 +78,11 @@ def acts_m(page):
         elif ty=='manip':out.append(('manip','Paillasse : '+(ti or lab),page+'#'+tid))
         elif ty=='bench':out.append(('manip','Paillasse : préparer une solution par dilution',page+'#'+tid))
     order={'anim':0,'manip':1,'exo':2};out.sort(key=lambda x:order[x[0]]);return [list(x) for x in out]
-def lvls(P,L,folder):
+def lvls(P,L,folder,dj=None,lk=None):
     r=[]
     for fam,n,th,t in P:
         pg=f'{folder}/{fam}{n:02d}.html';ok=os.path.exists('../site/'+pg)
-        r.append({'n':n,'fam':fam,'th':th,'t':t,'labs':L.get((fam,n),[]),'page':pg if ok else None,'acts':acts_m(pg) if ok else [],'ece':(ECES.get((fam,n),[]) if folder=='terminale-stl' else [])})
+        r.append({'n':n,'fam':fam,'th':th,'t':t,'labs':L.get((fam,n),[]),'page':pg if ok else None,'acts':acts_m(pg) if ok else [],'ece':(ECES.get((fam,n),[]) if folder=='terminale-stl' else []),**({'docs':dz(lk,f'{fam}{n:02d}',dj.get(f'{fam}{n:02d}',[]))} if dj is not None else {})})
     return r
 TH={'matiere':'Constitution et transformations de la matière','mouvement':'Mouvement et interactions','energie':'L’énergie : conversions et transferts','ondes':'Ondes et signaux'}
 _EL=json.load(open('../chapkit/ece_list.json'))
@@ -93,7 +93,7 @@ for e in _EL:
         mm=_re.match(r'(\w+) (\d+)',e['ch']);ECES.setdefault((mm.group(1).lower(),int(mm.group(2))),[]).append([e['label'],e['href']])
 NTS=len(ECEL);NST=sum(len(v) for v in ECES.values())
 DOCS=json.load(open('../chapkit/docs_terminale.json')) if os.path.exists('../chapkit/docs_terminale.json') else {}
-data={'terminale':[{'n':n,'th':th,'t':t,'labs':l,'page':PAGES.get(n),'acts':acts(PAGES.get(n)),'docs':dz('terminale',n,DOCS.get(str(n),[])),'ece':[[a,b] for a,b,c in ECEL if n in c]} for n,th,t,l in CH],'premiere':lvl(P1,L1,'premiere'),'seconde':lvl(P2,L2,'seconde'),'stl1':lvls(S1,LS1,'premiere-stl'),'stl2':lvls(S2,LS2,'terminale-stl'),'sti1':[],'sti2':[dict(c,fam=None,docs=dz('sti2',c['n'],_dj('sti2').get(str(c['n']),[]))) for c in lvls(SI2,LSI,'terminale-sti2d')],'bts':[dict(c,fam=None,docs=dz('bts',c['n'],DOCB.get(str(c['n']),[]))) for c in lvls(SB,LBT,'bts')]}
+data={'terminale':[{'n':n,'th':th,'t':t,'labs':l,'page':PAGES.get(n),'acts':acts(PAGES.get(n)),'docs':dz('terminale',n,DOCS.get(str(n),[])),'ece':[[a,b] for a,b,c in ECEL if n in c]} for n,th,t,l in CH],'premiere':lvl(P1,L1,'premiere'),'seconde':lvl(P2,L2,'seconde'),'stl1':lvls(S1,LS1,'premiere-stl',_dj('stl1'),'stl1'),'stl2':lvls(S2,LS2,'terminale-stl',_dj('stl2'),'stl2'),'sti1':[],'sti2':[dict(c,fam=None,docs=dz('sti2',c['n'],_dj('sti2').get(str(c['n']),[]))) for c in lvls(SI2,LSI,'terminale-sti2d')],'bts':[dict(c,fam=None,docs=dz('bts',c['n'],DOCB.get(str(c['n']),[]))) for c in lvls(SB,LBT,'bts')]}
 theme=open('theme.css').read().replace('__FONTS__','fonts');TY=open('frac.js').read()+'\n'+open('typo.js').read()+'\n'+open('mobile.js').read();HERO=open('hero.js').read()
 html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
