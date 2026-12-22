@@ -173,6 +173,7 @@ function render(l){{LV=l;D=DATA[l];document.body.classList.toggle('bts',l==='bts
  const sb=document.getElementById('sub');sb.innerHTML=GR[G].length>1?GR[G].map(k=>`<button role="tab" data-l="${{k}}" aria-selected="${{k===l}}">${{SUBL[k]}}</button>`).join(''):'';sb.querySelectorAll('button').forEach(b=>b.onclick=()=>render(b.dataset.l));document.getElementById('kick').textContent='Physique-chimie · '+LN[l]+' · Lycée Paul Langevin';try{{localStorage.setItem('niveau',l)}}catch(e){{}};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
 g.innerHTML=(D.length?'':`<p class="prep"><b>${{LN[l]}} : en préparation.</b><br>Les cours animés, paillasses et exercices de ce niveau arrivent bientôt.</p>`)+D.map((c,i)=>(c.fam&&(i===0||D[i-1].fam!==c.fam)?`<h2 class="sec">${{FAM[c.fam]}}</h2>`:'')+`<button class="tile${{c.page||c.labs.length?'':' soon'}}" data-i="${{i}}" style="--acc:var(--${{c.th}})"${{c.page||c.labs.length?'':' aria-disabled="true"'}}><span class="n num">${{c.n}}</span><b>${{c.t}}</b>${{c.page?'<span class="new">cours + paillasse</span>':(c.labs.length?'':'<span class="new" style="background:var(--mut)">bientôt</span>')}}<small>${{c.page?'cours animé'+((c.acts||[]).some(x=>x[0]==='manip')?' · paillasse':'')+' · exercices'+(c.labs.length?' · '+c.labs.length+' labo'+(c.labs.length>1?'s':''):''):(c.labs.length?c.labs.length+' labo'+(c.labs.length>1?'s':'')+' · cours bientôt':'bientôt disponible')}}</small></button>`).join('')+
  `<h2 class="sec">Boîte à outils</h2>`+
+ (['terminale','premiere','stl1','stl2'].includes(l)?`<a class="tile ece" href="labolycee/index.html#${{l}}" style="text-decoration:none;--acc:var(--ondes)"><span class="n num">L</span><b>LaboLycée</b><small>annales du bac triées par chapitre, sujets et corrigés, révisions en ligne</small></a>`:'')+
  (l==='terminale'?`<a class="tile ece" href="ece/index.html" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE</b><small>{NTS} sujets : matériel à choisir, appels, grille de compétences</small></a>`:'')+(l==='stl2'?`<a class="tile ece" href="ece/index.html#stl" style="text-decoration:none"><span class="n num">E</span><b>S’entraîner aux ECE de SPCL</b><small>{NST} sujets : matériel, appels, grille de compétences</small></a>`:'')+
  (l==='bts'?'':`<a class="tile ece" href="outils/gestes.html" style="text-decoration:none"><span class="n num">⚗</span><b>Les gestes du labo en vidéo</b><small>Dissolution, dilution, burette, pH-mètre</small></a>`+
  `<a class="tile ece" href="outils/atelier.html" style="text-decoration:none"><span class="n num">✓</span><b>Atelier verrerie</b><small>Choisis exactement ta pipette et ta fiole : missions au hasard</small></a>`)+
@@ -182,7 +183,7 @@ const ov=document.getElementById('ov'),win=document.getElementById('win');let la
 function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`);
  win.innerHTML=`<div class="head"><span class="n num">${{c.n}}</span><div><div class="th">${{LN[LV]}}${{c.fam?' · '+c.fam.toUpperCase():''}}${{LV==='bts'?'':' · '+TH[c.th]}} · Chapitre ${{c.n}}</div><h2 id="wt">${{c.t}}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
  (c.page?`<a class="item big" href="${{c.page}}">Cours animé <span>→</span></a>`:`<p class="soon">Cours animé et exercice de labo guidé : bientôt disponibles.</p>`)+
- ((c.docs||[]).length?`<p class="th" style="margin:14px 2px 4px">Documents (PDF)</p>`+c.docs.map(d=>d[2]&&new Date()<new Date(d[2]+'T00:00:00')?`<span class="item off">${{d[0]}} <span>disponible le ${{new Date(d[2]+'T12:00:00').toLocaleDateString('fr-FR',{{day:'numeric',month:'long'}})}}</span></span>`:`<a class="item" href="docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent((d[0]==='Cours'?'Cours · chapitre '+c.n+' · '+c.t:d[0]))}}">${{d[0]}} <span>PDF →</span></a>`).join(''):'')+((c.py||[]).length?`<p class="th" style="margin:14px 2px 4px">Programmes Python</p>`+c.py.map(d=>`<a class="item" href="${{d[1]}}">${{d[0]}} <span>Ouvrir →</span></a>`).join(''):'')+(c.lab?`<p class="th" style="margin:14px 2px 4px">LaboLycée</p>`+(c.lab.themes||[]).map(d=>`<a class="item" href="${{d[1]}}" target="_blank" rel="noopener">Thème : ${{d[0]}} <span>labolycee.org ↗</span></a>`).join('')+(c.lab.cours||[]).map(d=>`<a class="item" href="${{d[1]}}" target="_blank" rel="noopener">Cours interactif : ${{d[0].replace(/-/g,' ')}} <span>↗</span></a>`).join('')+((c.lab.rev||[]).length?`<details class="labd"><summary>Révision en ligne : cartes, QCM, défis (${{c.lab.rev.length}})</summary>`+c.lab.rev.map(d=>`<a class="item" href="${{d[1]}}" target="_blank" rel="noopener">${{d[0]}} <span>↗</span></a>`).join('')+`</details>`:'')+((c.lab.ex||[]).length?`<details class="labd"><summary>Annales du bac triées (${{c.lab.ex.length}} exercices, sujet et corrigé sur LaboLycée)</summary>`+[...new Set(c.lab.ex.map(e=>e.th))].map(th=>`<p class="labth">${{th}}</p>`+c.lab.ex.filter(e=>e.th===th).map(e=>`<a class="item" href="${{e.u}}" target="_blank" rel="noopener">${{e.y}} ${{e.c}} · ${{e.t}}${{e.py?' · Python':''}} <span>${{e.cor?'sujet + corrigé':'sujet'}} ↗</span></a>`).join('')).join('')+(c.lab.rec||[]).map(d=>`<a class="item" href="${{d[1]}}" target="_blank" rel="noopener">Recueil : ${{d[0]}} <span>↗</span></a>`).join('')+`</details>`:'')+`<a class="item" href="https://www.labolycee.org/" target="_blank" rel="noopener">Tout LaboLycée <span>labolycee.org ↗</span></a>`:'')+
+ ((c.docs||[]).length?`<p class="th" style="margin:14px 2px 4px">Documents (PDF)</p>`+c.docs.map(d=>d[2]&&new Date()<new Date(d[2]+'T00:00:00')?`<span class="item off">${{d[0]}} <span>disponible le ${{new Date(d[2]+'T12:00:00').toLocaleDateString('fr-FR',{{day:'numeric',month:'long'}})}}</span></span>`:`<a class="item" href="docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent((d[0]==='Cours'?'Cours · chapitre '+c.n+' · '+c.t:d[0]))}}">${{d[0]}} <span>PDF →</span></a>`).join(''):'')+((c.py||[]).length?`<p class="th" style="margin:14px 2px 4px">Programmes Python</p>`+c.py.map(d=>`<a class="item" href="${{d[1]}}">${{d[0]}} <span>Ouvrir →</span></a>`).join(''):'')+
  ((c.acts||[]).filter(x=>x[0]==='manip').length?`<p class="th" style="margin:14px 2px 4px">Manipuler</p>`+c.acts.filter(x=>x[0]==='manip').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Paillasse : ','')}} <span>→</span></a>`).join(''):'')+
  ((c.acts||[]).filter(x=>x[0]==='anim').length?`<p class="th" style="margin:14px 2px 4px">Animations</p>`+c.acts.filter(x=>x[0]==='anim').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Animation : ','')}} <span>→</span></a>`).join(''):'')+
  ((c.acts||[]).filter(x=>x[0]==='exo').length?`<p class="th" style="margin:14px 2px 4px">S’exercer</p>`+c.acts.filter(x=>x[0]==='exo').map(x=>`<a class="item" href="${{x[2]}}">${{x[1]}} <span>→</span></a>`).join(''):'')+
@@ -236,3 +237,52 @@ ul{{list-style:none;margin:0 0 12px;padding:0}}li a{{display:flex;gap:10px;align
 <nav class="lv">{''.join(_nav)}</nav>{''.join(_secs)}</div>
 <script>{open('../chapkit/mobile.js').read()}</script></body></html>"""
 os.makedirs('../site/py',exist_ok=True);open('../site/py/index.html','w').write(_PI);print('py index ok')
+
+# ---------- LaboLycée : panneau à part (catalogue par niveau et chapitre) ----------
+import html as _h
+def _lbx(e):
+    if e.get('s'):  # PDF hébergé : ouverture dans la liseuse
+        r=f'<a class="pdf" href="../docs/lire.html?f={_q(e["s"],safe="/")}&amp;t={_q(e["y"]+" "+e["c"]+" · "+e["t"]+" · sujet",safe="")}">Sujet</a>'
+        if e.get('k'):r+=f'<a class="pdf" href="../docs/lire.html?f={_q(e["k"],safe="/")}&amp;t={_q(e["y"]+" "+e["c"]+" · "+e["t"]+" · corrigé",safe="")}">Corrigé</a>'
+        return r
+    return f'<a class="pdf" href="{e["u"]}" target="_blank" rel="noopener">{"Sujet + corrigé" if e["cor"] else "Sujet"} ↗</a>'
+_LBV=[('terminale','Terminale spécialité',[(f'{n:02d}',n,t) for n,th,t,l in CH]),('premiere','Première spécialité',[(f'{n:02d}',n,t) for n,th,t in P1]),
+      ('stl1','Première STL',[(f'{f_}{n:02d}',n,t) for f_,n,th,t in S1]),('stl2','Terminale STL',[(f'{f_}{n:02d}',n,t) for f_,n,th,t in S2])]
+_secs=[];_nav=[]
+for lv,name,chs in _LBV:
+    blocks=[]
+    for key,n,t in chs:
+        d=_LB.get(lv,{}).get(key)
+        if not d:continue
+        ex=d.get('ex',[]);body=''
+        th=''.join(f'<a class="chip" href="{u}" target="_blank" rel="noopener">Thème {_h.escape(x)} ↗</a>' for x,u in d.get('themes',[]))
+        th+=''.join(f'<a class="chip" href="{u}" target="_blank" rel="noopener">Cours interactif : {_h.escape(x.replace("-"," "))} ↗</a>' for x,u in d.get('cours',[]))
+        if th:body+=f'<div class="chips">{th}</div>'
+        if d.get('rev'):body+='<p class="sub">Révision en ligne : cartes, QCM, défis</p><ul>'+''.join(f'<li><span class="t">{_h.escape(x)}</span><a class="pdf" href="{u}" target="_blank" rel="noopener">Ouvrir ↗</a></li>' for x,u in d['rev'])+'</ul>'
+        for tt in dict.fromkeys(e['th'] for e in ex):
+            body+=f'<p class="sub">Annales du bac · {_h.escape(tt)}</p><ul>'+''.join(f'<li><span class="y">{e["y"]}</span><span class="t">{_h.escape(e["c"])} · {_h.escape(e["t"])}{" <em>Python</em>" if e["py"] else ""}</span>{_lbx(e)}</li>' for e in ex if e['th']==tt)+'</ul>'
+        if d.get('rec'):body+='<p class="sub">Recueils</p><ul>'+''.join(f'<li><span class="t">{_h.escape(x)}</span><a class="pdf" href="{u}" target="_blank" rel="noopener">Ouvrir ↗</a></li>' for x,u in d['rec'])+'</ul>'
+        cnt=f'{len(ex)} exercice{"s" if len(ex)>1 else ""} du bac' if ex else 'thèmes et révisions'
+        blocks.append(f'<details id="{lv}-{key}"><summary><b>Chapitre {n}</b> · {_h.escape(t)} <small>{cnt}</small></summary>{body}</details>')
+    if blocks:_nav.append(f'<a href="#{lv}">{name}</a>');_secs.append(f'<section id="{lv}"><h2>{name}</h2>{"".join(blocks)}</section>')
+_LI=f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LaboLycée · Labo Lycée Langevin</title><style>{open('../chapkit/theme.css').read().replace('__FONTS__','../fonts')}
+.wrap{{max-width:1000px;margin:0 auto;padding:18px 16px 40px}}a.back{{display:inline-block;margin-bottom:10px;color:var(--ink);font-weight:700;text-decoration:none}}
+h1{{margin:4px 0 6px;font-size:26px}}p.lead{{color:var(--mut);margin:0 0 14px;line-height:1.5}}
+nav.lv{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}}nav.lv a,a.free{{padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}}
+a.free{{display:inline-block;border-color:var(--ondes);background:var(--ondes);color:#fff;margin:0 0 18px}}
+h2{{font-size:20px;margin:22px 0 8px}}details{{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:0 14px}}
+summary{{cursor:pointer;padding:12px 0;font-size:15px}}summary small{{color:var(--mut);margin-left:6px}}
+.chips{{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}}.chip{{padding:6px 11px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px}}.chip:hover{{background:var(--soft)}}
+p.sub{{margin:12px 0 2px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}}
+ul{{list-style:none;margin:0 0 10px;padding:0}}li{{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line)}}
+li .y{{flex:none;font-weight:700;color:var(--mut);min-width:3em}}li .t{{flex:1}}li em{{font-style:normal;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:4px}}
+a.pdf{{flex:none;padding:5px 10px;border:1.5px solid var(--line);border-radius:9px;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}}a.pdf:hover{{background:var(--soft)}}
+p.cr{{color:var(--mut);font-size:13px;margin-top:22px;line-height:1.5}}
+</style></head><body><div class="wrap"><a class="back" href="../index.html">← Accueil</a><h1>LaboLycée</h1>
+<p class="lead">Les exercices du bac de physique-chimie de LaboLycée, triés par chapitre de ton cours, avec les révisions en ligne (cartes, QCM, défis). Ouvre un chapitre, puis choisis un exercice.</p>
+<a class="free" href="https://www.labolycee.org/" target="_blank" rel="noopener">labolycee.org ↗</a>
+<nav class="lv">{''.join(_nav)}</nav>{''.join(_secs)}
+<p class="cr">Sujets et corrigés : © LaboLycée (labolycee.org). Ce site ne fait que les trier par chapitre.</p></div>
+<script>{open('../chapkit/mobile.js').read()}
+(()=>{{const h=location.hash.slice(1);const d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS')d.open=true}})();</script></body></html>"""
+os.makedirs('../site/labolycee',exist_ok=True);open('../site/labolycee/index.html','w').write(_LI);print('labolycee ok',sum(b.count('<details') for b in _secs))

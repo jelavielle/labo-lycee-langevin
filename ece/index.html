@@ -540,14 +540,14 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});
  const ctx=()=>{const seg=(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0])||'';const tab=((document.querySelector('[role=tab][aria-selected=true]')||{}).textContent||'').trim();
-  const step=((document.querySelector('.panel.on')||document).innerText.match(/étape\s*\d+\s*\/\s*\d+/i)||[''])[0];
+  const step=(((document.querySelector('.panel.on')||document.body||{}).innerText||'').match(/étape\s*\d+\s*\/\s*\d+/i)||[''])[0];
   return [LV[seg]||'Accueil',(document.title||'').replace(/\s*·\s*Labo Lycée Langevin.*$/,''),tab,step].filter(Boolean).join(' · ')+' · '+(innerWidth<700?'téléphone':'ordinateur')};
  const close=()=>{w.hidden=true;b.focus()};
  b.onclick=()=>{w.hidden=false;$('.fbmsg').textContent='';$('#fb-tx').focus()};
  $('[data-c=close]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!w.hidden)close()});
  $('form').onsubmit=async e=>{e.preventDefault();const tx=$('#fb-tx').value.trim();if(!tx)return;const go=$('.go');go.disabled=true;$('.fbmsg').textContent='Envoi…';
-  const f=new URLSearchParams();f.set('entry.'+E.type,mode);f.set('entry.'+E.page,location.href.split('?')[0]);f.set('entry.'+E.ctx,ctx());f.set('entry.'+E.msg,tx);
+  const f=new URLSearchParams();f.set('entry.'+E.type,mode);f.set('entry.'+E.page,location.href.split('?')[0]);let c='';try{c=ctx()}catch(_){c=document.title||''}f.set('entry.'+E.ctx,c);f.set('entry.'+E.msg,tx);
   try{await fetch('https://docs.google.com/forms/d/e/'+FORM+'/formResponse',{method:'POST',mode:'no-cors',body:f});$('#fb-tx').value='';$('.fbmsg').textContent='Merci ! Ton message a bien été envoyé.'}
   catch(err){$('.fbmsg').textContent='Envoi impossible (pas de connexion ?). Réessaie plus tard.'}
   go.disabled=false};
