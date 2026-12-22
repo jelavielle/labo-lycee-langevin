@@ -12,7 +12,7 @@ window.Chap=function(CH){
   <nav class="tabs" role="tablist">${CH.tabs.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}">${t.label}</button>`).join('')}</nav></header>
   <main id="main">${CH.tabs.map((t,i)=>`<section class="panel${i===0?' on':''}" id="pan${i}" role="tabpanel"></section>`).join('')}</main></div>`;
   let active=0;const players=[];
-  CH.tabs.forEach((t,i)=>{const P=document.getElementById('pan'+i);players[i]=t.type==='slides'?slides(P,t,i):t.type==='exo'?exo(P,t,i):t.type==='bench'?Bench(P,t):t.type==='manip'?Manip(P,t.def):labs(P,t)});
+  CH.tabs.forEach((t,i)=>{const P=document.getElementById('pan'+i);const mk=()=>t.type==='slides'?slides(P,t,i):t.type==='exo'?exo(P,t,i):t.type==='bench'?Bench(P,t):t.type==='manip'?Manip(P,t.def):labs(P,t);try{players[i]=mk()}catch(e){console.error(e);try{localStorage.removeItem('chap.'+CH.num+'.exov'+i);localStorage.removeItem('chap.'+CH.num+'.exo'+i)}catch(_){}P.innerHTML='';try{players[i]=mk()}catch(e2){console.error(e2);P.innerHTML='<p style="padding:20px">Cet onglet n’a pas pu s’afficher. Recharge la page.</p>'}}});
   const go=i=>{active=i;CH.tabs.forEach((_,k)=>{document.getElementById('tab'+k).setAttribute('aria-selected',k===i);document.getElementById('pan'+k).classList.toggle('on',k===i)});players[i]&&players[i].enter&&players[i].enter();try{history.replaceState(null,'','#'+CH.tabs[i].id)}catch(e){}};
   CH.tabs.forEach((_,i)=>document.getElementById('tab'+i).onclick=()=>go(i));
   const h=location.hash.slice(1),hi=CH.tabs.findIndex(t=>t.id===h);if(hi>0)go(hi);
@@ -34,7 +34,7 @@ window.Chap=function(CH){
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
     <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
-    const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(st.get('exov'+ti,null)||T.vars()):{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
+    const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
       q('.kick').textContent=(T.kick||'Exercice')+' · étape '+(k+1)+' / '+T.stages.length;q('h2').innerHTML=val(S.title);
