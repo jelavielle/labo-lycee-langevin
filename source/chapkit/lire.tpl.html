@@ -19,7 +19,7 @@ document.getElementById('ttl').textContent=t;document.title=t+' · Labo Lycée L
 if(document.referrer&&new URL(document.referrer).origin===location.origin)document.getElementById('back').onclick=e=>{e.preventDefault();history.back()};
 const LOCK=__LOCK__;
 if(!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\.pdf$/.test(f)){msg.textContent='Document introuvable.'}
-else if(LOCK[f]&&new Date()<new Date(LOCK[f]+'T00:00:00')){msg.textContent='Ce document sera disponible le '+new Date(LOCK[f]+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+'.';document.getElementById('dl').style.display='none'}
+else if(LOCK[f]&&new Date()<new Date(LOCK[f].length>10?LOCK[f]:LOCK[f]+'T00:00:00')){msg.textContent='Ce document sera disponible le '+new Date(LOCK[f].slice(0,10)+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+(LOCK[f].length>10?' à '+(+LOCK[f].slice(11,13))+' h'+(LOCK[f].slice(14,16)!=='00'?LOCK[f].slice(14,16):''):'')+'.';document.getElementById('dl').style.display='none'}
 else{
  document.getElementById('dl').href=f;
  let pdf=null,zoom=1;
