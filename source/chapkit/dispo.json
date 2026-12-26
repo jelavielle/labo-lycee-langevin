@@ -1,17 +1,17 @@
 {
- "_mode_emploi": "Verrou d'affichage : un document reste grisé jusqu'à la date indiquée (AAAA-MM-JJ). Clé = numéro de chapitre (tous ses PDF) ou nom du fichier PDF (un seul document). Dates calculées d'après les progressions de Dje : Terminale spé = progression 2025-2026 recalée sur le calendrier 2026-2027 (zone B) + 2 semaines de retard ; BTS Ciel = progression 2026-2027, arrêt au C05 avant Noël, donc +1 semaine à partir du C06. Le corrigé se débloque le lundi qui suit la semaine du TP.",
+ "_mode_emploi": "Verrou d'affichage : un document reste grisé jusqu'à la date indiquée (AAAA-MM-JJ). Clé = numéro de chapitre (tous ses PDF) ou nom du fichier PDF (un seul document). Terminale spé (calé le 26/12/2026 avec Dje) : TP le mercredi, corrigé débloqué le jour du TP ; TP du ch. 10 le 6 janvier 2027, pas de TP la semaine du bac blanc (13/01), puis un TP par semaine à partir du 20/01, dans l'ordre de la progression ; zone B (Amiens) : semaines de vacances sautées, et décalage d'une semaine si un mercredi est férié. BTS Ciel = progression 2026-2027, arrêt au C05 avant Noël, donc +1 semaine à partir du C06. Pour le BTS, le corrigé se débloque le lundi qui suit la semaine du TP.",
  "terminale": {
-  "TP-Cuivrage-dune-piece-en-etain-par-electrolyse.pdf": "2027-01-11",
-  "TP12-Diagrammes-de-distribution-et-pKi-du-BBT.pdf": "2027-01-18",
-  "TP15-Etude-des-interferences-lumineuses.pdf": "2027-02-01",
-  "TP13-Mesure-de-la-vitesse-par-effet-Doppler.pdf": "2027-02-08",
-  "TP14-Phenomene-de-diffraction.pdf": "2027-02-15",
-  "TP16-Calorimetrie.pdf": "2027-03-22",
-  "TP17-Transferts-thermiques-loi-de-Newton.pdf": "2027-03-29",
-  "TP18-Etude-dun-condensateur.pdf": "2027-04-12",
-  "TP19-La-lunette-astronomique.pdf": "2027-04-19",
-  "TP20-Generateur-photovoltaique.pdf": "2027-05-17",
-  "TP21-Mecanique-des-fluides.pdf": "2027-05-24"
+  "TP-Cuivrage-dune-piece-en-etain-par-electrolyse.pdf": "2027-01-06",
+  "TP12-Diagrammes-de-distribution-et-pKi-du-BBT.pdf": "2027-01-06",
+  "TP15-Etude-des-interferences-lumineuses.pdf": "2027-01-20",
+  "TP13-Mesure-de-la-vitesse-par-effet-Doppler.pdf": "2027-01-27",
+  "TP14-Phenomene-de-diffraction.pdf": "2027-02-03",
+  "TP16-Calorimetrie.pdf": "2027-02-10",
+  "TP17-Transferts-thermiques-loi-de-Newton.pdf": "2027-02-17",
+  "TP18-Etude-dun-condensateur.pdf": "2027-03-10",
+  "TP19-La-lunette-astronomique.pdf": "2027-03-17",
+  "TP20-Generateur-photovoltaique.pdf": "2027-03-24",
+  "TP21-Mecanique-des-fluides.pdf": "2027-03-31"
  },
  "bts": {
   "TP11-Mesurages-de-limpedance-complexe-dun-condensateur.pdf": "2027-01-18",
