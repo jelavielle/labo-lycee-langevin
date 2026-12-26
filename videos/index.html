@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidéos animées · Terminale spé · Labo Lycée Langevin</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1117;--card:#161b24;--ink:#e8ecf1;--mut:#8b95a3;--bleu:#58c4dd;--jaune:#ffff00;--line:#262e3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+</style>
+</head>
+<body>
+<style>
+header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600}
+h1 b{color:var(--jaune);font-weight:600}
+header p{margin:0;color:var(--mut);max-width:70ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bleu);color:#0e1117;border-color:var(--bleu);font-weight:600}
+</style>
+<header class="wrap">
+<h1>Vidéos animées · <b>Terminale spé</b></h1>
+<p><a href="../index.html#terminale" style="color:var(--bleu);text-decoration:none">← Labo Lycée Langevin</a></p><p>Pour chaque chapitre : d’abord les rappels de maths et des années précédentes, puis le cours découpé en courtes vidéos.</p>
+</header>
+<nav class="wrap" id="nav"></nav>
+<style>
+main{padding:26px 0 60px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 4px}
+.kick{color:var(--bleu);font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.card div{padding:10px 14px 14px}
+.card small{color:var(--mut);display:block;font-size:13px}
+.card b{font-weight:600;font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.nav2 a{color:var(--bleu);text-decoration:none;padding:10px 0;min-height:44px}
+</style>
+<main class="wrap" id="main"></main>
+<script>
+{
+const D=[{"n": 1, "t": "Réactions acide-base", "v": [["C01V1", "Rappels de maths : puissances de 10 et logarithme décimal"], ["C01V2", "Rappels de 2de-1re : quantité de matière, concentration, dilution"], ["C01V3", "Acides et bases de Brønsted"], ["C01V4", "Le pH d’une solution"]]}, {"n": 2, "t": "Méthodes d’analyse physique", "v": [["C02V1", "Rappels de maths : proportionnalité et droite d’étalonnage"], ["C02V2", "Rappels de 1re : couleur, spectre visible et cercle chromatique"], ["C02V3", "Absorbance et loi de Beer-Lambert"], ["C02V4", "Conductimétrie et loi de Kohlrausch"], ["C02V5", "Spectroscopie infrarouge"]]}, {"n": 3, "t": "Méthodes d’analyse chimique", "v": [["C03V1", "Rappels de maths : dérivée et pente d’une tangente"], ["C03V2", "Rappels de 1re : tableau d’avancement et réactif limitant"], ["C03V3", "Le titrage et l’équivalence"], ["C03V4", "Titrage pH-métrique"], ["C03V5", "Titrage conductimétrique"]]}, {"n": 4, "t": "Radioactivité", "v": [["C04V1", "Rappels de maths : la fonction exponentielle et le logarithme népérien"], ["C04V2", "Rappels de 2de : le noyau atomique et les isotopes"], ["C04V3", "Les désintégrations radioactives"], ["C04V4", "La loi de décroissance radioactive"], ["C04V5", "Demi-vie et datation au carbone 14"]]}, {"n": 5, "t": "Évolution temporelle d’une transformation", "v": [["C05V1", "Rappels de maths : dérivée, vitesse de variation et équation y′ = −k y"], ["C05V2", "Rappels de 1re : avancement et concentrations"], ["C05V3", "Vitesse volumique et temps de demi-réaction"], ["C05V4", "Facteurs cinétiques et catalyse"], ["C05V5", "Loi de vitesse d’ordre 1"], ["C05V6", "Le mécanisme réactionnel"]]}, {"n": 6, "t": "Cinématique du point", "v": [["C06V1", "Rappels de maths : vecteurs, coordonnées et dérivées usuelles"], ["C06V2", "Rappels de 2de-1re : référentiel, trajectoire et vecteur vitesse"], ["C06V3", "Position, vitesse et accélération"], ["C06V4", "Construire les vecteurs sur une chronophotographie"], ["C06V5", "Mouvements rectilignes et mouvement circulaire"]]}, {"n": 7, "t": "Forces et champ uniforme", "v": [["C07V1", "Rappels de maths : primitives et projections d’un vecteur"], ["C07V2", "Rappels de 1re : forces, champs et énergie mécanique"], ["C07V3", "La deuxième loi de Newton"], ["C07V4", "Mouvement dans le champ de pesanteur uniforme"], ["C07V5", "Particule chargée dans un champ électrique uniforme"], ["C07V6", "L’approche énergétique"]]}, {"n": 8, "t": "Lois de Kepler", "v": [["C08V1", "Rappels de maths : l’ellipse"], ["C08V2", "Rappels de 1re : l’interaction gravitationnelle"], ["C08V3", "Les trois lois de Kepler"], ["C08V4", "Satellite en orbite circulaire : vitesse et période"], ["C08V5", "Troisième loi de Kepler et satellite géostationnaire"]]}, {"n": 9, "t": "Évolution spontanée d’un système", "v": [["C09V1", "Rappels de maths : écrire et comparer des quotients"], ["C09V2", "Rappels de 1re : oxydoréduction et demi-équations"], ["C09V3", "Quotient de réaction et critère d’évolution"], ["C09V4", "Le fonctionnement d’une pile"], ["C09V5", "La capacité d’une pile"], ["C09V6", "Transformations forcées : l’électrolyse"]]}, {"n": 10, "t": "Force des acides et des bases", "v": [["C10V1", "Rappels de maths : logarithme d’un produit et d’un quotient"], ["C10V2", "Rappels du chapitre 1 : couples acide/base et pH"], ["C10V3", "Constante d’acidité, acides forts et faibles"], ["C10V4", "Diagrammes de prédominance et de distribution"], ["C10V5", "Indicateurs colorés, acides α-aminés et solutions tampons"]]}, {"n": 11, "t": "Ondes mécaniques et lumineuses", "v": [["C11V1", "Rappels de maths : angles en radians et approximation des petits angles"], ["C11V2", "Rappels de 1re : onde progressive, période et longueur d’onde"], ["C11V3", "Intensité sonore et niveau sonore"], ["C11V4", "La diffraction"], ["C11V5", "Les interférences"], ["C11V6", "L’effet Doppler"]]}, {"n": 12, "t": "Structure et optimisation en chimie organique", "v": [["C12V1", "Rappels de maths : pourcentages et rapports"], ["C12V2", "Rappels de 1re : formules des molécules organiques"], ["C12V3", "Groupes caractéristiques et nomenclature"], ["C12V4", "Modifier une molécule : catégories de réactions et polymères"], ["C12V5", "Optimiser une synthèse : vitesse et rendement"]]}, {"n": 13, "t": "Thermodynamique", "v": [["C13V1", "Rappels de maths : l’équation différentielle y′ = a y + b"], ["C13V2", "Rappels de 2de-1re : pression, température et loi de Mariotte"], ["C13V3", "Le modèle du gaz parfait"], ["C13V4", "Énergie interne et premier principe"], ["C13V5", "Transferts thermiques et résistance thermique"], ["C13V6", "La loi de refroidissement de Newton"]]}, {"n": 14, "t": "Dynamique d’un système électrique", "v": [["C14V1", "Rappels de maths : équation différentielle du premier ordre"], ["C14V2", "Rappels de 1re : intensité, tension, lois des mailles et d’Ohm"], ["C14V3", "Le condensateur : charge, capacité et intensité"], ["C14V4", "La charge d’un condensateur dans un circuit RC"], ["C14V5", "La décharge et le temps caractéristique"], ["C14V6", "Les capteurs capacitifs"]]}, {"n": 15, "t": "Lunette astronomique", "v": [["C15V1", "Rappels de maths : tangente, petits angles et triangles semblables"], ["C15V2", "Rappels de 1re : la lentille mince convergente"], ["C15V3", "Le principe de la lunette afocale"], ["C15V4", "Le grossissement"], ["C15V5", "Le cercle oculaire"]]}, {"n": 16, "t": "La lumière : un flux de photons", "v": [["C16V1", "Rappels de maths : puissances de 10 et conversions d’unités"], ["C16V2", "Rappels de 1re : le photon et les niveaux d’énergie"], ["C16V3", "L’effet photoélectrique"], ["C16V4", "Bilan d’énergie de l’effet photoélectrique"], ["C16V5", "Cellule photovoltaïque et diode électroluminescente"]]}, {"n": 17, "t": "Mécanique des fluides", "v": [["C17V1", "Rappels de maths : aires, volumes et conversions"], ["C17V2", "Rappels de 1re : pression et loi de la statique des fluides"], ["C17V3", "La poussée d’Archimède"], ["C17V4", "Débit volumique et conservation du débit"], ["C17V5", "La relation de Bernoulli et l’effet Venturi"]]}];
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+const id=c=>'ch'+String(c.n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kind=t=>t.startsWith('Rappels de maths')?'Rappels de maths':t.startsWith('Rappels du')?'Rappels d’un chapitre précédent':t.startsWith('Rappels')?'Rappels des années précédentes':'Cours';
+nav.innerHTML=D.map(c=>`<a href="#${id(c)}" data-id="${id(c)}">Ch. ${c.n}</a>`).join('');
+function show(){
+  const h=location.hash.slice(1);const i=Math.max(0,D.findIndex(c=>id(c)===h));const c=D[i];
+  nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.id===id(c)));
+  nav.querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
+  main.innerHTML=`<h2>Chapitre ${c.n} · ${esc(c.t)}</h2><p class="kick">${c.v.length} vidéos</p><div class="grid">`+
+   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="v/${s}.mp4#t=1.5"></video><div><small>${k+1} · ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
+   `<div class="nav2">${i>0?`<a href="#${id(D[i-1])}">← Chapitre ${D[i-1].n}</a>`:'<span></span>'}${i<D.length-1?`<a href="#${id(D[i+1])}">Chapitre ${D[i+1].n} →</a>`:''}</div>`;
+}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}
+</script>
+</body>
+</html>
