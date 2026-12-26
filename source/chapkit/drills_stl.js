@@ -35,3 +35,6 @@ const DSTL={
 /* Terminale STI2D : reprise des séries existantes */
 (()=>{const R=k=>()=>{const x=DSTL[k];return typeof x==='function'?x():x};Object.assign(DSTL,{
 'sti2-c1':()=>D1[16],'sti2-c2':()=>D[13],'sti2-c3':R('stl2-pcm8'),'sti2-c4':()=>D[16],'sti2-c5':()=>D1[11],'sti2-c6':()=>D[7],'sti2-c7':()=>D[9],'sti2-c8':()=>D[1],'sti2-c9':()=>D1[12],'sti2-c10':()=>D1[9],'sti2-c11':R('stl1-pcm10'),'sti2-c12':R('stl1-pcm11'),'sti2-c13':R('bts-c03'),'sti2-c14':()=>D[4],'sti2-c15':()=>D[4],'sti2-c16':()=>D1[16],'sti2-c17':()=>D1[17]})})();
+/* Première STI2D : reprise des séries existantes */
+(()=>{const R=k=>()=>{const x=DSTL[k];return typeof x==='function'?x():x};const S=k=>()=>(typeof D2!=='undefined'?D2[k]:null);Object.assign(DSTL,{
+'sti1-c1':R('stl1-pcm1'),'sti1-c2':R('bts-elec05'),'sti1-c3':()=>D1[12],'sti1-c4':S(10),'sti1-c7':()=>D1[10],'sti1-c8':()=>D1[11],'sti1-c11':S(2),'sti1-c13':()=>D1[9],'sti1-c14':R('stl1-pcm10')})})();
