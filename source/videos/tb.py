@@ -18,7 +18,7 @@ def fr(t, size=34, color=WHITE, **k):
 def tx(s, size=38, color=WHITE, **k):
     """Texte avec maths : Tex("La période $T$ ...")."""
     import re
-    s = re.sub(r"(?<!\\)%", r"\\%", s)
+    s = re.sub(r"(?<!\\)%", r"\\%", s).replace("−", r"\textminus{}").replace("′", "'")
     return Tex(s, font_size=size, color=color, tex_template=TPL, **k)
 
 
@@ -164,3 +164,53 @@ class Lecon(Scene):
             l = mt(lab, size=size, color=color).next_to(ar.get_center(), side, buff=0.2)
             return VGroup(ar, l)
         return ar
+
+
+class Auto(Lecon):
+    """Vidéo décrite par une liste d'étapes (SPEC) :
+    ("t", titre) · ("l", légende) · ("d", [(tex, légende), ...]) · ("c", [lignes], {options colonne})
+    ("g", {xr, yr, xl, yl, f: [(fonction, couleur, étiquette)], leg, nums}) · ("e",) efface
+    ("x", fonction(scène)) animation sur mesure · ("b", [items]) bilan final"""
+    SPEC = []
+
+    def construct(self):
+        self.ouverture()
+        spec = list(self.SPEC)
+        n = type(self).__name__
+        if not n.startswith("K"):
+            try:
+                from lvis import LVIS
+            except ImportError:
+                LVIS = {}
+            if n in LVIS:
+                spec = [("t", self.TITRE), ("x", LVIS[n]), ("e",)] + spec
+        for st in spec:
+            k = st[0]
+            if k == "t":
+                self.titre_haut(st[1])
+            elif k == "l":
+                self.legende(st[1])
+            elif k == "d":
+                self.derivation(st[1], **(st[2] if len(st) > 2 else {}))
+            elif k == "c":
+                self.colonne(st[1], **(st[2] if len(st) > 2 else {}))
+                self.wait(0.8)
+            elif k == "e":
+                self.efface()
+            elif k == "x":
+                st[1](self)
+            elif k == "g":
+                o = st[1]
+                ax, lx, ly = self.axes(o["xr"], o["yr"], xlab=o.get("xl", "x"), ylab=o.get("yl", "y"), nums=o.get("nums", False))
+                self.play(Create(ax), Write(lx), Write(ly))
+                for f, col, lab in o["f"]:
+                    c = ax.plot(f, x_range=o.get("dom", [o["xr"][0], o["xr"][1]]), color=col, stroke_width=5)
+                    self.play(Create(c), run_time=1.6)
+                    if lab:
+                        d0, d1 = o.get("dom", o["xr"])[:2]
+                        xp = d0 + o.get("labx", 0.85) * (d1 - d0)
+                        self.play(Write(mt(lab, size=34, color=col).next_to(ax.c2p(xp, f(xp)), UP, buff=0.18)))
+                if o.get("leg"):
+                    self.legende(o["leg"])
+            elif k == "b":
+                self.bilan(st[1])
