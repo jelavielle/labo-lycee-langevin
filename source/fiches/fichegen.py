@@ -1,7 +1,7 @@
-# Générateur de fiches méthode (même mise en page que les fiches de Terminale spé de Dje)
+# Générateur de fiches (même mise en page que les fiches de Terminale spé de Dje)
 import os,subprocess,re
 PRE=r'''% ===================================================================
-%  Fiche méthode — %NIVEAU% — physique-chimie
+%  Fiche — %NIVEAU% — physique-chimie
 %  Compilation : lualatex   (fichier autonome)
 % ===================================================================
 \documentclass[11pt]{article}
@@ -31,7 +31,7 @@ PRE=r'''% ===================================================================
 \newcommand{\Num}[2]{\node[num] at #1 {#2};}
 \newcommand{\Attention}[4]{\node[boite, text width=#2] (#4) at #1 {#3};\node[danger] at (#4.north west) {!};\node[fill=white, font=\scriptsize\bfseries, inner sep=1pt] at ($(#4.north)+(0,0.02)$) {ATTENTION !!!};}
 \newcommand{\Astuce}[5]{\draw[line width=1.1pt, black!70] #1 ellipse (#2 and #3);\node[font=\bfseries, fill=white, inner sep=2pt] at ($#1+(0,#3)$) {Astuce :};\node[ctxt, text width=#4] at #1 {#5};}
-\newcommand{\Pied}[3]{\node[anchor=west, font=\scriptsize\itshape, black!70] at (0,-0.28) {Fiche méthode n\textsuperscript{o}\,#1};\node[anchor=east, font=\scriptsize\itshape, black!70] at (28,-0.28) {#3 -- #2};}
+\newcommand{\Pied}[3]{\node[anchor=west, font=\scriptsize\itshape, black!70] at (0,-0.28) {Fiche n\textsuperscript{o}\,#1};\node[anchor=east, font=\scriptsize\itshape, black!70] at (28,-0.28) {#3 -- #2};}
 \begin{document}
 \centering
 \begin{tikzpicture}

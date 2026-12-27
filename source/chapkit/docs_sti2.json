@@ -5,7 +5,7 @@
    "docs/sti2/Cours-chapitre-01.pdf"
   ],
   [
-   "Fiche méthode : Énergie, puissance, chaîne énergétique et rendement",
+   "Fiche : Énergie, puissance, chaîne énergétique et rendement",
    "docs/sti2/fiches/Fiche-ch01-1.pdf"
   ],
   [
@@ -23,7 +23,7 @@
    "docs/sti2/Cours-chapitre-02.pdf"
   ],
   [
-   "Fiche méthode : Flux thermique, résistance thermique et isolation d’une paroi",
+   "Fiche : Flux thermique, résistance thermique et isolation d’une paroi",
    "docs/sti2/fiches/Fiche-ch02-1.pdf"
   ],
   [
@@ -41,7 +41,7 @@
    "docs/sti2/Cours-chapitre-03.pdf"
   ],
   [
-   "Fiche méthode : Chaleur massique, chaleur latente et bilan d’énergie thermique",
+   "Fiche : Chaleur massique, chaleur latente et bilan d’énergie thermique",
    "docs/sti2/fiches/Fiche-ch03-1.pdf"
   ],
   [
@@ -59,7 +59,7 @@
    "docs/sti2/Cours-chapitre-04.pdf"
   ],
   [
-   "Fiche méthode : Photon, éclairement et rendement d’un panneau photovoltaïque",
+   "Fiche : Photon, éclairement et rendement d’un panneau photovoltaïque",
    "docs/sti2/fiches/Fiche-ch04-1.pdf"
   ],
   [
@@ -73,7 +73,7 @@
    "docs/sti2/Cours-chapitre-05.pdf"
   ],
   [
-   "Fiche méthode : Énergie cinétique de translation et de rotation, couple et puissance",
+   "Fiche : Énergie cinétique de translation et de rotation, couple et puissance",
    "docs/sti2/fiches/Fiche-ch05-1.pdf"
   ],
   [
@@ -87,7 +87,7 @@
    "docs/sti2/Cours-chapitre-06.pdf"
   ],
   [
-   "Fiche méthode : Bilan des forces, principe fondamental de la dynamique et frottements",
+   "Fiche : Bilan des forces, principe fondamental de la dynamique et frottements",
    "docs/sti2/fiches/Fiche-ch06-1.pdf"
   ],
   [
@@ -105,7 +105,7 @@
    "docs/sti2/Cours-chapitre-07.pdf"
   ],
   [
-   "Fiche méthode : Pile, accumulateur : réactions aux électrodes et capacité",
+   "Fiche : Pile, accumulateur : réactions aux électrodes et capacité",
    "docs/sti2/fiches/Fiche-ch07-1.pdf"
   ],
   [
@@ -119,7 +119,7 @@
    "docs/sti2/Cours-chapitre-08.pdf"
   ],
   [
-   "Fiche méthode : pH, couples acide/base et réaction acido-basique",
+   "Fiche : pH, couples acide/base et réaction acido-basique",
    "docs/sti2/fiches/Fiche-ch08-1.pdf"
   ],
   [
@@ -133,7 +133,7 @@
    "docs/sti2/Cours-chapitre-09.pdf"
   ],
   [
-   "Fiche méthode : Combustion, pouvoir calorifique et émissions de dioxyde de carbone",
+   "Fiche : Combustion, pouvoir calorifique et émissions de dioxyde de carbone",
    "docs/sti2/fiches/Fiche-ch09-1.pdf"
   ],
   [
@@ -147,7 +147,7 @@
    "docs/sti2/Cours-chapitre-10.pdf"
   ],
   [
-   "Fiche méthode : Célérité, période, fréquence et longueur d’onde",
+   "Fiche : Célérité, période, fréquence et longueur d’onde",
    "docs/sti2/fiches/Fiche-ch10-1.pdf"
   ]
  ],
@@ -157,7 +157,7 @@
    "docs/sti2/Cours-chapitre-11.pdf"
   ],
   [
-   "Fiche méthode : Intensité sonore, niveau en décibels et atténuation",
+   "Fiche : Intensité sonore, niveau en décibels et atténuation",
    "docs/sti2/fiches/Fiche-ch11-1.pdf"
   ],
   [
@@ -171,7 +171,7 @@
    "docs/sti2/Cours-chapitre-12.pdf"
   ],
   [
-   "Fiche méthode : Spectre électromagnétique, transmission et atténuation d’un signal",
+   "Fiche : Spectre électromagnétique, transmission et atténuation d’un signal",
    "docs/sti2/fiches/Fiche-ch12-1.pdf"
   ],
   [
@@ -185,7 +185,7 @@
    "docs/sti2/Cours-chapitre-13.pdf"
   ],
   [
-   "Fiche méthode : Signal alternatif : période, valeur efficace et puissance",
+   "Fiche : Signal alternatif : période, valeur efficace et puissance",
    "docs/sti2/fiches/Fiche-ch13-1.pdf"
   ],
   [
@@ -199,7 +199,7 @@
    "docs/sti2/Cours-chapitre-14.pdf"
   ],
   [
-   "Fiche méthode : Désintégrations, lois de conservation et demi-vie",
+   "Fiche : Désintégrations, lois de conservation et demi-vie",
    "docs/sti2/fiches/Fiche-ch14-1.pdf"
   ]
  ],
@@ -209,7 +209,7 @@
    "docs/sti2/Cours-chapitre-15.pdf"
   ],
   [
-   "Fiche méthode : Fission, fusion, défaut de masse et énergie libérée",
+   "Fiche : Fission, fusion, défaut de masse et énergie libérée",
    "docs/sti2/fiches/Fiche-ch15-1.pdf"
   ]
  ],
@@ -219,7 +219,7 @@
    "docs/sti2/Cours-chapitre-16.pdf"
   ],
   [
-   "Fiche méthode : Pertes en ligne, haute tension et transformateur",
+   "Fiche : Pertes en ligne, haute tension et transformateur",
    "docs/sti2/fiches/Fiche-ch16-1.pdf"
   ],
   [
@@ -241,7 +241,7 @@
    "docs/sti2/Cours-chapitre-17.pdf"
   ],
   [
-   "Fiche méthode : Pression, principe fondamental de l’hydrostatique et transmission des pressions",
+   "Fiche : Pression, principe fondamental de l’hydrostatique et transmission des pressions",
    "docs/sti2/fiches/Fiche-ch17-1.pdf"
   ]
  ]

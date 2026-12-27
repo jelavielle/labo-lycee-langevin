@@ -766,7 +766,7 @@ const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoi
  {title:'Plan incliné',kind:'num',html:v=>`<p>m = ${f(v.ms,1)} kg ; α = ${v.as}° ; f = ${f(v.fs,1)} N ; g = 9,81 m/s².</p>`,q:'Accélération du solide ?',u:'m/s²',a:v=>g*Math.sin(v.as*Math.PI/180)-v.fs/v.ms,tol:.02,hints:['a = g sin α − f / m.'],frame:p=>slope(.5,true)},
  {title:'Énergie : chute libre',kind:'num',html:v=>`<p>Un objet est lâché sans vitesse d’une hauteur h = ${f(v.h,1)} m ; on néglige les frottements.</p>`,q:'Vitesse en arrivant au sol ?',u:'m/s',a:v=>Math.sqrt(2*g*v.h),tol:.02,hints:['½ m v² = m g h ⇒ v = √(2gh).'],frame:p=>fall(1,false)},
  {title:'Bilan',kind:'end',html:`<p>Bravo ! Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Vérifier et résoudre une équation y′ = ay + b.</li><li>Établir les équations horaires, avec et sans frottement.</li><li>Utiliser l’énergie pour trouver une vitesse.</li></ul></div>`,frame:p=>gCharge(1)}]};
-window.CHAP={num:'M2',chip:'∫',theme:'maths',sub:'Boîte à outils · Fiches méthode',title:'Maths : équations et mécanique',tabs:[
+window.CHAP={num:'M2',chip:'∫',theme:'maths',sub:'Boîte à outils · Fiches',title:'Maths : équations et mécanique',tabs:[
  {id:'verifier',label:'Vérifier une solution',type:'slides',kick:'Fiche',slides:VERIF},
  {id:'resoudre',label:'Résoudre y′ = ay + b',type:'slides',kick:'Fiche',slides:RESOL},
  {id:'sans',label:'Méca sans frottement',type:'slides',kick:'Fiche',slides:SANS},

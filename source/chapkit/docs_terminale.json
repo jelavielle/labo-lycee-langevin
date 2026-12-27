@@ -5,7 +5,7 @@
    "docs/terminale/Cours-chapitre-01.pdf"
   ],
   [
-   "Fiche méthode : Acides, bases et pH : écrire une réaction acide-base",
+   "Fiche : Acides, bases et pH : écrire une réaction acide-base",
    "docs/terminale/fiches/Fiche-ch01-1-Acides-bases-et-pH.pdf"
   ],
   [
@@ -19,7 +19,7 @@
    "docs/terminale/Cours-chapitre-02.pdf"
   ],
   [
-   "Fiche méthode : Méthodes physiques d’analyse : doser par étalonnage",
+   "Fiche : Méthodes physiques d’analyse : doser par étalonnage",
    "docs/terminale/fiches/Fiche-ch02-1-Methodes-physiques-d-analyse.pdf"
   ],
   [
@@ -33,11 +33,11 @@
    "docs/terminale/Cours-chapitre-03.pdf"
   ],
   [
-   "Fiche méthode : Méthodes chimiques d’analyse : réaliser et exploiter un titrage",
+   "Fiche : Méthodes chimiques d’analyse : réaliser et exploiter un titrage",
    "docs/terminale/fiches/Fiche-ch03-1-Dosage-par-titrage.pdf"
   ],
   [
-   "Fiche méthode : Exploiter une étiquette : de la densité à la concentration",
+   "Fiche : Exploiter une étiquette : de la densité à la concentration",
    "docs/terminale/fiches/Fiche-ch03-2-Exploiter-une-etiquette.pdf"
   ],
   [
@@ -63,11 +63,11 @@
    "docs/terminale/Cours-chapitre-04.pdf"
   ],
   [
-   "Fiche méthode : Radioactivité : écrire une équation de désintégration",
+   "Fiche : Radioactivité : écrire une équation de désintégration",
    "docs/terminale/fiches/Fiche-ch04-1-Equation-de-desintegration.pdf"
   ],
   [
-   "Fiche méthode : Décroissance radioactive : demi-vie et datation",
+   "Fiche : Décroissance radioactive : demi-vie et datation",
    "docs/terminale/fiches/Fiche-ch04-2-Decroissance-radioactive-et-datation.pdf"
   ],
   [
@@ -81,11 +81,11 @@
    "docs/terminale/Cours-chapitre-05.pdf"
   ],
   [
-   "Fiche méthode : Cinétique chimique : vitesse volumique et loi d’ordre 1",
+   "Fiche : Cinétique chimique : vitesse volumique et loi d’ordre 1",
    "docs/terminale/fiches/Fiche-ch05-1-Vitesse-volumique-et-ordre-1.pdf"
   ],
   [
-   "Fiche méthode : Accélérer une réaction : facteurs cinétiques, catalyse, mécanisme",
+   "Fiche : Accélérer une réaction : facteurs cinétiques, catalyse, mécanisme",
    "docs/terminale/fiches/Fiche-ch05-2-Facteurs-cinetiques-catalyse-mecanisme.pdf"
   ],
   [
@@ -107,11 +107,11 @@
    "docs/terminale/Cours-chapitre-06.pdf"
   ],
   [
-   "Fiche méthode : Cinématique du point : de la position à l’accélération",
+   "Fiche : Cinématique du point : de la position à l’accélération",
    "docs/terminale/fiches/Fiche-ch06-1-Position-vitesse-acceleration.pdf"
   ],
   [
-   "Fiche méthode : Tracer les vecteurs vitesse et accélération sur une chronophotographie",
+   "Fiche : Tracer les vecteurs vitesse et accélération sur une chronophotographie",
    "docs/terminale/fiches/Fiche-ch06-2-Vecteurs-sur-une-chronophotographie.pdf"
   ],
   [
@@ -129,11 +129,11 @@
    "docs/terminale/Cours-chapitre-07.pdf"
   ],
   [
-   "Fiche méthode : Établir les équations horaires dans un champ uniforme",
+   "Fiche : Établir les équations horaires dans un champ uniforme",
    "docs/terminale/fiches/Fiche-ch07-1-Equations-horaires-champ-uniforme.pdf"
   ],
   [
-   "Fiche méthode : Lois de Newton et approche énergétique",
+   "Fiche : Lois de Newton et approche énergétique",
    "docs/terminale/fiches/Fiche-ch07-2-Lois-de-Newton-et-energie.pdf"
   ],
   [
@@ -151,7 +151,7 @@
    "docs/terminale/Cours-chapitre-08.pdf"
   ],
   [
-   "Fiche méthode : Mouvement des planètes et des satellites : lois de Kepler",
+   "Fiche : Mouvement des planètes et des satellites : lois de Kepler",
    "docs/terminale/fiches/Fiche-ch08-1-Lois-de-Kepler-et-satellites.pdf"
   ],
   [
@@ -165,11 +165,11 @@
    "docs/terminale/Cours-chapitre-09.pdf"
   ],
   [
-   "Fiche méthode : Prévoir le sens d’évolution spontanée d’un système",
+   "Fiche : Prévoir le sens d’évolution spontanée d’un système",
    "docs/terminale/fiches/Fiche-ch09-1-Sens-d-evolution-spontanee.pdf"
   ],
   [
-   "Fiche méthode : Pile électrochimique : fonctionnement et capacité",
+   "Fiche : Pile électrochimique : fonctionnement et capacité",
    "docs/terminale/fiches/Fiche-ch09-2-Pile-electrochimique.pdf"
   ],
   [
@@ -183,11 +183,11 @@
    "docs/terminale/Cours-chapitre-10.pdf"
   ],
   [
-   "Fiche méthode : Force des acides et des bases : Ka, pKa et prédominance",
+   "Fiche : Force des acides et des bases : Ka, pKa et prédominance",
    "docs/terminale/fiches/Fiche-ch10-1-Ka-pKa-et-predominance.pdf"
   ],
   [
-   "Fiche méthode : Indicateurs colorés, acides α-aminés et solutions tampons",
+   "Fiche : Indicateurs colorés, acides α-aminés et solutions tampons",
    "docs/terminale/fiches/Fiche-ch10-2-Indicateurs-colores-et-tampons.pdf"
   ],
   [
@@ -201,15 +201,15 @@
    "docs/terminale/Cours-chapitre-11.pdf"
   ],
   [
-   "Fiche méthode : Ondes sonores : intensité, niveau sonore et atténuation",
+   "Fiche : Ondes sonores : intensité, niveau sonore et atténuation",
    "docs/terminale/fiches/Fiche-ch11-1-Intensite-sonore-et-attenuation.pdf"
   ],
   [
-   "Fiche méthode : Effet Doppler : mesurer une vitesse avec une fréquence",
+   "Fiche : Effet Doppler : mesurer une vitesse avec une fréquence",
    "docs/terminale/fiches/Fiche-ch11-2-Effet-Doppler.pdf"
   ],
   [
-   "Fiche méthode : Diffraction et interférences",
+   "Fiche : Diffraction et interférences",
    "docs/terminale/fiches/Fiche-ch11-3-Diffraction-et-interferences.pdf"
   ],
   [
@@ -231,15 +231,15 @@
    "docs/terminale/Cours-chapitre-12.pdf"
   ],
   [
-   "Fiche méthode : Structure des molécules : nommer et représenter",
+   "Fiche : Structure des molécules : nommer et représenter",
    "docs/terminale/fiches/Fiche-ch12-1-Nommer-et-representer-une-molecule.pdf"
   ],
   [
-   "Fiche méthode : Synthèse organique : étapes, rendement et optimisation",
+   "Fiche : Synthèse organique : étapes, rendement et optimisation",
    "docs/terminale/fiches/Fiche-ch12-2-Synthese-organique-et-rendement.pdf"
   ],
   [
-   "Fiche méthode : Réactions organiques et mécanismes réactionnels",
+   "Fiche : Réactions organiques et mécanismes réactionnels",
    "docs/terminale/fiches/Fiche-ch12-3-Reactions-et-mecanismes.pdf"
   ]
  ],
@@ -249,19 +249,19 @@
    "docs/terminale/Cours-chapitre-13.pdf"
   ],
   [
-   "Fiche méthode : Thermodynamique : gaz parfait et premier principe",
+   "Fiche : Thermodynamique : gaz parfait et premier principe",
    "docs/terminale/fiches/Fiche-ch13-1-Gaz-parfait-et-premier-principe.pdf"
   ],
   [
-   "Fiche méthode : Transferts thermiques : flux et résistance thermique",
+   "Fiche : Transferts thermiques : flux et résistance thermique",
    "docs/terminale/fiches/Fiche-ch13-2-Transferts-thermiques-et-resistance-thermique.pdf"
   ],
   [
-   "Fiche méthode : Évolution de la température : loi phénoménologique de Newton",
+   "Fiche : Évolution de la température : loi phénoménologique de Newton",
    "docs/terminale/fiches/Fiche-ch13-3-Loi-de-Newton-et-evolution-de-la-temperature.pdf"
   ],
   [
-   "Fiche méthode : Bilan radiatif de la Terre : albédo et effet de serre",
+   "Fiche : Bilan radiatif de la Terre : albédo et effet de serre",
    "docs/terminale/fiches/Fiche-ch13-4-Bilan-radiatif-de-la-Terre.pdf"
   ],
   [
@@ -279,11 +279,11 @@
    "docs/terminale/Cours-chapitre-14.pdf"
   ],
   [
-   "Fiche méthode : Circuit RC : établir et résoudre l’équation différentielle",
+   "Fiche : Circuit RC : établir et résoudre l’équation différentielle",
    "docs/terminale/fiches/Fiche-ch14-1-Circuit-RC-charge-et-decharge.pdf"
   ],
   [
-   "Fiche méthode : Le condensateur : capacité, courant et mesure de τ",
+   "Fiche : Le condensateur : capacité, courant et mesure de τ",
    "docs/terminale/fiches/Fiche-ch14-2-Condensateur-et-determination-de-tau.pdf"
   ],
   [
@@ -301,11 +301,11 @@
    "docs/terminale/Cours-chapitre-15.pdf"
   ],
   [
-   "Fiche méthode : Lentille convergente : construire et calculer une image",
+   "Fiche : Lentille convergente : construire et calculer une image",
    "docs/terminale/fiches/Fiche-ch15-1-Lentille-convergente.pdf"
   ],
   [
-   "Fiche méthode : La lunette astronomique afocale et son grossissement",
+   "Fiche : La lunette astronomique afocale et son grossissement",
    "docs/terminale/fiches/Fiche-ch15-2-Lunette-astronomique-afocale.pdf"
   ],
   [
@@ -319,11 +319,11 @@
    "docs/terminale/Cours-chapitre-16.pdf"
   ],
   [
-   "Fiche méthode : Le photon et l’effet photoélectrique",
+   "Fiche : Le photon et l’effet photoélectrique",
    "docs/terminale/fiches/Fiche-ch16-1-Effet-photoelectrique.pdf"
   ],
   [
-   "Fiche méthode : Échanges d’énergie lumière-matière : atomes, cellules, DEL",
+   "Fiche : Échanges d’énergie lumière-matière : atomes, cellules, DEL",
    "docs/terminale/fiches/Fiche-ch16-2-Niveaux-d-energie-photovoltaique-DEL.pdf"
   ],
   [
@@ -337,11 +337,11 @@
    "docs/terminale/Cours-chapitre-17.pdf"
   ],
   [
-   "Fiche méthode : Fluides au repos : pression et poussée d’Archimède",
+   "Fiche : Fluides au repos : pression et poussée d’Archimède",
    "docs/terminale/fiches/Fiche-ch17-1-Statique-des-fluides-et-Archimede.pdf"
   ],
   [
-   "Fiche méthode : Fluides en mouvement : débit et théorème de Bernoulli",
+   "Fiche : Fluides en mouvement : débit et théorème de Bernoulli",
    "docs/terminale/fiches/Fiche-ch17-2-Ecoulements-debit-et-Bernoulli.pdf"
   ],
   [
