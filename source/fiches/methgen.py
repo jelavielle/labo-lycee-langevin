@@ -83,7 +83,7 @@ def tex(F, niveau):
         items = ''.join(r'\item ' + p + '\n' for p in F['pieges'])
         s += r'\par\medskip\noindent\Bloc{Pièges à éviter}{\small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt]' + items + r'\end{itemize}}' + '\n'
     s += r'\end{minipage}\par' + '\n'
-    s += r'\vfill\noindent{\scriptsize\itshape Labo Lycée Langevin · M. Lavielle · licence CC BY-SA 4.0}\hfill{\scriptsize\itshape %s}' % F['chap'] + '\n'
+    s += r'\vfill\noindent{\scriptsize\itshape %s · M. Lavielle · licence CC BY-SA 4.0}\hfill{\scriptsize\itshape %s}' % (F.get('pied', 'Labo Lycée Langevin'), F['chap']) + '\n'
     s += r'\end{document}' + '\n'
     return s
 
