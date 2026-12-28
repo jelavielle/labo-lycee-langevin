@@ -1,0 +1,158 @@
+## pcm01 | Mesure et incertitudes
+Incertitude-type de type A :: Évaluée statistiquement : u = s / √n (s : écart-type de n mesures).
+Incertitude-type de type B :: Évaluée sans répétition, à partir des données de l’instrument (ex. u = Δ / √3).
+Écriture d’un résultat de mesure :: x = (valeur ± u(x)) unité, avec 1 ou 2 chiffres significatifs pour u.
+Incertitude-type relative :: u(x) / |x|
+Écart normalisé (z-score) :: z = |x − xréf| / u(x) ; accord si z ≤ 2.
+Valeur moyenne de n mesures :: x̄ = (x₁ + … + xₙ) / n
+Erreur aléatoire / systématique :: Aléatoire : varie d’une mesure à l’autre ; systématique : décalage toujours dans le même sens.
+## pcm02 | Structure des molécules et interactions
+Schéma de Lewis :: Représentation des doublets liants et non liants de chaque atome.
+Électronégativité :: Aptitude d’un atome à attirer les électrons d’une liaison.
+Molécule polaire :: Barycentres des charges partielles positives et négatives distincts.
+Interactions de Van der Waals :: Interactions électrostatiques faibles entre molécules.
+Liaison hydrogène :: Entre un H lié à O, N ou F et un doublet d’un atome très électronégatif.
+Effet des interactions sur la température d’ébullition :: Plus les interactions intermoléculaires sont fortes, plus T(éb) est élevée.
+Géométrie autour d’un C à 4 liaisons simples :: Tétraédrique.
+## pcm03 | Molécules organiques et chiralité
+Carbone asymétrique :: Carbone lié à quatre groupes d’atomes différents.
+Molécule chirale :: Non superposable à son image dans un miroir.
+Énantiomères :: Deux molécules images l’une de l’autre dans un miroir, non superposables.
+Représentation de Cram :: Liaisons dans le plan (traits), en avant (triangle plein), en arrière (pointillés).
+Mélange racémique :: Mélange équimolaire de deux énantiomères.
+Groupes caractéristiques : hydroxyle, carbonyle, carboxyle :: –OH ; C=O ; –COOH
+Isomères de constitution :: Même formule brute, enchaînements d’atomes différents.
+## pcm04 | Solvants, solutés et solutions
+Solvant polaire / apolaire :: Polaire : eau, éthanol ; apolaire : cyclohexane.
+Solubilité :: Masse (ou quantité) maximale de soluté dissoute par litre de solution.
+Concentration en quantité de matière :: C = n / V
+Concentration en masse :: Cm = m / V = C × M
+Dissolution d’un solide ionique : étapes :: Dissociation, solvatation, dispersion.
+Équation de dissolution de NaCl :: NaCl(s) → Na⁺(aq) + Cl⁻(aq)
+Miscibilité :: Deux liquides miscibles forment une seule phase.
+## pcm05 | Acides et bases
+Acide de Brønsted :: Espèce capable de céder un ion H⁺.
+Base de Brønsted :: Espèce capable de capter un ion H⁺.
+pH :: pH = −log([H₃O⁺]/c°)
+pH et caractère d’une solution à 25 °C :: pH < 7 acide ; pH = 7 neutre ; pH > 7 basique.
+Mesure du pH :: Au papier pH (approché) ou au pH-mètre étalonné.
+Sécurité avec les acides et bases concentrés :: Blouse, gants, lunettes ; verser l’acide dans l’eau.
+## pcm06 | Cinétique d’une transformation
+Transformation lente / rapide :: Rapide : achevée dès le mélange ; lente : évolution observable sur des secondes ou plus.
+Facteurs cinétiques :: Température, concentration, catalyseur.
+Temps de demi-réaction :: Durée pour atteindre la moitié de l’avancement final.
+Catalyseur :: Accélère la réaction sans être consommé.
+Trempe :: Refroidissement brutal (ou dilution) pour bloquer l’évolution d’un prélèvement.
+Suivi cinétique :: Par spectrophotométrie, conductimétrie, pression, titrages successifs…
+## pcm07 | Décrire un mouvement
+Vecteur vitesse :: v⃗ = dOM⃗/dt, tangent à la trajectoire.
+Vecteur accélération :: a⃗ = dv⃗/dt
+Mouvement circulaire uniforme :: Vitesse constante en valeur ; accélération centripète a = v²/R.
+Mouvement rectiligne uniformément varié :: a⃗ constant, colinéaire à la trajectoire.
+Calcul de v sur un pointage vidéo :: vᵢ ≈ Mᵢ₋₁Mᵢ₊₁ / (2Δt)
+Référentiel terrestre :: Lié au sol ; adapté aux mouvements de courte durée sur Terre.
+## pcm08 | Lois de Newton, frottements et viscosité
+Deuxième loi de Newton :: ΣF⃗ = m a⃗
+Troisième loi de Newton :: F⃗A/B = −F⃗B/A
+Frottement fluide aux faibles vitesses :: f⃗ = −k v⃗ (proportionnelle à la vitesse).
+Vitesse limite :: Atteinte quand les forces se compensent : l’accélération devient nulle.
+Viscosité :: Résistance d’un fluide à l’écoulement ; mesurée au viscosimètre à chute de bille.
+Poussée d’Archimède :: Π = ρ(fluide) × V(immergé) × g
+## pcm09 | Énergie cinétique, travail et puissance
+Énergie cinétique :: Ec = ½ m v²
+Travail d’une force constante :: W = F × AB × cos α
+Travail du poids :: W(P⃗) = m g (zA − zB)
+Théorème de l’énergie cinétique :: ΔEc = ΣW
+Puissance mécanique :: P = W / Δt = F × v (force colinéaire à la vitesse)
+Travail moteur / résistant :: Moteur si W > 0 ; résistant si W < 0.
+## pcm10 | Ondes mécaniques et sonores
+Onde mécanique progressive :: Propagation d’une perturbation sans transport de matière.
+Longueur d’onde :: λ = v × T = v / f
+Domaine audible :: 20 Hz à 20 kHz ; au-delà : ultrasons.
+Niveau d’intensité sonore :: L = 10 log(I / I₀), I₀ = 10⁻¹² W/m².
+Doubler l’intensité sonore :: Le niveau augmente de 3 dB.
+Hauteur et timbre :: Hauteur : fréquence du fondamental ; timbre : harmoniques présentes.
+## pcm11 | Ondes électromagnétiques et photons
+Vitesse des ondes électromagnétiques dans le vide :: c = 3,00 × 10⁸ m/s
+Énergie d’un photon :: E = h ν = h c / λ
+Domaine visible :: 400 nm à 800 nm.
+Ordre des domaines par énergie croissante :: Radio, micro-ondes, IR, visible, UV, X, γ.
+Spectre de raies d’émission :: Lié aux niveaux d’énergie quantifiés des atomes.
+Conversion eV → J :: 1 eV = 1,60 × 10⁻¹⁹ J
+## spcl01 | Sécurité au laboratoire et chimie verte
+Équipements de protection individuelle :: Blouse en coton, lunettes, gants adaptés.
+Où trouver les dangers d’un produit ? :: Sur l’étiquette (pictogrammes, mentions H) et la fiche de données de sécurité.
+Pourquoi travailler sous hotte ? :: Pour éviter d’inhaler des vapeurs toxiques ou inflammables.
+Que faire des déchets chimiques ? :: Les trier dans les bidons de récupération adaptés, jamais à l’évier sans consigne.
+Un principe de chimie verte :: Limiter les déchets, utiliser des solvants moins toxiques, économiser l’énergie, préférer la catalyse…
+Économie d’atomes :: Proportion des atomes des réactifs que l’on retrouve dans le produit voulu.
+## spcl02 | Synthèse d’un composé organique
+Étapes d’une synthèse :: Transformation, isolement, purification, identification.
+Montage à reflux : intérêt :: Chauffer sans perte de matière.
+Extraction liquide-liquide :: À l’ampoule à décanter, avec un solvant non miscible où l’espèce est plus soluble.
+Séchage d’une phase organique :: Avec un desséchant anhydre (sulfate de magnésium), puis filtration.
+Recristallisation :: Purification d’un solide par dissolution à chaud et cristallisation à froid.
+Rendement :: η = n(obtenu) / n(max)
+## spcl03 | Réactions de synthèse
+Estérification :: Acide carboxylique + alcool ⇌ ester + eau (lente, limitée).
+Hydrolyse d’un ester :: Ester + eau ⇌ acide + alcool.
+Saponification :: Ester + ion hydroxyde → ion carboxylate + alcool (totale).
+Comment déplacer un équilibre vers les produits ? :: Excès d’un réactif ou élimination d’un produit.
+Rôle d’un catalyseur acide :: Accélérer la réaction sans modifier l’état final.
+Catégories de réactions :: Substitution, addition, élimination.
+## spcl04 | Analyses physico-chimiques
+Température de fusion :: Mesurée au banc Kofler : identité et pureté d’un solide.
+Indice de réfraction :: Mesuré au réfractomètre : identité et pureté d’un liquide.
+CCM : rapport frontal :: Rf = distance parcourue par l’espèce / distance parcourue par l’éluant.
+Spectre IR :: Bandes d’absorption caractéristiques des liaisons (O–H, C=O…).
+Spectre UV-visible :: Absorbance en fonction de λ ; donne λmax.
+Pureté en CCM :: Une seule tache.
+## spcl05 | Dosages par étalonnage
+Principe :: Comparer une grandeur physique mesurée à celle de solutions étalons.
+Loi de Beer-Lambert :: A = ε ℓ C
+Loi de Kohlrausch :: σ = Σ λᵢ [Xᵢ]
+Pourquoi régler le spectrophotomètre à λmax ? :: Pour la meilleure sensibilité et une incertitude plus faible.
+Gamme étalon :: Solutions de concentrations connues, préparées par dilution d’une solution mère.
+Lecture du résultat :: Sur la droite d’étalonnage, ou par la relation A = k C.
+## spcl06 | Dosages par titrage
+Équivalence :: Réactifs introduits dans les proportions stœchiométriques.
+Relation à l’équivalence (1:1) :: C(A) V(A) = C(B) VE
+Repérage pH-métrique :: Méthode des tangentes ou maximum de dpH/dV.
+Repérage colorimétrique :: Changement de couleur d’un indicateur ou du milieu.
+Repérage conductimétrique :: Point d’intersection des deux portions de droite.
+Qualités de la réaction de titrage :: Totale, rapide, unique.
+## spcl07 | Image, couleur et vision
+Synthèse additive :: Rouge + vert + bleu = blanc.
+Synthèse soustractive :: Cyan + magenta + jaune = noir.
+Couleur d’un objet :: Il diffuse les radiations qu’il n’absorbe pas.
+Couleurs complémentaires :: Rouge/cyan, vert/magenta, bleu/jaune.
+Rôle des cônes et des bâtonnets :: Cônes : couleurs ; bâtonnets : vision en faible luminosité.
+Pixel d’un écran :: Trois sous-pixels rouge, vert, bleu.
+## spcl08 | Lentilles minces et focométrie
+Relation de conjugaison :: 1/OA′ − 1/OA = 1/f′
+Grandissement :: γ = OA′ / OA = A′B′ / AB
+Vergence :: C = 1/f′ (dioptries)
+Méthode de focométrie par autocollimation :: Avec un miroir plan : l’image se forme dans le plan de l’objet quand celui-ci est au foyer.
+Lentille divergente :: f′ < 0 ; elle ne donne pas d’image réelle d’un objet réel.
+Méthode de Bessel ou de Silbermann :: Méthodes de mesure de f′ à partir de positions objet-écran.
+## spcl09 | L’appareil photographique numérique
+Rôle de l’objectif :: Former une image réelle de l’objet sur le capteur.
+Mise au point :: Régler la distance objectif-capteur pour que l’image soit nette.
+Diaphragme :: Règle la quantité de lumière ; il agit aussi sur la profondeur de champ.
+Ouverture :: N = f′ / D ; plus N est grand, plus le diaphragme est fermé.
+Temps de pose :: Durée d’exposition du capteur à la lumière.
+Capteur CCD ou CMOS :: Matrice de photosites qui convertissent la lumière en signal électrique.
+## spcl10 | Instruments et chaîne de mesure
+Chaîne de mesure :: Capteur → conditionneur → numérisation → affichage.
+Rôle du capteur :: Convertir la grandeur à mesurer en signal électrique.
+Étendue de mesure :: Intervalle des valeurs que l’instrument peut mesurer.
+Résolution :: Plus petite variation détectable de la grandeur mesurée.
+Sensibilité :: Variation du signal de sortie divisée par la variation de la grandeur d’entrée.
+Étalonnage :: Établir la relation entre la sortie de l’instrument et la grandeur mesurée.
+## spcl11 | Régulation tout ou rien
+Principe d’une régulation :: Maintenir une grandeur à une consigne malgré les perturbations.
+Régulation tout ou rien :: L’actionneur est soit en marche, soit à l’arrêt.
+Hystérésis :: Écart entre les seuils de mise en marche et d’arrêt, qui évite les commutations trop fréquentes.
+Exemple de régulation TOR :: Thermostat d’un four ou d’un réfrigérateur.
+Éléments d’une boucle :: Capteur, comparateur (consigne), actionneur.
+Grandeur réglée / grandeur de commande :: Réglée : celle qu’on veut maintenir ; commande : celle sur laquelle agit l’actionneur.

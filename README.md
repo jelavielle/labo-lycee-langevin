@@ -27,6 +27,19 @@ sh source/build.sh
 
 Le script régénère toutes les pages à partir de `source/` et les recopie à la racine du dépôt.
 
+## Fabriqué avec
+
+Site réalisé par M. Lavielle avec l'aide de Claude, l'IA d'Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
+
+- les bibliothèques embarquées : three.js, PDF.js, Pyodide, NumPy, Matplotlib, polices Atkinson Hyperlegible et Fredoka ;
+- les outils de fabrication : Python, Manim Community, LuaLaTeX, FFmpeg, Playwright ;
+- les skills IA : manimce-best-practices (https://github.com/adithya-s-k/manim_skill) et Scientific Agent Skills (https://github.com/K-Dense-AI/scientific-agent-skills).
+
+Pour les collègues qui veulent contribuer :
+
+- Vidéos : `source/videos/`. Une classe Manim par vidéo, rendu en 720p, puis `python3 source/videos/mkgal2.py videos` pour régénérer la galerie.
+- Flashcards : `source/flash/data/<niveau>.txt`, avec une carte par ligne au format `question :: réponse`. Les régénérer ensuite avec `python3 source/flash/mkflash.py lycee flash`.
+
 ## Licences
 
 - Contenus pédagogiques : **CC BY-SA 4.0** (voir `LICENCE-CONTENUS.md`)

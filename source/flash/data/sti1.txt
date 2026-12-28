@@ -1,0 +1,105 @@
+## 01 | Mesure et incertitudes
+Incertitude-type de type A :: u = s / √n, à partir de mesures répétées.
+Incertitude-type de type B :: Estimée à partir de l’instrument (ex. Δ / √3 pour une graduation).
+Écriture d’un résultat :: x = (valeur ± u) unité.
+Chiffres significatifs :: Le résultat ne doit pas être plus précis que les données utilisées.
+Écart normalisé :: z = |x − xréf| / u ; résultat compatible si z ≤ 2.
+Unités de base du SI :: m, kg, s, A, K, mol, cd.
+## 02 | L’énergie et ses enjeux
+Unité légale de l’énergie :: Le joule (J).
+Puissance :: P = E / Δt (W)
+Kilowattheure :: 1 kWh = 3,6 × 10⁶ J
+Rendement :: η = Eutile / Eabsorbée (< 1)
+Chaîne énergétique :: Réservoir → convertisseur → énergie utile + pertes.
+Énergies renouvelables :: Solaire, éolien, hydraulique, géothermie, biomasse.
+## 03 | Énergie chimique et combustions
+Combustion complète :: Combustible + O₂ → CO₂ + H₂O
+Triangle du feu :: Combustible, comburant, énergie d’activation.
+Pouvoir calorifique :: Énergie libérée par kg (ou m³) de combustible.
+Combustion incomplète :: Produit du CO, gaz toxique et inodore.
+Énergie libérée :: Q = m × PC
+Combustible fossile :: Formé il y a des millions d’années : charbon, pétrole, gaz naturel.
+## 04 | Circuits électriques en courant continu
+Loi d’Ohm :: U = R I
+Résistances en série :: Req = R₁ + R₂
+Résistances en parallèle :: 1/Req = 1/R₁ + 1/R₂
+Puissance électrique :: P = U I
+Effet Joule :: P = R I²
+Loi des nœuds / des mailles :: Somme des courants entrants = sortants ; somme des tensions d’une maille = 0.
+## 05 | Signaux électriques périodiques
+Période et fréquence :: f = 1 / T
+Valeur moyenne d’un signal sinusoïdal :: Nulle.
+Valeur efficace d’une tension sinusoïdale :: Ueff = Umax / √2
+Tension du secteur en France :: 230 V efficaces, 50 Hz.
+Mesure à l’oscilloscope :: Période en nombre de divisions × base de temps.
+Voltmètre en position AC :: Mesure la valeur efficace.
+## 06 | Énergie interne et transferts thermiques
+Énergie thermique et température :: Q = m c ΔT
+Capacité thermique massique de l’eau :: c ≈ 4 180 J·kg⁻¹·K⁻¹
+Modes de transfert :: Conduction, convection, rayonnement.
+Énergie de changement d’état :: Q = m L
+Isolant thermique :: Matériau de faible conductivité thermique λ.
+Kelvin et degré Celsius :: T(K) = θ(°C) + 273,15 ; un écart de 1 K = 1 °C.
+## 07 | Mouvements et forces
+Vitesse moyenne :: v = d / Δt
+Principe d’inertie :: Forces qui se compensent ⇔ repos ou mouvement rectiligne uniforme.
+Poids :: P = m g
+Principe des actions réciproques :: F⃗A/B = −F⃗B/A
+Mouvement de rotation : vitesse angulaire :: ω = 2π n (n en tr/s), en rad/s.
+Relation vitesse linéaire et angulaire :: v = R ω
+## 08 | Énergie mécanique
+Énergie cinétique :: Ec = ½ m v²
+Énergie potentielle de pesanteur :: Epp = m g z
+Énergie mécanique :: Em = Ec + Epp
+Conservation :: Sans frottements, Em reste constante.
+Travail d’une force :: W = F × d × cos α
+Puissance mécanique :: P = F × v
+## 09 | Énergie transportée par la lumière
+Énergie d’un photon :: E = h ν = h c / λ
+Éclairement (puissance surfacique) :: P = E × S, E en W/m².
+Cellule photovoltaïque :: Convertit l’énergie lumineuse en énergie électrique.
+Rendement d’un panneau :: η = Pélec / Plum
+Spectre solaire :: UV, visible et infrarouge.
+Ordre de grandeur de l’éclairement solaire au sol :: Environ 1 000 W/m² par beau temps.
+## 10 | Matériaux et organisation de la matière
+Familles de matériaux :: Métaux, polymères, céramiques, composites.
+Solide cristallin :: Atomes ou ions rangés de façon ordonnée et périodique.
+Solide amorphe :: Organisation désordonnée (ex. le verre).
+Polymère :: Macromolécule formée de la répétition d’un motif.
+Matériau composite :: Association de matériaux non miscibles aux propriétés complémentaires.
+Masse volumique :: ρ = m / V
+## 11 | Solutions et sécurité au laboratoire
+Concentration en masse :: Cm = m / V
+Concentration en quantité de matière :: C = n / V
+Dilution :: C₀ V₀ = C₁ V₁
+pH :: pH < 7 acide, = 7 neutre, > 7 basique.
+Pictogrammes de danger :: Indiquent les risques : corrosif, inflammable, toxique…
+Équipement de protection :: Blouse, lunettes, gants.
+## 12 | Oxydoréduction, corrosion et piles
+Oxydant / réducteur :: Capte / cède des électrons.
+Corrosion du fer :: Oxydation du fer par le dioxygène et l’eau (rouille).
+Protection par anode sacrificielle :: Un métal plus réducteur (zinc) s’oxyde à la place du fer.
+Pile :: Convertit l’énergie chimique en énergie électrique.
+Anode d’une pile :: Lieu de l’oxydation, borne −.
+Galvanisation :: Recouvrement de l’acier par une couche de zinc.
+## 13 | Notion d’onde
+Onde :: Propagation d’une perturbation transportant de l’énergie, sans transport de matière.
+Onde mécanique / électromagnétique :: Mécanique : besoin d’un milieu ; électromagnétique : se propage aussi dans le vide.
+Célérité :: v = d / Δt
+Longueur d’onde :: λ = v T = v / f
+Onde transversale / longitudinale :: Perturbation perpendiculaire / parallèle à la propagation.
+Retard :: τ = d / v
+## 14 | Ondes sonores
+Vitesse du son dans l’air :: Environ 340 m/s.
+Domaine audible :: 20 Hz à 20 kHz.
+Niveau d’intensité sonore :: L = 10 log(I / I₀)
+Seuil de danger :: Environ 85 dB.
+Isolation phonique :: Réduire la transmission du son (matériaux absorbants, masse, double paroi).
+Ultrasons :: Fréquences supérieures à 20 kHz (échographie, sonar).
+## 15 | Ondes électromagnétiques
+Vitesse dans le vide :: c = 3,00 × 10⁸ m/s
+Domaines :: Radio, micro-ondes, IR, visible, UV, X, γ.
+Domaine visible :: 400 – 800 nm.
+Relation λ, c, f :: λ = c / f
+Wi-Fi : fréquence :: 2,4 GHz ou 5 GHz.
+Les UV et X sont dangereux car… :: leurs photons sont très énergétiques (ionisants pour X et γ).

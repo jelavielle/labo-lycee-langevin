@@ -1,0 +1,119 @@
+## 01 | Puissance et énergie
+Relation énergie-puissance :: E = P × Δt
+Rendement :: η = Putile / Pabsorbée
+Rendement global d’une chaîne :: η = η₁ × η₂ × …
+Puissance électrique :: P = U I
+Énergie en kWh :: E(kWh) = P(kW) × Δt(h)
+Pertes :: Énergie non utile, souvent dissipée en chaleur.
+## 02 | Conduction et résistance thermique
+Flux thermique :: Φ = ΔT / Rth (en W)
+Résistance thermique d’une paroi plane :: Rth = e / (λ S)
+Conductivité thermique λ :: Plus λ est petite, plus le matériau est isolant.
+Parois en série :: Rth = R₁ + R₂ + …
+Énergie perdue pendant Δt :: Q = Φ × Δt
+Sens du transfert :: Du chaud vers le froid.
+## 03 | Changements d’état et transferts thermiques
+Énergie de changement d’état :: Q = m L
+Énergie pour une variation de température :: Q = m c ΔT
+Fusion, vaporisation, sublimation :: Endothermiques : elles absorbent de l’énergie.
+Palier de changement d’état :: La température reste constante pendant le changement d’état d’un corps pur.
+Pompe à chaleur :: Transfère de l’énergie d’une source froide vers une source chaude en consommant du travail.
+Coefficient de performance d’une PAC :: COP = Qchaud / W
+## 04 | Énergie transportée par la lumière
+Énergie d’un photon :: E = h c / λ
+Puissance lumineuse reçue :: P = E × S (E : éclairement en W/m²)
+Rendement d’un panneau photovoltaïque :: η = Pélec / Plum
+Effet photoélectrique :: Un photon d’énergie suffisante arrache un électron.
+Énergie produite par un panneau :: E = Pélec × Δt
+Influence de l’inclinaison :: Le panneau reçoit le plus d’énergie face au Soleil.
+## 05 | Énergie mécanique et rotation
+Énergie cinétique de translation :: Ec = ½ m v²
+Énergie cinétique de rotation :: Ec = ½ J ω²
+Couple d’une force :: C = F × r (N·m)
+Puissance en rotation :: P = C × ω
+Vitesse angulaire :: ω = 2π n (n en tr/s)
+Conversion tr/min → rad/s :: ω = 2π N / 60
+## 06 | Principe fondamental de la dynamique et forces de frottement
+Principe fondamental de la dynamique :: ΣF⃗ = m a⃗
+Frottement solide :: Force opposée au glissement, liée à la réaction normale.
+Frottement fluide :: Augmente avec la vitesse.
+Vitesse limite :: Les forces se compensent : mouvement uniforme.
+Principe d’inertie :: ΣF⃗ = 0⃗ ⇔ repos ou mouvement rectiligne uniforme.
+PFD en rotation :: ΣC = J × dω/dt
+## 07 | Transformation chimique et générateurs électriques
+Pile :: Convertit l’énergie chimique en énergie électrique (réaction spontanée).
+Accumulateur :: Pile rechargeable : réaction forcée lors de la charge.
+Capacité d’une batterie :: Q = I × Δt, en A·h (1 A·h = 3 600 C).
+Énergie stockée :: E = U × Q
+Électrolyse :: Transformation forcée par un générateur.
+Anode / cathode :: Anode : oxydation ; cathode : réduction.
+## 08 | Réactions acido-basiques
+Acide / base :: Cède / capte un ion H⁺.
+pH :: pH = −log[H₃O⁺]
+Neutralisation :: Acide + base → sel + eau ; elle est exothermique.
+Domaine de prédominance :: Acide si pH < pKa, base si pH > pKa.
+Dilution d’un acide :: Son pH augmente et se rapproche de 7.
+Précautions :: Lunettes, gants, verser l’acide dans l’eau.
+## 09 | Combustion et énergie thermique
+Combustion complète :: Produits CO₂ et H₂O.
+Pouvoir calorifique inférieur (PCI) :: Énergie libérée sans récupérer la chaleur de condensation de l’eau.
+Pouvoir calorifique supérieur (PCS) :: Énergie libérée en récupérant la condensation de l’eau (chaudière à condensation).
+Énergie libérée :: Q = m × PC
+Émissions de CO₂ :: Contribution à l’effet de serre.
+Rendement d’une chaudière :: η = Qutile / Qcombustion
+## 10 | Notions d’onde
+Onde progressive :: Perturbation qui se propage avec transport d’énergie.
+Célérité :: v = d / Δt
+Longueur d’onde :: λ = v / f
+Période et fréquence :: f = 1/T
+Onde mécanique :: Nécessite un milieu matériel.
+Onde électromagnétique :: Peut se propager dans le vide.
+## 11 | Ondes sonores
+Vitesse du son :: 340 m/s dans l’air, environ 1 500 m/s dans l’eau.
+Niveau d’intensité sonore :: L = 10 log(I/I₀), I₀ = 10⁻¹² W/m².
+Ajout de deux sources identiques :: Le niveau augmente de 3 dB.
+Intensité et distance (source ponctuelle) :: I = P / (4π d²)
+Atténuation d’une paroi :: A = Lincident − Ltransmis
+Domaine audible :: 20 Hz – 20 kHz
+## 12 | Ondes électromagnétiques et transmission d’informations
+Relation λ et f :: λ = c / f
+Numérisation :: Échantillonnage puis quantification.
+Critère de Shannon :: fe > 2 fmax
+Débit binaire :: D = N(bits) / Δt
+Atténuation en dB :: A = 10 log(Pe / Ps)
+Fibre optique :: Guidage de la lumière par réflexion totale.
+## 13 | Signaux et énergie électrique
+Valeur efficace sinusoïdale :: Ueff = Umax / √2
+Puissance active en alternatif :: P = Ueff Ieff cos φ
+Facteur de puissance :: cos φ = P / S
+Puissance apparente :: S = Ueff Ieff (V·A)
+Transformateur :: U₂ / U₁ = N₂ / N₁
+Redressement :: Transformation d’une tension alternative en tension de signe constant.
+## 14 | Radioactivité et décroissance radioactive
+Désintégrations α, β⁻, β⁺ :: Émission de ⁴₂He, d’un électron, d’un positon.
+Lois de conservation :: Conservation de A et de Z.
+Demi-vie :: Durée pour que la moitié des noyaux se désintègrent.
+Loi de décroissance :: N(t) = N₀ e^(−λt)
+Activité :: A = λ N (Bq)
+Après n demi-vies :: Il reste N₀ / 2ⁿ noyaux.
+## 15 | Énergie nucléaire
+Fission :: Un noyau lourd se casse en deux noyaux plus légers en libérant de l’énergie.
+Fusion :: Deux noyaux légers s’unissent (étoiles).
+Équivalence masse-énergie :: E = Δm × c²
+Défaut de masse :: La masse des produits est inférieure à celle des réactifs.
+Réaction en chaîne :: Les neutrons émis provoquent d’autres fissions ; contrôlée dans un réacteur.
+Combustible des centrales françaises :: L’uranium 235 (enrichi).
+## 16 | Transport d’électricité
+Pourquoi transporter sous haute tension ? :: À puissance égale, l’intensité est plus faible : les pertes par effet Joule (R I²) diminuent.
+Pertes en ligne :: Pj = R I²
+Résistance d’un câble :: R = ρ L / S
+Transformateur élévateur / abaisseur :: Augmente / diminue la tension.
+Rendement de transport :: η = Preçue / Penvoyée
+Réseau français :: Tensions de transport jusqu’à 400 kV.
+## 17 | Statique des fluides
+Pression :: P = F / S
+Loi fondamentale :: ΔP = ρ g Δh
+Théorème de Pascal :: Une variation de pression se transmet intégralement dans un liquide.
+Vérin hydraulique :: F₂ / F₁ = S₂ / S₁
+Poussée d’Archimède :: Π = ρ V g
+Unités :: 1 bar = 10⁵ Pa

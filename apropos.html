@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crédits, bibliothèques et outils · Labo Lycée Langevin</title><link href="assets/fonts.css" rel="stylesheet">
+<style>
+:root{--ink:#1d2433;--mut:#5b6578;--line:#d8dde6;--acc:#2a6fdb;--bg:#fbfaf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--acc)}h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:10px 0 6px}h2{font-size:22px;margin:34px 0 8px}
+.back{text-decoration:none;font-size:15px}p.lead{color:var(--mut);margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f0f2f6}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}.box{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff}
+</style></head><body><main>
+<a class="back" href="index.html">← Retour à l’accueil</a>
+<h1>Crédits, bibliothèques et outils</h1>
+<p class="lead">Comment ce site est fabriqué, et avec quoi : pour les collègues ou les élèves qui voudraient le reprendre, le corriger ou aller plus loin.</p>
+<h2>Qui a fait ce site ?</h2>
+<div class="box"><p><b>Labo Lycée Langevin</b> est conçu par M. Lavielle, professeur de physique-chimie au lycée Paul Langevin de Beauvais.</p>
+<p>Il a été réalisé <b>avec l’aide de Claude, une intelligence artificielle développée par Anthropic</b> (<a href="https://claude.ai" rel="noopener">claude.ai</a>). Claude a écrit une grande partie du code, des animations, des vidéos, des exercices et des flashcards. M. Lavielle a choisi les contenus et la progression, puis relu et validé.</p>
+<p>Malgré les relectures, des erreurs peuvent rester : n’hésitez pas à les signaler avec le bouton « Signaler · Idée » présent sur les pages.</p></div>
+<h2>Bibliothèques libres utilisées par les pages</h2>
+<p>Elles sont toutes hébergées sur le site lui-même (dossier <code>assets/</code>, <code>py/</code>) : les pages n’appellent aucun service extérieur.</p>
+<table><tr><th>Bibliothèque</th><th>Licence</th><th>Rôle</th><th>Code source</th></tr>
+<tr><td>three.js</td><td>MIT</td><td>scènes 3D et animations</td><td><a href="https://github.com/mrdoob/three.js" rel="noopener">github.com/mrdoob/three.js</a></td></tr><tr><td>PDF.js</td><td>Apache 2.0</td><td>liseuse des documents PDF</td><td><a href="https://github.com/mozilla/pdf.js" rel="noopener">github.com/mozilla/pdf.js</a></td></tr><tr><td>Pyodide</td><td>MPL 2.0</td><td>Python dans le navigateur, pour les codes du programme</td><td><a href="https://github.com/pyodide/pyodide" rel="noopener">github.com/pyodide/pyodide</a></td></tr><tr><td>NumPy</td><td>BSD</td><td>calcul numérique (dans Pyodide)</td><td><a href="https://github.com/numpy/numpy" rel="noopener">github.com/numpy/numpy</a></td></tr><tr><td>Matplotlib</td><td>licence Matplotlib (type BSD)</td><td>tracés et animations Python (dans Pyodide)</td><td><a href="https://github.com/matplotlib/matplotlib" rel="noopener">github.com/matplotlib/matplotlib</a></td></tr><tr><td>Atkinson Hyperlegible</td><td>SIL OFL 1.1</td><td>police de texte, très lisible</td><td><a href="https://fonts.google.com/specimen/Atkinson+Hyperlegible" rel="noopener">fonts.google.com/specimen/Atkinson+Hyperlegible</a></td></tr><tr><td>Fredoka</td><td>SIL OFL 1.1</td><td>police des titres</td><td><a href="https://fonts.google.com/specimen/Fredoka" rel="noopener">fonts.google.com/specimen/Fredoka</a></td></tr></table>
+<h2>Outils de fabrication</h2>
+<p>Ces outils servent seulement à produire le site ; les élèves n’en ont pas besoin.</p>
+<table><tr><th>Outil</th><th>Usage</th><th>Lien</th></tr>
+<tr><td>Python 3</td><td>génère toutes les pages à partir du dossier source/</td><td><a href="https://github.com/python/cpython" rel="noopener">github.com/python/cpython</a></td></tr><tr><td>Manim Community</td><td>vidéos animées « style 3Blue1Brown »</td><td><a href="https://github.com/ManimCommunity/manim" rel="noopener">github.com/ManimCommunity/manim</a></td></tr><tr><td>LaTeX (LuaLaTeX, mhchem)</td><td>formules des vidéos et fiches PDF</td><td><a href="https://tug.org/texlive/" rel="noopener">tug.org/texlive/</a></td></tr><tr><td>FFmpeg</td><td>compression des vidéos</td><td><a href="https://github.com/FFmpeg/FFmpeg" rel="noopener">github.com/FFmpeg/FFmpeg</a></td></tr><tr><td>Playwright</td><td>tests automatiques des pages avant publication</td><td><a href="https://github.com/microsoft/playwright" rel="noopener">github.com/microsoft/playwright</a></td></tr></table>
+<h2>Intelligence artificielle et « skills »</h2>
+<p>Un <i>skill</i> est un ensemble d’instructions et d’exemples qu’on donne à l’IA pour qu’elle travaille selon des règles précises. Ceux qui ont servi pour ce projet :</p>
+<table><tr><th>Skill</th><th>Usage</th><th>Où le trouver</th></tr>
+<tr><td>manimce-best-practices</td><td>bonnes pratiques Manim Community, pour écrire les vidéos</td><td><a href="https://github.com/adithya-s-k/manim_skill" rel="noopener">github.com/adithya-s-k/manim_skill</a></td></tr><tr><td>Scientific Agent Skills</td><td>bibliothèque de skills scientifiques (Python, tracés, unités et incertitudes)</td><td><a href="https://github.com/K-Dense-AI/scientific-agent-skills" rel="noopener">github.com/K-Dense-AI/scientific-agent-skills</a></td></tr><tr><td>Skills perso de M. Lavielle</td><td>style maison des documents (TP, DS, différenciation, animations Python, exploitation de données)</td><td>sur demande à M. Lavielle</td></tr></table>
+<p>Assistant utilisé : Claude (Anthropic), <a href="https://claude.ai" rel="noopener">claude.ai</a>.</p>
+<h2>Reprendre ou améliorer le site</h2>
+<ul>
+<li>Code source : <a href="https://github.com/jelavielle/labo-lycee-langevin" rel="noopener">github.com/jelavielle/labo-lycee-langevin</a> et sur La Forge des communs numériques éducatifs : <a href="https://forge.apps.education.fr/jerlav/labo-lycee-langevin" rel="noopener">forge.apps.education.fr/jerlav/labo-lycee-langevin</a>.</li>
+<li>Licences : code sous licence MIT, contenus pédagogiques sous licence CC BY-SA 4.0 (fichiers <code>LICENSE</code> et <code>LICENCE-CONTENUS.md</code> du dépôt).</li>
+<li>Reconstruire le site : <code>sh source/build.sh</code> (Python 3 suffit).</li>
+<li>Ajouter des flashcards : fichiers texte <code>source/flash/data/*.txt</code>, une carte par ligne au format <code>question :: réponse</code>, puis <code>python3 source/flash/mkflash.py lycee flash</code>.</li>
+<li>Modifier une vidéo : scripts Manim dans <code>source/videos/</code> (une classe par vidéo).</li>
+</ul>
+</main></body></html>

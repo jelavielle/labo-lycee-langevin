@@ -1,0 +1,37 @@
+"""mkflash.py lycee|college <dossier de sortie> : page flashcards (index.html) + counts.json
+Une carte par ligne dans data/<niveau>.txt : « question :: réponse » ; « ## clé | titre » ouvre un chapitre."""
+import sys, json, re, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+site, out = sys.argv[1], sys.argv[2]
+D = os.path.join(HERE, 'data') + '/' if os.path.isdir(os.path.join(HERE, 'data')) else HERE + '/'
+def parse(txt):
+    lv = {}; cur = None; chap = None
+    for line in open(txt, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if not line.strip() or line.startswith('# '): continue
+        if line.startswith('#> '): cur = line[3:].strip(); lv[cur] = []; continue
+        if line.startswith('## '):
+            k, t = [x.strip() for x in line[3:].split('|', 1)]
+            chap = {'id': k, 't': t, 'c': []}; lv.setdefault(cur, []).append(chap); continue
+        q, a = line.split(' :: ', 1); chap['c'].append([q.strip(), a.strip()])
+    return lv
+def label(k):
+    m = re.match(r'([a-z]*)(\d+)$', k); f, n = m.group(1), int(m.group(2))
+    return (f.upper() + ' ' if f else 'Ch. ') + str(n)
+if site == 'lycee':
+    names = [('seconde', 'Seconde'), ('premiere', 'Première spé'), ('terminale', 'Terminale spé'), ('stl1', 'Première STL'), ('stl2', 'Terminale STL'), ('sti1', 'Première STI2D'), ('sti2', 'Terminale STI2D'), ('bts', 'BTS Ciel')]
+    data = {k: parse(D + k + '.txt')[None] for k, _ in names}
+    title, key = 'Labo Lycée Langevin', 'labo-lycee-flash'
+else:
+    names = [('c6', '6e'), ('c5', '5e'), ('c4', '4e'), ('c3', '3e'), ('dnb', 'Brevet')]
+    data = parse(D + 'college.txt'); title, key = 'Labo Collège', 'labo-college-flash'
+OUT = []; counts = {}
+for k, n in names:
+    chs = data[k]
+    OUT.append({'k': k, 'n': n, 'ch': [{'id': c['id'], 'l': label(c['id']), 't': c['t'], 'c': c['c']} for c in chs]})
+    counts[k] = {c['id']: len(c['c']) for c in chs}
+os.makedirs(out, exist_ok=True)
+html = open(os.path.join(HERE, 'flash.tpl.html')).read().replace('__DATA__', json.dumps(OUT, ensure_ascii=False)).replace('__SITE__', title).replace('__KEY__', key)
+open(out + '/index.html', 'w').write(html)
+json.dump(counts, open(out + '/counts.json', 'w'))
+print(sum(sum(v.values()) for v in counts.values()), 'cartes ;', {k: sum(v.values()) for k, v in counts.items()})

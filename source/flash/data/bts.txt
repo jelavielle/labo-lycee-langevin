@@ -1,0 +1,77 @@
+## 00 | Unités, formules littérales et applications numériques
+Préfixes : m, µ, n, p :: 10⁻³, 10⁻⁶, 10⁻⁹, 10⁻¹²
+Préfixes : k, M, G :: 10³, 10⁶, 10⁹
+Isoler R dans U = R I :: R = U / I
+Vérifier une formule :: Contrôler l’homogénéité des unités des deux membres.
+Chiffres significatifs d’un résultat :: Autant que la donnée la moins précise.
+Unité de C × R :: Le seconde (constante de temps).
+## 01 | Mesures et incertitudes
+Incertitude-type de type A :: u = s / √n
+Incertitude-type de type B (notice) :: u = a / √3 pour une tolérance ± a.
+Incertitude élargie :: U = k × u (k = 2 pour environ 95 %).
+Résultat d’une mesure :: x = (valeur ± U) unité
+Propagation pour un produit ou quotient :: (u(y)/y)² = Σ (u(xᵢ)/xᵢ)²
+Écart normalisé :: z = |x − xréf| / u
+## 02 | Systèmes électriques en régime continu
+Loi d’Ohm :: U = R I
+Diviseur de tension :: U₂ = U × R₂ / (R₁ + R₂)
+Diviseur de courant :: I₂ = I × R₁ / (R₁ + R₂)
+Générateur de Thévenin :: Eth en série avec Rth.
+Résistances en parallèle :: Req = R₁R₂ / (R₁ + R₂)
+Puissance dissipée :: P = U I = R I² = U² / R
+## 03 | Caractéristiques et représentations temporelles de signaux
+Période et fréquence :: f = 1 / T
+Valeur moyenne :: ⟨u⟩ = (1/T) ∫ u dt sur une période
+Valeur efficace :: Ueff = √⟨u²⟩ ; sinus : Umax / √2
+Rapport cyclique :: α = τ / T (durée à l’état haut / période)
+Valeur moyenne d’un signal rectangulaire 0/E :: ⟨u⟩ = α E
+Déphasage entre deux signaux :: φ = 2π Δt / T
+## 04 | Représentations fréquentielles de signaux, systèmes filtrants
+Spectre d’un signal sinusoïdal :: Une seule raie à sa fréquence.
+Signal périodique non sinusoïdal :: Fondamental à f + harmoniques à n × f.
+Spectre d’un signal carré symétrique :: Harmoniques impairs seulement.
+Filtre passe-bas :: Laisse passer les basses fréquences, atténue les hautes.
+Fréquence de coupure à −3 dB :: Fréquence où le gain vaut Gmax − 3 dB.
+Bande passante :: Intervalle de fréquences où G ≥ Gmax − 3 dB.
+## 05 | Puissance d’un signal variable, niveaux de puissance, rapport signal sur bruit
+Puissance moyenne dans une résistance :: P = Ueff² / R
+Niveau de puissance en dBm :: P(dBm) = 10 log(P / 1 mW)
+Gain en puissance en dB :: G = 10 log(Ps / Pe)
+Gain en tension en dB :: G = 20 log(Us / Ue)
+Rapport signal sur bruit :: SNR(dB) = 10 log(Psignal / Pbruit)
+Doubler la puissance :: +3 dB
+## 06 | Impédances électriques, adaptations d’impédances
+Impédance d’une résistance :: Z = R
+Impédance d’un condensateur :: Z = 1 / (jCω), module 1 / (Cω)
+Impédance d’une bobine :: Z = jLω, module Lω
+Adaptation d’impédance (puissance max) :: Rcharge = Rsource
+Impédances en série :: Z = Z₁ + Z₂
+Impédance caractéristique d’un câble coaxial courant :: 50 Ω ou 75 Ω.
+## 07 | Transmittance isochrone (fonction de transfert)
+Fonction de transfert :: H(jω) = Us / Ue (nombres complexes)
+Module de H :: Rapport des amplitudes Us / Ue.
+Argument de H :: Déphasage de us par rapport à ue.
+Passe-bas du premier ordre :: H = H₀ / (1 + j f/fc)
+Fréquence de coupure d’un RC :: fc = 1 / (2π R C)
+Gain en dB :: G = 20 log |H|
+## 08 | Diagramme de Bode d’un système linéaire
+Diagramme de Bode :: Gain en dB et phase en fonction de log(f).
+Pente d’un premier ordre au-delà de fc :: −20 dB par décade.
+Gain à la fréquence de coupure (1er ordre) :: G = Gmax − 3 dB
+Phase d’un passe-bas du 1er ordre à fc :: −45°
+Décade :: Fréquence multipliée par 10.
+Asymptotes :: Droites qui approchent le diagramme à très basse et très haute fréquence.
+## 09 | Systèmes comportant un ALI
+ALI idéal en régime linéaire :: i₊ = i₋ = 0 et V₊ = V₋.
+Amplificateur non inverseur :: Us = (1 + R₂/R₁) Ue
+Amplificateur inverseur :: Us = −(R₂/R₁) Ue
+Suiveur :: Us = Ue (adaptation d’impédance).
+Comparateur :: Régime saturé : Us = ±Vsat selon le signe de V₊ − V₋.
+Indice d’un régime linéaire :: Une rétroaction sur l’entrée inverseuse.
+## 10 | Numérisation d’une tension
+Étapes :: Échantillonnage, blocage, quantification, codage.
+Critère de Shannon :: fe > 2 fmax
+Quantum (résolution) d’un CAN n bits :: q = Pleine échelle / 2ⁿ
+Nombre de niveaux d’un CAN 8 bits :: 256
+Repliement de spectre :: Apparaît si fe < 2 fmax ; on l’évite avec un filtre anti-repliement.
+Débit d’un signal numérisé :: D = fe × n (bits/s, par voie)
