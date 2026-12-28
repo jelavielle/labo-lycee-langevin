@@ -26,7 +26,7 @@ function radial(p,q=1){let s='';const C=[300,210];const k=ease(seg(p,.1,.7));for
 /* 5. condensateur plan */
 function plaques(p,U=200,dmm=40){let s='';s+=`<rect x="120" y="60" width="360" height="14" style="fill:var(--mouvement)"/>`+T(100,72,'+',{s:22,b:1,c:'var(--mouvement)'})+`<rect x="120" y="320" width="360" height="14" style="fill:var(--acc)"/>`+T(100,333,'−',{s:22,b:1,c:'var(--acc)'});
   const k=ease(seg(p,.1,.5));for(let i=0;i<7;i++){const x=150+i*50;s+=arrow(x,80,x,80+230*k,'var(--energie)')}
-  if(p>.5){const y=lerp(120,280,ease(seg(p,.5,1)));s+=chg(300,y,1,14)+arrow(316,y,316,y+50,'var(--matiere)')+T(330,y+40,'F = qE',{s:14,b:1,a:'start',c:'var(--matiere)'})}
+  if(p>.5){const y=lerp(120,280,ease(seg(p,.5,1)));s+=chg(300,y,1,14)+arrow(316,y,316,y+50,'var(--matiere)')+T(330,y+40,'F⃗ = qE⃗',{s:14,b:1,a:'start',c:'var(--matiere)'})}
   s+=T(540,200,'E',{s:20,b:1,c:'var(--energie)'})+T(300,380,'champ uniforme : E = U / d',{s:18,b:1,c:'var(--acc-ink)'});return s}
 /* 6. champ de pesanteur */
 function pesanteur(p){let s='';const C=[300,420];s+=`<circle cx="${C[0]}" cy="${C[1]}" r="200" style="fill:#7fb0de;opacity:.6;stroke:var(--ink)"/>`+T(300,400,'Terre',{s:16,b:1});
@@ -48,8 +48,8 @@ const EXO={kick:'Exercice',vars:()=>{const qa=PICK([1,2,3])*1e-9,qb=PICK([2,4,5]
  {title:'Loi de Coulomb',kind:'num',html:v=>`<p>q<sub>A</sub> = ${v.qa*1e9} nC, q<sub>B</sub> = −${v.qb*1e9} nC, d = ${v.d*100} cm. k = 9,0 × 10⁹ N·m²·C⁻².</p>`,q:'Calcule la valeur de la force, en µN.',u:'µN',a:v=>v.F*1e6,tol:.02,hints:['Convertis : nC → C, cm → m.','F = k |q<sub>A</sub> q<sub>B</sub>| / d².'],frame:p=>coulomb(.5)},
  {title:'Attractive ou répulsive ?',kind:'choice',html:`<p>Les charges sont de signes contraires.</p>`,q:'La force est :',opts:['attractive','répulsive'],a:0,frame:p=>coulomb(p?1:.4)},
  {title:'Champ entre deux plaques',kind:'num',html:v=>`<p>Deux plaques distantes de d = ${v.dp*100} cm sont soumises à U = ${v.U} V.</p>`,q:'Calcule la valeur du champ E.',u:'V·m⁻¹',a:v=>v.E,tol:.01,hints:['E = U / d, avec d en mètres.'],frame:p=>plaques(.45)},
- {title:'Force sur un électron',kind:'choice',html:`<p>Un électron est placé entre les plaques.</p>`,q:'Dans quel sens est la force électrique qu’il subit ?',opts:['vers la plaque positive','vers la plaque négative'],a:0,hints:['F = q E avec q négative : F est opposée à E.'],frame:p=>plaques(.45)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les lois de Coulomb et de la gravitation.</li><li>Représenter un champ par ses lignes de champ.</li><li>Calculer E = U / d et F = q E.</li></ul></div><p>Dans <b>Manipuler</b>, refais l’expérience de Millikan.</p>`,frame:pesanteur}]};
+ {title:'Force sur un électron',kind:'choice',html:`<p>Un électron est placé entre les plaques.</p>`,q:'Dans quel sens est la force électrique qu’il subit ?',opts:['vers la plaque positive','vers la plaque négative'],a:0,hints:['F⃗ = q E⃗ avec q négative : F⃗ est opposée à E⃗.'],frame:p=>plaques(.45)},
+ {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les lois de Coulomb et de la gravitation.</li><li>Représenter un champ par ses lignes de champ.</li><li>Calculer E = U / d et F = |q| × E.</li></ul></div><p>Dans <b>Manipuler</b>, refais l’expérience de Millikan.</p>`,frame:pesanteur}]};
 
 /* paillasse : expérience de Millikan simplifiée */
 const DEF={title:'Immobiliser une gouttelette chargée (Millikan)',kick:'Paillasse virtuelle · champ uniforme',

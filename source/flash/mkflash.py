@@ -33,12 +33,24 @@ def katex_all(texts):
     return dict(zip(texts, o['out']))
 segs = sorted({m for v in data.values() for c in v for q in c['c'] for t in q for m in MATH.findall(t)})
 KX = katex_all(segs) if segs else {}
-def rich(t):
+BR = '<br>'
+def lignes(x, i, n, ans):
+    """Retours à la ligne pour la lisibilité : « // » explicite partout ; dans les réponses,
+    aussi avant « ; », « d’où », « soit », « avec », et après une formule suivie d’une explication."""
+    x = H.escape(x, quote=False).replace(' // ', BR)
+    if not ans: return x
+    for a, b in ((' ; ', BR), (', d’où ', ','+BR+'d’où '), (', soit ', ','+BR+'soit '), (', avec ', ','+BR+'avec ')):
+        x = x.replace(a, b)
+    if i > 0 and len(x) > 20:
+        for a in (' : ', ', '):
+            if x.startswith(a): x = BR + x[len(a)].upper() + x[len(a)+1:]; break
+    return x
+def rich(t, ans=False):
     parts = MATH.split(t)
-    return ''.join(KX[x] if i % 2 else H.escape(x, quote=False) for i, x in enumerate(parts))
+    return ''.join(KX[x] if i % 2 else lignes(x, i, len(parts), ans) for i, x in enumerate(parts))
 for v in data.values():
     for c in v:
-        c['c'] = [[rich(q), rich(a)] for q, a in c['c']]
+        c['c'] = [[rich(q), rich(a, True)] for q, a in c['c']]
 OUT = []; counts = {}
 for k, n in names:
     chs = data[k]

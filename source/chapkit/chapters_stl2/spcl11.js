@@ -13,9 +13,9 @@ function binaire(p){const CE='#c0392b',CR='#1e8449';const X=x=>90+x*420,Y=t=>320
  if(p>.5)s+=T(X(.25),Y(102.5),'vapeur',{s:15,b:1})+T(X(.72),Y(77),'liquide',{s:15,b:1})+`<line x1="${X(.66)}" y1="${Y(99)}" x2="${X(.5)}" y2="${Y((te(.5)+tr(.5))/2)}" style="stroke:var(--mut)"/><circle cx="${X(.5)}" cy="${Y((te(.5)+tr(.5))/2)}" r="3" style="fill:var(--mut)"/>`+T(X(.66)+4,Y(99)-4,'liquide + vapeur',{s:13,b:1,c:'var(--mut)',a:'start'});
  if(p>.75)s+=T(300,30,'la vapeur est plus riche que le liquide en composé le plus volatil',{s:14,b:1,c:AI});return s}
 const NEW=[
- SF('Débit et conservation','<p>Le <b>débit volumique</b> d’un fluide incompressible se conserve le long d’une canalisation :</p>',['D_{v} = S × v (m³/s)','S₁ v₁ = S₂ v₂ : là où la section diminue, la vitesse augmente']),
- SF('La relation de Bernoulli','<p>Pour un fluide parfait incompressible en écoulement permanent, le long d’une ligne de courant :</p>',[{p:['p + ',{f:['1','2']},' ρ v² + ρ g z = constante']},'effet Venturi : là où v augmente, p diminue']),
- SF('Les pompes','<p>Une pompe fournit de l’énergie au fluide. Sa puissance hydraulique et son rendement :</p>',['P_{hydraulique} = D_{v} × Δp',{p:['η = ',{f:['P_{hydraulique}','P_{électrique}']}]}]),
+ SF('Débit et conservation','<p>Le <b>débit volumique</b> d’un fluide incompressible se conserve le long d’une canalisation :</p>',['Q_{v} = S × v (m³/s)','S₁ v₁ = S₂ v₂ : là où la section diminue, la vitesse augmente']),
+ SF('La relation de Bernoulli','<p>Pour un fluide parfait incompressible en écoulement permanent, le long d’un tube de courant :</p>',[{p:['p + ',{f:['1','2']},' ρ v² + ρ g z = constante']},'effet Venturi : là où v augmente, p diminue']),
+ SF('Les pompes','<p>Une pompe fournit de l’énergie au fluide. Sa puissance hydraulique et son rendement :</p>',['P_{hydraulique} = Q_{v} × Δp',{p:['η = ',{f:['P_{hydraulique}','P_{électrique}']}]}]),
  {title:'Diagramme binaire liquide-vapeur',dur:15,html:'<p>Pour un mélange de deux liquides miscibles, la courbe d’<b>ébullition</b> et la courbe de <b>rosée</b> délimitent les domaines liquide, vapeur et liquide + vapeur. La vapeur qui se forme est plus riche en constituant le plus volatil : c’est le principe de la <b>distillation fractionnée</b>.</p>',frame:binaire}];
 window.CHAP=ST2({n:11,f:'spcl',th:'mouvement',t:'Fluides et distillation',cours:[...CRS(A),...NEW.slice(0,3),NEW[3],...CRS(C).filter(s=>/distill/i.test(s.title||''))],tabs:[...A.tabs.filter(t=>t.id!=='cours'&&t.id!=='labo')]});
 }
