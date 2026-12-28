@@ -9,6 +9,14 @@
    "docs/sti2/fiches/Fiche-ch01-1.pdf"
   ],
   [
+   "Fiche méthode 1.1 : Comment calculer une énergie et une autonomie ?",
+   "docs/sti2/fiches-methode/Fiche-methode-01-1-calculer-une-energie-et-une-autonomie.pdf"
+  ],
+  [
+   "Fiche méthode 1.2 : Comment calculer le rendement d’une chaîne de conversion ?",
+   "docs/sti2/fiches-methode/Fiche-methode-01-2-calculer-le-rendement-dune-chaine-de-conversion.pdf"
+  ],
+  [
    "Activité : Puissance et énergie",
    "docs/sti2/Activite-01-Puissance-et-energie.pdf"
   ],
@@ -25,6 +33,14 @@
   [
    "Fiche : Flux thermique, résistance thermique et isolation d’une paroi",
    "docs/sti2/fiches/Fiche-ch02-1.pdf"
+  ],
+  [
+   "Fiche méthode 2.1 : Comment calculer le flux thermique à travers une paroi ?",
+   "docs/sti2/fiches-methode/Fiche-methode-02-1-calculer-le-flux-thermique-a-travers-une-paroi.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment évaluer une isolation à plusieurs couches ?",
+   "docs/sti2/fiches-methode/Fiche-methode-02-2-evaluer-une-isolation-a-plusieurs-couches.pdf"
   ],
   [
    "Activité : Bilan thermique",
@@ -45,6 +61,14 @@
    "docs/sti2/fiches/Fiche-ch03-1.pdf"
   ],
   [
+   "Fiche méthode 3.1 : Comment calculer l’énergie pour chauffer et changer d’état ?",
+   "docs/sti2/fiches-methode/Fiche-methode-03-1-calculer-lenergie-pour-chauffer-et-changer-detat.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment utiliser un diagramme d’état (P, T) ?",
+   "docs/sti2/fiches-methode/Fiche-methode-03-2-utiliser-un-diagramme-detat-P-T.pdf"
+  ],
+  [
    "Activité : Pompe à chaleur et fluide frigorigène",
    "docs/sti2/Activite-03-Pompe-a-chaleur-et-fluide-frigorigene.pdf"
   ],
@@ -63,6 +87,14 @@
    "docs/sti2/fiches/Fiche-ch04-1.pdf"
   ],
   [
+   "Fiche méthode 4.1 : Comment calculer l’énergie d’un photon ?",
+   "docs/sti2/fiches-methode/Fiche-methode-04-1-calculer-lenergie-dun-photon.pdf"
+  ],
+  [
+   "Fiche méthode 4.2 : Comment calculer le rendement d’une conversion lumineuse ?",
+   "docs/sti2/fiches-methode/Fiche-methode-04-2-calculer-le-rendement-dune-conversion-lumineuse.pdf"
+  ],
+  [
    "TP : Caractéristique et rendement d’une cellule photovoltaïque",
    "docs/sti2/TP-04-Caracteristique-et-rendement-dune-cellule-photovoltaique.pdf"
   ]
@@ -77,6 +109,14 @@
    "docs/sti2/fiches/Fiche-ch05-1.pdf"
   ],
   [
+   "Fiche méthode 5.1 : Comment relier vitesse de rotation et vitesse linéaire ?",
+   "docs/sti2/fiches-methode/Fiche-methode-05-1-relier-vitesse-de-rotation-et-vitesse-lineaire.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment calculer un moment et une puissance mécanique ?",
+   "docs/sti2/fiches-methode/Fiche-methode-05-2-calculer-un-moment-et-une-puissance-mecanique.pdf"
+  ],
+  [
    "Activité : Vitesses lors d’une rotation",
    "docs/sti2/Activite-05-Vitesses-lors-dune-rotation.pdf"
   ]
@@ -89,6 +129,14 @@
   [
    "Fiche : Bilan des forces, principe fondamental de la dynamique et frottements",
    "docs/sti2/fiches/Fiche-ch06-1.pdf"
+  ],
+  [
+   "Fiche méthode 6.1 : Comment utiliser le principe fondamental de la dynamique ?",
+   "docs/sti2/fiches-methode/Fiche-methode-06-1-utiliser-le-principe-fondamental-de-la-dynamique.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment déterminer une force de frottement avec le théorème de l’énergie cinétique ?",
+   "docs/sti2/fiches-methode/Fiche-methode-06-2-determiner-une-force-de-frottement-avec-le-theor.pdf"
   ],
   [
    "TP : Modèle de la chute libre",
@@ -109,6 +157,14 @@
    "docs/sti2/fiches/Fiche-ch07-1.pdf"
   ],
   [
+   "Fiche méthode 7.1 : Comment écrire le fonctionnement d’une pile ou d’une pile à combustible ?",
+   "docs/sti2/fiches-methode/Fiche-methode-07-1-ecrire-le-fonctionnement-dune-pile-ou-dune-pile-.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment faire un bilan de matière à partir du courant débité ?",
+   "docs/sti2/fiches-methode/Fiche-methode-07-2-faire-un-bilan-de-matiere-a-partir-du-courant-de.pdf"
+  ],
+  [
    "TP : Piles et convertisseurs électrochimiques",
    "docs/sti2/TP-07-Piles-et-convertisseurs-electrochimiques.pdf"
   ]
@@ -121,6 +177,14 @@
   [
    "Fiche : pH, couples acide/base et réaction acido-basique",
    "docs/sti2/fiches/Fiche-ch08-1.pdf"
+  ],
+  [
+   "Fiche méthode 8.1 : Comment relier pH et concentration en ions oxonium ?",
+   "docs/sti2/fiches-methode/Fiche-methode-08-1-relier-pH-et-concentration-en-ions-oxonium.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment prévoir le pH après une dilution ?",
+   "docs/sti2/fiches-methode/Fiche-methode-08-2-prevoir-le-pH-apres-une-dilution.pdf"
   ],
   [
    "TP : Mesure du pH et concentration en ion oxonium",
@@ -137,6 +201,14 @@
    "docs/sti2/fiches/Fiche-ch09-1.pdf"
   ],
   [
+   "Fiche méthode 9.1 : Comment écrire une combustion et calculer les masses ?",
+   "docs/sti2/fiches-methode/Fiche-methode-09-1-ecrire-une-combustion-et-calculer-les-masses.pdf"
+  ],
+  [
+   "Fiche méthode 9.2 : Comment calculer l’énergie libérée par une combustion ?",
+   "docs/sti2/fiches-methode/Fiche-methode-09-2-calculer-lenergie-liberee-par-une-combustion.pdf"
+  ],
+  [
    "Activité : Combustion et énergie thermique",
    "docs/sti2/Activite-09-Combustion-et-energie-thermique.pdf"
   ]
@@ -149,6 +221,14 @@
   [
    "Fiche : Célérité, période, fréquence et longueur d’onde",
    "docs/sti2/fiches/Fiche-ch10-1.pdf"
+  ],
+  [
+   "Fiche méthode 10.1 : Comment exploiter un spectre d’amplitude ?",
+   "docs/sti2/fiches-methode/Fiche-methode-10-1-exploiter-un-spectre-damplitude.pdf"
+  ],
+  [
+   "Fiche méthode 10.2 : Comment déterminer la bande de fréquences à transmettre ?",
+   "docs/sti2/fiches-methode/Fiche-methode-10-2-determiner-la-bande-de-frequences-a-transmettre.pdf"
   ]
  ],
  "11": [
@@ -159,6 +239,14 @@
   [
    "Fiche : Intensité sonore, niveau en décibels et atténuation",
    "docs/sti2/fiches/Fiche-ch11-1.pdf"
+  ],
+  [
+   "Fiche méthode 11.1 : Comment calculer un niveau sonore ?",
+   "docs/sti2/fiches-methode/Fiche-methode-11-1-calculer-un-niveau-sonore.pdf"
+  ],
+  [
+   "Fiche méthode 11.2 : Comment distinguer hauteur et timbre avec un spectre ?",
+   "docs/sti2/fiches-methode/Fiche-methode-11-2-distinguer-hauteur-et-timbre-avec-un-spectre.pdf"
   ],
   [
    "TP : Ondes sonores et timbre",
@@ -175,6 +263,14 @@
    "docs/sti2/fiches/Fiche-ch12-1.pdf"
   ],
   [
+   "Fiche méthode 12.1 : Comment relier fréquence, longueur d’onde et antenne ?",
+   "docs/sti2/fiches-methode/Fiche-methode-12-1-relier-frequence-longueur-donde-et-antenne.pdf"
+  ],
+  [
+   "Fiche méthode 12.2 : Comment calculer l’atténuation dans une fibre optique ?",
+   "docs/sti2/fiches-methode/Fiche-methode-12-2-calculer-lattenuation-dans-une-fibre-optique.pdf"
+  ],
+  [
    "Activité : Transmission d’informations par ondes électromagnétiques",
    "docs/sti2/Activite-12-Transmission-dinformations-par-ondes-electromagnetiques.pdf"
   ]
@@ -189,6 +285,14 @@
    "docs/sti2/fiches/Fiche-ch13-1.pdf"
   ],
   [
+   "Fiche méthode 13.1 : Comment calculer des valeurs efficaces et la puissance apparente ?",
+   "docs/sti2/fiches-methode/Fiche-methode-13-1-calculer-des-valeurs-efficaces-et-la-puissance-a.pdf"
+  ],
+  [
+   "Fiche méthode 13.2 : Comment calculer la puissance active et le facteur de puissance ?",
+   "docs/sti2/fiches-methode/Fiche-methode-13-2-calculer-la-puissance-active-et-le-facteur-de-pu.pdf"
+  ],
+  [
    "TP : Mesure de grandeurs caractéristiques de signaux sinusoïdaux",
    "docs/sti2/TP-13-Mesure-de-grandeurs-caracteristiques-de-signaux-sinusoidaux.pdf"
   ]
@@ -201,6 +305,14 @@
   [
    "Fiche : Désintégrations, lois de conservation et demi-vie",
    "docs/sti2/fiches/Fiche-ch14-1.pdf"
+  ],
+  [
+   "Fiche méthode 14.1 : Comment écrire une désintégration radioactive ?",
+   "docs/sti2/fiches-methode/Fiche-methode-14-1-ecrire-une-desintegration-radioactive.pdf"
+  ],
+  [
+   "Fiche méthode 14.2 : Comment utiliser la demi-vie ?",
+   "docs/sti2/fiches-methode/Fiche-methode-14-2-utiliser-la-demi-vie.pdf"
   ]
  ],
  "15": [
@@ -211,6 +323,14 @@
   [
    "Fiche : Fission, fusion, défaut de masse et énergie libérée",
    "docs/sti2/fiches/Fiche-ch15-1.pdf"
+  ],
+  [
+   "Fiche méthode 15.1 : Comment calculer l’énergie libérée par une réaction nucléaire ?",
+   "docs/sti2/fiches-methode/Fiche-methode-15-1-calculer-lenergie-liberee-par-une-reaction-nucle.pdf"
+  ],
+  [
+   "Fiche méthode 15.2 : Comment calculer la masse de combustible d’une centrale nucléaire ?",
+   "docs/sti2/fiches-methode/Fiche-methode-15-2-calculer-la-masse-de-combustible-dune-centrale-n.pdf"
   ]
  ],
  "16": [
@@ -221,6 +341,14 @@
   [
    "Fiche : Pertes en ligne, haute tension et transformateur",
    "docs/sti2/fiches/Fiche-ch16-1.pdf"
+  ],
+  [
+   "Fiche méthode 16.1 : Comment calculer les pertes en ligne ?",
+   "docs/sti2/fiches-methode/Fiche-methode-16-1-calculer-les-pertes-en-ligne.pdf"
+  ],
+  [
+   "Fiche méthode 16.2 : Comment exploiter un transformateur ?",
+   "docs/sti2/fiches-methode/Fiche-methode-16-2-exploiter-un-transformateur.pdf"
   ],
   [
    "Activité : Comment est transportée l’énergie électrique ?",
@@ -243,6 +371,14 @@
   [
    "Fiche : Pression, principe fondamental de l’hydrostatique et transmission des pressions",
    "docs/sti2/fiches/Fiche-ch17-1.pdf"
+  ],
+  [
+   "Fiche méthode 17.1 : Comment calculer une pression et une force pressante ?",
+   "docs/sti2/fiches-methode/Fiche-methode-17-1-calculer-une-pression-et-une-force-pressante.pdf"
+  ],
+  [
+   "Fiche méthode 17.2 : Comment appliquer le principe fondamental de l’hydrostatique ?",
+   "docs/sti2/fiches-methode/Fiche-methode-17-2-appliquer-le-principe-fondamental-de-lhydrostati.pdf"
   ]
  ]
 }
