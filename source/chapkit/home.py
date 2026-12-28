@@ -160,7 +160,7 @@ body.bts .legend{{display:none}}.item.off{{opacity:.55;cursor:not-allowed;font-w
 .soon{{color:var(--mut);font-size:14px;margin:10px 2px}}
 footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 .tabs{{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:14px;margin:12px 0}}
-.tab{{flex:1;min-height:40px;border:0;border-radius:11px;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 10px;white-space:nowrap}}
+.tabs{{flex-wrap:wrap}}.tab{{flex:1 1 auto;min-height:40px;border:0;border-radius:11px;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 10px;white-space:nowrap}}
 .tab b{{font-weight:600;color:var(--mut);font-size:12px;margin-left:2px}}.tab[aria-selected=true]{{background:var(--card);box-shadow:0 1px 3px #0002}}.tab[aria-selected=true] b{{color:var(--acc-ink)}}
 .its{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}}
 .it,.rs{{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.3}}
@@ -197,7 +197,7 @@ g.innerHTML=(D.length?'':`<p class="prep"><b>${{LN[l]}} : en préparation.</b><b
  g.querySelectorAll('button.tile').forEach(b=>{{if(b.classList.contains('soon'))return;b.onclick=()=>{{last=b;open(+b.dataset.i)}}}})}}
 const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
 function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`);
- const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),T={{apprendre:[],methodes:[],labo:[],entrainer:[]}};
+ const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),T={{apprendre:[],methodes:[],labo:[],simu:[],explic:[],entrainer:[]}};
  const add=(t,tag,lab,url,off)=>T[t].push({{tag,lab,url,off}});
  const dl=d=>`docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent(d[0]==='Cours'?'Cours · chapitre '+c.n+' · '+c.t:d[0])}}`;
  const lock=d=>d[2]&&new Date()<new Date(d[2].length>10?d[2]:d[2]+'T00:00:00')?'disponible le '+new Date(d[2].slice(0,10)+'T12:00:00').toLocaleDateString('fr-FR',{{day:'numeric',month:'long'}})+(d[2].length>10?' à '+(+d[2].slice(11,13))+' h'+(d[2].slice(14,16)!=='00'?d[2].slice(14,16):''):''):'';
@@ -212,9 +212,9 @@ function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`)
   else add('apprendre','PDF',L,dl(d),o)}});
  (c.acts||[]).forEach(x=>{{if(x[0]==='manip')add('labo','Paillasse',x[1].replace('Paillasse : ',''),x[2]);else if(x[0]==='anim')add('labo','Animation',x[1].replace('Animation : ',''),x[2]);else add('entrainer','Exercice',x[1].replace('Entraîne-toi : ',''),x[2])}});
  (c.labs||[]).forEach(l=>add('labo','Labo libre',l[0],l[1]));
- (c.py||[]).forEach(d=>add('labo','Python',d[0].replace(/^(Animation|Explication|Programme) : /,''),d[1]));
+ (c.py||[]).forEach(d=>{{const m=d[0].match(/^(Animation|Explication|Programme) : (.*)$/)||[0,'Programme',d[0]];m[1]==='Explication'?add('explic','Explication',m[2],d[1]):add('simu',m[1],m[2],d[1])}});
  (c.ece||[]).forEach(l=>add('entrainer','ECE',l[0],l[1]));
- const NOM={{apprendre:'Apprendre',methodes:'Méthodes',labo:'Labo',entrainer:'S’entraîner'}},K=Object.keys(T).filter(k=>T[k].length);
+ const NOM={{apprendre:'Apprendre',methodes:'Méthodes',labo:'Labo',simu:'Python · simu',explic:'Python · explications',entrainer:'S’entraîner'}},K=Object.keys(T).filter(k=>T[k].length);
  let cur=null;try{{cur=localStorage.getItem('onglet')}}catch(e){{}}if(!K.includes(cur))cur=K[0];
  const tab=k=>{{cur=k;try{{localStorage.setItem('onglet',k)}}catch(e){{}}win.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
   win.querySelector('.its').innerHTML=T[k].map(x=>x.off?`<span class="it off"><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}<small>${{x.off}}</small></span></span>`:`<a class="it" href="${{x.url}}"><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}</span></a>`).join('')}};
