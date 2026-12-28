@@ -1,45 +1,87 @@
 # Fiches méthode — Terminale spécialité (notations des cours de M. Lavielle)
 F = {}
 
-F[7] = dict(n=7, pt=10, chap='Chapitre 7 · Mouvement dans un champ uniforme',
-titre='Comment résoudre un exercice de mécanique ?',
+F[7] = dict(n='7.1', pt=10, chap='Chapitre 7 · Mouvement dans un champ uniforme',
+titre='Comment étudier un mouvement avec la 2\\textsuperscript{e} loi de Newton ?',
 etapes=[
 ('Faire un schéma', 'Repère $(O,x,z)$, position initiale, vecteur vitesse initiale $\\V{v_0}$ et les forces.'),
-('SCHEMA', r'''\begin{tikzpicture}[scale=0.55,>=Stealth]
-\draw[->] (0,0) -- (9.4,0) node[below]{$x$}; \draw[->] (0,0) -- (0,4.4) node[left]{$z$};
+('SCHEMA', r'''\begin{tikzpicture}[scale=0.47,>=Stealth]
+\draw[->] (0,0) -- (9.6,0) node[below]{$x$}; \draw[->] (0,0) -- (0,4.6) node[left]{$z$};
 \draw[line width=0.9pt,dashed] (0,1.4) .. controls (2.8,5.2) and (6,3.8) .. (8.4,0);
 \fill (0,1.4) circle (2.2pt) node[left=2pt]{$M_0$};
 \draw[->,line width=1.1pt] (0,1.4) -- (1.4,2.8) node[above left]{$\V{v_0}$};
 \draw (1.0,1.4) arc (0:45:1.0); \node at (1.45,1.75){\footnotesize$\alpha$};
-\fill (4.4,3.75) circle (2pt);
-\draw[->,line width=1.1pt] (4.4,3.75) -- (4.4,2.45) node[right]{$\V{P}=m\,\V{g}$};
-\draw[<->] (-1.3,0) -- node[left]{$h$} (-1.3,1.4);
-\node[below left] at (0,0){$O$};
+\fill (3.55,3.62) circle (2pt) node[above]{\footnotesize $S$};
+\draw[densely dotted] (3.55,3.62) -- (3.55,0) node[below]{\footnotesize $x_S$};
+\draw[<->] (10.4,0) -- node[right]{\footnotesize flèche $z_S$} (10.4,3.62); \draw[densely dotted] (3.55,3.62) -- (10.4,3.62);
+\fill (8.4,0) circle (2pt); \draw[<->] (0,-0.9) -- node[below]{\footnotesize portée $x_P$} (8.4,-0.9);
+\draw[->,line width=1.1pt] (3.55,3.62) -- (3.55,2.3) node[below right=-1pt,font=\small]{$\V{P}=m\,\V{g}$};
+\draw[<->] (-1.9,0) -- node[left]{$h$} (-1.9,1.4); \node[below left] at (0,0){$O$};
 \end{tikzpicture}''', ''),
-('Définir le système', 'On écrit : « système : la balle, assimilée à un point $M$ de masse $m$ ».'),
-('Choisir le référentiel', 'Référentiel terrestre, supposé galiléen.'),
-('Faire le bilan des forces', 'On liste toutes les forces extérieures : poids $\\V{P}$, réaction, frottements… (en chute libre : le poids seul).'),
+('Définir le système et le référentiel', '« Système : la balle, assimilée à un point $M$ de masse $m$ » ; référentiel terrestre, supposé galiléen.'),
+('Faire le bilan des forces', 'Toutes les forces extérieures : poids $\\V{P}$, frottements… (en chute libre : le poids seul).'),
+('Appliquer la 2\\textsuperscript{e} loi de Newton', '$\\sum\\V{F}_{\\text{ext}} = m\\times\\V{a}$, puis coordonnées de $\\V{a}$ dans le repère.'),
+('Intégrer deux fois', 'Primitives pour $\\V{v}(t)$ puis $\\V{OM}(t)$, avec les conditions initiales $\\V{v}(0) = \\V{v_0}$ et $\\V{OM}(0)$.'),
+('Établir la trajectoire, puis l’exploiter', 'On isole $t$ dans $x(t)$ et on remplace dans $z(t)$ : $z(x)$ est une parabole.'),
 ('CHOIX', 'Que cherche-t-on ?', [
-  ('les équations horaires, la trajectoire, une durée, une position', '2\\textsuperscript{e} loi de Newton', '$\\sum\\V{F}_{\\text{ext}} = m\\times\\V{a}$'),
-  ('une vitesse en un point (sans le temps)', 'Théorème de l’énergie cinétique', '$\\Delta E_c = \\sum W_{AB}(\\V{F}_{\\text{ext}})$')]),
-('Avec Newton : projeter puis intégrer', 'Coordonnées de $\\V{a}$ ; on cherche les primitives pour $\\V{v}$ puis $\\V{OM}$, avec les conditions initiales $\\V{v}(0)=\\V{v_0}$ et $\\V{OM}(0)$.'),
-('Avec le TEC : écrire les travaux', '$E_c = \\tfrac12 m v^2$ ; $W_{AB}(\\V{P}) = m\\,g\\,(z_A - z_B)$ ; puis on isole la vitesse cherchée.'),
-('Vérifier', 'Homogénéité (unités), signe, ordre de grandeur réaliste.'),
+  ('la flèche (hauteur maximale)', 'au sommet $S$', '$v_z(t_S) = 0$, puis $z_S = z(t_S)$'),
+  ('la portée (distance au sol)', 'au point d’impact $P$', '$z(x_P) = 0$, solution positive')]),
+('Vérifier', 'Homogénéité, signes, ordre de grandeur ; $x_S$ est avant $x_P$.'),
 ],
-exemple=('Une balle est lancée depuis une hauteur $h = 2{,}0$ m avec une vitesse $v_0 = 8{,}0~\\mathrm{m.s^{-1}}$ faisant un angle $\\alpha = 45^\\circ$ avec l’horizontale. On néglige les frottements ; $g = 9{,}81~\\mathrm{m.s^{-2}}$.\\\\[2pt]\\textbf{a.} Établir les équations horaires. \\quad \\textbf{b.} Calculer la vitesse de la balle quand elle touche le sol.',
-[('1', 'Schéma ci-contre : origine $O$ au sol, à la verticale du point de lancement : $\\V{OM}(0)\\,(0\\,;\\,h)$.'),
- ('2', 'Système : la balle (point matériel de masse $m$).'),
- ('3', 'Référentiel terrestre, supposé galiléen.'),
- ('4', 'Une seule force : le poids $\\V{P} = m\\,\\V{g}$ (chute libre).'),
- ('5', '\\textbf{a.} On cherche des équations horaires : 2\\textsuperscript{e} loi de Newton. $m\\,\\V{a} = m\\,\\V{g}$ donc $\\V{a} = \\V{g}$ : $a_x = 0$ et $a_z = -g$.'),
- ('5', 'Primitives : $v_x(t) = v_0\\cos\\alpha$ et $v_z(t) = -g\\,t + v_0\\sin\\alpha$, puis\\\\ $x(t) = v_0\\cos\\alpha\\;t$ \\quad et \\quad $z(t) = -\\tfrac12 g\\,t^2 + v_0\\sin\\alpha\\;t + h$.\\\\ Numériquement : $x(t) = 5{,}66\\,t$ et $z(t) = -4{,}91\\,t^2 + 5{,}66\\,t + 2{,}0$.'),
- ('6', '\\textbf{b.} On cherche une vitesse : TEC entre $A$ (lancer) et $B$ (sol), seul le poids travaille :\\\\ $\\tfrac12 m v_B^2 - \\tfrac12 m v_0^2 = m\\,g\\,(z_A - z_B) = m\\,g\\,h$ \\; donc \\; $v_B = \\sqrt{v_0^2 + 2\\,g\\,h}$.'),
- ('7', '$v_B = \\sqrt{8{,}0^2 + 2\\times 9{,}81\\times 2{,}0} \\approx 10~\\mathrm{m.s^{-1}}$ : plus grande que $v_0$, cohérent (la balle descend).')],
-'\\textbf{À retenir :} le TEC donne la vitesse \\textbf{sans passer par le temps} ; Newton donne \\textbf{tout le mouvement} (position et vitesse à chaque instant).'),
+exemple=('Une balle est lancée depuis une hauteur $h = 2{,}0$ m avec une vitesse $v_0 = 8{,}0~\\mathrm{m.s^{-1}}$ faisant un angle $\\alpha = 45^\\circ$ avec l’horizontale. On néglige les frottements ; $g = 9{,}81~\\mathrm{m.s^{-2}}$.\\\\[2pt]\\textbf{a.} Établir les équations horaires et la trajectoire. \\quad \\textbf{b.} Calculer la flèche. \\quad \\textbf{c.} Calculer la portée.',
+[('1', 'Schéma ci-contre : $O$ au sol, à la verticale du lancer : $\\V{OM}(0)\\,(0\\,;\\,h)$.'),
+ ('2', 'Système : la balle ; référentiel terrestre galiléen.'),
+ ('3', 'Une seule force : $\\V{P} = m\\,\\V{g}$ (chute libre).'),
+ ('4', '$m\\,\\V{a} = m\\,\\V{g}$ donc $\\V{a} = \\V{g}$ : $a_x = 0$ et $a_z = -g$.'),
+ ('5', '$v_x = v_0\\cos\\alpha$ ; $v_z = -g\\,t + v_0\\sin\\alpha$ ; \\; $x = v_0\\cos\\alpha\\;t$ ; $z = -\\tfrac12 g\\,t^2 + v_0\\sin\\alpha\\;t + h$.'),
+ ('6', '$t = \\dfrac{x}{v_0\\cos\\alpha}$ \\; donc \\; $z(x) = -\\dfrac{g}{2\\,v_0^2\\cos^2\\alpha}\\,x^2 + \\tan\\alpha\\;x + h$, soit $z = -0{,}153\\,x^2 + x + 2{,}0$.'),
+ ('6', '\\textbf{b.} $v_z = 0$ pour $t_S = \\dfrac{v_0\\sin\\alpha}{g} = 0{,}577$ s ; $z_S = -\\tfrac12\\times9{,}81\\times0{,}577^2 + 5{,}66\\times0{,}577 + 2{,}0 = 3{,}6$ m.'),
+ ('6', '\\textbf{c.} $-0{,}153\\,x^2 + x + 2{,}0 = 0$ : $\\Delta = 1 + 4\\times0{,}153\\times2{,}0 = 2{,}23$ ; $x_P = \\dfrac{-1-\\sqrt{2{,}23}}{-0{,}306} = 8{,}1$ m.'),
+ ('7', '$x_S = 3{,}3$ m $< x_P$ et $z_S > h$ : cohérent.')],
+'\\textbf{À retenir :} la trajectoire $z(x)$ ne contient plus le temps ; pour la portée, on garde la seule racine \\textbf{positive}.'),
 pieges=[
-'Oublier une force dans le bilan, ou en ajouter une qui n’existe pas (la « force du lancer » n’existe plus une fois la balle lâchée).',
-'Oublier les conditions initiales en intégrant : la constante vaut $v_0\\cos\\alpha$, $v_0\\sin\\alpha$, ou $h$, pas zéro.',
-'Se tromper de signe : avec l’axe $z$ vers le haut, $a_z = -g$.',
+'Oublier une force dans le bilan, ou ajouter une « force du lancer » qui n’existe plus une fois la balle lâchée.',
+'Oublier les conditions initiales en intégrant : les constantes valent $v_0\\cos\\alpha$, $v_0\\sin\\alpha$, $h$.',
+'Chercher la flèche avec $z = 0$ ou la portée avec $v_z = 0$ : ce sont deux conditions différentes.',
+])
+
+F[(7, 2)] = dict(n='7.2', pt=10, chap='Chapitre 7 · Mouvement dans un champ uniforme',
+titre='Comment utiliser le théorème de l’énergie cinétique ?',
+etapes=[
+('Faire un schéma', 'Le trajet de $A$ à $B$, l’angle de la pente, les forces appliquées au système.'),
+('SCHEMA', r'''\begin{tikzpicture}[scale=0.62,>=Stealth]
+\draw[line width=1pt] (0,0) -- (8,0) -- (0,2.9) -- cycle;
+\draw (6.9,0) arc (180:160:1.1); \node at (6.45,0.22){\footnotesize $20^\circ$};
+\fill (0.9,2.57) circle (2.2pt) node[above]{$A$}; \fill (6.6,0.51) circle (2.2pt) node[above right]{$B$};
+\fill (3.6,1.6) circle (2pt);
+\draw[->,line width=1.1pt] (3.6,1.6) -- (3.6,0.1) node[below]{$\V{P}$};
+\draw[->,line width=1.1pt] (3.6,1.6) -- (4.08,2.92) node[above]{$\V{R}$};
+\draw[->,line width=1.1pt] (3.6,1.6) -- (2.47,2.01) node[left]{$\V{f}$};
+\draw[densely dotted] (0.9,2.57) -- (-0.7,2.57); \draw[densely dotted] (6.6,0.51) -- (-0.7,0.51); \draw[<->] (-0.5,0.51) -- node[left]{\footnotesize $h$} (-0.5,2.57);
+\end{tikzpicture}''', ''),
+('Définir le système et le référentiel', 'Système : le skieur (point $M$ de masse $m$) ; référentiel terrestre, supposé galiléen.'),
+('Faire le bilan des forces', 'Poids $\\V{P}$, réaction normale $\\V{R}$, frottements $\\V{f}$…'),
+('Calculer le travail de chaque force', '$W_{AB}(\\V{F}) = \\V{F}\\cdot\\V{AB} = F\\times AB\\times\\cos\\theta$ ; poids : $W_{AB}(\\V{P}) = m\\,g\\,(z_A - z_B)$.'),
+('CHOIX', 'Quel est l’angle entre la force et le déplacement ?', [
+  ('force perpendiculaire ($90^\\circ$)', 'travail nul', '$\\V{R}$ ne travaille pas'),
+  ('force opposée ($180^\\circ$)', 'travail résistant', '$W_{AB}(\\V{f}) = -f\\times AB$')]),
+('Écrire le théorème', '$\\Delta E_c = E_c(B) - E_c(A) = \\sum W_{AB}(\\V{F}_{\\text{ext}})$ avec $E_c = \\tfrac12 m v^2$.'),
+('Isoler l’inconnue', 'On isole $v_B$ (ou la force, ou la distance cherchée).'),
+('Vérifier', 'Énergies en J ; un travail résistant est négatif ; on compare au cas sans frottement.'),
+],
+exemple=('Un skieur de masse $m = 70$ kg descend une piste rectiligne $AB = 100$ m inclinée de $20^\\circ$. Il passe en $A$ à $v_A = 2{,}0~\\mathrm{m.s^{-1}}$. Les frottements sont modélisés par une force constante $f = 50$ N opposée au mouvement ; $g = 9{,}81~\\mathrm{m.s^{-2}}$.\\\\[2pt]Calculer sa vitesse en $B$.',
+[('1', 'Dénivelé : $h = z_A - z_B = AB\\times\\sin20^\\circ = 34{,}2$ m.'),
+ ('2', 'Système : le skieur ; référentiel terrestre galiléen.'),
+ ('3', 'Forces : $\\V{P}$, $\\V{R}$, $\\V{f}$.'),
+ ('4', '$W_{AB}(\\V{P}) = 70\\times9{,}81\\times34{,}2 = 2{,}35\\times10^{4}$ J ; $W_{AB}(\\V{R}) = 0$ ; $W_{AB}(\\V{f}) = -50\\times100 = -5{,}0\\times10^{3}$ J.'),
+ ('5', '$\\tfrac12 m v_B^2 - \\tfrac12 m v_A^2 = W_{AB}(\\V{P}) + W_{AB}(\\V{f})$.'),
+ ('6', '$v_B = \\sqrt{v_A^2 + \\dfrac{2}{m}\\left(W_{AB}(\\V{P}) + W_{AB}(\\V{f})\\right)} = \\sqrt{2{,}0^2 + \\dfrac{2\\times1{,}85\\times10^{4}}{70}} = 23~\\mathrm{m.s^{-1}}$.'),
+ ('7', 'Sans frottement, on trouverait $26~\\mathrm{m.s^{-1}}$ : les frottements ralentissent, cohérent.')],
+'\\textbf{À retenir :} le théorème de l’énergie cinétique donne une vitesse \\textbf{sans passer par le temps} ; pour la trajectoire, on utilise Newton.'),
+pieges=[
+'Utiliser la longueur de la piste $AB$ dans $W_{AB}(\\V{P})$ : c’est le dénivelé $z_A - z_B$ qui compte.',
+'Oublier le signe moins du travail des frottements.',
+'Oublier $E_c(A)$ quand le système ne part pas du repos.',
 ])
 
 F[1] = dict(n=1, chap='Chapitre 1 · Réactions acide-base',
