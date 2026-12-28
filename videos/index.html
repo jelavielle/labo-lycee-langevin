@@ -19,7 +19,11 @@ header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600}
 h1 b{color:var(--jaune);font-weight:600}
 header p{margin:0;color:var(--mut);max-width:70ch}
-nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+@media (max-width:700px){.bar{position:static}}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav#lv.wrap{padding-top:12px;padding-bottom:10px}
+nav#nav.wrap{padding-bottom:12px}
 nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:flex;align-items:center}
 nav a[aria-current]{background:var(--bleu);color:#0e1117;border-color:var(--bleu);font-weight:600}
 </style>
@@ -27,10 +31,10 @@ nav a[aria-current]{background:var(--bleu);color:#0e1117;border-color:var(--bleu
 <h1>Vidéos animées · <b id="lvname">Terminale spé</b></h1>
 <p>Pour chaque chapitre : d’abord les rappels de maths et des années précédentes, puis le cours découpé en courtes vidéos.</p>
 </header>
-<nav class="wrap" id="lv"></nav>
-<nav class="wrap" id="nav" style="top:62px"></nav>
+<div class="bar"><nav class="wrap" id="lv"></nav>
+<nav class="wrap" id="nav"></nav></div>
 <style>
-main{padding:26px 0 60px}
+main.wrap{padding-top:24px;padding-bottom:60px}
 h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 4px}
 .kick{color:var(--bleu);font-size:14px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
@@ -56,7 +60,6 @@ function show(){
   lvn.textContent=L.n;
   lv.innerHTML=D.map(x=>`<a href="#${x.k}-${x.ch[0].id}"${x===L?' aria-current="page"':''}>${esc(x.n)}</a>`).join('');
   nav.innerHTML=L.ch.map(x=>`<a href="#${L.k}-${x.id}"${x===c?' aria-current="page"':''}>${esc(lab(x))}</a>`).join('');
-  nav.querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
   main.innerHTML=`<h2>${esc(typeof c.l==='number'?'Chapitre '+c.l:c.l)} · ${esc(c.t)}</h2><p class="kick">${esc(L.n)} · ${c.v.length} vidéo${c.v.length>1?'s':''}</p><div class="grid">`+
    c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="v/${s}.mp4#t=1.5"></video><div><small>${k+1} · ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
    `<div class="nav2">${i>0?`<a href="#${L.k}-${L.ch[i-1].id}">← ${esc(lab(L.ch[i-1]))}</a>`:'<span></span>'}${i<L.ch.length-1?`<a href="#${L.k}-${L.ch[i+1].id}">${esc(lab(L.ch[i+1]))} →</a>`:''}</div>`;
