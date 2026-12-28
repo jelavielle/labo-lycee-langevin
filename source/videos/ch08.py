@@ -66,7 +66,7 @@ class C08V2(Lecon):
         g = mt(r"\mathcal{G}=G\,\frac{M}{d^{2}}", size=52).shift(RIGHT * 4.5)
         self.play(Write(g))
         self.legende("Le champ est dirigé vers le centre de l'astre et diminue avec la distance.")
-        self.bilan([r"F=G\frac{mM}{d^2}", tx(r"Vecteur : $\vec F = -G\dfrac{mM}{d^2}\,\vec u$ (attractive)")])
+        self.bilan([r"F=G\frac{mM}{d^2}", tx(r"Vecteur : $\overrightarrow{F} = -G\dfrac{mM}{d^2}\,\overrightarrow{u}$ (attractive)")])
 
 
 class C08V3(Lecon):
@@ -129,20 +129,20 @@ class C08V4(Lecon):
         un = always_redraw(lambda: Arrow(P(), P() + 1.0 * normalize(T.get_center() - P()), buff=0, color=ROUGE, stroke_width=5))
         ut = always_redraw(lambda: Arrow(P(), P() + 1.0 * np.array([-np.sin(th.get_value()), np.cos(th.get_value()), 0]), buff=0, color=JAUNE, stroke_width=5))
         self.add(s, un, ut)
-        lg = VGroup(tx(r"$\vec u_n$ : vers le centre", 30, ROUGE), tx(r"$\vec u_t$ : sens du mouvement", 30, JAUNE)).arrange(DOWN, aligned_edge=LEFT).shift(RIGHT * 3.6 + UP * 1.5)
+        lg = VGroup(tx(r"$\overrightarrow{u_n}$ : vers le centre", 30, ROUGE), tx(r"$\overrightarrow{u_t}$ : sens du mouvement", 30, JAUNE)).arrange(DOWN, aligned_edge=LEFT).shift(RIGHT * 3.6 + UP * 1.5)
         self.play(FadeIn(lg), th.animate.set_value(2.5), run_time=3)
-        self.legende(r"La seule force, l'attraction de la Terre, est dirigée selon $\vec u_n$.")
+        self.legende(r"La seule force, l'attraction de la Terre, est dirigée selon $\overrightarrow{u_n}$.")
         self.efface()
         self.titre_haut("Appliquer la deuxième loi de Newton")
-        self.derivation([(r"G\frac{m\,M_T}{r^{2}}\,\vec u_n=m\,\vec a", r"Système : le satellite ; référentiel géocentrique, supposé galiléen."),
-                         (r"\vec a=G\frac{M_T}{r^{2}}\,\vec u_n", r"L'accélération est radiale : $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$, le mouvement est \textbf{uniforme}."),
-                         (r"\frac{v^{2}}{r}=G\frac{M_T}{r^{2}}", r"Selon $\vec u_n$ : $a_n = \dfrac{v^2}{r}$."),
-                         (r"v=\sqrt{\frac{G\,M_T}{r}}", r"$r = R_T + h$ : la vitesse ne dépend pas de la masse du satellite.")], size=52)
+        self.derivation([(r"G\frac{m\,M_T}{R^{2}}\,\overrightarrow{u_n}=m\,\overrightarrow{a}", r"Système : le satellite ; référentiel géocentrique, supposé galiléen."),
+                         (r"\overrightarrow{a}=G\frac{M_T}{R^{2}}\,\overrightarrow{u_n}", r"L'accélération est radiale : $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$, le mouvement est \textbf{uniforme}."),
+                         (r"\frac{v^{2}}{R}=G\frac{M_T}{R^{2}}", r"Selon $\overrightarrow{u_n}$ : $a_n = \dfrac{v^2}{R}$."),
+                         (r"v=\sqrt{\frac{G\,M_T}{R}}", r"$R = R_T + h$ : la vitesse ne dépend pas de la masse du satellite.")], size=52)
         self.efface()
         self.titre_haut("La période de révolution")
-        self.derivation([(r"T=\frac{2\pi r}{v}", "Un tour : la circonférence parcourue à vitesse constante."),
-                         (r"T=2\pi\sqrt{\frac{r^{3}}{G\,M_T}}", r"On remplace $v$.")])
-        self.bilan([tx("Orbite circulaire : mouvement uniforme"), r"v=\sqrt{\frac{GM}{r}}", r"T=2\pi\sqrt{\frac{r^3}{GM}}"])
+        self.derivation([(r"T=\frac{2\pi R}{v}", "Un tour : la circonférence parcourue à vitesse constante."),
+                         (r"T=2\pi\sqrt{\frac{R^{3}}{G\,M_T}}", r"On remplace $v$.")])
+        self.bilan([tx("Orbite circulaire : mouvement uniforme"), r"v=\sqrt{\frac{GM}{R}}", r"T=2\pi\sqrt{\frac{R^3}{GM}}"])
 
 
 class C08V5(Lecon):
@@ -151,9 +151,9 @@ class C08V5(Lecon):
     def construct(self):
         self.ouverture()
         self.titre_haut("Démontrer la troisième loi")
-        self.derivation([(r"T=2\pi\sqrt{\frac{r^{3}}{G\,M}}", "Résultat de l'orbite circulaire."),
-                         (r"T^{2}=\frac{4\pi^{2}\,r^{3}}{G\,M}", "On élève au carré."),
-                         (r"\frac{T^{2}}{r^{3}}=\frac{4\pi^{2}}{G\,M}", r"Le rapport ne dépend que de la masse de l'astre attracteur.")])
+        self.derivation([(r"T=2\pi\sqrt{\frac{R^{3}}{G\,M}}", "Résultat de l'orbite circulaire."),
+                         (r"T^{2}=\frac{4\pi^{2}\,R^{3}}{G\,M}", "On élève au carré."),
+                         (r"\frac{T^{2}}{R^{3}}=\frac{4\pi^{2}}{G\,M}", r"Le rapport ne dépend que de la masse de l'astre attracteur.")])
         self.efface()
         self.titre_haut("Le satellite géostationnaire")
         T = Circle(radius=1.0, color=BLEU, fill_opacity=0.5)
@@ -168,7 +168,7 @@ class C08V5(Lecon):
         self.legende("Il tourne dans le plan de l'équateur, dans le même sens que la Terre, avec la même période.")
         self.efface()
         self.titre_haut("Son altitude")
-        self.derivation([(r"r=\left(\frac{G\,M_T\,T^{2}}{4\pi^{2}}\right)^{1/3}", r"On isole $r$, avec $T = 86\,164$ s (un jour sidéral)."),
-                         (r"r\approx 4{,}22\times10^{7}\ \mathrm{m}", "Application numérique."),
-                         (r"h=r-R_T\approx 36\,000\ \mathrm{km}", "Il paraît immobile au-dessus d'un point de l'équateur.")])
-        self.bilan([r"\frac{T^2}{r^3}=\frac{4\pi^2}{GM}", tx("Géostationnaire : plan équatorial, période d'un jour sidéral"), tx(r"Altitude $\approx 36\,000$ km")])
+        self.derivation([(r"R=\left(\frac{G\,M_T\,T^{2}}{4\pi^{2}}\right)^{1/3}", r"On isole $R$, avec $T = 86\,164$ s (un jour sidéral)."),
+                         (r"R\approx 4{,}22\times10^{7}\ \mathrm{m}", "Application numérique."),
+                         (r"h=R-R_T\approx 36\,000\ \mathrm{km}", "Il paraît immobile au-dessus d'un point de l'équateur.")])
+        self.bilan([r"\frac{T^2}{R^3}=\frac{4\pi^2}{GM}", tx("Géostationnaire : plan équatorial, période d'un jour sidéral"), tx(r"Altitude $\approx 36\,000$ km")])

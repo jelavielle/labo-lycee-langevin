@@ -32,14 +32,14 @@ class S204V3(Auto):
         b = Rectangle(width=1.6, height=0.8, color=ORANGE, fill_opacity=0.6).next_to(tab, UP, buff=0)
         self.play(Create(tab), FadeIn(b))
         P = Arrow(b.get_center(), b.get_center() + DOWN * 1.6, buff=0, color=ROUGE, stroke_width=6); R = Arrow(b.get_center(), b.get_center() + UP * 1.6, buff=0, color=BLEU, stroke_width=6)
-        self.play(GrowArrow(P), Write(mt(r"\vec P", size=40, color=ROUGE).next_to(P.get_end(), RIGHT)))
-        self.play(GrowArrow(R), Write(mt(r"\vec R", size=40, color=BLEU).next_to(R.get_end(), RIGHT)))
+        self.play(GrowArrow(P), Write(mt(r"\overrightarrow{P}", size=40, color=ROUGE).next_to(P.get_end(), RIGHT)))
+        self.play(GrowArrow(R), Write(mt(r"\overrightarrow{R}", size=40, color=BLEU).next_to(R.get_end(), RIGHT)))
         self.legende("Un livre posé sur une table : le poids et la réaction du support se compensent.")
 
     SPEC = [("t", "Modéliser par un vecteur force"), ("x", livre),
-            ("e",), ("t", "Le principe des actions réciproques"), ("c", [r"\vec F_{A/B}=-\vec F_{B/A}"], {"size": 60, "align": ORIGIN}),
+            ("e",), ("t", "Le principe des actions réciproques"), ("c", [r"\overrightarrow{F}_{A/B}=-\overrightarrow{F}_{B/A}"], {"size": 60, "align": ORIGIN}),
             ("l", "Si A agit sur B, B agit sur A avec une force de même valeur, de même direction et de sens opposé."),
-            ("b", [tx("Force : point d'application, direction, sens, valeur (N)"), r"\vec F_{A/B}=-\vec F_{B/A}"])]
+            ("b", [tx("Force : point d'application, direction, sens, valeur (N)"), r"\overrightarrow{F}_{A/B}=-\overrightarrow{F}_{B/A}"])]
 
 
 class S204V4(Auto):
@@ -47,4 +47,4 @@ class S204V4(Auto):
     SPEC = [("t", "Forces et mouvement"),
             ("c", [tx("Si les forces se compensent, le système est immobile ou en mouvement rectiligne uniforme."), tx("Réciproquement, un tel mouvement signifie que les forces se compensent.")], {"size": 40}),
             ("l", "Dans un bus qui freine, le passager continue tout droit : c'est l'inertie."),
-            ("b", [r"\sum\vec F=\vec 0\iff\text{immobile ou MRU}"])]
+            ("b", [r"\sum\overrightarrow{F}=\overrightarrow{0}\iff\text{immobile ou MRU}"])]

@@ -26,7 +26,7 @@ class C06V1(Lecon):
         self.play(Create(hx), Create(hy))
         lx_ = mt("u_x=4", size=34, color=BLEU).next_to(hx, DOWN); ly_ = mt("u_y=3", size=34, color=ROUGE).next_to(hy, RIGHT)
         self.play(Write(lx_), Write(ly_))
-        n = mt(r"\|\vec u\|=\sqrt{u_x^2+u_y^2}=\sqrt{16+9}=5", size=40).shift(RIGHT * 3.4 + UP * 1.5)
+        n = mt(r"\|\overrightarrow{u}\|=\sqrt{u_x^2+u_y^2}=\sqrt{16+9}=5", size=40).shift(RIGHT * 3.4 + UP * 1.5)
         self.play(Write(n))
         self.legende("Pythagore donne la norme à partir des coordonnées.")
         self.efface()
@@ -35,7 +35,7 @@ class C06V1(Lecon):
                      for a, b in [("k", "0"), ("a\\,t", "a"), ("t^{2}", "2\\,t"), ("t^{n}", "n\\,t^{n-1}"), ("\\cos(\\omega t)", "-\\omega\\sin(\\omega t)"), ("\\sin(\\omega t)", "\\omega\\cos(\\omega t)")]]).arrange(DOWN, buff=0.35, aligned_edge=LEFT).shift(DOWN * 0.2)
         self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.3) for r in T], lag_ratio=0.3), run_time=3)
         self.legende(r"Exemple : $x(t) = 3t^2 + 2t + 1$ donne $x'(t) = 6t + 2$.")
-        self.bilan([r"\|\vec u\|=\sqrt{u_x^2+u_y^2}", r"(t^{n})'=n\,t^{n-1}", r"(\cos\omega t)'=-\omega\sin\omega t"])
+        self.bilan([r"\|\overrightarrow{u}\|=\sqrt{u_x^2+u_y^2}", r"(t^{n})'=n\,t^{n-1}", r"(\cos\omega t)'=-\omega\sin\omega t"])
 
 
 class C06V2(Lecon):
@@ -58,10 +58,10 @@ class C06V2(Lecon):
         labs = VGroup(*[mt(f"M_{i}", size=28).next_to(p, DOWN, buff=0.15) for i, p in enumerate(pts)])
         self.play(LaggedStart(*[FadeIn(d) for d in ds], lag_ratio=0.15), Write(labs))
         v = Arrow(pts[2], pts[2] + (pts[3] - pts[1]) * 0.9, buff=0, color=JAUNE, stroke_width=6)
-        lv = mt(r"\vec v_2", size=40, color=JAUNE).next_to(v.get_end(), UP)
+        lv = mt(r"\overrightarrow{v}_2", size=40, color=JAUNE).next_to(v.get_end(), UP)
         self.play(GrowArrow(v), Write(lv))
-        self.legende(r"$\vec v_2 \approx \dfrac{\overrightarrow{M_1M_3}}{2\,\Delta t}$ : tangent à la trajectoire, dans le sens du mouvement.")
-        self.bilan([tx("Référentiel : solide de référence + repère + horloge"), r"\vec v_i\approx\frac{\overrightarrow{M_{i-1}M_{i+1}}}{2\,\Delta t}"])
+        self.legende(r"$\overrightarrow{v}_2 \approx \dfrac{\overrightarrow{M_1M_3}}{2\,\Delta t}$ : tangent à la trajectoire, dans le sens du mouvement.")
+        self.bilan([tx("Référentiel : solide de référence + repère + horloge"), r"\overrightarrow{v}_i\approx\frac{\overrightarrow{M_{i-1}M_{i+1}}}{2\,\Delta t}"])
 
 
 class C06V3(Lecon):
@@ -81,15 +81,15 @@ class C06V3(Lecon):
         dot = always_redraw(lambda: Dot(M(), color=WHITE))
         vv = always_redraw(lambda: Arrow(M(), M() + 1.1 * normalize(np.array([1, -0.4 * (t.get_value() - 3), 0])), buff=0, color=JAUNE, stroke_width=6))
         self.play(GrowArrow(om), FadeIn(dot))
-        l = mt(r"\overrightarrow{OM}(t)=x(t)\,\vec\imath+y(t)\,\vec\jmath", size=40, color=BLEU).to_corner(UR).shift(DOWN * 0.8)
+        l = mt(r"\overrightarrow{OM}(t)=x(t)\,\overrightarrow{\imath}+y(t)\,\overrightarrow{\jmath}", size=40, color=BLEU).to_corner(UR).shift(DOWN * 0.8)
         self.play(Write(l))
         self.add(vv)
         self.play(t.animate.set_value(6), run_time=4)
         self.legende(r"Le vecteur vitesse (en jaune) est toujours \textbf{tangent} à la trajectoire.")
         self.efface()
         self.titre_haut("Dériver pour passer de l'un à l'autre")
-        g = VGroup(mt(vec("OM"), size=56, color=BLEU), mt(r"\vec v=\frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}", size=56, color=JAUNE),
-                   mt(r"\vec a=\frac{\mathrm{d}\vec v}{\mathrm{d}t}", size=56, color=ROUGE)).arrange(RIGHT, buff=1.4)
+        g = VGroup(mt(vec("OM"), size=56, color=BLEU), mt(r"\overrightarrow{v}=\frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}", size=56, color=JAUNE),
+                   mt(r"\overrightarrow{a}=\frac{\mathrm{d}\overrightarrow{v}}{\mathrm{d}t}", size=56, color=ROUGE)).arrange(RIGHT, buff=1.4)
         ars = VGroup(Arrow(g[0].get_right(), g[1].get_left(), color=GRIS), Arrow(g[1].get_right(), g[2].get_left(), color=GRIS))
         lab = VGroup(tx("dériver", 28, GRIS).next_to(ars[0], UP), tx("dériver", 28, GRIS).next_to(ars[1], UP))
         self.play(Write(g[0])); self.play(GrowArrow(ars[0]), FadeIn(lab[0]), Write(g[1])); self.play(GrowArrow(ars[1]), FadeIn(lab[1]), Write(g[2]))
@@ -99,7 +99,7 @@ class C06V3(Lecon):
         self.derivation([(r"x(t)=2t^2+3t\qquad y(t)=5", "Équations horaires du mouvement."),
                          (r"v_x(t)=4t+3\qquad v_y(t)=0", r"On dérive chaque coordonnée."),
                          (r"a_x=4\ \mathrm{m\cdot s^{-2}}\qquad a_y=0", "On dérive encore : accélération constante.")])
-        self.bilan([r"\vec v=\frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}\qquad v_x=\frac{\mathrm{d}x}{\mathrm{d}t}", r"\vec a=\frac{\mathrm{d}\vec v}{\mathrm{d}t}\qquad a_x=\frac{\mathrm{d}v_x}{\mathrm{d}t}"])
+        self.bilan([r"\overrightarrow{v}=\frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}\qquad v_x=\frac{\mathrm{d}x}{\mathrm{d}t}", r"\overrightarrow{a}=\frac{\mathrm{d}\overrightarrow{v}}{\mathrm{d}t}\qquad a_x=\frac{\mathrm{d}v_x}{\mathrm{d}t}"])
 
 
 class C06V4(Lecon):
@@ -116,10 +116,10 @@ class C06V4(Lecon):
         s = 0.55
         v3 = Arrow(P[3], P[3] + s * (P[4] - P[2]), buff=0, color=JAUNE, stroke_width=6)
         v5 = Arrow(P[5], P[5] + s * (P[6] - P[4]), buff=0, color=JAUNE, stroke_width=6)
-        l3 = mt(r"\vec v_3", size=34, color=JAUNE).next_to(v3.get_end(), UP, buff=0.1); l5 = mt(r"\vec v_5", size=34, color=JAUNE).next_to(v5.get_end(), RIGHT, buff=0.1)
+        l3 = mt(r"\overrightarrow{v}_3", size=34, color=JAUNE).next_to(v3.get_end(), UP, buff=0.1); l5 = mt(r"\overrightarrow{v}_5", size=34, color=JAUNE).next_to(v5.get_end(), RIGHT, buff=0.1)
         self.play(Create(DashedLine(P[2], P[4], color=GRIS)))
         self.play(GrowArrow(v3), Write(l3))
-        self.legende(r"$\vec v_3 = \dfrac{\overrightarrow{M_2M_4}}{2\Delta t}$ : on trace une flèche parallèle à $M_2M_4$, avec une échelle.")
+        self.legende(r"$\overrightarrow{v}_3 = \dfrac{\overrightarrow{M_2M_4}}{2\Delta t}$ : on trace une flèche parallèle à $M_2M_4$, avec une échelle.")
         self.play(Create(DashedLine(P[4], P[6], color=GRIS)), GrowArrow(v5), Write(l5))
         self.efface(ds, ls, v3, v5, l3, l5)
         self.titre_haut("Le vecteur accélération")
@@ -127,13 +127,13 @@ class C06V4(Lecon):
         self.play(TransformFromCopy(v5, dv))
         d = Arrow(v3.get_end(), dv.get_end(), buff=0, color=ROUGE, stroke_width=6)
         self.play(GrowArrow(d))
-        ld = mt(r"\Delta\vec v", size=34, color=ROUGE).next_to(d, RIGHT, buff=0.1)
+        ld = mt(r"\Delta\overrightarrow{v}", size=34, color=ROUGE).next_to(d, RIGHT, buff=0.1)
         self.play(Write(ld))
         a4 = Arrow(P[4], P[4] + 1.3 * normalize(d.get_end() - d.get_start()), buff=0, color=ROUGE, stroke_width=6)
-        la = mt(r"\vec a_4", size=34, color=ROUGE).next_to(a4.get_end(), LEFT, buff=0.1)
+        la = mt(r"\overrightarrow{a}_4", size=34, color=ROUGE).next_to(a4.get_end(), LEFT, buff=0.1)
         self.play(GrowArrow(a4), Write(la))
-        self.legende(r"$\vec a_4 = \dfrac{\vec v_5 - \vec v_3}{2\,\Delta t}$ : ici il est vertical, vers le bas.")
-        self.bilan([r"\vec v_i=\frac{\overrightarrow{M_{i-1}M_{i+1}}}{2\Delta t}", r"\vec a_i=\frac{\vec v_{i+1}-\vec v_{i-1}}{2\Delta t}"])
+        self.legende(r"$\overrightarrow{a}_4 = \dfrac{\overrightarrow{v}_5 - \overrightarrow{v}_3}{2\,\Delta t}$ : ici il est vertical, vers le bas.")
+        self.bilan([r"\overrightarrow{v}_i=\frac{\overrightarrow{M_{i-1}M_{i+1}}}{2\Delta t}", r"\overrightarrow{a}_i=\frac{\overrightarrow{v}_{i+1}-\overrightarrow{v}_{i-1}}{2\Delta t}"])
 
 
 class C06V5(Lecon):
@@ -146,8 +146,8 @@ class C06V5(Lecon):
         rail2 = rail.copy().shift(DOWN * 2)
         self.play(Create(rail), Create(rail2))
         a = Dot(rail.get_start() + RIGHT * 0.5, color=BLEU, radius=0.15); b = Dot(rail2.get_start() + RIGHT * 0.5, color=ROUGE, radius=0.15)
-        la = tx(r"uniforme : $\vec v$ constant, $\vec a = \vec 0$", 32, BLEU).next_to(rail, UP)
-        lb = tx(r"uniformément accéléré : $\vec a$ constant", 32, ROUGE).next_to(rail2, UP)
+        la = tx(r"uniforme : $\overrightarrow{v}$ constant, $\overrightarrow{a} = \overrightarrow{0}$", 32, BLEU).next_to(rail, UP)
+        lb = tx(r"uniformément accéléré : $\overrightarrow{a}$ constant", 32, ROUGE).next_to(rail2, UP)
         self.play(FadeIn(a), FadeIn(b), FadeIn(la), FadeIn(lb))
         t = ValueTracker(0)
         a.add_updater(lambda m: m.move_to(rail.get_start() + RIGHT * (0.5 + 2.2 * t.get_value())))
@@ -166,11 +166,11 @@ class C06V5(Lecon):
         v = always_redraw(lambda: Arrow(Mp(), Mp() + 1.5 * np.array([-np.sin(th.get_value()), np.cos(th.get_value()), 0]), buff=0, color=JAUNE, stroke_width=6))
         a = always_redraw(lambda: Arrow(Mp(), Mp() + 1.2 * normalize(C.get_center() - Mp()), buff=0, color=ROUGE, stroke_width=6))
         self.add(dot, v, a)
-        f = VGroup(tx(r"$\vec v$ : tangent, $v$ constante", 32, JAUNE), tx(r"$\vec a$ : vers le centre", 32, ROUGE),
+        f = VGroup(tx(r"$\overrightarrow{v}$ : tangent, $v$ constante", 32, JAUNE), tx(r"$\overrightarrow{a}$ : vers le centre", 32, ROUGE),
                    mt(r"a=\frac{v^{2}}{R}", size=52, color=ROUGE)).arrange(DOWN, buff=0.4, aligned_edge=LEFT).shift(RIGHT * 3.6)
         self.play(th.animate.set_value(TAU), FadeIn(f[0]), run_time=4, rate_func=linear)
         self.play(FadeIn(f[1]), Write(f[2]))
         self.legende(r"La vitesse garde la même valeur mais change de direction : l'accélération est \textbf{centripète}.")
-        self.legende(r"Dans le repère de Frenet : $\vec a = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\vec u_t + \dfrac{v^2}{R}\,\vec u_n$.")
-        self.bilan([tx(r"Rectiligne uniforme : $\vec a = \vec 0$"), tx(r"Uniformément accéléré : $\vec a$ constant"),
-                    r"\text{Circulaire uniforme : }a=\frac{v^{2}}{R}\ \text{vers le centre}", r"\vec a=\frac{\mathrm{d}v}{\mathrm{d}t}\vec u_t+\frac{v^2}{R}\vec u_n"])
+        self.legende(r"Dans le repère de Frenet : $\overrightarrow{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\overrightarrow{u_t} + \dfrac{v^2}{R}\,\overrightarrow{u_n}$.")
+        self.bilan([tx(r"Rectiligne uniforme : $\overrightarrow{a} = \overrightarrow{0}$"), tx(r"Uniformément accéléré : $\overrightarrow{a}$ constant"),
+                    r"\text{Circulaire uniforme : }a=\frac{v^{2}}{R}\ \text{vers le centre}", r"\overrightarrow{a}=\frac{\mathrm{d}v}{\mathrm{d}t}\overrightarrow{u_t}+\frac{v^2}{R}\overrightarrow{u_n}"])

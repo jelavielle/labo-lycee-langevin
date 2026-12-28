@@ -42,8 +42,8 @@ class S203V4(Auto):
         P = [np.array([-5.5 + 1.5 * i, 2.0 - 0.08 * i * i, 0]) for i in range(8)]
         self.play(LaggedStart(*[FadeIn(Dot(p, color=WHITE)) for p in P], lag_ratio=0.1))
         v = Arrow(P[3], P[3] + 0.9 * (P[4] - P[3]), buff=0, color=JAUNE, stroke_width=6)
-        self.play(GrowArrow(v), Write(mt(r"\vec v_3", size=38, color=JAUNE).next_to(v.get_end(), UP)))
-        self.legende(r"$\vec v_3 = \dfrac{\overrightarrow{M_3M_4}}{\Delta t}$ : direction de $M_3M_4$, sens du mouvement, valeur $v = \dfrac{M_3M_4}{\Delta t}$.")
+        self.play(GrowArrow(v), Write(mt(r"\overrightarrow{v}_3", size=38, color=JAUNE).next_to(v.get_end(), UP)))
+        self.legende(r"$\overrightarrow{v}_3 = \dfrac{\overrightarrow{M_3M_4}}{\Delta t}$ : direction de $M_3M_4$, sens du mouvement, valeur $v = \dfrac{M_3M_4}{\Delta t}$.")
 
     SPEC = [("t", "Sur une chronophotographie"), ("x", chrono),
-            ("b", [r"\vec v_i=\frac{\overrightarrow{M_iM_{i+1}}}{\Delta t}", tx("Trajectoire : ensemble des positions successives")])]
+            ("b", [r"\overrightarrow{v}_i=\frac{\overrightarrow{M_iM_{i+1}}}{\Delta t}", tx("Trajectoire : ensemble des positions successives")])]

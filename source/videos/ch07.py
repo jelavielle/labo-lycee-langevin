@@ -26,7 +26,7 @@ class C07V1(Lecon):
         hy = Arrow(O, O + UP * 4 * np.sin(0.7), buff=0, color=ROUGE, stroke_width=5)
         arc = Arc(radius=0.9, start_angle=0, angle=0.7, arc_center=O, color=WHITE)
         la = mt(r"\alpha", size=36).move_to(O + 1.2 * np.array([np.cos(0.35), np.sin(0.35), 0]))
-        self.play(GrowArrow(v), Write(mt(r"\vec v_0", size=40, color=JAUNE).next_to(v.get_end(), UR, buff=0.1)))
+        self.play(GrowArrow(v), Write(mt(r"\overrightarrow{v}_0", size=40, color=JAUNE).next_to(v.get_end(), UR, buff=0.1)))
         self.play(Create(arc), Write(la))
         self.play(GrowArrow(hx), GrowArrow(hy))
         f = VGroup(mt(r"v_{0x}=v_0\cos\alpha", size=46, color=BLUE_B), mt(r"v_{0y}=v_0\sin\alpha", size=46, color=ROUGE)).arrange(DOWN, buff=0.4, aligned_edge=LEFT).shift(RIGHT * 3.3)
@@ -42,19 +42,19 @@ class C07V2(Lecon):
         self.ouverture()
         self.titre_haut("Deux champs uniformes")
         g = VGroup(*[Arrow(UP * 0.6, DOWN * 0.6, color=BLEU, buff=0).shift([x, 0.6, 0]) for x in np.linspace(-6, -1.5, 5)])
-        lg = mt(r"\vec P=m\,\vec g", size=46, color=BLEU).next_to(g, DOWN, buff=0.5)
+        lg = mt(r"\overrightarrow{P}=m\,\overrightarrow{g}", size=46, color=BLEU).next_to(g, DOWN, buff=0.5)
         pa = Line(UP * 1.5, UP * 1.5 + RIGHT * 4, color=ROUGE, stroke_width=6).shift(RIGHT * 1.2); pb = pa.copy().shift(DOWN * 2.4).set_color(BLEU)
         E = VGroup(*[Arrow(pa.get_start() + RIGHT * x + DOWN * 0.1, pb.get_start() + RIGHT * x + UP * 0.1, color=JAUNE, buff=0) for x in np.linspace(0.4, 3.6, 5)])
-        lE = mt(r"\vec F=q\,\vec E", size=46, color=JAUNE).next_to(pb, DOWN, buff=0.5)
+        lE = mt(r"\overrightarrow{F}=q\,\overrightarrow{E}", size=46, color=JAUNE).next_to(pb, DOWN, buff=0.5)
         self.play(LaggedStart(*[GrowArrow(a) for a in g], lag_ratio=0.1), Write(lg))
-        self.legende(r"Au voisinage du sol, le champ de pesanteur $\vec g$ est uniforme ($g = 9{,}81\ \mathrm{N\cdot kg^{-1}}$).")
+        self.legende(r"Au voisinage du sol, le champ de pesanteur $\overrightarrow{g}$ est uniforme ($g = 9{,}81\ \mathrm{N\cdot kg^{-1}}$).")
         self.play(Create(pa), Create(pb), LaggedStart(*[GrowArrow(a) for a in E], lag_ratio=0.1), Write(lE))
-        self.legende(r"Entre les armatures d'un condensateur plan, le champ électrique $\vec E$ est uniforme.")
+        self.legende(r"Entre les armatures d'un condensateur plan, le champ électrique $\overrightarrow{E}$ est uniforme.")
         self.efface()
         self.titre_haut("Énergies en mécanique")
-        self.colonne([r"E_c=\tfrac12\,m\,v^2", r"E_{pp}=m\,g\,z", r"E_m=E_c+E_{pp}", r"W_{AB}(\vec F)=\vec F\cdot\overrightarrow{AB}"], size=46)
+        self.colonne([r"E_c=\tfrac12\,m\,v^2", r"E_{pp}=m\,g\,z", r"E_m=E_c+E_{pp}", r"W_{AB}(\overrightarrow{F})=\overrightarrow{F}\cdot\overrightarrow{AB}"], size=46)
         self.legende(r"Le travail d'une force est un produit scalaire ; il s'exprime en joules.")
-        self.bilan([r"\vec P=m\vec g\qquad\vec F=q\vec E", r"E_c=\tfrac12 mv^2\qquad E_{pp}=mgz", r"W_{AB}(\vec F)=\vec F\cdot\overrightarrow{AB}"])
+        self.bilan([r"\overrightarrow{P}=m\overrightarrow{g}\qquad\overrightarrow{F}=q\overrightarrow{E}", r"E_c=\tfrac12 mv^2\qquad E_{pp}=mgz", r"W_{AB}(\overrightarrow{F})=\overrightarrow{F}\cdot\overrightarrow{AB}"])
 
 
 class C07V3(Lecon):
@@ -76,19 +76,19 @@ class C07V3(Lecon):
         self.legende("Une force constante produit une accélération constante, dans sa direction.")
         self.efface()
         self.titre_haut("La deuxième loi de Newton")
-        n = mt(r"\sum\vec F_{ext}", "=", "m", r"\,\vec a", size=72).shift(UP * 0.6)
+        n = mt(r"\sum\overrightarrow{F}_{ext}", "=", "m", r"\,\overrightarrow{a}", size=72).shift(UP * 0.6)
         n[0].set_color(JAUNE); n[3].set_color(ROUGE)
         self.play(Write(n), run_time=2)
         self.boite(n)
         self.legende(r"Dans un \textbf{référentiel galiléen} : la somme des forces est égale à la masse fois l'accélération.")
         self.legende(r"Le référentiel terrestre est considéré galiléen pour des mouvements de courte durée.")
-        self.legende(r"Si $\sum \vec F = \vec 0$ alors $\vec a = \vec 0$ : on retrouve le principe d'inertie.")
+        self.legende(r"Si $\sum \overrightarrow{F} = \overrightarrow{0}$ alors $\overrightarrow{a} = \overrightarrow{0}$ : on retrouve le principe d'inertie.")
         self.efface()
         self.titre_haut("Méthode")
         self.colonne([tx("1. Définir le système et le référentiel (galiléen)."), tx("2. Faire le bilan des forces."),
-                      tx(r"3. Appliquer $\sum \vec F_{ext} = m\,\vec a$ et projeter sur les axes."), tx(r"4. Intégrer : $\vec a \to \vec v \to \overrightarrow{OM}$ avec les conditions initiales.")], size=40, buff=0.45)
+                      tx(r"3. Appliquer $\sum \overrightarrow{F}_{ext} = m\,\overrightarrow{a}$ et projeter sur les axes."), tx(r"4. Intégrer : $\overrightarrow{a} \to \overrightarrow{v} \to \overrightarrow{OM}$ avec les conditions initiales.")], size=40, buff=0.45)
         self.wait(1.5)
-        self.bilan([r"\sum\vec F_{ext}=m\,\vec a", tx("Valable dans un référentiel galiléen")])
+        self.bilan([r"\sum\overrightarrow{F}_{ext}=m\,\overrightarrow{a}", tx("Valable dans un référentiel galiléen")])
 
 
 class C07V4(Lecon):
@@ -116,14 +116,14 @@ class C07V4(Lecon):
         self.wait(1)
         self.efface()
         self.titre_haut("Les équations horaires")
-        g1 = self.colonne([r"\vec a=\vec g\quad\Rightarrow\quad a_x=0,\ \ a_y=-g", r"v_x=v_0\cos\alpha,\qquad v_y=-g\,t+v_0\sin\alpha",
+        g1 = self.colonne([r"\overrightarrow{a}=\overrightarrow{g}\quad\Rightarrow\quad a_x=0,\ \ a_y=-g", r"v_x=v_0\cos\alpha,\qquad v_y=-g\,t+v_0\sin\alpha",
                            r"x(t)=v_0\cos\alpha\ t,\qquad y(t)=-\tfrac12 g\,t^2+v_0\sin\alpha\ t"], size=42, align=ORIGIN)
-        self.legende(r"Système : la balle. Seule force : son poids. Donc $m\,\vec a = m\,\vec g$.")
+        self.legende(r"Système : la balle. Seule force : son poids. Donc $m\,\overrightarrow{a} = m\,\overrightarrow{g}$.")
         self.efface()
         self.titre_haut("L'équation de la trajectoire")
         self.derivation([(r"t=\frac{x}{v_0\cos\alpha}", r"On isole $t$ dans $x(t)$…"),
                          (r"y(x)=-\frac{g}{2\,v_0^2\cos^2\alpha}\,x^2+\tan\alpha\ x", r"…et on remplace dans $y(t)$ : c'est une \textbf{parabole}.")], size=50)
-        self.bilan([r"\vec a=\vec g", r"x=v_0\cos\alpha\,t\qquad y=-\tfrac12gt^2+v_0\sin\alpha\,t", r"y(x)=-\frac{g}{2v_0^2\cos^2\alpha}x^2+x\tan\alpha"])
+        self.bilan([r"\overrightarrow{a}=\overrightarrow{g}", r"x=v_0\cos\alpha\,t\qquad y=-\tfrac12gt^2+v_0\sin\alpha\,t", r"y(x)=-\frac{g}{2v_0^2\cos^2\alpha}x^2+x\tan\alpha"])
 
 
 class C07V5(Lecon):
@@ -146,12 +146,12 @@ class C07V5(Lecon):
         tr = always_redraw(lambda: ParametricFunction(lambda s: np.array([-3.5 + 1.6 * s, 0.28 * s * s, 0]), t_range=[0, max(t.get_value(), 0.01)], color=JAUNE))
         self.add(tr, el)
         self.play(t.animate.set_value(2.15), run_time=3, rate_func=linear)
-        self.legende(r"Un électron ($q = -e$) entre horizontalement : la force $\vec F = q\vec E$ le dévie vers l'armature $+$.")
+        self.legende(r"Un électron ($q = -e$) entre horizontalement : la force $\overrightarrow{F} = q\overrightarrow{E}$ le dévie vers l'armature $+$.")
         self.efface()
         self.titre_haut("Comme un tir parabolique")
-        self.colonne([r"m\,\vec a=q\,\vec E\quad\Rightarrow\quad\vec a=\frac{q\,\vec E}{m}", r"x(t)=v_0\,t,\qquad y(t)=\frac{e\,E}{2\,m}\,t^2"], size=46, align=ORIGIN)
+        self.colonne([r"m\,\overrightarrow{a}=q\,\overrightarrow{E}\quad\Rightarrow\quad\overrightarrow{a}=\frac{q\,\overrightarrow{E}}{m}", r"x(t)=v_0\,t,\qquad y(t)=\frac{e\,E}{2\,m}\,t^2"], size=46, align=ORIGIN)
         self.legende(r"Le poids est négligeable devant la force électrique : la trajectoire est une parabole.")
-        self.bilan([r"\vec F=q\,\vec E\qquad E=\frac{U}{d}", r"\vec a=\frac{q\vec E}{m}", tx("Applications : accélérateur de particules, déviation d'un faisceau")])
+        self.bilan([r"\overrightarrow{F}=q\,\overrightarrow{E}\qquad E=\frac{U}{d}", r"\overrightarrow{a}=\frac{q\overrightarrow{E}}{m}", tx("Applications : accélérateur de particules, déviation d'un faisceau")])
 
 
 class C07V6(Lecon):
@@ -160,7 +160,7 @@ class C07V6(Lecon):
     def construct(self):
         self.ouverture()
         self.titre_haut("Le théorème de l'énergie cinétique")
-        t = mt(r"\Delta E_c=E_c(B)-E_c(A)=\sum W_{AB}(\vec F_{ext})", size=52).shift(UP * 0.6)
+        t = mt(r"\Delta E_c=E_c(B)-E_c(A)=\sum W_{AB}(\overrightarrow{F}_{ext})", size=52).shift(UP * 0.6)
         self.play(Write(t), run_time=2); self.boite(t)
         self.legende("La variation d'énergie cinétique est égale à la somme des travaux des forces.")
         self.efface()
@@ -179,4 +179,4 @@ class C07V6(Lecon):
         self.derivation([(r"m\,g\,h=\tfrac12\,m\,v^2", r"Lâché sans vitesse d'une hauteur $h$, sans frottement."),
                          (r"v=\sqrt{2\,g\,h}", r"La masse se simplifie."),
                          (r"h=5{,}0\ \mathrm{m}\ \Rightarrow\ v\approx 9{,}9\ \mathrm{m\cdot s^{-1}}", "Application numérique.")])
-        self.bilan([r"\Delta E_c=\sum W(\vec F_{ext})", tx(r"Sans frottement : $E_m$ se conserve"), tx(r"Avec frottements : $\Delta E_m = W(\vec f) < 0$")])
+        self.bilan([r"\Delta E_c=\sum W(\overrightarrow{F}_{ext})", tx(r"Sans frottement : $E_m$ se conserve"), tx(r"Avec frottements : $\Delta E_m = W(\overrightarrow{f}) < 0$")])

@@ -63,11 +63,11 @@ class C17V3(Lecon):
         self.play(FadeOut(top), FadeOut(bot))
         Pa = Arrow(cube.get_center(), cube.get_center() + UP * 2.2, buff=0, color=TURQ, stroke_width=7)
         P = Arrow(cube.get_center(), cube.get_center() + DOWN * 1.6, buff=0, color=ROUGE, stroke_width=7)
-        self.play(GrowArrow(Pa), Write(mt(r"\vec\Pi", size=44, color=TURQ).next_to(Pa.get_end(), RIGHT)))
-        self.play(GrowArrow(P), Write(mt(r"\vec P", size=44, color=ROUGE).next_to(P.get_end(), RIGHT)))
+        self.play(GrowArrow(Pa), Write(mt(r"\overrightarrow{\Pi}", size=44, color=TURQ).next_to(Pa.get_end(), RIGHT)))
+        self.play(GrowArrow(P), Write(mt(r"\overrightarrow{P}", size=44, color=ROUGE).next_to(P.get_end(), RIGHT)))
         self.efface()
         self.titre_haut("Le théorème d'Archimède")
-        e = mt(r"\Pi=\rho_{\text{fluide}}\times V_{\text{immergé}}\times g", size=58)
+        e = mt(r"\Pi=\rho_{\text{fluide}}\times g\times V_{\text{immergé}}", size=58)
         self.play(Write(e)); self.boite(e)
         self.legende("Tout corps immergé subit une force verticale, vers le haut, égale au poids du fluide déplacé.")
         self.efface()
@@ -76,7 +76,7 @@ class C17V3(Lecon):
                          (r"\frac{V_{imm}}{V}=\frac{\rho_{objet}}{\rho_{eau}}", "La fraction immergée vaut le rapport des masses volumiques."),
                          (r"\text{glace : }\frac{917}{1\,025}\approx 0{,}89", "Un iceberg est immergé à 89 % dans l'eau de mer.")])
         self.legende("Un bateau en acier flotte car sa coque, pleine d'air, déplace un grand volume d'eau : sa masse volumique moyenne est faible.")
-        self.bilan([r"\Pi=\rho_f\,V_{imm}\,g", tx("Verticale, vers le haut, appliquée au centre de la partie immergée"), r"\frac{V_{imm}}{V}=\frac{\rho_{objet}}{\rho_f}"])
+        self.bilan([r"\Pi=\rho_f\,g\,V_{imm}", tx("Verticale, vers le haut, appliquée au centre de la partie immergée"), r"\frac{V_{imm}}{V}=\frac{\rho_{objet}}{\rho_f}"])
 
 
 class C17V4(Lecon):
@@ -105,10 +105,10 @@ class C17V4(Lecon):
         self.legende("Dans la partie étroite, le fluide va plus vite.")
         self.efface()
         self.titre_haut("Le débit volumique")
-        self.colonne([r"D_V=\frac{V}{\Delta t}=S\times v\quad(\mathrm{m^3\cdot s^{-1}})", r"S_1\,v_1=S_2\,v_2"], size=52, align=ORIGIN)
+        self.colonne([r"Q_v=\frac{V}{\Delta t}=S\times v\quad(\mathrm{m^3\cdot s^{-1}})", r"S_1\,v_1=S_2\,v_2"], size=52, align=ORIGIN)
         self.legende("Fluide incompressible, écoulement permanent : le débit se conserve le long de la conduite.")
         self.legende(r"Si la section est divisée par 2, la vitesse est multipliée par 2.")
-        self.bilan([r"D_V=S\,v", r"S_1v_1=S_2v_2"])
+        self.bilan([r"Q_v=S\,v", r"S_1v_1=S_2v_2"])
 
 
 class C17V5(Lecon):
@@ -119,7 +119,7 @@ class C17V5(Lecon):
         self.titre_haut("La relation de Bernoulli")
         b = mt(r"P+\tfrac12\,\rho\,v^{2}+\rho\,g\,z=\text{constante}", size=56)
         self.play(Write(b)); self.boite(b)
-        self.legende("Le long d'une ligne de courant : fluide parfait, incompressible, écoulement permanent.")
+        self.legende("Le long d'un tube de courant : fluide parfait, incompressible, écoulement permanent.")
         self.efface()
         self.titre_haut("L'effet Venturi")
         up = VMobject(color=WHITE).set_points_smoothly([[-6, 1.2, 0], [-1.5, 1.2, 0], [0, 0.5, 0], [1.5, 1.2, 0], [6, 1.2, 0]])
