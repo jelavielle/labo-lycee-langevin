@@ -159,10 +159,21 @@ body.bts .legend{{display:none}}.item.off{{opacity:.55;cursor:not-allowed;font-w
 .win .x{{margin-left:auto}}
 .soon{{color:var(--mut);font-size:14px;margin:10px 2px}}
 footer{{color:var(--mut);font-size:14px;margin-top:36px}}
+.tabs{{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:14px;margin:12px 0}}
+.tab{{flex:1;min-height:40px;border:0;border-radius:11px;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 10px;white-space:nowrap}}
+.tab b{{font-weight:600;color:var(--mut);font-size:12px;margin-left:2px}}.tab[aria-selected=true]{{background:var(--card);box-shadow:0 1px 3px #0002}}.tab[aria-selected=true] b{{color:var(--acc-ink)}}
+.its{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}}
+.it,.rs{{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;line-height:1.3}}
+.it:hover,.rs:hover{{box-shadow:inset 0 0 0 1.5px var(--acc)}}.it.off{{opacity:.6}}.it small,.rs small{{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}}
+.it .tag,.rs .tag{{font-size:11.5px;font-weight:700;color:var(--acc-ink);background:var(--acc-soft);border-radius:6px;padding:1px 7px;width:fit-content}}
+.srch{{margin:14px 0 4px;position:relative}}.srch input{{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}}
+#res{{display:grid;gap:6px;margin-top:8px;max-height:60vh;overflow:auto}}#res[hidden]{{display:none}}.rs{{flex-direction:row;align-items:center;gap:10px}}.rs .tag{{flex:none}}
+@media(max-width:560px){{.tabs{{display:grid;grid-template-columns:1fr 1fr}}.it{{flex-direction:row;align-items:center;gap:10px;padding:9px 12px}}.it .tag{{flex:none}}}}
 @media(max-width:760px){{header{{grid-template-columns:minmax(0,1fr)}}.hero{{aspect-ratio:16/9}}}}
 </style></head><body>
 <div class="wrap">
 <header><div><div class="lv" role="tablist" aria-label="Filière"><button role="tab" data-g="seconde">Seconde</button><button role="tab" data-g="spe">Spé</button><button role="tab" data-g="stl">STL</button><button role="tab" data-g="sti2d">STI2D</button><button role="tab" data-g="bts">BTS</button></div><div class="sub" role="tablist" aria-label="Niveau" id="sub"></div><p class="kick" id="kick">Physique-chimie · Lycée Paul Langevin</p><h1>Labo Lycée Langevin</h1>
+<div class="srch"><input id="q" type="search" placeholder="Rechercher sur tout le site : titrage, Kepler, dilution, ECE…" aria-label="Rechercher sur le site"><div id="res" hidden></div></div>
 
 <div class="legend">{''.join(f'<span><i style="background:var(--{k})"></i>{v}</span>' for k,v in TH.items())}</div></div>
 <div class="hero" aria-hidden="true"><svg viewBox="0 0 500 400" id="heroSvg"></svg></div></header>
@@ -186,21 +197,50 @@ g.innerHTML=(D.length?'':`<p class="prep"><b>${{LN[l]}} : en préparation.</b><b
  g.querySelectorAll('button.tile').forEach(b=>{{if(b.classList.contains('soon'))return;b.onclick=()=>{{last=b;open(+b.dataset.i)}}}})}}
 const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
 function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`);
- win.innerHTML=`<div class="head"><span class="n num">${{c.n}}</span><div><div class="th">${{LN[LV]}}${{c.fam?' · '+c.fam.toUpperCase():''}}${{LV==='bts'?'':' · '+TH[c.th]}} · Chapitre ${{c.n}}</div><h2 id="wt">${{c.t}}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
+ const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),T={{apprendre:[],methodes:[],labo:[],entrainer:[]}};
+ const add=(t,tag,lab,url,off)=>T[t].push({{tag,lab,url,off}});
+ const dl=d=>`docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent(d[0]==='Cours'?'Cours · chapitre '+c.n+' · '+c.t:d[0])}}`;
+ const lock=d=>d[2]&&new Date()<new Date(d[2].length>10?d[2]:d[2]+'T00:00:00')?'disponible le '+new Date(d[2].slice(0,10)+'T12:00:00').toLocaleDateString('fr-FR',{{day:'numeric',month:'long'}})+(d[2].length>10?' à '+(+d[2].slice(11,13))+' h'+(d[2].slice(14,16)!=='00'?d[2].slice(14,16):''):''):'';
+ if(typeof vidn==='function'&&vidn(c))add('apprendre','Vidéo',`Rappels et cours en ${{vidn(c)}} vidéo${{vidn(c)>1?'s':''}}`,`videos/index.html#${{VK[LV]}}-${{vidid(c)}}`);
+ if(typeof fln==='function'&&fln(c))add('apprendre','Flashcards',`Réviser l’essentiel en ${{fln(c)}} cartes`,`flash/index.html#${{LV}}-${{vidid(c)}}`);
+ (c.docs||[]).forEach(d=>{{const L=d[0],o=lock(d);let m;
+  if(L==='Cours')add('apprendre','Cours','Cours du chapitre (PDF)',dl(d),o);
+  else if(m=L.match(/^Fiche méthode ([\d.]+) : (?:Comment )?(.*?) ?\??$/))add('methodes','Fiche '+m[1],m[2].charAt(0).toUpperCase()+m[2].slice(1),dl(d),o);
+  else if(m=L.match(/^Fiche(?: de cours)? : (.*)$/))add('apprendre','Fiche de cours',m[1],dl(d),o);
+  else if(m=L.match(/^TP ?: ?(.*)$/))add('labo','TP',m[1],dl(d),o);
+  else if(/^(DS|TD|Contrôle|Interro|Évaluation)/.test(L))add('entrainer',L.split(/[ ·]/)[0],L,dl(d),o);
+  else add('apprendre','PDF',L,dl(d),o)}});
+ (c.acts||[]).forEach(x=>{{if(x[0]==='manip')add('labo','Paillasse',x[1].replace('Paillasse : ',''),x[2]);else if(x[0]==='anim')add('labo','Animation',x[1].replace('Animation : ',''),x[2]);else add('entrainer','Exercice',x[1].replace('Entraîne-toi : ',''),x[2])}});
+ (c.labs||[]).forEach(l=>add('labo','Labo libre',l[0],l[1]));
+ (c.py||[]).forEach(d=>add('labo','Python',d[0].replace(/^(Animation|Explication|Programme) : /,''),d[1]));
+ (c.ece||[]).forEach(l=>add('entrainer','ECE',l[0],l[1]));
+ const NOM={{apprendre:'Apprendre',methodes:'Méthodes',labo:'Labo',entrainer:'S’entraîner'}},K=Object.keys(T).filter(k=>T[k].length);
+ let cur=null;try{{cur=localStorage.getItem('onglet')}}catch(e){{}}if(!K.includes(cur))cur=K[0];
+ const tab=k=>{{cur=k;try{{localStorage.setItem('onglet',k)}}catch(e){{}}win.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  win.querySelector('.its').innerHTML=T[k].map(x=>x.off?`<span class="it off"><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}<small>${{x.off}}</small></span></span>`:`<a class="it" href="${{x.url}}"><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}</span></a>`).join('')}};
+ win.innerHTML=`<div class="head"><span class="n num">${{c.n}}</span><div><div class="th">${{LN[LV]}}${{c.fam?' · '+c.fam.toUpperCase():''}}${{LV==='bts'||!TH[c.th]?'':' · '+TH[c.th]}} · Chapitre ${{c.n}}</div><h2 id="wt">${{c.t}}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
  (c.page?`<a class="item big" href="${{c.page}}">Cours animé <span>→</span></a>`:`<p class="soon">Cours animé et exercice de labo guidé : bientôt disponibles.</p>`)+
- (vidn(c)?`<p class="th" style="margin:14px 2px 4px">Vidéos animées</p><a class="item" href="videos/index.html#${{VK[LV]}}-${{vidid(c)}}">Rappels et cours en ${{vidn(c)}} vidéo${{vidn(c)>1?'s':''}} <span>Voir →</span></a>`:'')+
- (fln(c)?`<p class="th" style="margin:14px 2px 4px">Flashcards</p><a class="item" href="flash/index.html#${{LV}}-${{vidid(c)}}">Réviser l’essentiel en ${{fln(c)}} cartes <span>Réviser →</span></a>`:'')+
- ((c.docs||[]).length?`<p class="th" style="margin:14px 2px 4px">Documents (PDF)</p>`+c.docs.map(d=>d[2]&&new Date()<new Date(d[2].length>10?d[2]:d[2]+'T00:00:00')?`<span class="item off">${{d[0]}} <span>disponible le ${{new Date(d[2].slice(0,10)+'T12:00:00').toLocaleDateString('fr-FR',{{day:'numeric',month:'long'}})+(d[2].length>10?' à '+(+d[2].slice(11,13))+' h'+(d[2].slice(14,16)!=='00'?d[2].slice(14,16):''):'')}}</span></span>`:`<a class="item" href="docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent((d[0]==='Cours'?'Cours · chapitre '+c.n+' · '+c.t:d[0]))}}">${{d[0]}} <span>PDF →</span></a>`).join(''):'')+((c.py||[]).length?`<p class="th" style="margin:14px 2px 4px">Programmes Python</p>`+c.py.map(d=>`<a class="item" href="${{d[1]}}">${{d[0]}} <span>Ouvrir →</span></a>`).join(''):'')+
- ((c.acts||[]).filter(x=>x[0]==='manip').length?`<p class="th" style="margin:14px 2px 4px">Manipuler</p>`+c.acts.filter(x=>x[0]==='manip').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Paillasse : ','')}} <span>→</span></a>`).join(''):'')+
- ((c.acts||[]).filter(x=>x[0]==='anim').length?`<p class="th" style="margin:14px 2px 4px">Animations</p>`+c.acts.filter(x=>x[0]==='anim').map(x=>`<a class="item" href="${{x[2]}}">${{x[1].replace('Animation : ','')}} <span>→</span></a>`).join(''):'')+
- ((c.acts||[]).filter(x=>x[0]==='exo').length?`<p class="th" style="margin:14px 2px 4px">S’exercer</p>`+c.acts.filter(x=>x[0]==='exo').map(x=>`<a class="item" href="${{x[2]}}">${{x[1]}} <span>→</span></a>`).join(''):'')+
- (c.labs.length?`<p class="th" style="margin:14px 2px 4px">Labos libres</p>`:'')+c.labs.map(l=>`<a class="item" href="${{l[1]}}">${{l[0]}} <span>→</span></a>`).join('')+(c.ece.length?`<p class="th" style="margin:14px 2px 4px">S’entraîner à l’ECE</p>`+c.ece.map(l=>`<a class="item" href="${{l[1]}}" style="--acc:var(--ece)">${{l[0]}} <span>→</span></a>`).join(''):'');
+ (K.length?`<div class="tabs" role="tablist">${{K.map(k=>`<button class="tab" role="tab" data-k="${{k}}">${{NOM[k]}} <b>${{T[k].length}}</b></button>`).join('')}}</div><div class="its"></div>`:'');
+ if(K.length){{win.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.k));tab(cur)}}
  win.querySelector('.x').onclick=close;ov.classList.add('on');win.querySelector('a,button').focus()}}
 function close(){{ov.classList.remove('on');last&&last.focus()}}
 document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{{const G=b.dataset.g;let l=null;try{{l=localStorage.getItem('niv_'+G)}}catch(e){{}}render(GR[G].includes(l)?l:GR[G][GR[G].length>1&&G!=='spe'&&G!=='sti2d'?0:GR[G].length-1])}});
 let l0=location.hash.slice(1);if(!DATA[l0]){{try{{l0=localStorage.getItem('niveau')}}catch(e){{}}}}render(DATA[l0]?l0:'terminale');window.addEventListener('hashchange',()=>{{const h=location.hash.slice(1);if(DATA[h]&&h!==LV)render(h)}});
 ov.onclick=e=>{{if(e.target===ov)close()}};document.addEventListener('keydown',e=>{{if(e.key==='Escape')close()}});
 {HERO}
+(function(){{const q=document.getElementById('q'),R=document.getElementById('res');if(!q)return;
+ const N=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const I=[];for(const l in DATA)DATA[l].forEach((c,i)=>{{const w=`${{LN[l]}} · ch. ${{c.fam?c.fam.toUpperCase()+' ':''}}${{c.n}}`;
+  I.push({{t:c.t,w,k:'Chapitre',l,i}});
+  (c.docs||[]).forEach(d=>I.push({{t:d[0]==='Cours'?'Cours · '+c.t:d[0],w,k:/^Fiche méthode/.test(d[0])?'Fiche méthode':/^Fiche/.test(d[0])?'Fiche de cours':/^TP/.test(d[0])?'TP':/^(DS|TD)/.test(d[0])?'DS':'PDF',u:`docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent(d[0])}}`}}));
+  (c.acts||[]).forEach(x=>I.push({{t:x[1],w,k:x[0]==='manip'?'Paillasse':x[0]==='anim'?'Animation':'Exercice',u:x[2]}}));
+  (c.labs||[]).forEach(x=>I.push({{t:x[0],w,k:'Labo',u:x[1]}}));(c.py||[]).forEach(x=>I.push({{t:x[0],w,k:'Python',u:x[1]}}));(c.ece||[]).forEach(x=>I.push({{t:x[0],w,k:'ECE',u:x[1]}}))}});
+ I.forEach(x=>x.n=N(x.t+' '+x.w));
+ q.oninput=()=>{{const m=N(q.value).split(/\s+/).filter(x=>x.length>1);if(!m.length){{R.innerHTML='';R.hidden=true;return}}
+  const r=I.filter(x=>m.every(y=>x.n.includes(y))).slice(0,40);R.hidden=false;
+  R.innerHTML=r.length?r.map((x,j)=>`<a class="rs" href="${{x.u||'#'}}" data-j="${{j}}"><span class="tag">${{x.k}}</span><span class="lb">${{E(x.t)}}<small>${{E(x.w)}}</small></span></a>`).join(''):'<p class="soon">Aucun résultat.</p>';
+  R.querySelectorAll('a.rs').forEach(a=>{{const x=r[+a.dataset.j];if(x.k==='Chapitre')a.onclick=e=>{{e.preventDefault();render(x.l);open(x.i)}}}})}};
+ document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&!R.hidden){{R.hidden=true}}}})}})();
 }}
 </script><script>{TY}</script></body></html>'''
 open('../site/index.html','w').write(html);print('home ok')
