@@ -97,14 +97,14 @@ pieges=['Mélanger additive (lumières) et soustractive (pigments, filtres).',
  'Penser qu’un objet « crée » sa couleur : il ne fait que diffuser une partie de la lumière reçue.',
  'Deux filtres en série : la lumière doit traverser les deux (jaune puis cyan : seul le vert passe).'])
 
-F[5] = dict(n=5, chap='Chapitre 5 · Modèle ondulatoire et particulaire de la lumière',
+F[5] = dict(n=5, pt=11, chap='Chapitre 5 · Modèle ondulatoire et particulaire de la lumière',
 titre='Comment exploiter un diagramme de niveaux d’énergie ?',
 etapes=[
 ('Lire les niveaux', 'Les énergies $E_n$ sont négatives (en eV) ; l’état fondamental est le plus bas.'),
 ('SCHEMA', r'''\begin{tikzpicture}[x=1cm,y=1.05cm]
 \foreach \y/\t in {0/{$E_1=-13{,}6$ eV},2.2/{$E_2=-3{,}40$ eV},2.9/{$E_3=-1{,}51$ eV},3.6/{$E_\infty=0$}} {\draw[line width=0.9pt] (0,\y) -- (3.4,\y); \node[right,font=\small] at (3.5,\y) {\t};}
-\draw[->,line width=1.2pt] (1.2,2.9) -- (1.2,2.2); \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=6pt},->] (1.35,2.55) -- (2.6,2.55) node[right,font=\footnotesize]{photon};
-\draw[->,line width=1.2pt] (0.5,0) -- (0.5,2.2); \node[left,font=\footnotesize] at (0.5,1.1) {absorption};
+\draw[->,line width=1.2pt] (1.2,2.9) -- (1.2,2.2); \draw[->,dashed,line width=0.9pt] (1.05,2.55) -- (-0.9,2.55) node[left,font=\footnotesize]{photon émis};
+\draw[->,line width=1.2pt] (2.4,0) -- (2.4,2.2); \node[right,font=\footnotesize] at (2.4,1.1) {absorption};
 \end{tikzpicture}''', 'Une transition entre deux niveaux échange un photon d’énergie $\\Delta E$.'),
 ('Calculer l’écart d’énergie', '$\\Delta E = |E_f - E_i|$, converti en joules : $1~\\mathrm{eV} = 1{,}60\\times10^{-19}$ J.'),
 ('CHOIX', 'Dans quel sens se fait la transition ?', [

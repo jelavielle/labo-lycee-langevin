@@ -16,7 +16,7 @@ PRE = r'''\documentclass[12pt]{article}
 \usepackage{amsmath,amssymb}
 \usepackage[version=4]{mhchem}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns,decorations.pathmorphing}
 \usepackage{enumitem}
 \pagestyle{empty}
 \thickmuskip=5mu plus 1mu\medmuskip=4mu plus 1mu

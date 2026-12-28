@@ -9,6 +9,10 @@
    "docs/premiere/fiches/Fiche-ch01-1.pdf"
   ],
   [
+   "Fiche méthode : Comment calculer une quantité de matière ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch01-calculer-une-quantite-de-matiere.pdf"
+  ],
+  [
    "TP : C’est schtroumpfement bleu !",
    "docs/premiere/TP-01-Cest-schtroumpfement-bleu.pdf"
   ]
@@ -23,6 +27,10 @@
    "docs/premiere/fiches/Fiche-ch02-1.pdf"
   ],
   [
+   "Fiche méthode : Comment trouver le réactif limitant et l’état final ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch02-trouver-le-reactif-limitant-et-letat-final.pdf"
+  ],
+  [
    "TP : Dosage de l’eau de Dakin par une échelle de teintes",
    "docs/premiere/TP-02-Dosage-de-leau-de-Dakin-par-une-echelle-de-teintes.pdf"
   ]
@@ -35,6 +43,10 @@
   [
    "Fiche : Demi-équations, équation d’oxydoréduction et titrage à l’équivalence",
    "docs/premiere/fiches/Fiche-ch03-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment exploiter un titrage colorimétrique ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch03-exploiter-un-titrage-colorimetrique.pdf"
   ],
   [
    "TP : Découverte des réactions d’oxydoréduction",
@@ -59,6 +71,10 @@
    "docs/premiere/fiches/Fiche-ch04-1.pdf"
   ],
   [
+   "Fiche méthode : Comment prévoir la couleur perçue ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch04-prevoir-la-couleur-percue.pdf"
+  ],
+  [
    "TP : Une soirée haute en couleurs",
    "docs/premiere/TP-04-Une-soiree-haute-en-couleurs.pdf"
   ]
@@ -71,6 +87,10 @@
   [
    "Fiche : Longueur d’onde, énergie d’un photon et niveaux d’énergie de l’atome",
    "docs/premiere/fiches/Fiche-ch05-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment exploiter un diagramme de niveaux d’énergie ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch05-exploiter-un-diagramme-de-niveaux-denergie.pdf"
   ]
  ],
  "6": [
@@ -81,6 +101,10 @@
   [
    "Fiche : Relation de conjugaison, grandissement et construction d’une image",
    "docs/premiere/fiches/Fiche-ch06-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment trouver la position et la taille d’une image ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch06-trouver-la-position-et-la-taille-dune-image.pdf"
   ],
   [
    "TP : Les lentilles minces convergentes",
@@ -101,6 +125,10 @@
    "docs/premiere/fiches/Fiche-ch07-1.pdf"
   ],
   [
+   "Fiche méthode : Comment savoir si une molécule est polaire ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch07-savoir-si-une-molecule-est-polaire.pdf"
+  ],
+  [
    "TP : Géométrie et polarité des entités chimiques",
    "docs/premiere/TP-07-Geometrie-et-polarite-des-entites-chimiques.pdf"
   ]
@@ -113,6 +141,10 @@
   [
    "Fiche : Formules, groupes caractéristiques, nomenclature et spectroscopie IR",
    "docs/premiere/fiches/Fiche-ch08-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment nommer une molécule et identifier ses groupes ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch08-nommer-une-molecule-et-identifier-ses-groupes.pdf"
   ]
  ],
  "9": [
@@ -123,6 +155,10 @@
   [
    "Fiche : Célérité, retard, période et longueur d’onde d’une onde",
    "docs/premiere/fiches/Fiche-ch09-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment exploiter le retard et la longueur d’onde ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch09-exploiter-le-retard-et-la-longueur-donde.pdf"
   ],
   [
    "TP : Les ondes ultrasonores",
@@ -143,6 +179,10 @@
    "docs/premiere/fiches/Fiche-ch10-1.pdf"
   ],
   [
+   "Fiche méthode : Comment relier la variation de vitesse aux forces ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch10-relier-la-variation-de-vitesse-aux-forces.pdf"
+  ],
+  [
    "TP : Vecteur vitesse et chute libre",
    "docs/premiere/TP-10-Vecteur-vitesse-et-chute-libre.pdf"
   ],
@@ -161,6 +201,10 @@
    "docs/premiere/fiches/Fiche-ch11-1.pdf"
   ],
   [
+   "Fiche méthode : Comment utiliser l’énergie mécanique ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch11-utiliser-lenergie-mecanique.pdf"
+  ],
+  [
    "TP : Énergie cinétique et travail du poids",
    "docs/premiere/TP-11-Energie-cinetique-et-travail-du-poids.pdf"
   ]
@@ -175,6 +219,10 @@
    "docs/premiere/fiches/Fiche-ch12-1.pdf"
   ],
   [
+   "Fiche méthode : Comment calculer l’énergie libérée par une combustion ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch12-calculer-lenergie-liberee-par-une-combustion.pdf"
+  ],
+  [
    "TP : Énergie libérée par une combustion",
    "docs/premiere/TP-12-Energie-liberee-par-une-combustion.pdf"
   ]
@@ -187,6 +235,10 @@
   [
    "Fiche : Interactions entre entités, solubilité et extraction",
    "docs/premiere/fiches/Fiche-ch13-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment dissoudre et extraire une espèce chimique ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch13-dissoudre-et-extraire-une-espece-chimique.pdf"
   ]
  ],
  "14": [
@@ -197,6 +249,10 @@
   [
    "Fiche : Étapes d’une synthèse et calcul du rendement",
    "docs/premiere/fiches/Fiche-ch14-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment calculer le rendement d’une synthèse ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch14-calculer-le-rendement-dune-synthese.pdf"
   ]
  ],
  "15": [
@@ -207,6 +263,10 @@
   [
    "Fiche : Loi de Coulomb, champ électrique et champ de gravitation",
    "docs/premiere/fiches/Fiche-ch15-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment calculer une force d’interaction et un champ ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch15-calculer-une-force-dinteraction-et-un-champ.pdf"
   ]
  ],
  "16": [
@@ -217,6 +277,10 @@
   [
    "Fiche : Puissance, énergie, effet Joule et rendement d’un convertisseur",
    "docs/premiere/fiches/Fiche-ch16-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment faire le bilan de puissance d’un convertisseur ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch16-faire-le-bilan-de-puissance-dun-convertisseur.pdf"
   ]
  ],
  "17": [
@@ -227,6 +291,10 @@
   [
    "Fiche : Pression, loi fondamentale de la statique des fluides et loi de Mariotte",
    "docs/premiere/fiches/Fiche-ch17-1.pdf"
+  ],
+  [
+   "Fiche méthode : Comment calculer une pression dans un fluide ?",
+   "docs/premiere/fiches-methode/Fiche-methode-ch17-calculer-une-pression-dans-un-fluide.pdf"
   ]
  ]
 }
