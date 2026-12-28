@@ -9,6 +9,10 @@
    "docs/terminale/fiches/Fiche-ch01-1-Acides-bases-et-pH.pdf"
   ],
   [
+   "Fiche méthode : Comment écrire une réaction acide-base et calculer un pH ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch01-ecrire-une-reaction-acide-base-et-calculer-un-pH.pdf"
+  ],
+  [
    "TP : Mesure du pH et concentration en ion oxonium",
    "docs/terminale/TP01-Mesure-du-pH-et-concentration-en-ion-oxonium.pdf"
   ]
@@ -21,6 +25,10 @@
   [
    "Fiche de cours : Méthodes physiques d’analyse : doser par étalonnage",
    "docs/terminale/fiches/Fiche-ch02-1-Methodes-physiques-d-analyse.pdf"
+  ],
+  [
+   "Fiche méthode : Comment déterminer une concentration par étalonnage ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch02-determiner-une-concentration-par-etalonnage.pdf"
   ],
   [
    "TP : Sérum physiologique par étalonnage",
@@ -39,6 +47,10 @@
   [
    "Fiche de cours : Exploiter une étiquette : de la densité à la concentration",
    "docs/terminale/fiches/Fiche-ch03-2-Exploiter-une-etiquette.pdf"
+  ],
+  [
+   "Fiche méthode : Comment exploiter un titrage ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch03-exploiter-un-titrage.pdf"
   ],
   [
    "TP : Suivi pH-métrique d’un vinaigre",
@@ -71,6 +83,10 @@
    "docs/terminale/fiches/Fiche-ch04-2-Decroissance-radioactive-et-datation.pdf"
   ],
   [
+   "Fiche méthode : Comment exploiter une décroissance radioactive ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch04-exploiter-une-decroissance-radioactive.pdf"
+  ],
+  [
    "TP : Décroissance de la mousse de bière",
    "docs/terminale/TP05-Decroissance-de-la-mousse-de-biere.pdf"
   ]
@@ -87,6 +103,10 @@
   [
    "Fiche de cours : Accélérer une réaction : facteurs cinétiques, catalyse, mécanisme",
    "docs/terminale/fiches/Fiche-ch05-2-Facteurs-cinetiques-catalyse-mecanisme.pdf"
+  ],
+  [
+   "Fiche méthode : Comment exploiter un suivi cinétique ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch05-exploiter-un-suivi-cinetique.pdf"
   ],
   [
    "TP : Cinétique chimique",
@@ -115,6 +135,10 @@
    "docs/terminale/fiches/Fiche-ch06-2-Vecteurs-sur-une-chronophotographie.pdf"
   ],
   [
+   "Fiche méthode : Comment déterminer la vitesse et l’accélération d’un point ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch06-determiner-la-vitesse-et-lacceleration-dun-point.pdf"
+  ],
+  [
    "TP : Mobile et plan incliné",
    "docs/terminale/TP07-Mobile-et-plan-incline.pdf"
   ],
@@ -137,6 +161,10 @@
    "docs/terminale/fiches/Fiche-ch07-2-Lois-de-Newton-et-energie.pdf"
   ],
   [
+   "Fiche méthode : Comment résoudre un exercice de mécanique ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch07-resoudre-un-exercice-de-mecanique.pdf"
+  ],
+  [
    "DS3 · sujet",
    "docs/terminale/ds/DS3-DS3_A_sujet.pdf"
   ],
@@ -153,6 +181,10 @@
   [
    "Fiche de cours : Mouvement des planètes et des satellites : lois de Kepler",
    "docs/terminale/fiches/Fiche-ch08-1-Lois-de-Kepler-et-satellites.pdf"
+  ],
+  [
+   "Fiche méthode : Comment étudier un satellite en orbite circulaire ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch08-etudier-un-satellite-en-orbite-circulaire.pdf"
   ],
   [
    "TP : Lois de Kepler",
@@ -173,6 +205,10 @@
    "docs/terminale/fiches/Fiche-ch09-2-Pile-electrochimique.pdf"
   ],
   [
+   "Fiche méthode : Comment prévoir le sens d’évolution et exploiter une pile ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch09-prevoir-le-sens-devolution-et-exploiter-une-pile.pdf"
+  ],
+  [
    "TP : Fabrication d’une pile",
    "docs/terminale/TP11-Fabrication-dune-pile.pdf"
   ]
@@ -189,6 +225,10 @@
   [
    "Fiche de cours : Indicateurs colorés, acides α-aminés et solutions tampons",
    "docs/terminale/fiches/Fiche-ch10-2-Indicateurs-colores-et-tampons.pdf"
+  ],
+  [
+   "Fiche méthode : Comment exploiter K_a, pK_a et le diagramme de prédominance ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch10-exploiter-Ka-pKa-et-le-diagramme-de-predominance.pdf"
   ],
   [
    "TP : Diagrammes de distribution et pKi du BBT",
@@ -211,6 +251,10 @@
   [
    "Fiche de cours : Diffraction et interférences",
    "docs/terminale/fiches/Fiche-ch11-3-Diffraction-et-interferences.pdf"
+  ],
+  [
+   "Fiche méthode : Comment résoudre un exercice sur les ondes ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch11-resoudre-un-exercice-sur-les-ondes.pdf"
   ],
   [
    "TP : Mesure de la vitesse par effet Doppler",
@@ -241,6 +285,10 @@
   [
    "Fiche de cours : Réactions organiques et mécanismes réactionnels",
    "docs/terminale/fiches/Fiche-ch12-3-Reactions-et-mecanismes.pdf"
+  ],
+  [
+   "Fiche méthode : Comment calculer et optimiser le rendement d’une synthèse ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch12-calculer-et-optimiser-le-rendement-dune-synthese.pdf"
   ]
  ],
  "13": [
@@ -265,6 +313,10 @@
    "docs/terminale/fiches/Fiche-ch13-4-Bilan-radiatif-de-la-Terre.pdf"
   ],
   [
+   "Fiche méthode : Comment faire un bilan énergétique ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch13-faire-un-bilan-energetique.pdf"
+  ],
+  [
    "TP : Calorimétrie",
    "docs/terminale/TP16-Calorimetrie.pdf"
   ],
@@ -285,6 +337,10 @@
   [
    "Fiche de cours : Le condensateur : capacité, courant et mesure de τ",
    "docs/terminale/fiches/Fiche-ch14-2-Condensateur-et-determination-de-tau.pdf"
+  ],
+  [
+   "Fiche méthode : Comment étudier la charge ou la décharge d’un condensateur ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch14-etudier-la-charge-ou-la-decharge-dun-condensateu.pdf"
   ],
   [
    "TP : Étude d’un condensateur",
@@ -309,6 +365,10 @@
    "docs/terminale/fiches/Fiche-ch15-2-Lunette-astronomique-afocale.pdf"
   ],
   [
+   "Fiche méthode : Comment construire l’image et calculer le grossissement d’une lunette ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch15-construire-limage-et-calculer-le-grossissement-d.pdf"
+  ],
+  [
    "TP : La lunette astronomique",
    "docs/terminale/TP19-La-lunette-astronomique.pdf"
   ]
@@ -327,6 +387,10 @@
    "docs/terminale/fiches/Fiche-ch16-2-Niveaux-d-energie-photovoltaique-DEL.pdf"
   ],
   [
+   "Fiche méthode : Comment exploiter l’énergie des photons et l’effet photoélectrique ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch16-exploiter-lenergie-des-photons-et-leffet-photoel.pdf"
+  ],
+  [
    "TP : Générateur photovoltaïque",
    "docs/terminale/TP20-Generateur-photovoltaique.pdf"
   ]
@@ -343,6 +407,10 @@
   [
    "Fiche de cours : Fluides en mouvement : débit et théorème de Bernoulli",
    "docs/terminale/fiches/Fiche-ch17-2-Ecoulements-debit-et-Bernoulli.pdf"
+  ],
+  [
+   "Fiche méthode : Comment résoudre un exercice de mécanique des fluides ?",
+   "docs/terminale/fiches-methode/Fiche-methode-ch17-resoudre-un-exercice-de-mecanique-des-fluides.pdf"
   ],
   [
    "TP : Mécanique des fluides",
