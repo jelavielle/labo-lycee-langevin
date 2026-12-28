@@ -3,114 +3,230 @@
   [
    "Fiche : Incertitude-type, écriture d’un résultat et comparaison à une référence",
    "docs/stl1/fiches/Fiche-pcm01-1.pdf"
+  ],
+  [
+   "Fiche méthode 1.1 : Comment exprimer un résultat de mesure avec son incertitude ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm01-1-exprimer-un-resultat-de-mesure-avec-son-incertit.pdf"
   ]
  ],
  "pcm02": [
   [
    "Fiche : Géométrie d’une molécule, électronégativité et polarité",
    "docs/stl1/fiches/Fiche-pcm02-1.pdf"
+  ],
+  [
+   "Fiche méthode 2.1 : Comment établir le schéma de Lewis d’une molécule ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm02-1-etablir-le-schema-de-Lewis-dune-molecule.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment savoir si une molécule est polaire ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm02-2-savoir-si-une-molecule-est-polaire.pdf"
   ]
  ],
  "pcm03": [
   [
    "Fiche : Formules des molécules organiques, carbone asymétrique et chiralité",
    "docs/stl1/fiches/Fiche-pcm03-1.pdf"
+  ],
+  [
+   "Fiche méthode 3.1 : Comment nommer une molécule et identifier ses groupes ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm03-1-nommer-une-molecule-et-identifier-ses-groupes.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment exploiter un spectre infrarouge ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm03-2-exploiter-un-spectre-infrarouge.pdf"
   ]
  ],
  "pcm04": [
   [
    "Fiche : Solvant, soluté, concentrations et préparation de solutions",
    "docs/stl1/fiches/Fiche-pcm04-1.pdf"
+  ],
+  [
+   "Fiche méthode 4.1 : Comment dissoudre et extraire une espèce chimique ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm04-1-dissoudre-et-extraire-une-espece-chimique.pdf"
   ]
  ],
  "pcm05": [
   [
    "Fiche : Couples acide/base, pH et diagramme de prédominance",
    "docs/stl1/fiches/Fiche-pcm05-1.pdf"
+  ],
+  [
+   "Fiche méthode 5.1 : Comment écrire l’équation d’une réaction acide-base ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm05-1-ecrire-lequation-dune-reaction-acide-base.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment calculer un pH ou une concentration en ions oxonium ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm05-2-calculer-un-pH-ou-une-concentration-en-ions-oxon.pdf"
   ]
  ],
  "pcm06": [
   [
    "Fiche : Vitesse de réaction, temps de demi-réaction et facteurs cinétiques",
    "docs/stl1/fiches/Fiche-pcm06-1.pdf"
+  ],
+  [
+   "Fiche méthode 6.1 : Comment déterminer une vitesse volumique ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm06-1-determiner-une-vitesse-volumique.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment déterminer un temps de demi-réaction ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm06-2-determiner-un-temps-de-demi-reaction.pdf"
   ]
  ],
  "pcm07": [
   [
    "Fiche : Position, vitesse et accélération : exploiter une chronophotographie",
    "docs/stl1/fiches/Fiche-pcm07-1.pdf"
+  ],
+  [
+   "Fiche méthode 7.1 : Comment tracer un vecteur vitesse sur une chronophotographie ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm07-1-tracer-un-vecteur-vitesse-sur-une-chronophotogra.pdf"
   ]
  ],
  "pcm08": [
   [
    "Fiche : Lois de Newton, frottements et viscosité",
    "docs/stl1/fiches/Fiche-pcm08-1.pdf"
+  ],
+  [
+   "Fiche méthode 8.1 : Comment relier la variation de vitesse aux forces ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm08-1-relier-la-variation-de-vitesse-aux-forces.pdf"
   ]
  ],
  "pcm09": [
   [
    "Fiche : Énergie cinétique, travail d’une force et conservation de l’énergie mécanique",
    "docs/stl1/fiches/Fiche-pcm09-1.pdf"
+  ],
+  [
+   "Fiche méthode 9.1 : Comment utiliser le travail d’une force et le théorème de l’énergie cinétique ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm09-1-utiliser-le-travail-dune-force-et-le-theoreme-de.pdf"
   ]
  ],
  "pcm10": [
   [
    "Fiche : Célérité, retard, période et longueur d’onde d’une onde",
    "docs/stl1/fiches/Fiche-pcm10-1.pdf"
+  ],
+  [
+   "Fiche méthode 10.1 : Comment utiliser le retard d’une onde ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm10-1-utiliser-le-retard-dune-onde.pdf"
+  ],
+  [
+   "Fiche méthode 10.2 : Comment exploiter le retard et la longueur d’onde ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm10-2-exploiter-le-retard-et-la-longueur-donde.pdf"
   ]
  ],
  "pcm11": [
   [
    "Fiche : Longueur d’onde, énergie d’un photon et niveaux d’énergie de l’atome",
    "docs/stl1/fiches/Fiche-pcm11-1.pdf"
+  ],
+  [
+   "Fiche méthode 11.1 : Comment calculer la fréquence et l’énergie d’un photon ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm11-1-calculer-la-frequence-et-lenergie-dun-photon.pdf"
+  ],
+  [
+   "Fiche méthode 11.2 : Comment exploiter un diagramme de niveaux d’énergie ?",
+   "docs/stl1/fiches-methode/Fiche-methode-pcm11-2-exploiter-un-diagramme-de-niveaux-denergie.pdf"
   ]
  ],
  "spcl01": [
   [
    "Fiche : Pictogrammes, mentions de danger et principes de la chimie verte",
    "docs/stl1/fiches/Fiche-spcl01-1.pdf"
+  ],
+  [
+   "Fiche méthode 1.1 : Comment travailler en sécurité et évaluer une synthèse « verte » ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl01-1-travailler-en-securite-et-evaluer-une-synthese-v.pdf"
   ]
  ],
  "spcl02": [
   [
    "Fiche : Étapes d’une synthèse et calcul du rendement",
    "docs/stl1/fiches/Fiche-spcl02-1.pdf"
+  ],
+  [
+   "Fiche méthode 2.1 : Comment calculer le rendement d’une synthèse ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl02-1-calculer-le-rendement-dune-synthese.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment identifier un produit par chromatographie sur couche mince ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl02-2-identifier-un-produit-par-chromatographie-sur-co.pdf"
   ]
  ],
  "spcl03": [
   [
    "Fiche : Familles de réactions, groupes caractéristiques et conditions opératoires",
    "docs/stl1/fiches/Fiche-spcl03-1.pdf"
+  ],
+  [
+   "Fiche méthode 3.1 : Comment identifier le type d’une réaction et construire une synthèse ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl03-1-identifier-le-type-dune-reaction-et-construire-u.pdf"
   ]
  ],
  "spcl04": [
   [
    "Fiche : Identifier et contrôler la pureté : CCM, température de fusion, spectres",
    "docs/stl1/fiches/Fiche-spcl04-1.pdf"
+  ],
+  [
+   "Fiche méthode 4.1 : Comment identifier une espèce grâce à un spectre ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl04-1-identifier-une-espece-grace-a-un-spectre.pdf"
   ]
  ],
  "spcl05": [
   [
    "Fiche : Dosage par étalonnage : spectrophotométrie et conductimétrie",
    "docs/stl1/fiches/Fiche-spcl05-1.pdf"
+  ],
+  [
+   "Fiche méthode 5.1 : Comment doser une espèce colorée par étalonnage ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl05-1-doser-une-espece-coloree-par-etalonnage.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment utiliser la loi de Kohlrausch ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl05-2-utiliser-la-loi-de-Kohlrausch.pdf"
   ]
  ],
  "spcl06": [
   [
    "Fiche : Titrage direct : équivalence, repérage et calcul de concentration",
    "docs/stl1/fiches/Fiche-spcl06-1.pdf"
+  ],
+  [
+   "Fiche méthode 6.1 : Comment établir la relation à l’équivalence ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl06-1-etablir-la-relation-a-lequivalence.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment exploiter la courbe d’un titrage pH-métrique ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl06-2-exploiter-la-courbe-dun-titrage-pH-metrique.pdf"
   ]
  ],
  "spcl07": [
   [
    "Fiche : Synthèse additive, synthèse soustractive et couleur d’un objet",
    "docs/stl1/fiches/Fiche-spcl07-1.pdf"
+  ],
+  [
+   "Fiche méthode 7.1 : Comment prévoir la couleur perçue ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl07-1-prevoir-la-couleur-percue.pdf"
   ]
  ],
  "spcl08": [
   [
    "Fiche : Relation de conjugaison, grandissement et construction d’une image",
    "docs/stl1/fiches/Fiche-spcl08-1.pdf"
+  ],
+  [
+   "Fiche méthode 8.1 : Comment construire graphiquement l’image d’un objet ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl08-1-construire-graphiquement-limage-dun-objet.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment trouver la position et la taille d’une image ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl08-2-trouver-la-position-et-la-taille-dune-image.pdf"
   ]
  ],
  "spcl09": [
@@ -123,12 +239,20 @@
   [
    "Fiche : Capteur, conditionnement et chaîne de mesure",
    "docs/stl1/fiches/Fiche-spcl10-1.pdf"
+  ],
+  [
+   "Fiche méthode 10.1 : Comment évaluer une incertitude de type B avec la notice d’un appareil ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl10-1-evaluer-une-incertitude-de-type-B-avec-la-notice.pdf"
   ]
  ],
  "spcl11": [
   [
    "Fiche : Régulation tout ou rien : consigne, hystérésis et oscillations",
    "docs/stl1/fiches/Fiche-spcl11-1.pdf"
+  ],
+  [
+   "Fiche méthode 11.1 : Comment analyser une régulation tout ou rien ?",
+   "docs/stl1/fiches-methode/Fiche-methode-spcl11-1-analyser-une-regulation-tout-ou-rien.pdf"
   ]
  ]
 }

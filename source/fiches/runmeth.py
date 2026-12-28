@@ -10,11 +10,11 @@ def slug(t):
 lv = sys.argv[1]; out = sys.argv[2]; only = [int(x) for x in sys.argv[3:]]
 M = importlib.import_module('meth_' + lv)
 if getattr(M, 'VEC', '') == 'vec': methgen.PRE = methgen.PRE.replace(r'\newcommand{\V}[1]{\overrightarrow{#1}}', r'\newcommand{\V}[1]{\vec{#1}}')
-key = lambda k: k if isinstance(k, tuple) else (k, 1)
+key = lambda k: (('',) + k if len(k) == 2 else k) if isinstance(k, tuple) else ('', k, 1)
 for k, F in sorted(M.F.items(), key=lambda kv: key(kv[0])):
-    ch, sub = key(k)
+    fam, ch, sub = key(k)
     if only and ch not in only: continue
     F = dict(F, n='%d.%d' % (ch, sub))
-    name = 'Fiche-methode-%02d-%d-%s' % (ch, sub, slug(F['titre'].replace('Comment ', '').rstrip(' ?'))[:48])
+    name = 'Fiche-methode-%s%02d-%d-%s' % (fam, ch, sub, slug(F['titre'].replace('Comment ', '').rstrip(' ?'))[:48])
     ok, pages, over, err = build(F, NIV[lv], out, name)
     print(('OK ' if ok and pages == 1 else 'PB ') + name, 'pages=%s' % pages, 'overfull=%s' % [round(float(o)) for o in over if float(o) > 2], err[-800:] if err else '')

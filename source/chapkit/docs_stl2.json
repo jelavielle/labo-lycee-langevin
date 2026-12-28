@@ -3,126 +3,270 @@
   [
    "Fiche : Stéréoisomérie : énantiomères, diastéréoisomères et isomérie Z/E",
    "docs/stl2/fiches/Fiche-pcm01-1.pdf"
+  ],
+  [
+   "Fiche méthode 1.1 : Comment reconnaître des stéréoisomères ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm01-1-reconnaitre-des-stereoisomeres.pdf"
   ]
  ],
  "pcm02": [
   [
    "Fiche : Couples acide/base, pH et diagramme de prédominance",
    "docs/stl2/fiches/Fiche-pcm02-1.pdf"
+  ],
+  [
+   "Fiche méthode 2.1 : Comment utiliser K_A, pK_A et K_e ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm02-1-utiliser-KA-pKA-et-Ke.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment prévoir l’état final d’une solution d’acide ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm02-2-prevoir-letat-final-dune-solution-dacide.pdf"
   ]
  ],
  "pcm03": [
   [
    "Fiche : Pile, accumulateur : réactions aux électrodes et capacité",
    "docs/stl2/fiches/Fiche-pcm03-1.pdf"
+  ],
+  [
+   "Fiche méthode 3.1 : Comment établir l’équation d’une réaction d’oxydoréduction ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm03-1-etablir-lequation-dune-reaction-doxydoreduction.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment exploiter le fonctionnement d’une pile ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm03-2-exploiter-le-fonctionnement-dune-pile.pdf"
   ]
  ],
  "pcm04": [
   [
    "Fiche : Vitesse volumique, loi de vitesse d’ordre 1 et temps de demi-réaction",
    "docs/stl2/fiches/Fiche-pcm04-1.pdf"
+  ],
+  [
+   "Fiche méthode 4.1 : Comment vérifier qu’une loi de vitesse est d’ordre 1 ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm04-1-verifier-quune-loi-de-vitesse-est-dordre-1.pdf"
   ]
  ],
  "pcm05": [
   [
    "Fiche : Désintégrations, lois de conservation et demi-vie",
    "docs/stl2/fiches/Fiche-pcm05-1.pdf"
+  ],
+  [
+   "Fiche méthode 5.1 : Comment écrire l’équation d’une réaction nucléaire ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm05-1-ecrire-lequation-dune-reaction-nucleaire.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment exploiter une décroissance radioactive ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm05-2-exploiter-une-decroissance-radioactive.pdf"
   ]
  ],
  "pcm06": [
   [
    "Fiche : Deuxième loi de Newton et mouvement dans un champ uniforme",
    "docs/stl2/fiches/Fiche-pcm06-1.pdf"
+  ],
+  [
+   "Fiche méthode 6.1 : Comment étudier un mouvement avec la 2e loi de Newton ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm06-1-etudier-un-mouvement-avec-la-2e-loi-de-Newton.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment étudier un satellite en orbite circulaire ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm06-2-etudier-un-satellite-en-orbite-circulaire.pdf"
   ]
  ],
  "pcm07": [
   [
    "Fiche : Énergie cinétique, travail d’une force et conservation de l’énergie mécanique",
    "docs/stl2/fiches/Fiche-pcm07-1.pdf"
+  ],
+  [
+   "Fiche méthode 7.1 : Comment exploiter la conservation de l’énergie mécanique ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm07-1-exploiter-la-conservation-de-lenergie-mecanique.pdf"
   ]
  ],
  "pcm08": [
   [
    "Fiche : Équation de combustion, énergie libérée et énergie de liaison",
    "docs/stl2/fiches/Fiche-pcm08-1.pdf"
+  ],
+  [
+   "Fiche méthode 8.1 : Comment calculer l’énergie libérée par une combustion ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm08-1-calculer-lenergie-liberee-par-une-combustion.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment estimer une énergie de réaction avec les énergies de liaison ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm08-2-estimer-une-energie-de-reaction-avec-les-energie.pdf"
   ]
  ],
  "pcm09": [
   [
    "Fiche : Puissance, énergie, effet Joule et rendement d’un convertisseur",
    "docs/stl2/fiches/Fiche-pcm09-1.pdf"
+  ],
+  [
+   "Fiche méthode 9.1 : Comment établir l’équation différentielle d’un circuit RC ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm09-1-etablir-lequation-differentielle-dun-circuit-RC.pdf"
+  ],
+  [
+   "Fiche méthode 9.2 : Comment étudier la charge ou la décharge d’un condensateur ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm09-2-etudier-la-charge-ou-la-decharge-dun-condensateu.pdf"
   ]
  ],
  "pcm10": [
   [
    "Fiche : Effet photoélectrique, énergie des photons et rendement d’une cellule",
    "docs/stl2/fiches/Fiche-pcm10-1.pdf"
+  ],
+  [
+   "Fiche méthode 10.1 : Comment calculer un niveau d’intensité sonore ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm10-1-calculer-un-niveau-dintensite-sonore.pdf"
+  ],
+  [
+   "Fiche méthode 10.2 : Comment exploiter l’énergie des photons et l’effet photoélectrique ?",
+   "docs/stl2/fiches-methode/Fiche-methode-pcm10-2-exploiter-lenergie-des-photons-et-leffet-photoel.pdf"
   ]
  ],
  "spcl01": [
   [
    "Fiche : Titrages suivis par pH-métrie, conductimétrie et potentiométrie",
    "docs/stl2/fiches/Fiche-spcl01-1.pdf"
+  ],
+  [
+   "Fiche méthode 1.1 : Comment exploiter la courbe d’un titrage pH-métrique ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl01-1-exploiter-la-courbe-dun-titrage-pH-metrique.pdf"
+  ],
+  [
+   "Fiche méthode 1.2 : Comment exploiter un titrage conductimétrique ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl01-2-exploiter-un-titrage-conductimetrique.pdf"
   ]
  ],
  "spcl02": [
   [
    "Fiche : Produit de solubilité, solubilité et condition de précipitation",
    "docs/stl2/fiches/Fiche-spcl02-1.pdf"
+  ],
+  [
+   "Fiche méthode 2.1 : Comment utiliser le produit de solubilité ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl02-1-utiliser-le-produit-de-solubilite.pdf"
   ]
  ],
  "spcl03": [
   [
    "Fiche : Identifier une molécule par spectroscopies IR et RMN",
    "docs/stl2/fiches/Fiche-spcl03-1.pdf"
+  ],
+  [
+   "Fiche méthode 3.1 : Comment identifier une espèce grâce à un spectre ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl03-1-identifier-une-espece-grace-a-un-spectre.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment calculer et optimiser le rendement d’une synthèse ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl03-2-calculer-et-optimiser-le-rendement-dune-synthese.pdf"
   ]
  ],
  "spcl04": [
   [
    "Fiche : Mécanismes réactionnels : sites donneurs, sites accepteurs et flèches courbes",
    "docs/stl2/fiches/Fiche-spcl04-1.pdf"
+  ],
+  [
+   "Fiche méthode 4.1 : Comment exploiter un mécanisme réactionnel ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl04-1-exploiter-un-mecanisme-reactionnel.pdf"
+  ],
+  [
+   "Fiche méthode 4.2 : Comment reconnaître des stéréoisomères ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl04-2-reconnaitre-des-stereoisomeres.pdf"
   ]
  ],
  "spcl05": [
   [
    "Fiche : Oscillateurs : période propre, amortissement et résonance",
    "docs/stl2/fiches/Fiche-spcl05-1.pdf"
+  ],
+  [
+   "Fiche méthode 5.1 : Comment exploiter le retard et la longueur d’onde ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl05-1-exploiter-le-retard-et-la-longueur-donde.pdf"
   ]
  ],
  "spcl06": [
   [
    "Fiche : Mesurer avec les ondes : écho, interférences et effet Doppler",
    "docs/stl2/fiches/Fiche-spcl06-1.pdf"
+  ],
+  [
+   "Fiche méthode 6.1 : Comment exploiter l’effet Doppler ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl06-1-exploiter-leffet-Doppler.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment exploiter une figure de diffraction ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl06-2-exploiter-une-figure-de-diffraction.pdf"
   ]
  ],
  "spcl07": [
   [
    "Fiche : Observer : diffraction, pouvoir de résolution et lunette astronomique",
    "docs/stl2/fiches/Fiche-spcl07-1.pdf"
+  ],
+  [
+   "Fiche méthode 7.1 : Comment construire l’image et calculer le grossissement d’une lunette ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl07-1-construire-limage-et-calculer-le-grossissement-d.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment exploiter des interférences ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl07-2-exploiter-des-interferences.pdf"
   ]
  ],
  "spcl08": [
   [
    "Fiche : Numérisation, débit binaire et transmission de l’information",
    "docs/stl2/fiches/Fiche-spcl08-1.pdf"
+  ],
+  [
+   "Fiche méthode 8.1 : Comment calculer l’atténuation dans une fibre optique ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl08-1-calculer-lattenuation-dans-une-fibre-optique.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment choisir une fréquence d’échantillonnage ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl08-2-choisir-une-frequence-dechantillonnage.pdf"
   ]
  ],
  "spcl09": [
   [
    "Fiche : Régulation : boucle fermée, erreur statique et correction proportionnelle",
    "docs/stl2/fiches/Fiche-spcl09-1.pdf"
+  ],
+  [
+   "Fiche méthode 9.1 : Comment analyser une régulation tout ou rien ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl09-1-analyser-une-regulation-tout-ou-rien.pdf"
   ]
  ],
  "spcl10": [
   [
    "Fiche : Flux thermique, résistance thermique et isolation d’une paroi",
    "docs/stl2/fiches/Fiche-spcl10-1.pdf"
+  ],
+  [
+   "Fiche méthode 10.1 : Comment calculer un flux thermique à travers une paroi ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl10-1-calculer-un-flux-thermique-a-travers-une-paroi.pdf"
+  ],
+  [
+   "Fiche méthode 10.2 : Comment établir et exploiter la loi de refroidissement de Newton ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl10-2-etablir-et-exploiter-la-loi-de-refroidissement-d.pdf"
   ]
  ],
  "spcl11": [
   [
    "Fiche : Écoulement des fluides et distillation fractionnée",
    "docs/stl2/fiches/Fiche-spcl11-1.pdf"
+  ],
+  [
+   "Fiche méthode 11.1 : Comment utiliser le débit et l’équation de continuité ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl11-1-utiliser-le-debit-et-lequation-de-continuite.pdf"
+  ],
+  [
+   "Fiche méthode 11.2 : Comment appliquer le théorème de Bernoulli ?",
+   "docs/stl2/fiches-methode/Fiche-methode-spcl11-2-appliquer-le-theoreme-de-Bernoulli.pdf"
   ]
  ]
 }
