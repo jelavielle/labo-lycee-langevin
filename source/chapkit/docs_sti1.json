@@ -1,0 +1,140 @@
+{
+ "1": [
+  [
+   "Fiche méthode 1.1 : Comment exprimer un résultat de mesure avec son incertitude ?",
+   "docs/sti1/fiches-methode/Fiche-methode-01-1-exprimer-un-resultat-de-mesure-avec-son-incertit.pdf"
+  ]
+ ],
+ "2": [
+  [
+   "Fiche méthode 2.1 : Comment calculer une énergie et une autonomie ?",
+   "docs/sti1/fiches-methode/Fiche-methode-02-1-calculer-une-energie-et-une-autonomie.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment calculer le rendement d’une chaîne de conversion ?",
+   "docs/sti1/fiches-methode/Fiche-methode-02-2-calculer-le-rendement-dune-chaine-de-conversion.pdf"
+  ]
+ ],
+ "3": [
+  [
+   "Fiche méthode 3.1 : Comment écrire une combustion et calculer les masses ?",
+   "docs/sti1/fiches-methode/Fiche-methode-03-1-ecrire-une-combustion-et-calculer-les-masses.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment calculer l’énergie libérée par une combustion ?",
+   "docs/sti1/fiches-methode/Fiche-methode-03-2-calculer-lenergie-liberee-par-une-combustion.pdf"
+  ]
+ ],
+ "4": [
+  [
+   "Fiche méthode 4.1 : Comment utiliser les lois des mailles et des nœuds ?",
+   "docs/sti1/fiches-methode/Fiche-methode-04-1-utiliser-les-lois-des-mailles-et-des-nuds.pdf"
+  ],
+  [
+   "Fiche méthode 4.2 : Comment exploiter la caractéristique d’un dipôle et la loi d’Ohm ?",
+   "docs/sti1/fiches-methode/Fiche-methode-04-2-exploiter-la-caracteristique-dun-dipole-et-la-lo.pdf"
+  ],
+  [
+   "Fiche méthode 4.3 : Comment exploiter la charge électrique et un générateur réel ?",
+   "docs/sti1/fiches-methode/Fiche-methode-04-3-exploiter-la-charge-electrique-et-un-generateur-.pdf"
+  ]
+ ],
+ "5": [
+  [
+   "Fiche méthode 5.1 : Comment calculer des valeurs efficaces et la puissance apparente ?",
+   "docs/sti1/fiches-methode/Fiche-methode-05-1-calculer-des-valeurs-efficaces-et-la-puissance-a.pdf"
+  ]
+ ],
+ "6": [
+  [
+   "Fiche méthode 6.1 : Comment calculer le flux thermique à travers une paroi ?",
+   "docs/sti1/fiches-methode/Fiche-methode-06-1-calculer-le-flux-thermique-a-travers-une-paroi.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment calculer l’énergie pour chauffer et changer d’état ?",
+   "docs/sti1/fiches-methode/Fiche-methode-06-2-calculer-lenergie-pour-chauffer-et-changer-detat.pdf"
+  ]
+ ],
+ "7": [
+  [
+   "Fiche méthode 7.1 : Comment utiliser le principe d’inertie ?",
+   "docs/sti1/fiches-methode/Fiche-methode-07-1-utiliser-le-principe-dinertie.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment utiliser le principe fondamental de la dynamique ?",
+   "docs/sti1/fiches-methode/Fiche-methode-07-2-utiliser-le-principe-fondamental-de-la-dynamique.pdf"
+  ]
+ ],
+ "8": [
+  [
+   "Fiche méthode 8.1 : Comment utiliser le travail d’une force et le théorème de l’énergie cinétique ?",
+   "docs/sti1/fiches-methode/Fiche-methode-08-1-utiliser-le-travail-dune-force-et-le-theoreme-de.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment utiliser l’énergie mécanique ?",
+   "docs/sti1/fiches-methode/Fiche-methode-08-2-utiliser-lenergie-mecanique.pdf"
+  ]
+ ],
+ "9": [
+  [
+   "Fiche méthode 9.1 : Comment calculer l’énergie d’un photon ?",
+   "docs/sti1/fiches-methode/Fiche-methode-09-1-calculer-lenergie-dun-photon.pdf"
+  ],
+  [
+   "Fiche méthode 9.2 : Comment calculer le rendement d’une conversion lumineuse ?",
+   "docs/sti1/fiches-methode/Fiche-methode-09-2-calculer-le-rendement-dune-conversion-lumineuse.pdf"
+  ]
+ ],
+ "10": [
+  [
+   "Fiche méthode 10.1 : Comment choisir un matériau à partir de ses propriétés ?",
+   "docs/sti1/fiches-methode/Fiche-methode-10-1-choisir-un-materiau-a-partir-de-ses-proprietes.pdf"
+  ]
+ ],
+ "11": [
+  [
+   "Fiche méthode 11.1 : Comment préparer une solution par dissolution ou par dilution ?",
+   "docs/sti1/fiches-methode/Fiche-methode-11-1-preparer-une-solution-par-dissolution-ou-par-dil.pdf"
+  ],
+  [
+   "Fiche méthode 11.2 : Comment relier pH et concentration en ions oxonium ?",
+   "docs/sti1/fiches-methode/Fiche-methode-11-2-relier-pH-et-concentration-en-ions-oxonium.pdf"
+  ]
+ ],
+ "12": [
+  [
+   "Fiche méthode 12.1 : Comment écrire une demi-équation et une équation d’oxydoréduction ?",
+   "docs/sti1/fiches-methode/Fiche-methode-12-1-ecrire-une-demi-equation-et-une-equation-doxydor.pdf"
+  ],
+  [
+   "Fiche méthode 12.2 : Comment écrire le fonctionnement d’une pile ou d’une pile à combustible ?",
+   "docs/sti1/fiches-methode/Fiche-methode-12-2-ecrire-le-fonctionnement-dune-pile-ou-dune-pile-.pdf"
+  ]
+ ],
+ "13": [
+  [
+   "Fiche méthode 13.1 : Comment utiliser le retard d’une onde ?",
+   "docs/sti1/fiches-methode/Fiche-methode-13-1-utiliser-le-retard-dune-onde.pdf"
+  ],
+  [
+   "Fiche méthode 13.2 : Comment exploiter le retard et la longueur d’onde ?",
+   "docs/sti1/fiches-methode/Fiche-methode-13-2-exploiter-le-retard-et-la-longueur-donde.pdf"
+  ]
+ ],
+ "14": [
+  [
+   "Fiche méthode 14.1 : Comment calculer un niveau sonore ?",
+   "docs/sti1/fiches-methode/Fiche-methode-14-1-calculer-un-niveau-sonore.pdf"
+  ],
+  [
+   "Fiche méthode 14.2 : Comment distinguer hauteur et timbre avec un spectre ?",
+   "docs/sti1/fiches-methode/Fiche-methode-14-2-distinguer-hauteur-et-timbre-avec-un-spectre.pdf"
+  ]
+ ],
+ "15": [
+  [
+   "Fiche méthode 15.1 : Comment relier fréquence, longueur d’onde et antenne ?",
+   "docs/sti1/fiches-methode/Fiche-methode-15-1-relier-frequence-longueur-donde-et-antenne.pdf"
+  ]
+ ]
+}
