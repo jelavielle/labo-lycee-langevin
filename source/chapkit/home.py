@@ -167,7 +167,7 @@ footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 <div class="legend">{''.join(f'<span><i style="background:var(--{k})"></i>{v}</span>' for k,v in TH.items())}</div></div>
 <div class="hero" aria-hidden="true"><svg viewBox="0 0 500 400" id="heroSvg"></svg></div></header>
 <div class="grid" id="grid"></div>
-<footer><a href="videos/index.html">Vidéos animées</a> · <a href="flash/index.html">Flashcards</a> · <a href="apropos.html">Crédits, bibliothèques et outils</a><br>Labo Lycée Langevin : site de physique-chimie réalisé par M. Lavielle, professeur au lycée Paul Langevin de Beauvais, avec l’aide de Claude (IA d’Anthropic). Simulations idéalisées, à confronter aux vraies mesures de TP.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT.</footer></div>
+<footer><a href="videos/index.html">Vidéos animées</a> · <a href="flash/index.html">Flashcards</a> · <a href="apropos.html">Crédits, bibliothèques et outils</a> · <a href="mentions-legales.html">Mentions légales et licence</a><br>Labo Lycée Langevin : site de physique-chimie réalisé par M. Lavielle, professeur au lycée Paul Langevin de Beauvais, avec l’aide de Claude (IA d’Anthropic). Simulations idéalisées, à confronter aux vraies mesures de TP.<br>Projet libre : contenus sous licence CC BY-SA 4.0, code sous licence MIT.</footer></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="wt"><div class="win" id="win"></div></div>
 <script>
 {{

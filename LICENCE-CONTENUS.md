@@ -1,6 +1,6 @@
 # Licence des contenus pédagogiques
 
-Les contenus pédagogiques de ce dépôt (textes de cours, énoncés d'exercices, sujets d'entraînement, animations et schémas) sont mis à disposition selon les termes de la licence **Creative Commons Attribution – Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0)**.
+Les contenus pédagogiques de ce dépôt (textes de cours, énoncés d’exercices, sujets d’entraînement, labos, ECE, flashcards, vidéos, animations et schémas) sont mis à disposition selon les termes de la licence **Creative Commons Attribution – Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0)**.
 
 Vous pouvez les partager et les adapter, y compris pour un usage commercial, à condition :
 

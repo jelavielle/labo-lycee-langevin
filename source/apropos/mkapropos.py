@@ -42,7 +42,7 @@ code{{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}}.box{
 <p>Il a été réalisé <b>avec l’aide de Claude, une intelligence artificielle développée par Anthropic</b> ({A('https://claude.ai', 'claude.ai')}). Claude s’est appuyé sur les documents et les codes de M. Lavielle (cours, TP et DS en LaTeX, programmes Python, animations), qu’il a généralisés et adaptés aux différents niveaux pour écrire une grande partie du code du site, des animations, des vidéos, des exercices et des flashcards. M. Lavielle a choisi les contenus et la progression, puis relu et validé.</p>
 <p>Malgré les relectures, des erreurs peuvent rester : n’hésitez pas à les signaler avec le bouton « Signaler · Idée » présent sur les pages.</p></div>
 <h2>Bibliothèques libres utilisées par les pages</h2>
-<p>Elles sont toutes hébergées sur le site lui-même (dossier <code>assets/</code>{', <code>py/</code>' if LY else ''}) : les pages n’appellent aucun service extérieur.</p>
+<p>Elles sont toutes hébergées sur le site lui-même (dossier <code>assets/</code>{', <code>py/</code>' if LY else ''}) : aucune n’est chargée depuis un autre site. Seul l’envoi volontaire d’un message avec le bouton « Signaler · Idée » passe par Google Forms (voir les <a href="mentions-legales.html">mentions légales</a>).</p>
 <table><tr><th>Bibliothèque</th><th>Licence</th><th>Rôle</th><th>Code source</th></tr>
 {''.join(row([n, l, r, A(u)]) for n, l, u, r in libs)}</table>
 <h2>Outils de fabrication</h2>
@@ -58,11 +58,11 @@ code{{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}}.box{
 <h2>Reprendre ou améliorer le site</h2>
 <ul>
 <li>Code source : {A(f'https://github.com/jelavielle/{DEPOT}')} et sur La Forge des communs numériques éducatifs : {A(f'https://forge.apps.education.fr/jerlav/{DEPOT}')}.</li>
-<li>Licences : code sous licence MIT, contenus pédagogiques sous licence CC BY-SA 4.0 (fichiers <code>LICENSE</code> et <code>LICENCE-CONTENUS.md</code> du dépôt).</li>
+<li>Licences : code sous licence MIT, contenus pédagogiques sous licence CC BY-SA 4.0 (fichiers <code>LICENSE</code> et <code>LICENCE-CONTENUS.md</code> du dépôt ; détails dans les <a href="mentions-legales.html">mentions légales</a>).</li>
 <li>Reconstruire le site : {'<code>sh source/build.sh</code>' if LY else '<code>python3 source/kit/gen.py</code>'} (Python 3 suffit).</li>
 <li>Ajouter des flashcards : fichiers texte <code>source/flash/data/*.txt</code>, une carte par ligne au format <code>question :: réponse</code>, puis <code>python3 source/flash/mkflash.py {"lycee" if LY else "college"} flash</code>.</li>
 <li>Modifier une vidéo : scripts Manim dans <code>source/videos/</code> (une classe par vidéo).</li>
 </ul>
-</main></body></html>'''
+</main><script src="assets/signaler.js" defer></script></body></html>'''
 open(out, 'w').write(html)
 print('ok', out)

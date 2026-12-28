@@ -17,4 +17,6 @@ mkdir -p ../docs && cp site/docs/lire.html ../docs/
 mkdir -p ../py && cp site/py/run.html site/py/index.html ../py/
 rm -rf ../labolycee && mkdir -p ../labolycee && cp site/labolycee/*.html ../labolycee/
 cp apropos/apropos.html ../apropos.html
+cp apropos/mentions-legales.html ../mentions-legales.html
+python3 tools/inject_signaler.py .. labo-lycee-langevin
 echo "Site reconstruit."
