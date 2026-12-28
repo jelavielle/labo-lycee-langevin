@@ -70,3 +70,19 @@ fiche('solubilite', 'Comment utiliser le produit de solubilité ?',
  ('4', '\\textbf{b.} $Q_r = 1{,}0\\times10^{-3}\\times1{,}0\\times10^{-3} = 1{,}0\\times10^{-6} > K_s$ : précipité blanc de AgCl.')],
 'c’est le principe du test des ions chlorure au nitrate d’argent.',
 ['Oublier les coefficients en exposant (ex. $\\mathrm{PbI_2}$ : $K_s = s\\,(2s)^2$).', 'Faire figurer le solide dans $K_s$.', 'Confondre $s$ (mol/L) et $s_m$ (g/L).'])
+
+fiche('photo', 'Comment régler la mise au point d’un appareil photo ?',
+[('Modéliser l’appareil', 'Objectif = lentille convergente de focale $f’$ ; capteur = écran où doit se former l’image.'),
+ ('Placer l’objet', '$\\overline{OA}$ : distance algébrique de l’objet (négative).'),
+ ('CHOIX', 'Où est l’objet ?', [
+   ('très loin (« à l’infini »)', 'image dans le plan focal', '$\\overline{OA’} = f’$'),
+   ('proche', 'image plus loin que $F’$', 'relation de conjugaison')]),
+ ('Calculer la position de l’image', '$\\dfrac{1}{\\overline{OA’}} - \\dfrac{1}{\\overline{OA}} = \\dfrac{1}{f’}$ : la mise au point déplace l’objectif.'),
+ ('Calculer la taille de l’image', '$\\gamma = \\dfrac{\\overline{OA’}}{\\overline{OA}}$ ; elle doit tenir sur le capteur (24 mm $\\times$ 36 mm en plein format).')],
+'Un objectif de focale $f’ = 50$ mm photographie une personne de 1,80 m placée à 2,0 m.\\\\[2pt]De combien faut-il avancer l’objectif par rapport au réglage à l’infini ? La personne tient-elle en hauteur sur le capteur ?',
+[('1', 'À l’infini, le capteur est à 50 mm de l’objectif.'),
+ ('4', '$\\dfrac{1}{\\overline{OA’}} = \\dfrac{1}{50} + \\dfrac{1}{-2\\,000}$, donc $\\overline{OA’} = 51{,}3$ mm : on avance l’objectif de 1,3 mm.'),
+ ('5', '$\\gamma = \\dfrac{51{,}3}{-2\\,000} = -0{,}026$ : image de $0{,}026\\times1\\,800 = 46$ mm.'),
+ ('5', '$46 > 36$ mm : elle ne tient pas en entier ; il faut reculer ou choisir une focale plus courte.')],
+'plus l’objet est proche, plus il faut éloigner l’objectif du capteur.',
+['Oublier le signe de $\\overline{OA}$.', 'Mélanger mm et m.', 'Oublier que l’image est renversée ($\\gamma < 0$).'])

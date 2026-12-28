@@ -465,3 +465,184 @@ fiche('dnb', (1, 1), 'Comment rédiger une réponse au brevet ?',
  ('6', 'Soit environ 29 km/h : réaliste pour un sprinteur.')],
 'une réponse sans unité ou sans phrase perd des points.',
 ['Donner un nombre sans unité.', 'Oublier la formule.', 'Ne pas répondre à la question posée.'])
+
+# ======== fiches complémentaires (2e fiche par chapitre, brevet) ========
+CH['dnb'] += ['Sujets types : matière et transformations', 'Sujets types : mouvement et forces', 'Sujets types : énergie et électricité', 'Sujets types : signaux lumineux et sonores', 'Épreuve blanche chronométrée (30 min)']
+f = fiche
+f('c6', (1, 2), 'Comment reconnaître l’état d’un corps ?',
+[('Regarder la forme', 'Le corps garde-t-il sa forme quand on le change de récipient ?'),
+ ('Regarder le volume', 'Garde-t-il le même volume, ou occupe-t-il tout l’espace disponible ?'),
+ ('CHOIX', 'Quel état ?', [('forme et volume propres', 'solide', ''), ('volume propre, pas de forme', 'liquide', 'surface horizontale au repos'), ('ni forme ni volume propres', 'gaz', 'il occupe tout le récipient')]),
+ ('Conclure', 'On nomme l’état : solide, liquide ou gazeux.')],
+'Donner l’état d’un glaçon, du lait et de l’air contenu dans un ballon.',
+[('1', 'Le glaçon garde sa forme : il est \\textbf{solide}.'), ('2', 'Le lait prend la forme du verre mais garde son volume : \\textbf{liquide}.'), ('4', 'L’air remplit tout le ballon : \\textbf{gaz}.')],
+'un même corps (l’eau) peut exister dans les trois états.', ['Croire qu’un gaz n’a pas de masse.', 'Dire que le sable est liquide parce qu’il coule.', 'Oublier l’air, qui est invisible.'])
+f('c6', (2, 2), 'Comment séparer l’eau et le sable ?',
+[('Observer', 'On voit les grains : mélange hétérogène.'), ('Laisser reposer', 'Décantation : le sable tombe au fond.'), ('Verser doucement', 'On récupère l’eau du dessus.'), ('Filtrer', 'Filtre et entonnoir : il retient les petits grains ; le liquide obtenu est le filtrat.'), ('Vérifier', 'Le filtrat est limpide, mais il peut encore contenir des espèces dissoutes.')],
+'Comment obtenir de l’eau limpide à partir d’eau boueuse ?',
+[('1', 'Eau boueuse : mélange hétérogène.'), ('2', 'On attend : la boue se dépose au fond.'), ('4', 'On filtre le liquide : on obtient une eau limpide.'), ('5', 'Elle n’est pas forcément bonne à boire.')],
+'limpide ne veut pas dire pur.', ['Filtrer sans décanter : le filtre se bouche.', 'Croire que le filtrat est de l’eau pure.', 'Remuer avant de verser.'])
+f('c6', (3, 2), 'Comment calculer une vitesse ?',
+[('Relever la distance', 'En m ou en km.'), ('Relever la durée', 'En s ou en h (30 min = 0,5 h).'), ('Calculer', '$v = \\dfrac{d}{t}$.'), ('Écrire l’unité', 'm/s si $d$ en m et $t$ en s ; km/h si $d$ en km et $t$ en h.'), ('Vérifier', 'Un piéton : environ 5 km/h.')],
+'Un élève parcourt 3 km à vélo en 30 min. Calculer sa vitesse.',
+[('1', '$d = 3$ km.'), ('2', '$t = 30$ min $= 0{,}5$ h.'), ('3', '$v = \\dfrac{3}{0{,}5} = 6$ km/h.'), ('5', 'Vitesse un peu faible pour un vélo : il roule doucement.')],
+'30 min, c’est une demi-heure : 0,5 h.', ['Écrire 30 min = 0,30 h.', 'Oublier l’unité.', 'Diviser la durée par la distance.'])
+f('c6', (4, 2), 'Comment comparer la consommation de deux appareils ?',
+[('Lire la puissance', 'Elle est écrite sur l’appareil, en watts (W).'), ('Relever la durée d’utilisation', 'En heures.'), ('Calculer l’énergie', 'Énergie (Wh) = puissance (W) $\\times$ durée (h).'), ('Comparer', 'On divise la plus grande énergie par la plus petite.'), ('Conclure', 'L’appareil le moins puissant consomme moins pour la même durée.')],
+'Une lampe ancienne de 60 W et une lampe LED de 8 W éclairent toutes les deux 5 h. Comparer leurs consommations.',
+[('3', 'Lampe ancienne : $60\\times5 = 300$ Wh ; LED : $8\\times5 = 40$ Wh.'), ('4', '$\\dfrac{300}{40} = 7{,}5$.'), ('5', 'La LED consomme 7,5 fois moins d’énergie.')],
+'économiser l’énergie, c’est choisir des appareils peu puissants et les éteindre.', ['Comparer les puissances sans tenir compte de la durée.', 'Confondre W et Wh.', 'Oublier l’unité.'])
+f('c6', (5, 2), 'Comment décrire un son ?',
+[('Écouter ou observer le signal', 'À l’oreille, ou sur l’écran d’un logiciel.'), ('Hauteur', 'Son \\textbf{aigu} ou \\textbf{grave} : lié au nombre de vibrations par seconde (fréquence).'), ('Intensité', 'Son \\textbf{fort} ou \\textbf{faible} : lié à la hauteur des « bosses » du signal.'), ('CHOIX', 'Deux signaux à comparer', [('plus de vibrations sur la même durée', 'plus aigu', ''), ('bosses plus hautes', 'plus fort', '')]), ('Conclure', 'On décrit le son avec ces deux critères.')],
+'Deux enregistrements : le signal A a deux fois plus de vibrations que B pendant la même durée ; les bosses ont la même hauteur.\\\\[2pt]Comparer les sons.',
+[('2', 'A vibre plus souvent : A est plus aigu que B.'), ('3', 'Même hauteur des bosses : même intensité.'), ('5', 'A est plus aigu, mais aussi fort que B.')],
+'le son a besoin de matière (air, eau, solide) pour se propager.', ['Confondre aigu et fort.', 'Croire que le son se propage dans le vide.', 'Comparer des durées différentes.'])
+
+f('c5', (1, 2), 'Comment savoir ce qui change lors d’un changement d’état ?',
+[('Peser avant et après', 'La masse se \\textbf{conserve} : on n’ajoute ni n’enlève de matière.'), ('Mesurer le volume', 'Le volume peut changer : l’eau qui gèle prend plus de place.'), ('CHOIX', 'Quelle grandeur ?', [('la masse', 'conservée', ''), ('le volume', 'peut changer', '')]), ('Conclure', 'On compare les valeurs avant et après.')],
+'On met au congélateur une bouteille contenant 1 L d’eau (1 kg). Le lendemain, elle est déformée. Pourquoi ?',
+[('1', 'Masse de glace : toujours 1 kg.'), ('2', 'La glace occupe environ 1,09 L : plus que l’eau liquide.'), ('4', 'La glace prend plus de place : elle pousse la bouteille, qui se déforme.')],
+'lors d’un changement d’état, la masse se conserve mais pas le volume.', ['Dire que la masse augmente.', 'Confondre fusion et dissolution.', 'Croire que le volume ne change jamais.'])
+f('c5', (2, 2), 'Comment lire l’étiquette d’une eau minérale ?',
+[('Repérer les espèces dissoutes', 'Calcium, magnésium, sodium… en mg/L.'), ('Comprendre l’unité', 'mg/L : masse dissoute dans 1 L d’eau.'), ('Calculer pour la bouteille', 'Masse = valeur (mg/L) $\\times$ volume (L).'), ('Conclure', 'Une eau minérale est un \\textbf{mélange} homogène.')],
+'Une eau contient 80 mg/L de calcium. Quelle masse de calcium dans une bouteille de 1,5 L ?',
+[('1', 'Espèce : calcium, 80 mg/L.'), ('3', '$80\\times1{,}5 = 120$ mg.'), ('4', 'L’eau minérale n’est pas un corps pur.')],
+'1 g = 1\\,000 mg.', ['Oublier de multiplier par le volume.', 'Confondre mg et g.', 'Dire que l’eau minérale est un corps pur.'])
+f('c5', (3, 2), 'Comment préparer une solution de concentration donnée ?',
+[('Calculer la masse de soluté', '$m = C_m\\times V$ ($C_m$ en g/L, $V$ en L).'), ('Peser', 'Balance, coupelle, après la tare.'), ('Dissoudre', 'Dans une partie de l’eau, en agitant.'), ('Compléter', 'Jusqu’au volume voulu (fiole jaugée).'), ('Vérifier', 'Plus il y a de soluté dans le même volume, plus la solution est concentrée.')],
+'Préparer 250 mL d’eau sucrée à 20 g/L.',
+[('1', '$m = 20\\times0{,}250 = 5$ g de sucre.'), ('2', 'On pèse 5 g de sucre.'), ('4', 'On dissout puis on complète jusqu’à 250 mL.')],
+'250 mL = 0,250 L.', ['Laisser le volume en mL.', 'Mettre 250 mL d’eau puis ajouter le sucre (le volume final change).', 'Oublier de faire la tare.'])
+f('c5', (4, 2), 'Comment exploiter une chromatographie ?',
+[('Déposer', 'Une goutte de chaque encre sur une ligne au crayon, en bas du papier.'), ('Faire migrer', 'Le bas du papier trempe dans l’eau (sans toucher les dépôts).'), ('Observer les taches', 'Chaque tache correspond à une espèce.'), ('CHOIX', 'Combien de taches ?', [('une seule', 'corps pur', ''), ('plusieurs', 'mélange', '')]), ('Comparer', 'Deux taches à la même hauteur : même espèce.')],
+'Une encre noire donne trois taches : bleue, jaune et rouge. Une encre bleue de référence donne une tache à la même hauteur que la tache bleue.\\\\[2pt]Conclure.',
+[('3', 'Trois taches : trois espèces colorées.'), ('4', 'L’encre noire est un \\textbf{mélange}.'), ('5', 'Elle contient le colorant de l’encre bleue.')],
+'la chromatographie sépare et identifie les constituants d’un mélange.', ['Tracer la ligne au stylo.', 'Mettre les dépôts dans l’eau.', 'Comparer des taches à des hauteurs différentes.'])
+f('c5', (5, 2), 'Comment exploiter une chronophotographie ?',
+[('Relever l’intervalle de temps', 'Durée entre deux images.'), ('Mesurer les écarts', 'Distances réelles entre positions successives (échelle).'), ('Décrire', 'Trajectoire ; écarts égaux : vitesse constante.'), ('Calculer la vitesse', '$v = \\dfrac{\\text{écart}}{\\text{durée}}$.'), ('Vérifier', 'Unité et ordre de grandeur.')],
+'Une chronophotographie d’un coureur est prise toutes les 0,5 s ; les positions sont alignées et séparées de 1 m.\\\\[2pt]Décrire le mouvement et calculer la vitesse.',
+[('1', 'Intervalle : 0,5 s.'), ('3', 'Positions alignées, écarts égaux : mouvement rectiligne uniforme.'), ('4', '$v = \\dfrac{1}{0{,}5} = 2$ m/s.')],
+'des écarts égaux pendant des durées égales : vitesse constante.', ['Oublier l’échelle.', 'Confondre la durée totale et l’intervalle.', 'Dire « accéléré » sans comparer les écarts.'])
+f('c5', (6, 2), 'Comment calculer l’énergie consommée par un appareil ?',
+[('Lire la puissance', 'En W ou en kW (1 kW = 1\\,000 W).'), ('Relever la durée', 'En heures.'), ('Calculer', 'Énergie (kWh) = puissance (kW) $\\times$ durée (h).'), ('Conclure', 'Le compteur électrique compte en kWh.')],
+'Un radiateur de 1\\,500 W fonctionne 4 h. Quelle énergie consomme-t-il ?',
+[('1', '$P = 1\\,500$ W $= 1{,}5$ kW.'), ('3', '$E = 1{,}5\\times4 = 6$ kWh.'), ('4', 'C’est ce qu’affichera en plus le compteur.')],
+'la puissance dit « à quelle vitesse » l’énergie est consommée.', ['Confondre kW et kWh.', 'Laisser la durée en minutes.', 'Oublier de convertir les W en kW.'])
+f('c5', (7, 2), 'Comment schématiser un circuit électrique ?',
+[('Lister les dipôles', 'Pile, lampe, interrupteur, moteur, DEL…'), ('Utiliser les symboles normalisés', 'Traits droits, angles droits, symbole de chaque dipôle.'), ('Respecter l’ordre', 'Même ordre des dipôles que dans le montage réel.'), ('Indiquer le sens', 'Sens conventionnel du courant : de la borne $+$ vers la borne $-$ à l’extérieur du générateur ; une DEL ne laisse passer le courant que dans un sens.'), ('Vérifier', 'Le circuit forme une boucle fermée ; pas de court-circuit.')],
+'Schématiser une pile, un interrupteur et une lampe en série.',
+[('1', 'Trois dipôles : pile, interrupteur, lampe.'), ('2', 'Symboles normalisés reliés par des traits droits.'), ('5', 'Une seule boucle : circuit en série ; interrupteur fermé, la lampe brille.')],
+'un schéma se lit plus vite qu’un dessin : c’est le langage commun des électriciens.', ['Dessiner les objets au lieu des symboles.', 'Oublier de fermer la boucle.', 'Brancher une DEL dans le mauvais sens.'])
+f('c5', (8, 2), 'Comment expliquer une ombre ?',
+[('Repérer la source et l’objet', 'Source de lumière, objet opaque, écran.'), ('Tracer des rayons', 'Lignes droites partant de la source et passant par les bords de l’objet.'), ('Repérer les ombres', 'Ombre propre : partie non éclairée de l’objet ; ombre portée : zone sombre sur l’écran.'), ('Conclure', 'L’ombre existe car la lumière se propage en ligne droite.')],
+'Une lampe éclaire un ballon devant un mur. Expliquer ce que l’on observe.',
+[('1', 'Source : la lampe ; objet opaque : le ballon ; écran : le mur.'), ('3', 'La moitié du ballon tournée vers le mur est sombre (ombre propre) ; une tache sombre se forme sur le mur (ombre portée).'), ('4', 'Les rayons qui frôlent le ballon délimitent l’ombre portée.')],
+'les phases de la Lune s’expliquent de la même façon : on voit plus ou moins sa partie éclairée.', ['Tracer des rayons courbes.', 'Confondre ombre propre et ombre portée.', 'Oublier la source.'])
+
+f('c4', (1, 2), 'Comment reconnaître une transformation chimique ?',
+[('Observer', 'Effervescence, changement de couleur, dégagement de chaleur, apparition d’un solide…'), ('Identifier les espèces', 'Des réactifs disparaissent, de nouvelles espèces (produits) apparaissent.'), ('Faire un test', 'Eau de chaux pour le dioxyde de carbone, sulfate de cuivre anhydre pour l’eau…'), ('CHOIX', 'De nouvelles espèces apparaissent-elles ?', [('oui', 'transformation chimique', ''), ('non', 'transformation physique', 'changement d’état, dissolution')]), ('Conclure', 'On nomme réactifs et produits.')],
+'On verse du vinaigre sur du calcaire : une effervescence apparaît. Le gaz trouble l’eau de chaux.\\\\[2pt]Est-ce une transformation chimique ?',
+[('1', 'Effervescence : un gaz se forme.'), ('3', 'Le gaz trouble l’eau de chaux : c’est du dioxyde de carbone.'), ('4', 'Une nouvelle espèce apparaît : transformation chimique.')],
+'une fusion ou une dissolution ne sont pas des transformations chimiques.', ['Confondre dissolution et transformation chimique.', 'Conclure sans test.', 'Oublier un réactif.'])
+f('c4', (2, 2), 'Comment utiliser la conservation de la masse ?',
+[('Écrire l’équation', 'Réactifs $\\rightarrow$ produits, ajustée.'), ('Relever les masses', 'Masse des réactifs consommés.'), ('Appliquer la conservation', 'Masse des réactifs consommés = masse des produits formés.'), ('Penser aux gaz', 'Dans un récipient ouvert, un gaz qui s’échappe fait baisser la masse lue.'), ('Conclure', 'On calcule la masse manquante.')],
+'12 g de carbone brûlent avec 32 g de dioxygène : $\\mathrm{C + O_2 \\rightarrow CO_2}$. Quelle masse de dioxyde de carbone se forme ?',
+[('1', '$\\mathrm{C + O_2 \\rightarrow CO_2}$ : ajustée.'), ('3', '$m = 12 + 32 = 44$ g de $\\mathrm{CO_2}$.'), ('4', 'À l’air libre, ce gaz s’échappe : la balance ne le voit pas.')],
+'rien ne se perd, rien ne se crée, tout se transforme (Lavoisier).', ['Croire que la masse disparaît quand le bois brûle.', 'Oublier le dioxygène de l’air.', 'Oublier le gaz qui s’échappe.'])
+f('c4', (3, 2), 'Comment identifier un matériau avec sa masse volumique ?',
+[('Calculer le volume', 'Cube : côté $\\times$ côté $\\times$ côté ; sinon, déplacement d’eau.'), ('Peser', 'Masse en g.'), ('Calculer', '$\\rho = \\dfrac{m}{V}$ en $\\mathrm{g/cm^3}$.'), ('Comparer au tableau', 'Aluminium 2,7 ; fer 7,9 ; cuivre 8,9 ; plomb 11,3 $\\mathrm{g/cm^3}$.'), ('Conclure', 'On nomme le matériau.')],
+'Un cube de 2 cm de côté a une masse de 21,6 g. En quel métal est-il ?',
+[('1', '$V = 2\\times2\\times2 = 8~\\mathrm{cm^3}$.'), ('3', '$\\rho = \\dfrac{21{,}6}{8} = 2{,}7~\\mathrm{g/cm^3}$.'), ('5', 'C’est de l’\\textbf{aluminium}.')],
+'la masse volumique ne dépend pas de la taille de l’objet, seulement de la matière.', ['Calculer $V = 2\\times3$.', 'Inverser masse et volume.', 'Comparer avec des unités différentes.'])
+f('c4', (4, 2), 'Comment diluer un acide en sécurité ?',
+[('Se protéger', 'Blouse, lunettes, gants.'), ('Verser dans le bon ordre', 'On verse l’\\textbf{acide dans l’eau}, jamais l’inverse (risque de projections).'), ('Mesurer le pH', 'Il augmente et se rapproche de 7.'), ('Conclure', 'La solution diluée est moins acide, donc moins dangereuse.')],
+'On dilue 10 mL d’acide chlorhydrique (pH = 1) dans 90 mL d’eau. Comment faire ? Le pH va-t-il augmenter ou diminuer ?',
+[('1', 'Blouse, lunettes et gants.'), ('2', 'On verse les 10 mL d’acide dans les 90 mL d’eau.'), ('3', 'Le pH augmente (il passe à 2) : la solution reste acide.')],
+'« l’eau dans l’acide, c’est l’accident ».', ['Verser l’eau dans l’acide.', 'Croire qu’un acide dilué devient basique.', 'Oublier les lunettes.'])
+f('c4', (5, 2), 'Comment convertir une vitesse ?',
+[('Repérer l’unité de départ', 'km/h ou m/s.'), ('CHOIX', 'Dans quel sens ?', [('de km/h vers m/s', 'on divise par 3,6', ''), ('de m/s vers km/h', 'on multiplie par 3,6', '')]), ('Calculer', 'On arrondit raisonnablement.'), ('Vérifier', 'Une valeur en km/h est toujours plus grande que la même en m/s.')],
+'Convertir 90 km/h en m/s, puis 10 m/s en km/h.',
+[('2', '$90\\div3{,}6 = 25$ m/s.'), ('2', '$10\\times3{,}6 = 36$ km/h.'), ('4', '36 > 10 : cohérent.')],
+'1 m/s = 3,6 km/h car 1 h = 3\\,600 s et 1 km = 1\\,000 m.', ['Multiplier au lieu de diviser.', 'Diviser par 60.', 'Oublier l’unité.'])
+f('c4', (6, 2), 'Comment représenter une force ?',
+[('Choisir le point d’application', 'Centre de l’objet pour le poids ; point de contact sinon.'), ('Tracer la direction et le sens', 'Poids : vertical, vers le bas.'), ('Choisir une échelle', 'Par exemple 1 cm pour 10 N.'), ('Calculer la longueur', 'Longueur = valeur $\\div$ échelle.'), ('Nommer', 'Écrire le nom de la force à côté de la flèche.')],
+'Représenter le poids d’un cartable de 30 N avec l’échelle 1 cm pour 10 N.',
+[('1', 'Point d’application : centre du cartable.'), ('2', 'Vertical, vers le bas.'), ('4', 'Longueur : $\\dfrac{30}{10} = 3$ cm.')],
+'une force se représente par une flèche : point de départ, direction, sens, longueur.', ['Oublier l’échelle.', 'Partir d’un mauvais point.', 'Dessiner le poids vers le haut.'])
+f('c4', (7, 2), 'Comment mesurer une tension et une intensité ?',
+[('CHOIX', 'Que mesure-t-on ?', [('une tension', 'voltmètre', 'en \\textbf{dérivation}, bornes V et COM'), ('une intensité', 'ampèremètre', 'en \\textbf{série}, bornes A (ou mA) et COM')]), ('Choisir le calibre', 'Commencer par le plus grand, puis descendre.'), ('Respecter le sens', 'Le courant entre par V ou A et sort par COM ; sinon la valeur est négative.'), ('Lire et noter', 'Valeur et unité.')],
+'Comment brancher les appareils pour mesurer la tension aux bornes d’une lampe et l’intensité qui la traverse ?',
+[('1', 'Voltmètre aux bornes de la lampe (dérivation).'), ('1', 'Ampèremètre dans la boucle, avant ou après la lampe (série).'), ('2', 'On commence par le plus grand calibre.')],
+'un ampèremètre branché en dérivation peut être détruit.', ['Inverser les branchements.', 'Commencer par un petit calibre.', 'Oublier l’unité.'])
+f('c4', (8, 2), 'Comment déterminer la fréquence d’un son ?',
+[('Mesurer la période', 'Durée d’un motif qui se répète ; mesurer plusieurs motifs puis diviser.'), ('Calculer la fréquence', '$f = \\dfrac{1}{T}$ ($T$ en s, $f$ en Hz).'), ('CHOIX', 'Est-il audible ?', [('de 20 Hz à 20 kHz', 'audible', ''), ('en dehors', 'infrasons ou ultrasons', '')]), ('Conclure', 'Plus la fréquence est grande, plus le son est aigu.')],
+'Sur un enregistrement, 5 motifs durent 10 ms. Calculer la fréquence.',
+[('1', '$T = \\dfrac{10}{5} = 2$ ms $= 0{,}002$ s.'), ('2', '$f = \\dfrac{1}{0{,}002} = 500$ Hz.'), ('3', 'Son audible, plutôt aigu.')],
+'les chiens entendent des ultrasons que nous n’entendons pas.', ['Laisser la période en ms.', 'Mesurer un seul motif.', 'Confondre fréquence et intensité.'])
+
+f('c3', (1, 2), 'Comment écrire la formule d’un solide ionique ?',
+[('Repérer les ions', 'Un ion positif et un ion négatif.'), ('Équilibrer les charges', 'Le solide est neutre : autant de charges $+$ que de charges $-$.'), ('Écrire la formule', 'Ion positif d’abord, sans les charges.'), ('Vérifier', 'On recompte les charges.')],
+'Écrire la formule du chlorure de sodium ($\\mathrm{Na^+}$, $\\mathrm{Cl^-}$) et du chlorure de calcium ($\\mathrm{Ca^{2+}}$, $\\mathrm{Cl^-}$).',
+[('2', '$\\mathrm{Na^+}$ et $\\mathrm{Cl^-}$ : un de chaque. $\\mathrm{Ca^{2+}}$ : il faut deux $\\mathrm{Cl^-}$.'), ('3', '$\\mathrm{NaCl}$ et $\\mathrm{CaCl_2}$.'), ('4', '$+2 - 2 = 0$ : neutre.')],
+'un solide ionique est toujours électriquement neutre.', ['Écrire les charges dans la formule.', 'Oublier d’équilibrer.', 'Mettre l’ion négatif en premier.'])
+f('c3', (2, 2), 'Comment décrire l’action d’un acide sur un métal ?',
+[('Observer', 'Effervescence, le métal est attaqué.'), ('Identifier le gaz', 'Une flamme approchée provoque une petite détonation : dihydrogène $\\mathrm{H_2}$.'), ('Identifier l’ion formé', 'Test à la soude : vert pour $\\mathrm{Fe^{2+}}$.'), ('Écrire l’équation', '$\\mathrm{Fe + 2\\,H^+ \\rightarrow Fe^{2+} + H_2}$.'), ('Vérifier', 'Atomes et charges conservés.')],
+'On verse de l’acide chlorhydrique sur de la paille de fer. Décrire et écrire l’équation.',
+[('1', 'Le fer disparaît, des bulles se forment.'), ('2', 'Détonation : dihydrogène.'), ('3', 'Précipité vert avec la soude : ions fer(II).'), ('4', '$\\mathrm{Fe + 2\\,H^+ \\rightarrow Fe^{2+} + H_2}$ ; charges : $+2 = +2$.')],
+'les ions $\\mathrm{H^+}$ de l’acide sont responsables de l’attaque du métal.', ['Oublier le 2 devant $\\mathrm{H^+}$.', 'Confondre dihydrogène et dioxygène.', 'Oublier les charges.'])
+f('c3', (3, 2), 'Comment comparer des distances avec les puissances de 10 ?',
+[('Écrire en notation scientifique', '$a\\times10^n$ avec $1 \\leq a < 10$.'), ('Utiliser la même unité', 'Tout en km, ou tout en m.'), ('Faire le quotient', 'Grande distance $\\div$ petite distance.'), ('Interpréter', '« Combien de fois plus grand ».')],
+'Distance Terre-Soleil : $1{,}5\\times10^{8}$ km ; Terre-Lune : $3{,}8\\times10^{5}$ km. Combien de fois le Soleil est-il plus loin ?',
+[('1', 'Les deux distances sont en notation scientifique, en km.'), ('3', '$\\dfrac{1{,}5\\times10^{8}}{3{,}8\\times10^{5}} \\approx 390$.'), ('4', 'Le Soleil est environ 390 fois plus loin que la Lune.')],
+'diviser des puissances de 10 revient à soustraire les exposants.', ['Mélanger km et m.', 'Soustraire au lieu de diviser.', 'Se tromper d’exposant.'])
+f('c3', (4, 2), 'Comment calculer une force d’attraction gravitationnelle ?',
+[('Relever les données', 'Masses $m_A$ et $m_B$ (kg), distance $d$ entre les centres (m).'), ('Écrire la formule (donnée au brevet)', '$F = G\\times\\dfrac{m_A\\times m_B}{d^2}$, $G = 6{,}67\\times10^{-11}$ SI.'), ('Calculer', 'Avec les puissances de 10 à la calculatrice.'), ('Interpréter', 'L’attraction est mutuelle et diminue quand la distance augmente.')],
+'Calculer la force d’attraction entre la Terre ($6{,}0\\times10^{24}$ kg) et la Lune ($7{,}4\\times10^{22}$ kg), distantes de $3{,}8\\times10^{8}$ m.',
+[('2', '$F = 6{,}67\\times10^{-11}\\times\\dfrac{6{,}0\\times10^{24}\\times7{,}4\\times10^{22}}{(3{,}8\\times10^{8})^2}$'), ('3', '$F \\approx 2\\times10^{20}$ N.'), ('4', 'La Lune attire aussi la Terre avec la même force (marées).')],
+'le poids d’un objet est l’attraction gravitationnelle de la Terre sur lui.', ['Oublier le carré de la distance.', 'Mettre les distances en km.', 'Croire que seule la Terre attire.'])
+f('c3', (5, 2), 'Comment étudier une conversion d’énergie lors d’une chute ?',
+[('Énergie de position au départ', '$E_p = m\\times g\\times h$.'), ('Pendant la chute', 'L’énergie de position se transforme en énergie cinétique.'), ('Sans frottement', '$E_c$ en bas = $E_p$ en haut.'), ('Calculer la vitesse', '$v = \\sqrt{\\dfrac{2\\,E_c}{m}}$.'), ('Avec frottements', 'Une partie de l’énergie devient thermique : la vitesse est plus faible.')],
+'Une pomme de 0,2 kg tombe d’une branche à 2 m ($g = 9{,}8$ N/kg). Vitesse au sol, sans frottement ?',
+[('1', '$E_p = 0{,}2\\times9{,}8\\times2 = 3{,}9$ J.'), ('3', 'Au sol : $E_c = 3{,}9$ J.'), ('4', '$v = \\sqrt{\\dfrac{2\\times3{,}92}{0{,}2}} \\approx 6{,}3$ m/s.')],
+'l’énergie ne disparaît pas : elle change de forme.', ['Oublier la racine carrée.', 'Mettre la hauteur en cm.', 'Croire que l’énergie est perdue.'])
+f('c3', (6, 2), 'Comment exploiter la caractéristique d’une résistance ?',
+[('Tracer $U$ en fonction de $I$', 'Points de mesure, axes gradués avec unités.'), ('Reconnaître la loi d’Ohm', 'Droite passant par l’origine.'), ('Calculer la résistance', 'Un point de la droite : $R = \\dfrac{U}{I}$ (avec $I$ en A).'), ('Prévoir', 'Lire une tension ou une intensité sur la droite.')],
+'Mesures : (0 V ; 0 mA), (2 V ; 10 mA), (4 V ; 20 mA). Calculer la résistance.',
+[('2', 'Points alignés avec l’origine : loi d’Ohm vérifiée.'), ('3', '$R = \\dfrac{2}{0{,}010} = 200~\\Omega$.'), ('4', 'Sous 6 V : $I = \\dfrac{6}{200} = 0{,}03$ A $= 30$ mA.')],
+'plus la pente $\\dfrac{U}{I}$ est grande, plus la résistance est grande.', ['Laisser $I$ en mA.', 'Tracer des points non alignés en droite.', 'Inverser les axes.'])
+f('c3', (7, 2), 'Comment calculer le coût de l’électricité ?',
+[('Calculer l’énergie', 'Énergie (kWh) = puissance (kW) $\\times$ durée (h).'), ('Additionner sur la période', 'Par jour, puis par mois.'), ('Calculer le coût', 'Coût = énergie (kWh) $\\times$ prix du kWh.'), ('Conclure', 'Comparer avec un autre appareil ou un autre usage.')],
+'Une télévision de 100 W fonctionne 4 h par jour pendant 30 jours. Prix : 0,25 € le kWh. Coût ?',
+[('1', '$0{,}1\\times4 = 0{,}4$ kWh par jour.'), ('2', '$0{,}4\\times30 = 12$ kWh par mois.'), ('3', '$12\\times0{,}25 = 3$ €.')],
+'les appareils en veille consomment aussi.', ['Oublier de convertir W en kW.', 'Oublier le nombre de jours.', 'Confondre puissance et énergie.'])
+f('c3', (8, 2), 'Comment calculer la période et la fréquence d’un signal ?',
+[('Repérer un motif', 'La plus petite partie qui se répète.'), ('Mesurer la période', 'Sur plusieurs motifs, puis diviser.'), ('Calculer la fréquence', '$f = \\dfrac{1}{T}$.'), ('Situer le signal', 'Son audible : 20 Hz à 20 kHz ; lumière : bien plus grande fréquence.')],
+'Un signal sonore a une période de 2,5 ms. Calculer sa fréquence.',
+[('2', '$T = 2{,}5$ ms $= 0{,}0025$ s.'), ('3', '$f = \\dfrac{1}{0{,}0025} = 400$ Hz.'), ('4', 'Son audible.')],
+'période et fréquence sont inverses l’une de l’autre.', ['Laisser $T$ en ms.', 'Confondre période et durée totale.', 'Oublier l’unité Hz.'])
+
+f('dnb', (2, 1), 'Comment exploiter un document au brevet ?',
+[('Identifier le document', 'Texte, tableau, graphique, schéma : de quoi parle-t-il ?'), ('Lire les axes ou les colonnes', 'Grandeurs et unités.'), ('Prélever l’information', 'Lire une valeur précise ou repérer une tendance.'), ('Citer le document', '« D’après le document 2, … ».'), ('Répondre à la question', 'Une phrase qui utilise l’information prélevée.')],
+'Un graphique montre la température de l’eau qu’on chauffe : un palier à 100 °C. Que peut-on en conclure ?',
+[('2', 'Axes : température (°C) en fonction du temps (min).'), ('3', 'Palier à 100 °C.'), ('5', '« D’après le graphique, l’eau bout à 100 °C : sa température reste constante pendant l’ébullition, c’est un corps pur. »')],
+'on cite toujours le document utilisé.', ['Recopier le document sans répondre.', 'Oublier les unités.', 'Lire une mauvaise graduation.'])
+f('dnb', (3, 1), 'Comment justifier par un calcul au brevet ?',
+[('Repérer ce qu’il faut comparer', 'Une vitesse à une limite, une force à une autre…'), ('Écrire la formule', 'Avant les nombres.'), ('Calculer avec les unités', 'Convertir si besoin pour comparer.'), ('Comparer', 'Plus grand, plus petit, égal.'), ('Conclure par une phrase', 'Qui répond à la question.')],
+'Un cycliste parcourt 250 m en 25 s dans une zone limitée à 30 km/h. Est-il en excès de vitesse ?',
+[('2', '$v = \\dfrac{d}{t}$'), ('3', '$v = \\dfrac{250}{25} = 10$ m/s $= 36$ km/h.'), ('4', '$36 > 30$.'), ('5', '« Le cycliste roule à 36 km/h : il dépasse la limite de 30 km/h. »')],
+'on compare des valeurs dans la \\textbf{même unité}.', ['Comparer des m/s à des km/h.', 'Oublier la phrase de conclusion.', 'Donner le calcul sans formule.'])
+f('dnb', (4, 1), 'Comment répondre à une question sur l’énergie au brevet ?',
+[('Identifier le convertisseur', 'Lampe, moteur, panneau solaire…'), ('Nommer les formes d’énergie', 'Reçue, utile, perdue.'), ('Dessiner la chaîne', 'Avec des flèches.'), ('Calculer si demandé', 'Énergie perdue = énergie reçue $-$ énergie utile ; $E = P\\times t$.'), ('Conclure', 'Quel appareil gaspille le moins ?')],
+'Une lampe reçoit 100 J d’énergie électrique et fournit 5 J d’énergie lumineuse. Le reste ?',
+[('1', 'Convertisseur : la lampe.'), ('2', 'Reçue : électrique ; utile : lumineuse ; perdue : thermique.'), ('4', 'Énergie perdue : $100 - 5 = 95$ J.'), ('5', 'Cette lampe chauffe plus qu’elle n’éclaire : une LED serait plus efficace.')],
+'l’énergie totale se conserve : reçue = utile + perdue.', ['Oublier l’énergie perdue.', 'Confondre puissance et énergie.', 'Oublier les unités.'])
+f('dnb', (5, 1), 'Comment exploiter un enregistrement de signal au brevet ?',
+[('Lire les réglages', 'Durée par division sur l’axe horizontal.'), ('Compter les divisions d’une période', 'Sur plusieurs motifs si possible.'), ('Calculer la période', 'Nombre de divisions $\\times$ durée par division.'), ('Calculer la fréquence', '$f = \\dfrac{1}{T}$.'), ('Conclure', 'Son audible ? aigu ou grave ?')],
+'Un motif du signal occupe 4 divisions ; réglage : 0,5 ms par division. Fréquence du son ?',
+[('2', 'Une période : 4 divisions.'), ('3', '$T = 4\\times0{,}5 = 2$ ms $= 0{,}002$ s.'), ('4', '$f = \\dfrac{1}{0{,}002} = 500$ Hz.'), ('5', 'Son audible.')],
+'l’axe horizontal donne le temps, l’axe vertical la tension.', ['Oublier le réglage de l’axe.', 'Compter un demi-motif.', 'Laisser $T$ en ms.'])
+f('dnb', (6, 1), 'Comment gérer son temps pendant l’épreuve ?',
+[('Lire tout le sujet', '2 à 3 minutes pour repérer les questions faciles.'), ('Répartir le temps', 'Environ 30 min pour la physique-chimie.'), ('Commencer par ce qu’on sait faire', 'On revient ensuite aux questions difficiles.'), ('Ne pas rester bloqué', 'Une question sans réponse : on passe et on y revient.'), ('Garder 3 minutes', 'Pour relire les unités et les phrases de conclusion.')],
+'Un sujet comporte 6 questions sur 30 min. Proposer un plan de travail.',
+[('1', '3 min : lecture de tout le sujet.'), ('2', 'Environ 4 min par question.'), ('5', '3 min à la fin pour relire.')],
+'une réponse rédigée simplement rapporte plus qu’une question laissée blanche.', ['Rester 15 min sur une question.', 'Ne pas lire le sujet en entier.', 'Oublier de relire les unités.'])

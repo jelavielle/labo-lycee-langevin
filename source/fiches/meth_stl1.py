@@ -19,5 +19,5 @@ SRC = {('pcm', 1, 1): ('meth_sti1', (1, 1)), ('pcm', 2, 1): ('meth_p2', (7, 1)),
        ('spcl', 6, 1): ('meth_t1', (3, 2)), ('spcl', 6, 2): ('meth_t1', (3, 3)), ('spcl', 7, 1): ('meth_premiere', (4, 1)),
        ('spcl', 8, 1): ('meth_p2', (6, 1)), ('spcl', 8, 2): ('meth_premiere', (6, 2)), ('spcl', 10, 1): ('meth_bts', (1, 2))}
 F = {k: reprise(m, c, chap(k[0], k[1])) for k, (m, c) in SRC.items()}
-for k, n in {('spcl', 1, 1): 'securite', ('spcl', 11, 1): 'regulation'}.items():
+for k, n in {('spcl', 1, 1): 'securite', ('spcl', 9, 1): 'photo', ('spcl', 11, 1): 'regulation'}.items():
     F[k] = dict(copy.deepcopy(N.F[n]), chap=chap(k[0], k[1]))
