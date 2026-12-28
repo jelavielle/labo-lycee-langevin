@@ -1,81 +1,85 @@
 ## 01 | Corps purs et mélanges
 Corps pur :: Constitué d’une seule espèce chimique.
 Mélange homogène :: On ne distingue qu’une seule phase.
-Composition en masse d’un mélange :: w = m(espèce) / m(mélange)
-Masse volumique :: ρ = m / V
-Densité d’un liquide :: d = ρ / ρ(eau) (sans unité)
+Composition en masse d’un mélange :: $w = \dfrac{m_{\text{espèce}}}{m_{\text{mélange}}}$
+Masse volumique :: $\rho = \dfrac{m}{V}$
+Densité d’un liquide :: $d = \dfrac{\rho}{\rho_{\text{eau}}}$ (sans unité)
 Comment identifier une espèce par sa température de fusion ? :: On la mesure (banc Kofler) et on la compare aux valeurs tabulées.
 Test de l’eau :: Le sulfate de cuivre anhydre blanc devient bleu.
 Test du dioxyde de carbone :: L’eau de chaux se trouble.
 Principe de la CCM :: Les espèces migrent plus ou moins haut : on compare aux références.
 ## 02 | Solutions aqueuses
 Soluté et solvant :: Le soluté est dissous dans le solvant (l’eau pour une solution aqueuse).
-Concentration en masse :: Cm = m(soluté) / V(solution), en g/L.
-Solution saturée :: Le soluté ne se dissout plus : on a atteint la solubilité.
+Concentration en masse :: $C_m = \dfrac{m}{V}$, en $\mathrm{g.L^{-1}}$.
+Solution saturée :: Le soluté ne se dissout plus : on a atteint la solubilité $s = C_{\text{m,max dissous}}$.
 Préparer une solution par dissolution :: Peser, introduire dans une fiole jaugée, dissoudre, compléter au trait de jauge, homogénéiser.
-Dilution : relation :: Cm₀ × V₀ = Cm₁ × V₁
-Verrerie pour prélever V₀ précisément :: Une pipette jaugée.
+Dilution : relation :: $C_{\text{m,mère}} \times V_{\text{mère}} = C_{\text{m,fille}} \times V_{\text{fille}}$
+Verrerie pour prélever $V_{\text{mère}}$ précisément :: Une pipette jaugée.
 Échelle de teintes :: Solutions de concentrations connues, comparées à la solution inconnue.
 ## 03 | Décrire un mouvement
 Référentiel :: Objet de référence par rapport auquel on décrit le mouvement.
 Trajectoire :: Ensemble des positions successives du point.
-Vitesse moyenne :: v = d / Δt
+Vitesse moyenne :: $v = \dfrac{d}{\Delta t}$
 Mouvement rectiligne uniforme :: Trajectoire droite et vitesse constante.
-Vecteur vitesse :: Direction de la trajectoire (tangent), sens du mouvement, norme v.
-Calcul de v sur une chronophotographie :: vᵢ = MᵢMᵢ₊₁ / Δt
-Conversion km/h → m/s :: Diviser par 3,6.
+Vecteur vitesse :: $\overrightarrow{v} = \dfrac{\overrightarrow{MM'}}{\Delta t}$ : direction de la trajectoire (tangent), sens du mouvement, norme $v$.
+Calcul de $\overrightarrow{v}$ sur une chronophotographie :: $\overrightarrow{v} = \dfrac{\overrightarrow{M_iM_{i+1}}}{\Delta t}$, de valeur $v = \dfrac{M_iM_{i+1}}{\Delta t}$
+Conversion $\mathrm{km.h^{-1}} \rightarrow \mathrm{m.s^{-1}}$ :: Diviser par 3,6.
 ## 04 | Modéliser une action mécanique
 Une force est caractérisée par… :: Son point d’application, sa direction, son sens et sa valeur (en N).
-Poids :: P = m g, vertical vers le bas, g = 9,8 N/kg.
-Principe des actions réciproques :: F⃗A/B = −F⃗B/A
+Poids :: $\overrightarrow{P}$ vertical vers le bas, de valeur $P = m \times g$, avec $g = 9{,}8~\mathrm{N.kg^{-1}}$.
+Principe des actions réciproques :: $\overrightarrow{F}_{A/B} = -\overrightarrow{F}_{B/A}$
 Principe d’inertie :: Si les forces se compensent, le système est immobile ou en mouvement rectiligne uniforme.
-Force exercée par un support sans frottement :: Perpendiculaire au support (réaction normale).
+Force exercée par un support sans frottement :: La réaction normale $\overrightarrow{R_N}$, perpendiculaire au support (sur un plan horizontal : $\overrightarrow{R_N} = -\overrightarrow{P}$).
 Force exercée par un fil :: Tension dirigée le long du fil.
+Interaction gravitationnelle :: $F_{A/B} = \dfrac{G \times m_A \times m_B}{d^2}$
 Diagramme objet-interactions :: Schéma des actions exercées sur le système étudié.
 ## 05 | Les atomes
 Constituants de l’atome :: Un noyau (protons et neutrons) et des électrons autour.
-Écriture ᴬ_Z X :: Z protons et A nucléons, donc A − Z neutrons.
-Électroneutralité de l’atome :: Nombre d’électrons = nombre de protons = Z.
-Ordre de grandeur de la taille d’un atome :: 10⁻¹⁰ m.
-Rapport taille de l’atome / taille du noyau :: Environ 10⁵ : l’atome est essentiellement vide.
-Isotopes :: Même Z, A différents.
+Écriture ${}^{A}_{Z}X$ :: $Z$ protons et $A$ nucléons, donc $A - Z$ neutrons.
+Électroneutralité de l’atome :: Nombre d’électrons = nombre de protons = $Z$.
+Ordre de grandeur de la taille d’un atome :: $r_{\text{atome}} \sim 10^{-10}~\mathrm{m}$ (noyau : $r_{\text{noyau}} \sim 10^{-15}~\mathrm{m}$).
+Rapport taille de l’atome / taille du noyau :: Environ $10^{5}$ : l’atome est essentiellement vide.
+Isotopes :: Même $Z$, $A$ différents.
 Où est concentrée la masse de l’atome ? :: Dans le noyau.
 ## 06 | Structure électronique et stabilité
-Ordre de remplissage des sous-couches :: 1s, 2s, 2p, 3s, 3p
+Ordre de remplissage des sous-couches :: $1s \to 2s \to 2p \to 3s \to 3p$
 Nombre maximal d’électrons : sous-couche s / p :: 2 pour s, 6 pour p.
-Configuration de l’oxygène (Z = 8) :: 1s² 2s² 2p⁴
+Configuration de l’oxygène ($Z = 8$) :: $1s^2\,2s^2\,2p^4$
 Électrons de valence :: Électrons de la couche la plus externe.
 Famille des gaz nobles :: Dernière colonne : couche externe pleine, très stables.
-Ion stable formé par le sodium :: Na⁺ (même configuration que le néon).
-Ion stable formé par le chlore :: Cl⁻ (même configuration que l’argon).
+Ion stable formé par le sodium :: $\ce{Na+}$ (même configuration que le néon).
+Ion stable formé par le chlore :: $\ce{Cl-}$ (même configuration que l’argon).
 ## 07 | Compter et transformer la matière
-Mole :: Paquet de Nₐ = 6,02 × 10²³ entités.
-Quantité de matière :: n = N / Nₐ = m / M
+Mole :: Paquet de $\mathcal{N}_A = 6{,}02 \times 10^{23}$ entités.
+Quantité de matière :: $n = \dfrac{N}{\mathcal{N}_A} = \dfrac{m}{M}$
+Masse d’un échantillon à partir des entités :: $m = N \times m_{\text{entité}}$
 Transformation physique / chimique / nucléaire :: Physique : les espèces restent ; chimique : les atomes se réarrangent ; nucléaire : les noyaux changent.
 Équation équilibrée :: Mêmes nombres d’atomes de chaque élément et même charge de chaque côté.
-Réactif limitant :: Réactif entièrement consommé : il arrête la transformation.
+Réactif limitant pour $a\,\text{A} + b\,\text{B} \rightarrow c\,\text{C} + d\,\text{D}$ :: On compare $\dfrac{n_0(A)}{a}$ et $\dfrac{n_0(B)}{b}$ : le plus petit rapport désigne le réactif limitant, entièrement consommé.
 Transformation exothermique :: Libère de l’énergie thermique (la température monte).
+Énergie de changement d’état :: $E = m \times L$, avec $L$ en $\mathrm{J.kg^{-1}}$.
 ## 08 | Le son
 Origine d’un son :: La vibration d’un objet, transmise de proche en proche dans un milieu matériel.
 Le son peut-il se propager dans le vide ? :: Non.
-Vitesse du son dans l’air :: Environ 340 m/s.
-Fréquence et période :: f = 1 / T (f en Hz, T en s)
+Vitesse du son dans l’air :: Environ $340~\mathrm{m.s^{-1}}$ : $v = \dfrac{d}{\Delta t}$.
+Fréquence et période :: $f = \dfrac{1}{T}$ ($f$ en Hz, $T$ en s)
 Hauteur d’un son :: Liée à la fréquence : grave = basse fréquence, aigu = haute fréquence.
 Domaine audible :: De 20 Hz à 20 000 Hz.
 Niveau d’intensité sonore :: Mesuré en décibels (dB) au sonomètre ; danger au-delà de 85 dB.
 ## 09 | Optique
-Vitesse de la lumière dans le vide :: c = 3,00 × 10⁸ m/s
-Loi de Snell-Descartes de la réfraction :: n₁ sin i₁ = n₂ sin i₂
+Vitesse de la lumière dans le vide :: $c = 3{,}00 \times 10^{8}~\mathrm{m.s^{-1}}$ ; dans un milieu d’indice $n$ : $v = \dfrac{c}{n}$.
+Loi de Snell-Descartes de la réfraction :: $n_1 \sin\theta_1 = n_2 \sin\theta_2$
 Loi de la réflexion :: L’angle de réflexion est égal à l’angle d’incidence.
 Dispersion de la lumière blanche :: Un prisme sépare les radiations : l’indice dépend de la longueur d’onde.
 Spectre d’une lumière blanche :: Spectre continu, du violet au rouge.
-Foyer image d’une lentille convergente :: Point F′ où convergent les rayons parallèles à l’axe.
-Construction : rayon passant par O :: Il n’est pas dévié.
+Foyer image d’une lentille convergente :: Point $F'$ où convergent les rayons parallèles à l’axe ; $f' = OF' > 0$.
+Grandissement :: $\gamma = \dfrac{\overline{A'B'}}{\overline{AB}} = \dfrac{\overline{OA'}}{\overline{OA}}$
+Construction : rayon passant par $O$ :: Il n’est pas dévié.
 ## 10 | Signaux électriques
-Loi des nœuds :: Somme des intensités qui arrivent = somme de celles qui repartent.
-Loi des mailles :: Dans une maille, la somme algébrique des tensions est nulle (UG = U₁ + U₂ en série).
-Loi d’Ohm :: U = R × I
+Loi des nœuds :: $\sum I_\text{entrant} = \sum I_\text{sortant}$
+Loi des mailles :: $\sum U_k = 0$ dans une maille (en série : $U_G = U_1 + U_2$).
+Loi d’Ohm :: $U = R \times I$
 Branchement d’un ampèremètre / d’un voltmètre :: Ampèremètre en série ; voltmètre en dérivation.
-Caractéristique d’un dipôle :: Courbe U = f(I) (ou I = f(U)).
-Capteur résistif :: Sa résistance dépend d’une grandeur physique (température : CTN ; lumière : photorésistance).
-Unité de la résistance :: L’ohm (Ω).
+Caractéristique d’un dipôle :: Courbe $U = f(I)$.
+Capteur résistif :: Sa résistance dépend d’une grandeur physique : $R = f(\text{grandeur physique})$ (température : CTN ; lumière : photorésistance).
+Unité de la résistance :: L’ohm ($\Omega$).

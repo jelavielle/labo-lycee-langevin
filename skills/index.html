@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills Claude pour la physique-chimie · Labo Lycée Langevin</title><link href="../assets/fonts.css" rel="stylesheet">
+<style>
+:root{--ink:#1d2433;--mut:#5b6578;--line:#d8dde6;--acc:#2a6fdb;--bg:#fbfaf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 20px 60px}a{color:var(--acc)}h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:10px 0 6px}h2{font-size:21px;margin:30px 0 8px}
+.back{text-decoration:none;font-size:15px}p.lead{color:var(--mut)}table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f0f2f6}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}
+</style></head><body><main>
+<a class="back" href="../apropos.html">← Crédits, bibliothèques et outils</a>
+<h1>Skills Claude pour la physique-chimie</h1>
+<p class="lead">Les instructions que M. Lavielle donne à Claude, l’IA d’Anthropic, pour produire ses documents : TP, DS, différenciation, animations et exploitation de mesures. Elles sont partagées pour que les collègues puissent les réutiliser et les adapter.</p>
+<table><tr><th>Skill</th><th>À quoi il sert</th><th>Sortie</th><th>Télécharger</th></tr><tr><td><b>tppc</b></td><td>Fiche de TP : version élève avec pointillés, version prof corrigée, fiche technicien, grille APP à COM, appels façon ECE</td><td>LuaLaTeX</td><td><a href="telecharger/tppc.zip" download>tppc.zip</a> · <a href="https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/tppc" rel="noopener">voir</a></td></tr><tr><td><b>dspc</b></td><td>DS avec corrigé détaillé, barème vérifié par script, sujet B et version aménagée</td><td>LuaLaTeX</td><td><a href="telecharger/dspc.zip" download>dspc.zip</a> · <a href="https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/dspc" rel="noopener">voir</a></td></tr><tr><td><b>differenciationpc</b></td><td>Différencier une activité : parcours A/B/C, coups de pouce à découper ou en QR codes, bonus, version aménagée</td><td>LuaLaTeX</td><td><a href="telecharger/differenciationpc.zip" download>differenciationpc.zip</a> · <a href="https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/differenciationpc" rel="noopener">voir</a></td></tr><tr><td><b>animpc</b></td><td>Animations et simulations interactives (matplotlib, curseurs, boutons) qui tournent dans EduPython</td><td>Python</td><td><a href="telecharger/animpc.zip" download>animpc.zip</a> · <a href="https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/animpc" rel="noopener">voir</a></td></tr><tr><td><b>datapc</b></td><td>Exploitation de mesures (exports Logger Pro) : régression, incertitudes, écart normalisé</td><td>Python</td><td><a href="telecharger/datapc.zip" download>datapc.zip</a> · <a href="https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/datapc" rel="noopener">voir</a></td></tr></table>
+<h2>Les installer</h2>
+<p><b>Dans Claude (site ou application)</b> : télécharger le <code>.zip</code>, puis l’importer dans la rubrique des skills des réglages de Claude. Selon le compte, l’administrateur doit parfois autoriser les skills.</p>
+<p><b>Dans Claude Code</b> : décompresser le dossier dans <code>~/.claude/skills/</code>.</p>
+<p>Avant usage, remplacer dans les préambules LaTeX les champs <code>\auteur</code> et <code>\etablissement</code>.</p>
+<h2>Licence</h2>
+<p>Contenus sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener">CC BY-SA 4.0</a> : réutilisation et modification libres, en citant l’auteur et en partageant vos versions sous la même licence. Ce qu’une IA produit avec ces skills doit toujours être relu et vérifié par le professeur.</p>
+</main></body></html>

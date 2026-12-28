@@ -1,27 +1,27 @@
 ## 01 | La mole
-Définition de la mole :: Quantité de matière contenant Nₐ = 6,02 × 10²³ entités.
-Relation entre n et le nombre d’entités N :: n = N / Nₐ
-Relation entre n, m et M :: n = m / M
-Masse molaire de H₂O (H = 1, O = 16 g/mol) :: M = 18 g/mol
-Quantité de matière d’un liquide de volume V :: n = ρ V / M
-Concentration en quantité de matière :: C = n / V (mol/L)
-Dilution : relation conservée :: C₀ V₀ = C₁ V₁ (la quantité de soluté se conserve).
-Facteur de dilution :: F = C₀ / C₁ = V₁ / V₀
+Définition de la mole :: Quantité de matière contenant $\mathcal{N}_A = 6{,}02 \times 10^{23}$ entités.
+Relation entre $n$ et le nombre d’entités $N$ :: $n = \dfrac{N}{\mathcal{N}_A}$
+Relation entre $n$, $m$ et $M$ :: $n = \dfrac{m}{M}$
+Masse molaire de $\ce{H2O}$ ($M(\mathrm{H}) = 1$, $M(\mathrm{O}) = 16~\mathrm{g.mol^{-1}}$) :: $M = 18~\mathrm{g.mol^{-1}}$
+Quantité de matière d’un liquide de volume $V$ :: $n = \dfrac{\rho \times V}{M}$
+Concentration en quantité de matière :: $C = \dfrac{n}{V}$ (en $\mathrm{mol.L^{-1}}$) ; lien avec la concentration en masse : $C_m = C \times M$.
+Dilution : relation conservée :: $n_{\text{mère}} = n_{\text{fille}} \iff C_{\text{mère}} \times V_{\text{mère}} = C_{\text{fille}} \times V_{\text{fille}}$
+Facteur de dilution :: $F = \dfrac{C_{\text{mère}}}{C_{\text{fille}}} = \dfrac{V_{\text{fille}}}{V_{\text{mère}}} > 1$
 ## 02 | Tableau d’avancement et dosage par étalonnage
-Qu’est-ce que l’avancement x ? :: Grandeur en mol qui décrit l’évolution du système au cours de la transformation.
-Comment déterminer xmax ? :: On cherche la plus petite valeur qui annule la quantité d’un réactif.
+Qu’est-ce que l’avancement $x$ ? :: Grandeur en mol qui décrit l’évolution du système au cours de la transformation.
+Comment déterminer $x_{\max}$ ? :: $x_{\max,1} = \dfrac{n_0(\mathrm{A})}{a}$, $x_{\max,2} = \dfrac{n_0(\mathrm{B})}{b}$, puis $x_{\max} = \min\left(x_{\max,1}\,;\,x_{\max,2}\right)$.
 Définition du réactif limitant :: Le réactif entièrement consommé en fin de réaction.
-Mélange stœchiométrique :: Les réactifs sont dans les proportions des coefficients : tous disparaissent ensemble.
-Loi de Beer-Lambert :: A = k × C
-Principe d’un dosage par étalonnage :: Comparer une grandeur mesurée (A, σ) à celle de solutions étalons de concentrations connues.
+Mélange stœchiométrique :: $\dfrac{n_0(\mathrm{A})}{a} = \dfrac{n_0(\mathrm{B})}{b} = x_{\max}$ : tous les réactifs disparaissent ensemble.
+Loi de Beer-Lambert :: $A = \varepsilon \times \ell \times C = k \times C$
+Principe d’un dosage par étalonnage :: Comparer une grandeur mesurée ($A$, $\sigma$) à celle de solutions étalons de concentrations connues.
 Couleur perçue et couleur absorbée :: Une solution paraît de la couleur complémentaire de celle qu’elle absorbe le plus.
 ## 03 | Oxydoréduction et titrage
 Définition d’un oxydant :: Espèce capable de capter un ou plusieurs électrons.
 Définition d’un réducteur :: Espèce capable de céder un ou plusieurs électrons.
-Demi-équation du couple Cu²⁺/Cu :: Cu²⁺ + 2 e⁻ = Cu
+Demi-équation électronique d’un couple Ox/Red :: $\mathrm{Ox} + n\,e^- = \mathrm{Red}$ ; exemple : $\ce{Cu^{2+} + 2 e- = Cu}$
 Qu’est-ce qu’une oxydation ? :: Une perte d’électrons par le réducteur.
-Comment écrire l’équation d’oxydoréduction ? :: Combiner les deux demi-équations pour que les électrons s’éliminent.
-Équivalence d’un titrage :: Les réactifs ont été introduits dans les proportions stœchiométriques.
+Comment écrire l’équation d’oxydoréduction ? :: Combiner les deux demi-équations pour que les électrons s’éliminent : $\mathrm{Ox_2} + \mathrm{Red_1} \longrightarrow \mathrm{Red_2} + \mathrm{Ox_1}$.
+Équivalence d’un titrage :: Les réactifs ont été introduits dans les proportions stœchiométriques : $\dfrac{n_0(\mathrm{A})}{a} = \dfrac{n_{\mathrm{B,E}}}{b}$, soit $\dfrac{C_A \times V_A}{a} = \dfrac{C_B \times V_E}{b}$.
 Repérage de l’équivalence dans le titrage du diiode par le thiosulfate :: Disparition de la couleur (bleu avec l’empois d’amidon).
 ## 04 | Vision et couleurs
 Synthèse additive : rouge + vert :: Jaune.
@@ -32,29 +32,29 @@ Pourquoi une tomate paraît rouge en lumière blanche ? :: Elle diffuse le rouge
 Rôle d’un filtre coloré :: Il transmet sa couleur et absorbe les autres.
 Rôle des cônes de la rétine :: Percevoir les couleurs (trois types : sensibles au rouge, au vert, au bleu).
 ## 05 | Modèle ondulatoire et particulaire de la lumière
-Domaine des longueurs d’onde visibles :: Environ 400 nm (violet) à 800 nm (rouge).
-Relation entre λ, c et ν :: λ = c / ν
-Énergie d’un photon :: E = h ν = h c / λ
+Domaine des longueurs d’onde visibles :: $\lambda \in [400~\mathrm{nm}\,;\,800~\mathrm{nm}]$, du violet au rouge.
+Relation entre $\lambda$, $c$ et $\nu$ :: $\lambda = \dfrac{c}{\nu} = c \times T$
+Énergie d’un photon :: $E = h \times \nu = \dfrac{h \times c}{\lambda}$
 Pourquoi le spectre d’une lampe à hydrogène est-il discontinu ? :: L’énergie de l’atome est quantifiée : seuls certains photons sont émis.
-Émission d’un photon par un atome :: L’atome passe d’un niveau E₂ à un niveau E₁ < E₂ : E(photon) = E₂ − E₁.
+Émission d’un photon par un atome :: L’atome passe d’un niveau $E_i$ à un niveau $E_f$ : $\Delta E = |E_f - E_i| = h\nu = \dfrac{hc}{\lambda}$.
 Ordre des domaines par énergie croissante :: Radio, micro-ondes, IR, visible, UV, X, gamma.
-1 eV en joules :: 1,60 × 10⁻¹⁹ J
+$1~\mathrm{eV}$ en joules :: $1{,}60 \times 10^{-19}~\mathrm{J}$
 ## 06 | Lentilles minces
-Relation de conjugaison :: 1/OA′ − 1/OA = 1/f′ (valeurs algébriques)
-Grandissement :: γ = A′B′ / AB = OA′ / OA
-Signification de γ < 0 :: L’image est renversée.
-Vergence :: C = 1 / f′, en dioptries (δ), f′ en mètres.
-Rayon passant par le centre optique O :: Il n’est pas dévié.
-Rayon parallèle à l’axe :: Il ressort en passant par le foyer image F′.
+Relation de conjugaison :: $\dfrac{1}{\overline{OA'}} - \dfrac{1}{\overline{OA}} = \dfrac{1}{\overline{OF'}} = C$ (valeurs algébriques)
+Grandissement :: $\gamma = \dfrac{\overline{A'B'}}{\overline{AB}} = \dfrac{\overline{OA'}}{\overline{OA}}$
+Signification de $\gamma < 0$ :: L’image est renversée.
+Vergence :: $C = \dfrac{1}{f'} = \dfrac{1}{\overline{OF'}}$, en dioptries ($\delta = \mathrm{m^{-1}}$), $f'$ en mètres.
+Rayon passant par le centre optique $O$ :: Il n’est pas dévié.
+Rayon parallèle à l’axe :: Il ressort en passant par le foyer image $F'$.
 Modèle de l’œil :: Cristallin = lentille convergente, rétine = écran, pupille = diaphragme.
 ## 07 | Structure et polarité des molécules
 Règle de l’octet :: Les atomes tendent à s’entourer de 8 électrons externes (2 pour H : règle du duet).
-Électronégativité :: Aptitude d’un atome à attirer vers lui les électrons d’une liaison.
-Liaison polarisée :: Liaison entre deux atomes d’électronégativités différentes : charges partielles δ+ et δ−.
-Molécule polaire :: Les barycentres des charges partielles + et − ne coïncident pas.
-Pourquoi CO₂ est-elle apolaire ? :: Elle est linéaire : les deux liaisons polarisées se compensent.
-Géométrie de H₂O :: Coudée.
-Géométrie de CH₄ :: Tétraédrique (angles de 109,5°).
+Électronégativité :: Aptitude $\chi$ d’un atome à attirer vers lui les électrons d’une liaison.
+Liaison polarisée :: Liaison entre deux atomes d’électronégativités différentes ($\Delta\chi = \chi_{\text{plus élevée}} - \chi_{\text{plus faible}}$) : charges partielles $\delta^+$ et $\delta^-$.
+Molécule polaire :: Les barycentres des charges partielles $+$ et $-$ ne coïncident pas.
+Pourquoi $\ce{CO2}$ est-elle apolaire ? :: Elle est linéaire : les deux liaisons polarisées se compensent.
+Géométrie de $\ce{H2O}$ :: Coudée.
+Géométrie de $\ce{CH4}$ :: Tétraédrique (angles de 109,5°).
 ## 08 | Composés organiques
 Formule semi-développée :: On écrit tous les atomes, sans détailler les liaisons C–H.
 Formule topologique :: Chaîne carbonée en zigzag ; les C et les H liés aux C ne sont pas écrits.
@@ -63,42 +63,44 @@ Groupe carbonyle et familles :: C=O : aldéhydes (en bout de chaîne) et cétone
 Groupe carboxyle et famille :: –COOH : acides carboxyliques.
 Isomères :: Même formule brute, formules développées différentes.
 Test caractéristique des aldéhydes et cétones :: Précipité jaune-orangé avec la 2,4-DNPH.
+Nombre d’onde en spectroscopie IR :: $\sigma = \dfrac{1}{\lambda}$, en $\mathrm{cm^{-1}}$.
 ## 09 | Ondes mécaniques
 Définition d’une onde mécanique :: Propagation d’une perturbation dans un milieu matériel, sans transport de matière.
 Onde transversale / longitudinale :: Transversale : perturbation perpendiculaire à la propagation ; longitudinale : parallèle.
-Célérité :: v = d / Δt
-Retard :: τ = MN / v
-Période et fréquence :: f = 1 / T
-Relation entre λ, v et T :: λ = v × T = v / f
-Double périodicité d’une onde sinusoïdale :: Périodique dans le temps (période T) et dans l’espace (longueur d’onde λ).
+Célérité et retard :: $v = \dfrac{\mathrm{M_1M_2}}{\tau} = \dfrac{d}{\tau}$, avec le retard $\tau = t_2 - t_1$.
+Période et fréquence :: $f = \dfrac{1}{T}$
+Relation entre $\lambda$, $v$ et $T$ :: $\lambda = v \times T = \dfrac{v}{f}$
+Double périodicité d’une onde sinusoïdale :: Périodique dans le temps (période $T$) et dans l’espace (longueur d’onde $\lambda$).
 ## 10 | Mouvement d’un système
-Vecteur vitesse instantanée (approchée) :: v⃗ᵢ ≈ (M⃗ᵢ₋₁M⃗ᵢ₊₁) / (2Δt)
-Vecteur variation de vitesse :: Δv⃗ = v⃗ᵢ₊₁ − v⃗ᵢ
-Lien entre Δv⃗ et les forces :: Δv⃗ a même direction et même sens que ΣF⃗ (et Δv⃗ = ΣF⃗ Δt / m).
-Si ΣF⃗ = 0⃗ :: Mouvement rectiligne uniforme ou repos (principe d’inertie).
-Influence de la masse :: À force égale, plus m est grande, plus Δv⃗ est petite.
+Vecteur vitesse au point $M_i$ :: $\vec{v}_i = \dfrac{\overrightarrow{\mathrm{M}_{i-1}\mathrm{M}_{i+1}}}{2\,\Delta t}$
+Vecteur variation de vitesse :: $\Delta\vec{v}_i = \vec{v}_{i+1} - \vec{v}_{i-1}$
+Lien entre $\Delta\vec{v}$ et les forces :: $\sum\vec{F} = m\,\dfrac{\Delta\vec{v}}{\Delta t}$ : $\Delta\vec{v}$ a même direction et même sens que $\sum\vec{F}$.
+Si $\sum\vec{F} = \vec{0}$ :: Mouvement rectiligne uniforme ou repos (principe d’inertie).
+Influence de la masse :: À force égale, plus $m$ est grande, plus $\Delta\vec{v}$ est petite.
 Unité de la force :: Le newton (N).
 ## 11 | Énergie mécanique
-Énergie cinétique :: Ec = ½ m v²
-Énergie potentielle de pesanteur :: Epp = m g z (z vers le haut)
-Énergie mécanique :: Em = Ec + Epp
-Travail d’une force constante :: W(F⃗) = F⃗ · AB⃗ = F × AB × cos α
-Théorème de l’énergie cinétique :: ΔEc = Σ W(F⃗)
-Conservation de l’énergie mécanique :: Em est constante si seules des forces conservatives travaillent (pas de frottements).
-Effet des frottements :: Ils diminuent Em : l’énergie perdue part en énergie thermique.
+Énergie cinétique :: $E_c = \dfrac{1}{2}\,m\,v^2$
+Énergie potentielle de pesanteur :: $E_{pp} = m\,g\,z$ (axe $z$ vers le haut)
+Énergie mécanique :: $E_m = E_c + E_{pp}$
+Travail d’une force constante :: $W_{AB}(\vec{F}) = \vec{F}\cdot\overrightarrow{AB} = F \times AB \times \cos\alpha$
+Travail du poids :: $W_{AB}(\vec{P}) = m\,g\,(z_A - z_B)$
+Théorème de l’énergie cinétique :: $\Delta E_c = E_c(B) - E_c(A) = \sum W_{AB}(\vec{F})$
+Conservation de l’énergie mécanique :: $E_m$ est constante si seules des forces conservatives travaillent (pas de frottements).
+Effet des frottements :: $\Delta E_m = \sum W_{AB}(\vec{F}_{\text{non conservatives}}) < 0$ : l’énergie perdue part en énergie thermique.
 ## 12 | Combustion et énergie chimique
-Combustion complète d’un hydrocarbure :: Produits : CO₂ et H₂O.
-Combustion incomplète :: Produit aussi du monoxyde de carbone CO (toxique) et des suies.
-Équation de la combustion du méthane :: CH₄ + 2 O₂ → CO₂ + 2 H₂O
-Pouvoir calorifique :: Énergie libérée par la combustion d’1 kg de combustible (J/kg).
-Énergie de réaction et énergies de liaison :: Er = Σ E(liaisons rompues) − Σ E(liaisons formées)
-Énergie libérée pour une masse m :: Q = m × PC
-Enjeux des combustions :: Émissions de CO₂ (effet de serre), épuisement des ressources fossiles.
+Combustion complète d’un hydrocarbure :: Produits : $\ce{CO2}$ et $\ce{H2O}$.
+Combustion incomplète :: Produit aussi du monoxyde de carbone $\ce{CO}$ (toxique) et des suies.
+Équation de la combustion du méthane :: $\ce{CH4 + 2 O2 -> CO2 + 2 H2O}$
+Pouvoir calorifique :: Énergie libérée par la combustion d’1 kg de combustible : $PC = -\dfrac{E_r}{M}$ (en $\mathrm{J.kg^{-1}}$).
+Énergie de réaction et énergies de liaison :: $E_r = \sum E_\ell(\text{réactifs}) - \sum E_\ell(\text{produits})$
+Énergie libérée pour une masse $m$ :: $E = -m \times PC$ (ou $E = n \times E_r$)
+Enjeux des combustions :: Émissions de $\ce{CO2}$ (effet de serre), épuisement des ressources fossiles.
 ## 13 | Cohésion et solubilité
 Cohésion d’un solide ionique :: Interactions électrostatiques entre ions de charges opposées.
 Interactions de Van der Waals :: Attractions faibles entre molécules, plus intenses pour les molécules polaires.
 Liaison hydrogène :: Interaction entre un H lié à O, N ou F et un doublet non liant d’un atome très électronégatif.
 Étapes de la dissolution d’un solide ionique :: Dissociation, solvatation (hydratation), dispersion.
+Concentrations des ions après dissolution de $\ce{FeI2}$ à la concentration $c$ :: $[\ce{Fe^{2+}}] = c$ et $[\ce{I-}] = 2c$
 Règle de solubilité :: « Qui se ressemble s’assemble » : espèce polaire dans solvant polaire.
 Choix d’un solvant extracteur :: Non miscible avec l’eau et espèce plus soluble dans ce solvant.
 Molécule amphiphile (savon) :: Tête hydrophile et queue hydrophobe.
@@ -107,29 +109,31 @@ Molécule amphiphile (savon) :: Tête hydrophile et queue hydrophobe.
 Rôle du chauffage à reflux :: Accélérer la réaction sans perte de réactifs ni de produits.
 Comment isoler un solide ? :: Par filtration (Büchner).
 Comment purifier un solide ? :: Par recristallisation.
-Contrôle de pureté par CCM :: Une seule tache, au même niveau que celle de l’espèce de référence.
+Contrôle de pureté par CCM :: Une seule tache, au même niveau que celle de l’espèce de référence ; rapport frontal $R_f = \dfrac{h}{H}$.
 Mesure de la température de fusion :: Au banc Kofler : comparée à la valeur tabulée, elle indique la pureté.
-Rendement :: η = n(obtenu) / n(max)
+Rendement :: $\eta = \dfrac{n_{\text{exp}}}{n_{\max}} = \dfrac{m_{\text{exp}}}{m_{\max}}$ ($0 \leqslant \eta \leqslant 1$)
 ## 15 | Interactions et champs
-Loi de Coulomb :: F = k |q₁ q₂| / d², avec k = 9,0 × 10⁹ N·m²·C⁻².
-Champ électrique et force :: F⃗ = q E⃗
-Champ électrique entre deux plaques :: Uniforme, E = U / d.
-Loi de la gravitation :: F = G m₁ m₂ / d²
-Champ de gravitation :: g⃗ = F⃗ / m, dirigé vers le centre de l’astre.
-Charge élémentaire :: e = 1,60 × 10⁻¹⁹ C
-Expérience de Millikan :: Elle montre que la charge électrique est quantifiée : q = n × e.
+Loi de Coulomb :: $F_{A/B} = F_{B/A} = k\,\dfrac{|q_A \times q_B|}{d^2}$, avec $k = 9{,}0 \times 10^{9}~\mathrm{N.m^{2}.C^{-2}}$.
+Champ électrique et force :: $\vec{F} = q\,\vec{E}$
+Champ électrique entre deux plaques :: Uniforme, $E = \dfrac{U}{d}$ ($E$ en $\mathrm{V.m^{-1}}$).
+Loi de la gravitation :: $F_{A/B} = F_{B/A} = G\,\dfrac{m_A \times m_B}{d^2}$
+Champ de gravitation :: $\vec{F} = m\,\vec{\mathcal{G}}$, avec $\mathcal{G} = G\,\dfrac{M}{d^2}$ (en $\mathrm{N.kg^{-1}}$), dirigé vers le centre de l’astre.
+Charge élémentaire :: $e = 1{,}60 \times 10^{-19}~\mathrm{C}$
+Expérience de Millikan :: Elle montre que la charge électrique est quantifiée : $q = n \times e$.
+Poids et champ de pesanteur :: $\vec{P} = m\,\vec{g}$
 ## 16 | Énergie électrique
-Intensité et débit de charges :: I = Q / Δt
-Puissance électrique :: P = U × I
-Énergie électrique :: E = P × Δt
-Effet Joule :: Pth = R I²
-Modèle d’une pile :: U = E − r I (E : force électromotrice, r : résistance interne).
-Rendement d’un convertisseur :: η = Putile / Preçue
+Intensité et débit de charges :: $I = \dfrac{Q}{\Delta t}$
+Puissance électrique :: $P = U \times I$
+Énergie électrique :: $E = P \times \Delta t$ ($E$ en J, $P$ en W, $\Delta t$ en s)
+Effet Joule :: $P_J = R \times I^2 = \dfrac{U^2}{R}$
+Bilan de puissance d’un convertisseur :: $P_{\text{reçue}} = P_{\text{utile}} + P_{\text{pertes}}$
+Rendement d’un convertisseur :: $\eta = \dfrac{E_{\text{utile}}}{E_{\text{reçue}}} = \dfrac{P_{\text{utile}}}{P_{\text{reçue}}}$ (sans unité, $0 \leqslant \eta < 1$)
+Modèle d’une source réelle de tension :: $U = E - r \times I$ ($E$ : force électromotrice, $r$ : résistance interne).
 Porteurs de charge dans un métal :: Les électrons libres.
 ## 17 | Fluides au repos
-Pression :: P = F / S (Pa)
-Loi fondamentale de la statique des fluides :: PB − PA = ρ g (zA − zB)
-Loi de Mariotte :: P × V = constante (gaz, température et quantité de matière fixées).
-Ordre de grandeur : pression gagnée tous les 10 m d’eau :: Environ 1 bar (10⁵ Pa).
+Pression :: $P = \dfrac{F}{S}$, soit $F = P \times S$ (en Pa) ; la force pressante $\vec{F}$ est perpendiculaire à la surface.
+Loi fondamentale de la statique des fluides :: $P_B - P_A = \rho \times g \times (z_A - z_B)$, soit $P = P_0 + \rho\,g\,h$ à la profondeur $h$.
+Loi de Mariotte :: $P \times V = \text{constante}$, soit $P_1 \times V_1 = P_2 \times V_2$ (gaz, température et quantité de matière fixées).
+Ordre de grandeur : pression gagnée tous les 10 m d’eau :: Environ 1 bar ($10^{5}~\mathrm{Pa}$).
 Modèle microscopique de la pression d’un gaz :: Chocs des particules sur les parois.
-Pression atmosphérique moyenne :: Environ 1 013 hPa.
+Pression atmosphérique moyenne :: Environ $1\,013~\mathrm{hPa}$.

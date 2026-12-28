@@ -1,0 +1,114 @@
+% ============================================================
+% Préambule maison "lavie" — différenciation (LuaLaTeX, N&B)
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\IfFontExistsTF{texgyrepagella-math.otf}{\setmathfont{texgyrepagella-math.otf}}{\setmathfont{latinmodern-math.otf}}
+\usepackage[margin=1.8cm,top=1.6cm,bottom=1.8cm]{geometry}
+\usepackage[locale=FR,per-mode=symbol,separate-uncertainty=true]{siunitx}
+% \usepackage{chemfig}  % décommenter si molécules développées
+\usepackage[version=4]{mhchem}
+\usepackage{enumitem}
+\usepackage{tabularx,booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{qrcode}
+\usepackage{pifont}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% ---------- Charte N&B : texte sombre, fonds blancs, bordures grises
+\definecolor{gristrait}{gray}{0.55}
+\definecolor{grisclair}{gray}{0.92}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+% ---------- En-tête / pied
+\newcommand{\niveau}{}\newcommand{\chapitre}{}\newcommand{\titreactivite}{}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\sffamily\niveau}
+\fancyhead[C]{\small\sffamily\chapitre}
+\fancyhead[R]{\small\sffamily Physique-chimie}
+\fancyfoot[C]{\small\sffamily\thepage/\pageref{LastPage}}
+
+% ---------- Marqueurs de parcours (neutres, sans hiérarchie visible)
+\newcommand{\parcours}[1]{%
+  \tikz[baseline=-0.6ex]\node[draw=black,line width=0.6pt,shape=circle,
+  inner sep=1.5pt,font=\sffamily\bfseries\small]{#1};}
+% Symboles : \parcours{A} \parcours{B} \parcours{C}  (ou ◆ ● ■ via \ding)
+
+% ---------- Titre d'activité
+\newcommand{\entete}[2]{% #1 titre, #2 marqueur de parcours (peut être vide)
+  \begin{tcolorbox}[enhanced,colback=white,colframe=black,boxrule=0.8pt,
+    arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+  {\sffamily\Large\bfseries #1}\hfill #2\\[2pt]
+  {\small\sffamily Nom : \makebox[5cm]{\dotfill}\quad Classe : \makebox[2cm]{\dotfill}}
+  \end{tcolorbox}}
+
+% ---------- Boîtes
+\newtcolorbox{objectif}{enhanced,colback=white,colframe=gristrait,boxrule=0.5pt,
+  arc=2pt,fonttitle=\sffamily\bfseries\small,coltitle=black,
+  colbacktitle=white,title=Objectif,attach boxed title to top left={xshift=6pt,yshift=-2mm},
+  boxed title style={colframe=gristrait,boxrule=0.5pt,arc=1pt}}
+\newtcolorbox{doc}[1][]{enhanced,colback=white,colframe=gristrait,boxrule=0.5pt,
+  arc=2pt,fonttitle=\sffamily\bfseries\small,coltitle=black,colbacktitle=white,
+  title={Document #1},attach boxed title to top left={xshift=6pt,yshift=-2mm},
+  boxed title style={colframe=gristrait,boxrule=0.5pt,arc=1pt}}
+\newtcolorbox{methode}{enhanced,colback=white,colframe=black,boxrule=0.5pt,
+  leftrule=2.5pt,arc=0pt,fontupper=\small,
+  before upper={\textsf{\textbf{Méthode — }}}}
+\newtcolorbox{aide}{enhanced,colback=white,colframe=gristrait,boxrule=0.5pt,
+  borderline={0.4pt}{1.5pt}{gristrait,dashed},arc=2pt,fontupper=\small}
+\newtcolorbox{bonus}{enhanced,colback=white,colframe=black,boxrule=0.5pt,
+  arc=2pt,fonttitle=\sffamily\bfseries\small,coltitle=black,colbacktitle=white,
+  title={Pour aller plus loin},attach boxed title to top left={xshift=6pt,yshift=-2mm},
+  boxed title style={colframe=black,boxrule=0.5pt,arc=1pt}}
+
+% ---------- Source d'un document (obligatoire sous chaque document)
+\newcommand{\source}[1]{\par\smallskip\hfill{\scriptsize\itshape Source : #1}}
+
+% ---------- Compétences (texte, pas de couleur)
+\newcommand{\comp}[1]{\hfill{\scriptsize\sffamily[#1]}}
+
+% ---------- Zone de réponse
+\newcommand{\reponse}[1][3]{\par\vspace{4pt}%
+  \pgfmathtruncatemacro{\nblignes}{2*#1}%
+  \foreach \i in {1,...,\nblignes}{%
+  \noindent\rule{0pt}{7.5mm}\makebox[\linewidth]{\color{gristrait}\dotfill}\par}}
+
+% ---------- Cartes coups de pouce (à découper, 2 par ligne)
+\newcommand{\cartepouce}[3]{% #1 question visée, #2 numéro du coup de pouce, #3 texte
+  \begin{tcolorbox}[enhanced,width=0.48\linewidth,colback=white,colframe=black,
+    boxrule=0.5pt,borderline={0.3pt}{-3mm}{gristrait,dashed},arc=3pt,
+    fontupper=\small,box align=top,nobeforeafter]
+  \raggedright{\sffamily\bfseries Question #1 — coup de pouce #2}\par\smallskip #3
+  \end{tcolorbox}}
+% Variante avec étiquette libre (« Tâche », « Problème »…)
+\newcommand{\cartepoucel}[3]{%
+  \begin{tcolorbox}[enhanced,width=0.48\linewidth,colback=white,colframe=black,
+    boxrule=0.5pt,borderline={0.3pt}{-3mm}{gristrait,dashed},arc=3pt,
+    fontupper=\small,box align=top,nobeforeafter]
+  \raggedright{\sffamily\bfseries #1 — coup de pouce #2}\par\smallskip #3
+  \end{tcolorbox}}
+% Variante QR (texte encodé, lisible hors ligne avec l'appareil photo)
+\newcommand{\qrpouce}[3]{% #1 question, #2 numéro, #3 texte encodé
+  \begin{minipage}[t]{3.2cm}\centering\qrcode[height=2.2cm]{#3}\\[1pt]
+  {\scriptsize\sffamily Q#1 — aide #2}\end{minipage}}
+
+% ---------- Mode aménagé (DYS / PAP) : à activer par \modeamenage
+\newcommand{\modeamenage}{%
+  \renewcommand{\familydefault}{\sfdefault}\normalfont
+  \fontsize{13pt}{20pt}\selectfont\setstretch{1.4}
+  \setlength{\parskip}{9pt}\raggedright\setlist{itemsep=7pt}}

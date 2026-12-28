@@ -1,77 +1,77 @@
 ## 00 | Unités, formules littérales et applications numériques
-Préfixes : m, µ, n, p :: 10⁻³, 10⁻⁶, 10⁻⁹, 10⁻¹²
-Préfixes : k, M, G :: 10³, 10⁶, 10⁹
-Isoler R dans U = R I :: R = U / I
+Préfixes : m, µ, n, p :: $10^{-3}$, $10^{-6}$, $10^{-9}$, $10^{-12}$
+Préfixes : k, M, G :: $10^{3}$, $10^{6}$, $10^{9}$
+Isoler $R$ dans $U = R \times I$ :: $R = \dfrac{U}{I}$
 Vérifier une formule :: Contrôler l’homogénéité des unités des deux membres.
-Chiffres significatifs d’un résultat :: Autant que la donnée la moins précise.
-Unité de C × R :: Le seconde (constante de temps).
+Chiffres significatifs d’un résultat :: Autant que la donnée la moins précise ; écriture scientifique $a \times 10^{n}$ avec $1 \leq a < 10$.
+Unité de $R \times C$ :: La seconde (constante de temps).
 ## 01 | Mesures et incertitudes
-Incertitude-type de type A :: u = s / √n
-Incertitude-type de type B (notice) :: u = a / √3 pour une tolérance ± a.
-Incertitude élargie :: U = k × u (k = 2 pour environ 95 %).
-Résultat d’une mesure :: x = (valeur ± U) unité
-Propagation pour un produit ou quotient :: (u(y)/y)² = Σ (u(xᵢ)/xᵢ)²
-Écart normalisé :: z = |x − xréf| / u
+Incertitude-type de type A :: $x_{exp} = \bar{x}$ et $u(\bar{x}) = \dfrac{u(x)}{\sqrt{N}}$
+Incertitude-type de type B (notice) :: $u(x) = \dfrac{a}{\sqrt{3}}$ pour une valeur dans $[x_{mes} - a~;~x_{mes} + a]$.
+Incertitude élargie :: $U = k \times u$ ($k = 2$ pour environ 95 %).
+Résultat d’une mesure :: $x = (x_{exp} \pm u(x))$ unité
+Fidélité d’un mesurage :: Évaluée par l’incertitude-type relative $\dfrac{u(x)}{x_{exp}}$.
+Écart normalisé entre deux résultats :: $E_N = \dfrac{|x_{1,exp} - x_{2,exp}|}{\sqrt{u(x_1)^2 + u(x_2)^2}}$ ; compatibles si $E_N \leq 2$.
 ## 02 | Systèmes électriques en régime continu
-Loi d’Ohm :: U = R I
-Diviseur de tension :: U₂ = U × R₂ / (R₁ + R₂)
-Diviseur de courant :: I₂ = I × R₁ / (R₁ + R₂)
-Générateur de Thévenin :: Eth en série avec Rth.
-Résistances en parallèle :: Req = R₁R₂ / (R₁ + R₂)
-Puissance dissipée :: P = U I = R I² = U² / R
+Loi d’Ohm (convention récepteur) :: $U = R \times I$
+Intensité et charge :: $I = \dfrac{\Delta q}{\Delta t}$
+Diviseur de tension :: $S = \dfrac{R_2}{R_1 + R_2} \times E$
+Générateur réel :: $U_{AB} = E - R_{int} \times I$
+Résistances en série / en parallèle :: $R_{éq} = R_1 + R_2$ ; $\dfrac{1}{R_{éq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$, soit $R_{éq} = \dfrac{R_1 \times R_2}{R_1 + R_2}$
+Puissance :: $P = \dfrac{\Delta E}{\Delta t}$ et $P = U \times I = R \times I^2 = \dfrac{U^2}{R}$
 ## 03 | Caractéristiques et représentations temporelles de signaux
-Période et fréquence :: f = 1 / T
-Valeur moyenne :: ⟨u⟩ = (1/T) ∫ u dt sur une période
-Valeur efficace :: Ueff = √⟨u²⟩ ; sinus : Umax / √2
-Rapport cyclique :: α = τ / T (durée à l’état haut / période)
-Valeur moyenne d’un signal rectangulaire 0/E :: ⟨u⟩ = α E
-Déphasage entre deux signaux :: φ = 2π Δt / T
+Période, fréquence et pulsation :: $f = \dfrac{1}{T}$ ; $\omega = 2\pi f = \dfrac{2\pi}{T}$
+Valeur moyenne :: $\langle u\rangle = \dfrac{1}{T}\times\displaystyle\int_{t_0}^{t_0+T} u(t)\,\mathrm{d}t = \dfrac{1}{T}\times A_{totale}$
+Signal sinusoïdal :: $u(t) = U_m \times \cos(2\times\pi\times f\times t + \varphi)$, avec $U_m = \dfrac{U_{max}-U_{min}}{2}$
+Rapport cyclique :: $r = \dfrac{T_H}{T}$ (durée à l’état haut / période)
+Tension crête à crête :: $U_{cc} = U_{max} - U_{min}$
+Déphasage entre deux signaux :: $\Delta\varphi = 2\pi \times \dfrac{\Delta t}{T}$, avec $\varphi \in\, ]-\pi\,;\,\pi]$
 ## 04 | Représentations fréquentielles de signaux, systèmes filtrants
 Spectre d’un signal sinusoïdal :: Une seule raie à sa fréquence.
-Signal périodique non sinusoïdal :: Fondamental à f + harmoniques à n × f.
+Signal périodique non sinusoïdal :: $u(t) = \langle u\rangle + \sum\limits_{n=1}^{\infty} A_n\times\cos(2\pi f_n t+\varphi_n)$, avec $f_n = n\times f_1$.
 Spectre d’un signal carré symétrique :: Harmoniques impairs seulement.
 Filtre passe-bas :: Laisse passer les basses fréquences, atténue les hautes.
-Fréquence de coupure à −3 dB :: Fréquence où le gain vaut Gmax − 3 dB.
-Bande passante :: Intervalle de fréquences où G ≥ Gmax − 3 dB.
+Fréquence de coupure à $-3$ dB :: Fréquence où le gain vaut $G_{dB,max} - 3$ dB.
+Bande passante :: Intervalle de fréquences où $G_{dB} \geq G_{dB,max} - 3$ dB.
 ## 05 | Puissance d’un signal variable, niveaux de puissance, rapport signal sur bruit
-Puissance moyenne dans une résistance :: P = Ueff² / R
-Niveau de puissance en dBm :: P(dBm) = 10 log(P / 1 mW)
-Gain en puissance en dB :: G = 10 log(Ps / Pe)
-Gain en tension en dB :: G = 20 log(Us / Ue)
-Rapport signal sur bruit :: SNR(dB) = 10 log(Psignal / Pbruit)
-Doubler la puissance :: +3 dB
+Valeur efficace :: $U_{eff} = \sqrt{\langle u^2\rangle}$ ; pour un sinus : $U_{eff} = \dfrac{U_m}{\sqrt{2}}$
+Puissance moyenne dans une résistance :: $\langle P(t)\rangle = \dfrac{U_{eff}^2}{R}$
+Puissance moyenne en sinusoïdal :: $\langle P(t)\rangle = U_{eff}\times I_{eff}\times\cos\varphi$
+Niveau de puissance :: $N = 10\times\log\left(\dfrac{\langle P\rangle}{P_{réf}}\right)$, en dBm si $P_{réf} = 1~\mathrm{mW}$
+Rapport signal sur bruit :: $SNR_{dB} = 10\times\log\left(\dfrac{P_{signal}}{P_{bruit}}\right)$
+Doubler la puissance :: $+3$ dB
 ## 06 | Impédances électriques, adaptations d’impédances
-Impédance d’une résistance :: Z = R
-Impédance d’un condensateur :: Z = 1 / (jCω), module 1 / (Cω)
-Impédance d’une bobine :: Z = jLω, module Lω
-Adaptation d’impédance (puissance max) :: Rcharge = Rsource
-Impédances en série :: Z = Z₁ + Z₂
-Impédance caractéristique d’un câble coaxial courant :: 50 Ω ou 75 Ω.
+Impédance complexe :: $\underline{u} = \underline{Z}\times\underline{i} \Leftrightarrow \underline{Z} = \dfrac{\underline{u}}{\underline{i}}$, avec $\underline{Z} = |\underline{Z}|\times e^{j\varphi}$
+Impédance d’une résistance :: $\underline{Z_R} = R$ ; $\varphi = 0$
+Impédance d’un condensateur :: $\underline{Z_C} = \dfrac{1}{jC\omega}$ ; $|\underline{Z_C}| = \dfrac{1}{C\omega}$, $\varphi = -\dfrac{\pi}{2}$
+Impédance d’une bobine :: $\underline{Z_L} = jL\omega$ ; $|\underline{Z_L}| = L\omega$, $\varphi = \dfrac{\pi}{2}$
+Impédances en série / en parallèle :: $\underline{Z_{éq}} = \sum\limits_{k=1}^{n}\underline{Z_k}$ ; $\dfrac{1}{\underline{Z_{éq}}} = \sum\limits_{k=1}^{n}\dfrac{1}{\underline{Z_k}}$
+Adaptation d’impédance en tension :: $Z_E \gg Z_S$
 ## 07 | Transmittance isochrone (fonction de transfert)
-Fonction de transfert :: H(jω) = Us / Ue (nombres complexes)
-Module de H :: Rapport des amplitudes Us / Ue.
-Argument de H :: Déphasage de us par rapport à ue.
-Passe-bas du premier ordre :: H = H₀ / (1 + j f/fc)
-Fréquence de coupure d’un RC :: fc = 1 / (2π R C)
-Gain en dB :: G = 20 log |H|
+Fonction de transfert :: $\underline{T}(j\omega) = \dfrac{\underline{s}}{\underline{e}}$
+Module de $\underline{T}$ :: $T = |\underline{T}(j\omega)| = \dfrac{U_m}{E}$ : rapport des amplitudes.
+Argument de $\underline{T}$ :: Déphasage $\varphi$ de $s$ par rapport à $e$.
+Passe-bas du premier ordre :: $\underline{T}(j\omega) = \dfrac{T_0}{1+j\dfrac{\omega}{\omega_C}}$
+Pulsation de coupure d’un RC :: $\omega_C = \dfrac{1}{RC}$, soit $f_C = \dfrac{1}{2\pi R C}$
+Gain en dB :: $G_{dB} = 20\times\log|\underline{T}(j\omega)| = 20\times\log\left(\dfrac{U_m}{E}\right)$
 ## 08 | Diagramme de Bode d’un système linéaire
-Diagramme de Bode :: Gain en dB et phase en fonction de log(f).
-Pente d’un premier ordre au-delà de fc :: −20 dB par décade.
-Gain à la fréquence de coupure (1er ordre) :: G = Gmax − 3 dB
-Phase d’un passe-bas du 1er ordre à fc :: −45°
-Décade :: Fréquence multipliée par 10.
+Diagramme de Bode :: $G_{dB}$ et $\varphi$ en fonction de $\log(f)$.
+Pente d’un premier ordre au-delà de $f_C$ :: $-20~\text{dB/décade}$.
+Gain à la fréquence de coupure (1er ordre) :: $G_{dB} = G_{dB,max} - 3$ dB
+Phase d’un passe-bas du 1er ordre à $f_C$ :: $-\dfrac{\pi}{4}$ (soit $-45^\circ$)
+Facteur de qualité d’un passe-bande :: $Q = \dfrac{f_0}{\Delta f} = \dfrac{\omega_0}{\Delta\omega}$
 Asymptotes :: Droites qui approchent le diagramme à très basse et très haute fréquence.
 ## 09 | Systèmes comportant un ALI
-ALI idéal en régime linéaire :: i₊ = i₋ = 0 et V₊ = V₋.
-Amplificateur non inverseur :: Us = (1 + R₂/R₁) Ue
-Amplificateur inverseur :: Us = −(R₂/R₁) Ue
-Suiveur :: Us = Ue (adaptation d’impédance).
-Comparateur :: Régime saturé : Us = ±Vsat selon le signe de V₊ − V₋.
-Indice d’un régime linéaire :: Une rétroaction sur l’entrée inverseuse.
+ALI idéal en régime linéaire :: $i^+ = i^- = 0$ et $\varepsilon = v^+ - v^- = 0$.
+Amplificateur non inverseur :: $\underline{T}(j\omega) = 1 + \dfrac{R_2}{R_1}$
+Amplificateur inverseur :: $\underline{T}(j\omega) = -\dfrac{R_2}{R_1}$
+Suiveur :: $\underline{s} = \underline{e}$, soit $\underline{T}(j\omega) = 1$ (adaptation d’impédance).
+Comparateur :: Régime saturé : $s = \pm V_{sat}$ selon le signe de $\varepsilon = v^+ - v^-$.
+Indice d’un régime linéaire :: Une rétroaction sur l’entrée inverseuse ; alors $-V_{sat} < s < V_{sat}$.
 ## 10 | Numérisation d’une tension
 Étapes :: Échantillonnage, blocage, quantification, codage.
-Critère de Shannon :: fe > 2 fmax
-Quantum (résolution) d’un CAN n bits :: q = Pleine échelle / 2ⁿ
-Nombre de niveaux d’un CAN 8 bits :: 256
-Repliement de spectre :: Apparaît si fe < 2 fmax ; on l’évite avec un filtre anti-repliement.
-Débit d’un signal numérisé :: D = fe × n (bits/s, par voie)
+Critère de Shannon :: Échantillonnage correct $\iff f_e \geq 2\times f_{max}$
+Quantum (résolution) d’un CAN $n$ bits :: $q = \dfrac{\Delta U}{2^n}$, avec $\Delta U = U_{CAN,max} - U_{CAN,min}$
+Nombre de niveaux d’un CAN 8 bits :: $2^8 = 256$
+Repliement de spectre :: Apparaît si $f_e < 2 f_{max}$ (raies en $k\times f_e \pm f$) ; on l’évite avec un filtre anti-repliement.
+Nombre d’échantillons :: $N_{tot} = \dfrac{\Delta t}{T_e} = \Delta t\times f_e$, avec $f_e = \dfrac{1}{T_e}$

@@ -7,88 +7,88 @@ Carbone asymétrique :: Lié à quatre groupes différents.
 Configuration R/S :: Déterminée par les règles de priorité de Cahn, Ingold et Prelog.
 Conformations :: Dispositions obtenues par rotation autour de liaisons simples.
 ## pcm02 | Acides et bases en solution aqueuse
-Constante d’acidité :: Ka = [A⁻][H₃O⁺] / ([AH] c°)
-Relation pH-pKa :: pH = pKa + log([A⁻]/[AH])
+Constante d’acidité :: $K_a = \dfrac{[\ce{A-}][\ce{H3O+}]}{[\ce{AH}]\, c^0}$
+Relation pH-p$K_a$ :: $\text{pH} = \text{p}K_a + \log\left(\dfrac{[\ce{A-}]_{\text{eq}}}{[\ce{AH}]_{\text{eq}}}\right)$
 Diagramme de prédominance :: pH < pKa : AH prédomine ; pH > pKa : A⁻ prédomine.
-Acide fort :: Réaction totale avec l’eau : pH = −log C.
-Produit ionique de l’eau :: Ke = [H₃O⁺][HO⁻] = 10⁻¹⁴ à 25 °C.
+Acide fort :: Réaction totale avec l’eau : $\text{pH} = -\log\left(\dfrac{C}{c^0}\right)$.
+Produit ionique de l’eau :: $K_e = \dfrac{[\ce{H3O+}][\ce{HO-}]}{(c^0)^2} = 10^{-14}$ à 25 °C.
 Solution tampon :: pH peu sensible aux ajouts modérés d’acide, de base ou à la dilution.
 ## pcm03 | Oxydoréduction et piles
 Oxydant / réducteur :: Oxydant : capte des électrons ; réducteur : en cède.
 Anode / cathode :: Anode : oxydation ; cathode : réduction.
 Polarité d’une pile :: L’anode est la borne −.
 Rôle du pont salin :: Fermer le circuit et maintenir l’électroneutralité.
-Capacité d’une pile :: Q = n(e⁻) × F
-Constante de Faraday :: F = 96 500 C/mol
+Capacité d’une pile :: $Q_{\max} = n_e\, F = I\, \Delta t$
+Constante de Faraday :: $F = 96\,500~\mathrm{C.mol^{-1}}$
 ## pcm04 | Cinétique chimique
-Vitesse volumique de disparition :: v = −d[R]/dt
-Loi de vitesse d’ordre 1 :: v = k[R] ; [R] = [R]₀ e^(−kt)
-Temps de demi-réaction (ordre 1) :: t½ = ln 2 / k
+Vitesse volumique de disparition :: $v(t) = -\dfrac{\mathrm{d}[X]}{\mathrm{d}t}$
+Loi de vitesse d’ordre 1 :: $v_d = k \times [\mathrm{R}](t)$ ; $[\mathrm{R}](t) = [\mathrm{R}]_0\, \mathrm{e}^{-kt}$
+Temps de demi-réaction (ordre 1) :: $t_{1/2} = \dfrac{\ln 2}{k}$
 Facteurs cinétiques :: Température, concentrations, catalyseur.
 Catalyse homogène / hétérogène / enzymatique :: Même phase / phase différente / catalyseur biologique (enzyme).
 Mécanisme réactionnel :: Suite d’actes élémentaires ; fait intervenir des intermédiaires.
 ## pcm05 | Radioactivité
-Radioactivité α, β⁻, β⁺ :: Émission d’un noyau ⁴₂He, d’un électron, d’un positon.
+Radioactivité $\alpha$, $\beta^-$, $\beta^+$ :: Émission d’un noyau ${}^{4}_{2}\mathrm{He}$, d’un électron ${}^{0}_{-1}\mathrm{e}$, d’un positon ${}^{0}_{1}\mathrm{e}$.
 Lois de Soddy :: Conservation de A et de Z.
-Loi de décroissance :: N(t) = N₀ e^(−λt)
-Demi-vie :: t½ = ln 2 / λ
-Activité :: A = λ N, en becquerels.
+Loi de décroissance :: $\dfrac{\mathrm{d}N}{\mathrm{d}t} = -\lambda N(t)$, d’où $N(t) = N_0\, \mathrm{e}^{-\lambda t}$
+Demi-vie :: $t_{1/2} = \dfrac{\ln 2}{\lambda}$
+Activité :: $A = \lambda \times N$, en becquerels.
 Radioprotection :: Distance, écran, durée d’exposition limitée.
 ## pcm06 | Mouvements et interactions
-Deuxième loi de Newton :: ΣF⃗ = m a⃗
-Chute libre :: a⃗ = g⃗
+Deuxième loi de Newton :: $\sum\limits_{i} \overrightarrow{F}_{\text{ext},i} = m \times \overrightarrow{a}$
+Chute libre :: $\overrightarrow{a} = \overrightarrow{g}$
 Trajectoire d’un projectile :: Parabolique.
-Force électrique :: F⃗ = q E⃗
-Champ entre deux plaques :: E = U / d
-Mouvement circulaire uniforme :: a = v² / R, vers le centre.
+Force électrique :: $\overrightarrow{F}_e = q\,\overrightarrow{E}$
+Champ entre deux plaques :: $E = \dfrac{U}{d}$
+Mouvement circulaire uniforme :: $\overrightarrow{a} = \dfrac{v^2}{R}\,\overrightarrow{u_n}$, vers le centre.
 ## pcm07 | Énergie mécanique
-Énergie cinétique :: Ec = ½ m v²
-Énergie potentielle de pesanteur :: Epp = m g z
-Énergie potentielle élastique :: Epe = ½ k x²
-Énergie mécanique :: Em = Ec + Ep
+Énergie cinétique :: $E_c = \dfrac{1}{2}\,m\,v^2$
+Énergie potentielle de pesanteur :: $E_{pp} = m\,g\,z$
+Énergie potentielle élastique :: $E_{pe} = \dfrac{1}{2}\,k\,x^2$
+Énergie mécanique :: $E_m = E_c + E_p$
 Conservation de Em :: Si les forces non conservatives ne travaillent pas.
-Variation de Em :: ΔEm = W(forces non conservatives) (frottements : ΔEm < 0).
+Variation de $E_m$ :: $\Delta E_m = \sum_i W_{\text{AB}}(\overrightarrow{F}_{\text{NCext},i})$ (frottements : $\Delta E_m < 0$).
 ## pcm08 | Énergie chimique
 Pouvoir calorifique :: Énergie libérée par la combustion d’1 kg de combustible.
-Énergie molaire de réaction :: ΔrH = Σ E(liaisons rompues) − Σ E(liaisons formées)
+Énergie molaire de réaction :: $\Delta_r H = \sum E_\ell(\text{rompues}) - \sum E_\ell(\text{formées})$
 Réaction exothermique :: ΔrH < 0 : elle libère de l’énergie.
 Loi de Hess :: L’enthalpie de réaction ne dépend pas du chemin suivi.
-Combustion complète d’un alcane :: Produits CO₂ et H₂O.
-Énergie libérée par n mol :: Q = n × |ΔrH|
+Combustion complète d’un alcane :: Produits $\ce{CO2}$ et $\ce{H2O}$.
+Énergie libérée par $n$ mol :: $Q = n \times |\Delta_r H|$
 ## pcm09 | Énergie électrique
-Puissance électrique :: P = U I
-Énergie électrique :: E = P Δt
-Effet Joule :: P = R I²
-Rendement :: η = Putile / Preçue
-Générateur réel :: U = E − r I
-Conversion kWh → J :: 1 kWh = 3,6 × 10⁶ J
+Puissance électrique :: $P = U \times I$
+Énergie électrique :: $E = P \times \Delta t$
+Effet Joule :: $P_J = R \times I^2$
+Rendement :: $\eta = \dfrac{P_{\text{utile}}}{P_{\text{reçue}}}$
+Générateur réel :: $U = E - r \times I$
+Conversion kWh → J :: $1~\mathrm{kWh} = 3{,}6 \times 10^{6}~\mathrm{J}$
 ## pcm10 | Énergie et ondes
-Énergie d’un photon :: E = h ν
-Puissance surfacique (éclairement) :: E = P / S (W/m²)
-Intensité sonore et puissance :: I = P / S
-Niveau sonore :: L = 10 log(I/I₀)
+Énergie d’un photon :: $\mathcal{E} = h\nu = \dfrac{hc}{\lambda}$
+Puissance surfacique (éclairement) :: $E = \dfrac{P}{S}$ (en $\mathrm{W.m^{-2}}$)
+Intensité sonore et puissance :: $I = \dfrac{P}{S}$
+Niveau sonore :: $L = 10 \log\left(\dfrac{I}{I_0}\right)$
 Atténuation d’une onde :: L’énergie reçue diminue avec la distance (dispersion, absorption).
-Rendement d’un panneau photovoltaïque :: η = Pélec / Plum
+Rendement d’un panneau photovoltaïque :: $\eta = \dfrac{P_\text{élec}}{P_\text{lum}}$
 ## spcl01 | Dosages : pH-métrie, conductimétrie, potentiométrie
 Équivalence en pH-métrie :: Saut de pH (tangentes ou dérivée).
-Équivalence en conductimétrie :: Rupture de pente de σ = f(V).
+Équivalence en conductimétrie :: Rupture de pente de $\sigma = f(V)$.
 Équivalence en potentiométrie :: Saut de potentiel (électrodes de mesure et de référence).
 Choix d’un indicateur coloré :: Sa zone de virage contient le pH à l’équivalence.
-Demi-équivalence (acide faible titré par base forte) :: pH = pKa.
+Demi-équivalence (acide faible titré par base forte) :: $\text{pH} = \text{p}K_a$.
 Électrode de référence :: Électrode dont le potentiel reste constant (ECS, Ag/AgCl).
 ## spcl02 | Solubilité et précipitation
-Produit de solubilité :: Pour AB(s) ⇌ A⁺ + B⁻ : Ks = [A⁺][B⁻]
-Lien entre solubilité s et Ks (1:1) :: Ks = s², d’où s = √Ks.
-pKs :: pKs = −log Ks
+Produit de solubilité :: Pour $\ce{AB(s) <=> A+ + B-}$ : $K_s = \dfrac{[\ce{A+}][\ce{B-}]}{(c^0)^2}$
+Lien entre solubilité $s$ et $K_s$ (1:1) :: $K_s = \left(\dfrac{s}{c^0}\right)^2$, d’où $s = c^0\sqrt{K_s}$.
+p$K_s$ :: $\text{p}K_s = -\log K_s$
 Condition de précipitation :: Q > Ks
 Effet d’ion commun :: La présence d’un des ions diminue la solubilité.
 Influence du pH :: La solubilité d’un hydroxyde ou d’un sel d’acide faible dépend du pH.
 ## spcl03 | Synthèses et spectroscopies
-Spectroscopie IR : O–H alcool :: Bande large vers 3 200 – 3 400 cm⁻¹.
-Spectroscopie IR : C=O :: Bande fine et intense vers 1 650 – 1 750 cm⁻¹.
-RMN : déplacement chimique :: δ en ppm, dépend de l’environnement chimique du proton.
+Spectroscopie IR : O–H alcool :: Bande large vers $3\,200$ – $3\,400~\mathrm{cm^{-1}}$.
+Spectroscopie IR : C=O :: Bande fine et intense vers $1\,650$ – $1\,750~\mathrm{cm^{-1}}$.
+RMN : déplacement chimique :: $\delta$ en ppm, dépend de l’environnement chimique du proton.
 RMN : protons équivalents :: Même environnement : même signal.
-RMN : règle des (n + 1)-uplets :: Un groupe de protons ayant n voisins équivalents donne n + 1 pics.
+RMN : règle des $(n + 1)$-uplets :: Un groupe de protons ayant $n$ voisins équivalents donne $n + 1$ pics.
 RMN : courbe d’intégration :: Sa hauteur est proportionnelle au nombre de protons du signal.
 ## spcl04 | Mécanismes et stéréochimie
 Site donneur de doublet :: Riche en électrons : doublet non liant, liaison multiple, charge δ−.
@@ -98,32 +98,32 @@ Substitution nucléophile :: Un nucléophile remplace un groupe partant sur un c
 Addition :: Des atomes s’ajoutent sur une liaison multiple.
 Élimination :: Formation d’une liaison multiple par départ d’atomes.
 ## spcl05 | Oscillateurs et ondes
-Période d’un pendule simple (petites oscillations) :: T = 2π √(ℓ / g)
-Période d’un oscillateur masse-ressort :: T = 2π √(m / k)
+Période d’un pendule simple (petites oscillations) :: $T = 2\pi\sqrt{\dfrac{\ell}{g}}$
+Période d’un oscillateur masse-ressort :: $T = 2\pi\sqrt{\dfrac{m}{k}}$
 Amortissement :: Diminution de l’amplitude due aux frottements.
 Résonance :: Amplitude maximale quand la fréquence excitatrice est proche de la fréquence propre.
-Onde stationnaire :: Nœuds et ventres fixes ; distance entre deux nœuds = λ/2.
-Corde vibrante :: Fréquences propres fₙ = n v / (2L).
+Onde stationnaire :: Nœuds et ventres fixes ; distance entre deux nœuds $= \dfrac{\lambda}{2}$.
+Corde vibrante :: Fréquences propres $f_n = \dfrac{n\,v}{2L}$.
 ## spcl06 | Des ondes pour mesurer
-Mesure de distance par écho :: d = v × Δt / 2
+Mesure de distance par écho :: $d = \dfrac{v \times \Delta t}{2}$
 Effet Doppler :: Décalage de fréquence lié au mouvement relatif source-récepteur.
-Diffraction :: θ = λ / a
-Interférences : interfrange :: i = λ D / b
+Diffraction :: $\theta = \dfrac{\lambda}{a}$
+Interférences : interfrange :: $i = \dfrac{\lambda D}{b}$
 Ultrasons en médecine :: Échographie, mesure de vitesse du sang (Doppler).
-Mesure de λ avec un réseau :: Écart angulaire des ordres : sin θ = k λ / a
+Mesure de $\lambda$ avec un réseau de pas $a$ :: $\sin\theta_k = \dfrac{k\,\lambda}{a}$
 ## spcl07 | Des ondes pour observer
-Pouvoir séparateur de l’œil :: Environ 1′ d’arc (3 × 10⁻⁴ rad).
-Microscope :: Objectif et oculaire convergents ; grossissement G = Gobj × Goc.
-Loi de Malus :: I = I₀ cos² θ (lumière polarisée traversant un analyseur).
+Pouvoir séparateur de l’œil :: Environ 1′ d’arc ($3 \times 10^{-4}$ rad).
+Microscope :: Objectif et oculaire convergents ; grossissement $G = |\gamma_{obj}| \times G_{oc}$.
+Loi de Malus :: $I = I_0 \cos^2\theta$ (lumière polarisée traversant un analyseur).
 Polariseur :: Ne laisse passer qu’une direction de vibration du champ électrique.
-Limite de résolution due à la diffraction :: Proportionnelle à λ / D.
+Limite de résolution due à la diffraction :: Proportionnelle à $\dfrac{\lambda}{D}$.
 Fibre optique :: Guidage par réflexion totale.
 ## spcl08 | Transmettre et stocker l’information
 Numérisation :: Échantillonnage dans le temps puis quantification en amplitude.
 Critère de Shannon :: fe > 2 fmax
-Pas de quantification :: q = (étendue) / 2ⁿ pour un convertisseur à n bits.
-Débit binaire :: D = nombre de bits / durée (bit/s).
-Atténuation dans une fibre :: A(dB) = 10 log(Pentrée / Psortie)
+Pas de quantification :: $q = \dfrac{\Delta U}{2^n}$ pour un convertisseur à $n$ bits.
+Débit binaire :: $D = \dfrac{N_{\text{bits}}}{\Delta t}$ (en $\mathrm{bit.s^{-1}}$).
+Atténuation dans une fibre :: $A_{dB} = 10 \log\left(\dfrac{P_{\text{entrée}}}{P_{\text{sortie}}}\right)$
 Modulation :: Adaptation du signal à transmettre à une porteuse (amplitude, fréquence).
 ## spcl09 | Régulation
 Boucle de régulation :: Capteur → comparateur → correcteur → actionneur → système.
@@ -134,15 +134,15 @@ Régulation tout ou rien :: Actionneur en marche ou à l’arrêt, avec hystér�
 Perturbation :: Grandeur extérieure qui écarte le système de la consigne.
 ## spcl10 | Transferts thermiques
 Modes de transfert :: Conduction, convection, rayonnement.
-Flux thermique et résistance :: Φ = ΔT / Rth
-Résistance thermique d’une paroi :: Rth = e / (λ S)
-Résistances en série :: Rth = R₁ + R₂ + …
-Capacité thermique :: Q = m c ΔT
-Changement d’état :: Q = m L (L : chaleur latente).
+Flux thermique et résistance :: $\Phi = \dfrac{Q}{\Delta t} = \dfrac{\Delta T}{R_\text{th}}$
+Résistance thermique d’une paroi :: $R_\text{th} = \dfrac{e}{\lambda \times S}$
+Résistances en série :: $R_\text{th,tot} = R_{\text{th},1} + R_{\text{th},2} + \ldots$
+Capacité thermique :: $\Delta U = m \times c \times \Delta T$
+Changement d’état :: $Q = m \times L$ ($L$ : chaleur latente).
 ## spcl11 | Fluides et distillation
-Statique des fluides :: PB − PA = ρ g (zA − zB)
-Débit volumique :: Dv = S v
-Relation de Bernoulli :: P + ½ρv² + ρgz = constante
+Statique des fluides :: $P_B - P_A = \rho \times g \times (z_A - z_B)$
+Débit volumique :: $Q_v = S \times v$
+Relation de Bernoulli :: $P + \dfrac{1}{2}\rho v^2 + \rho g z = \text{constante}$
 Distillation fractionnée :: Sépare des liquides miscibles de températures d’ébullition différentes.
 Premier distillat :: Le constituant le plus volatil (T(éb) la plus basse).
 Rôle de la colonne de Vigreux :: Multiplier les équilibres liquide-vapeur pour une meilleure séparation.

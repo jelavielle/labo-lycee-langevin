@@ -1,155 +1,157 @@
-# Format : "## clé | titre" puis une carte par ligne "question :: réponse"
+# Format : "## clé | titre" puis une carte par ligne "question :: réponse" ; formules entre $…$ (LaTeX, rendu KaTeX)
 ## 01 | Réactions acide-base
-Définition d’un acide selon Brønsted :: Espèce capable de céder un ion H⁺.
-Définition d’une base selon Brønsted :: Espèce capable de capter un ion H⁺.
-Écrire le couple acide-base de l’acide éthanoïque :: CH₃COOH / CH₃COO⁻
-Qu’est-ce qu’une espèce amphotère ? Donner un exemple. :: Espèce à la fois acide d’un couple et base d’un autre. Exemple : l’eau H₂O (couples H₃O⁺/H₂O et H₂O/HO⁻).
-Définition du pH :: pH = −log([H₃O⁺]/c°), avec c° = 1 mol/L.
-Calculer [H₃O⁺] à partir du pH :: [H₃O⁺] = c° × 10^(−pH)
-pH d’une solution où [H₃O⁺] = 1,0 × 10⁻³ mol/L :: pH = 3,0
+Définition d’un acide selon Brønsted :: Espèce capable de céder un ion $\ce{H+}$.
+Définition d’une base selon Brønsted :: Espèce capable de capter un ion $\ce{H+}$.
+Écrire le couple acide-base de l’acide éthanoïque :: $\ce{CH3COOH / CH3COO-}$
+Qu’est-ce qu’une espèce amphotère ? Donner un exemple. :: Espèce à la fois acide d’un couple et base d’un autre. Exemple : l’eau $\ce{H2O}$ (couples $\ce{H3O+ / H2O}$ et $\ce{H2O / HO-}$).
+Définition du pH :: $\text{pH} = -\log_{10}\left([\ce{H3O+}]\right)$, avec $[\ce{H3O+}]$ en $\mathrm{mol.L^{-1}}$.
+Calculer $[\ce{H3O+}]$ à partir du pH :: $[\ce{H3O+}] = 10^{-\text{pH}}$
+pH d’une solution où $[\ce{H3O+}] = 1{,}0 \times 10^{-3}~\mathrm{mol.L^{-1}}$ :: $\text{pH} = 3{,}0$
 Si on dilue 10 fois un acide fort, que devient le pH ? :: Il augmente de 1.
-Comment s’écrit la réaction entre l’acide d’un couple 1 et la base d’un couple 2 ? :: Acide₁ + Base₂ → Base₁ + Acide₂ (échange d’un ion H⁺).
-Formule de l’ion oxonium et de l’ion hydroxyde :: H₃O⁺ et HO⁻
+Comment s’écrit la réaction entre l’acide d’un couple 1 et la base d’un couple 2 ? :: $\text{Acide}_1 + \text{Base}_2 \rightarrow \text{Base}_1 + \text{Acide}_2$ (échange d’un ion $\ce{H+}$).
+Formule de l’ion oxonium et de l’ion hydroxyde :: $\ce{H3O+}$ et $\ce{HO-}$
 ## 02 | Méthodes d’analyse physique
-Loi de Beer-Lambert :: A = k × C (ou A = ε × ℓ × C) : l’absorbance est proportionnelle à la concentration.
-Unités dans A = ε ℓ C :: A sans unité ; ε en L·mol⁻¹·cm⁻¹ ; ℓ en cm ; C en mol/L.
-À quelle longueur d’onde règle-t-on le spectrophotomètre ? :: À λmax, celle du maximum d’absorption de l’espèce.
+Loi de Beer-Lambert :: $A = \varepsilon \cdot l \cdot C$ : l’absorbance est proportionnelle à la concentration.
+Unités dans $A = \varepsilon \cdot l \cdot C$ :: $A$ sans unité ; $\varepsilon$ en $\mathrm{L.mol^{-1}.cm^{-1}}$ ; $l$ en $\mathrm{cm}$ ; $C$ en $\mathrm{mol.L^{-1}}$.
+À quelle longueur d’onde règle-t-on le spectrophotomètre ? :: À $\lambda_{max}$, celle du maximum d’absorption de l’espèce.
 Couleur d’une solution qui absorbe dans le bleu :: Elle paraît orangée (couleur complémentaire).
-Loi de Kohlrausch :: σ = Σ λᵢ [Xᵢ] : la conductivité est la somme des contributions des ions.
-Pour une solution d’un seul soluté ionique, σ et C sont… :: proportionnelles (σ = k × C) aux faibles concentrations.
-Qu’indique une bande large vers 3 300 cm⁻¹ en IR ? :: Une liaison O–H (alcool), élargie par les liaisons hydrogène.
-Qu’indique une bande fine et intense vers 1 700 cm⁻¹ ? :: Une liaison C=O (aldéhyde, cétone, acide, ester).
-Comment détermine-t-on une concentration avec une courbe d’étalonnage ? :: On mesure A (ou σ) de la solution, puis on lit C sur la droite d’étalonnage.
+Loi de Kohlrausch :: $\sigma = \sum\limits_{i} \lambda_i [X_i]$ : la conductivité est la somme des contributions des ions.
+Pour une solution d’un seul soluté ionique, $\sigma$ et $C$ sont… :: proportionnelles ($\sigma = k\,C$) aux faibles concentrations.
+Qu’indique une bande large vers $3\,300~\mathrm{cm^{-1}}$ en IR ? :: Une liaison O–H (alcool), élargie par les liaisons hydrogène.
+Qu’indique une bande fine et intense vers $1\,700~\mathrm{cm^{-1}}$ ? :: Une liaison C=O (aldéhyde, cétone, acide, ester).
+Comment détermine-t-on une concentration avec une courbe d’étalonnage ? :: On mesure $A$ (ou $\sigma$) de la solution, puis on lit $C$ sur la droite d’étalonnage.
 ## 03 | Méthodes d’analyse chimique
 Définition de l’équivalence d’un titrage :: Les réactifs ont été introduits dans les proportions stœchiométriques de la réaction support.
-Relation à l’équivalence pour a A + b B → … :: n(A)initial / a = n(B)versé / b
-Comment repère-t-on l’équivalence en suivi pH-métrique ? :: Au saut de pH, par la méthode des tangentes ou le maximum de la dérivée dpH/dV.
-Comment repère-t-on l’équivalence en suivi conductimétrique ? :: Au changement de pente de la courbe σ = f(V).
+Relation à l’équivalence pour $a\,\text{A} + b\,\text{B} \rightarrow \ldots$ :: $\dfrac{n_0(\text{A})}{a} = \dfrac{n_0(\text{B})}{b}$, soit $C_A = \dfrac{a \times C_B \times V_{\text{eq}}}{b \times V_A}$
+Comment repère-t-on l’équivalence en suivi pH-métrique ? :: Au saut de pH, par la méthode des tangentes ou le maximum de la dérivée $\dfrac{\mathrm{d}\text{pH}}{\mathrm{d}V}$.
+Comment repère-t-on l’équivalence en suivi conductimétrique ? :: Au changement de pente de la courbe $\sigma = f(V)$.
 Qualités d’une réaction support de titrage :: Totale, rapide et unique.
 Rôle d’un indicateur coloré dans un titrage :: Changer de couleur au moment de l’équivalence : sa zone de virage doit contenir le pH à l’équivalence.
-Formule de la concentration en masse :: Cm = m / V (g/L)
-Relation entre Cm et C :: Cm = C × M
+Formule de la concentration en masse :: $C_m = \dfrac{m_{\text{soluté}}}{V}$ (en $\mathrm{g.L^{-1}}$)
+Relation entre $C_m$ et $C$ :: $C_m = C \times M$
 ## 04 | Radioactivité
-Que représentent A et Z dans ᴬ_Z X ? :: A : nombre de nucléons ; Z : nombre de protons (numéro atomique).
-Définition d’isotopes :: Noyaux de même Z mais de A différents (nombre de neutrons différent).
-Lois de conservation d’une désintégration :: Conservation du nombre de nucléons A et du nombre de charge Z.
-Particule émise en désintégration α :: Un noyau d’hélium ⁴₂He.
-Particule émise en désintégration β⁻ :: Un électron ⁰₋₁e (un neutron devient un proton).
-Particule émise en désintégration β⁺ :: Un positon ⁰₁e (un proton devient un neutron).
-Loi de décroissance radioactive :: N(t) = N₀ × e^(−λt)
-Définition de la demi-vie t½ :: Durée au bout de laquelle la moitié des noyaux initialement présents se sont désintégrés.
-Relation entre t½ et λ :: t½ = ln 2 / λ
-Définition de l’activité A :: Nombre de désintégrations par seconde, en becquerels (Bq) : A = λ N.
+Que représentent $A$ et $Z$ dans ${}^{A}_{Z}\mathrm{X}$ ? :: $A$ : nombre de nucléons ; $Z$ : nombre de protons (numéro atomique).
+Définition d’isotopes :: Noyaux de même $Z$ mais de $A$ différents (nombre de neutrons différent).
+Lois de conservation d’une désintégration :: Conservation du nombre de nucléons $A$ et du nombre de charge $Z$.
+Particule émise en désintégration $\alpha$ :: Un noyau d’hélium ${}^{4}_{2}\mathrm{He}$.
+Particule émise en désintégration $\beta^-$ :: Un électron ${}^{0}_{-1}\mathrm{e}$ (un neutron devient un proton).
+Particule émise en désintégration $\beta^+$ :: Un positon ${}^{0}_{1}\mathrm{e}$ (un proton devient un neutron).
+Loi de décroissance radioactive :: $\dfrac{\mathrm{d}N}{\mathrm{d}t} = -\lambda N(t)$, d’où $N(t) = N_0\, \mathrm{e}^{-\lambda t}$
+Définition de la demi-vie $t_{1/2}$ :: Durée au bout de laquelle la moitié des noyaux initialement présents se sont désintégrés.
+Relation entre $t_{1/2}$ et $\lambda$ :: $t_{1/2} = \dfrac{\ln 2}{\lambda}$
+Définition de l’activité $A$ :: Nombre de désintégrations par seconde, en becquerels (Bq) : $A = \lambda \times N$.
 ## 05 | Évolution temporelle d’une transformation
 Facteurs cinétiques :: Température, concentration des réactifs, catalyseur, surface de contact.
-Définition du temps de demi-réaction t½ :: Durée au bout de laquelle l’avancement atteint la moitié de sa valeur finale.
-Vitesse volumique de disparition d’un réactif R :: v = −d[R]/dt
-Vitesse volumique d’apparition d’un produit P :: v = d[P]/dt
-Loi de vitesse d’ordre 1 :: v = k [R], et [R] = [R]₀ e^(−kt).
-Comment reconnaître une cinétique d’ordre 1 ? :: ln[R] est une fonction affine du temps (ou t½ ne dépend pas de [R]₀).
+Définition du temps de demi-réaction $t_{1/2}$ :: Durée au bout de laquelle l’avancement atteint la moitié de sa valeur finale.
+Vitesse volumique de disparition d’un réactif $X$ :: $v(t) = -\dfrac{\mathrm{d}[X]}{\mathrm{d}t}$ (en $\mathrm{mol.L^{-1}.s^{-1}}$)
+Vitesse volumique d’apparition d’un produit $X$ :: $v(t) = \dfrac{\mathrm{d}[X]}{\mathrm{d}t}$
+Loi de vitesse d’ordre 1 :: $v_d = k \times [\mathrm{R}](t)$, et $[\mathrm{R}](t) = [\mathrm{R}]_0\, \mathrm{e}^{-kt}$.
+Comment reconnaître une cinétique d’ordre 1 ? :: $\ln [\mathrm{R}]$ est une fonction affine du temps (et $t_{1/2} = \dfrac{\ln 2}{k}$ ne dépend pas de $[\mathrm{R}]_0$).
 Rôle d’un catalyseur :: Accélérer la réaction sans être consommé ; il ne change pas l’état final.
 Qu’est-ce qu’un intermédiaire réactionnel ? :: Espèce formée puis consommée au cours du mécanisme, absente du bilan.
 ## 06 | Cinématique du point
-Vecteur vitesse :: v⃗ = dOM⃗/dt, tangent à la trajectoire.
-Vecteur accélération :: a⃗ = dv⃗/dt
-Mouvement rectiligne uniforme :: Trajectoire droite et v⃗ constant ; a⃗ = 0⃗.
-Mouvement rectiligne uniformément accéléré :: a⃗ constant et colinéaire à v⃗.
-Mouvement circulaire uniforme : direction de a⃗ :: Centripète, dirigée vers le centre, de valeur a = v²/R.
-Comment calculer v à partir d’une chronophotographie ? :: vᵢ ≈ (Mᵢ₋₁Mᵢ₊₁) / (2Δt)
-Équations horaires pour a⃗ constant (axe x) :: vx(t) = a t + v₀ ; x(t) = ½ a t² + v₀ t + x₀
-Unité de l’accélération :: m/s² (m·s⁻²)
+Vecteur vitesse :: $\overrightarrow{v}(t) = \dfrac{\mathrm{d}\overrightarrow{OM}(t)}{\mathrm{d}t}$, tangent à la trajectoire.
+Vecteur accélération :: $\overrightarrow{a}(t) = \dfrac{\mathrm{d}\overrightarrow{v}(t)}{\mathrm{d}t} = \dfrac{\mathrm{d}^2\overrightarrow{OM}(t)}{\mathrm{d}t^2}$
+Mouvement rectiligne uniforme :: Trajectoire droite et $\overrightarrow{v}$ constant ; $\overrightarrow{a} = \overrightarrow{0}$.
+Mouvement rectiligne uniformément accéléré :: $\overrightarrow{a}$ constant et colinéaire à $\overrightarrow{v}$.
+Mouvement circulaire uniforme : vecteur accélération :: Centripète : $\overrightarrow{a}(t) = \dfrac{v^2}{R}\, \overrightarrow{u_n}$, dirigé vers le centre.
+Comment calculer $v_i$ à partir d’une chronophotographie ? :: $v_i \approx \dfrac{M_{i-1}M_{i+1}}{2\,\Delta t}$
+Équations horaires pour $\overrightarrow{a}$ constant (axe $x$) :: $v_x(t) = a\,t + v_0$ ; $x(t) = \dfrac{1}{2}a\,t^2 + v_0\,t + x_0$
+Unité de l’accélération :: $\mathrm{m.s^{-2}}$
 ## 07 | Forces et champ uniforme
-Deuxième loi de Newton :: Σ F⃗ = m a⃗ (dans un référentiel galiléen).
-Première loi de Newton (principe d’inertie) :: Si ΣF⃗ = 0⃗, le système est immobile ou en mouvement rectiligne uniforme.
-Mouvement dans le champ de pesanteur : accélération :: a⃗ = g⃗ (chute libre), vertical vers le bas.
-Équations horaires d’un projectile lancé avec v₀ sous l’angle α :: x = v₀ cos α · t ; y = −½ g t² + v₀ sin α · t (+ y₀)
+Deuxième loi de Newton :: $\sum\limits_{i} \overrightarrow{F}_{\text{ext},i} = m \times \overrightarrow{a}$ (dans un référentiel galiléen).
+Première loi de Newton (principe d’inertie) :: Si $\sum\limits_{i} \overrightarrow{F_i} = \overrightarrow{0}$, le système est immobile ou en mouvement rectiligne uniforme.
+Mouvement dans le champ de pesanteur : accélération :: $\overrightarrow{a} = \overrightarrow{g}$ (chute libre), verticale vers le bas.
+Équations horaires d’un projectile lancé avec $v_0$ sous l’angle $\alpha$ :: $\overrightarrow{OM}(t) \begin{cases} x(t) = v_0 \cos\alpha\, t \\ z(t) = -\dfrac{1}{2}g\,t^2 + v_0 \sin\alpha\, t \end{cases}$
 Forme de la trajectoire d’un projectile :: Une parabole.
-Force électrique sur une charge q dans un champ E⃗ :: F⃗ = q E⃗
-Champ entre deux plaques planes :: Uniforme, E = U / d, dirigé de la plaque + vers la plaque −.
-Énergie cinétique gagnée par une charge accélérée sous la tension U :: ΔEc = q U
+Force électrique sur une charge $q$ dans un champ $\overrightarrow{E}$ :: $\overrightarrow{F}_e = q\,\overrightarrow{E}$
+Champ entre deux plaques planes :: Uniforme, de valeur $E = \dfrac{U}{d}$, dirigé de la plaque $+$ vers la plaque $-$.
+Énergie cinétique gagnée par une charge accélérée sous la tension $U$ :: $\Delta E_c = q\,U$
+Théorème de l’énergie cinétique :: $\Delta E_c = \sum\limits_{i} W_{\text{AB}}(\overrightarrow{F}_{\text{ext},i})$, avec $W_{\text{AB}}(\overrightarrow{F}) = \overrightarrow{F} \cdot \overrightarrow{AB}$
 ## 08 | Lois de Kepler
 Première loi de Kepler :: L’orbite d’une planète est une ellipse dont le Soleil occupe un foyer.
 Deuxième loi de Kepler :: Le segment Soleil-planète balaie des aires égales pendant des durées égales.
-Troisième loi de Kepler :: T² / a³ = constante (pour tous les corps tournant autour d’un même astre).
-Force gravitationnelle :: F = G m₁ m₂ / d²
-Vitesse d’un satellite en orbite circulaire :: v = √(G M / r)
-Période d’un satellite en orbite circulaire :: T = 2π r / v, d’où T² / r³ = 4π² / (G M).
+Troisième loi de Kepler :: $\dfrac{T^2}{a^3} = \text{constante}$ (pour tous les corps tournant autour d’un même astre).
+Force gravitationnelle exercée par l’astre de masse $M$ sur le satellite de masse $m$ :: $\overrightarrow{F_g} = \dfrac{G\,m\,M}{R^2}\,\overrightarrow{u_n}$ ($\overrightarrow{u_n}$ dirigé vers le centre de l’astre), de valeur $F = G\,\dfrac{m\,M}{R^2}$
+Vitesse d’un satellite en orbite circulaire de rayon $R$ :: $v = \sqrt{\dfrac{G M}{R}}$
+Période d’un satellite en orbite circulaire :: $T = \dfrac{2\pi R}{v}$, d’où $\dfrac{T^2}{R^3} = \dfrac{4\pi^2}{G M}$
 Qu’est-ce qu’un satellite géostationnaire ? :: Satellite fixe au-dessus d’un point de l’équateur : période de 24 h (jour sidéral), orbite dans le plan équatorial.
 Dans quel référentiel étudie-t-on un satellite terrestre ? :: Le référentiel géocentrique.
 ## 09 | Évolution spontanée d’un système
-Quotient de réaction Qr pour a A + b B ⇌ c C + d D :: Qr = ([C]^c [D]^d) / ([A]^a [B]^b), sans les solides ni le solvant.
-Critère d’évolution spontanée :: Si Qr < K, sens direct ; si Qr > K, sens inverse ; si Qr = K, équilibre.
+Quotient de réaction pour $a\,\text{A} + b\,\text{B} \rightleftharpoons c\,\text{C} + d\,\text{D}$ :: $Q_r = \dfrac{\left(\frac{[C]}{c^0}\right)^{c} \left(\frac{[D]}{c^0}\right)^{d}}{\left(\frac{[A]}{c^0}\right)^{a} \left(\frac{[B]}{c^0}\right)^{b}}$, sans les solides ni le solvant.
+Critère d’évolution spontanée :: Si $Q_r < K$, sens direct ; si $Q_r > K$, sens inverse ; si $Q_r = K$, équilibre.
 Rôle du pont salin dans une pile :: Fermer le circuit et assurer la neutralité électrique des solutions.
-À quelle électrode a lieu l’oxydation ? :: À l’anode (borne − d’une pile).
-Capacité électrique d’une pile :: Q = n(e⁻) × F, avec F = 96 500 C/mol.
-Pourquoi une pile s’use-t-elle ? :: Le système évolue vers l’équilibre : quand Qr = K, la pile ne débite plus.
-Taux d’avancement final :: τ = xf / xmax
+À quelle électrode a lieu l’oxydation ? :: À l’anode (borne $\ominus$ d’une pile).
+Capacité électrique d’une pile :: $Q_{\max} = n_e\, F = I\, \Delta t$, avec $F = 96\,500~\mathrm{C.mol^{-1}}$.
+Pourquoi une pile s’use-t-elle ? :: Le système évolue vers l’équilibre : quand $Q_r = K$, la pile ne débite plus.
+Taux d’avancement final :: $\tau = \dfrac{x_f}{x_{\max}}$
 ## 10 | Force des acides et des bases
-Constante d’acidité Ka :: Ka = [A⁻][H₃O⁺] / ([AH] c°)
-Relation entre pKa et Ka :: pKa = −log Ka
-Relation pH, pKa et espèces conjuguées :: pH = pKa + log([A⁻]/[AH])
-Domaine de prédominance de l’acide :: pH < pKa
-Acide fort dans l’eau :: Réaction totale avec l’eau : pH = −log(C).
-Plus un acide est fort, plus son pKa est… :: petit.
-Produit ionique de l’eau :: Ke = [H₃O⁺][HO⁻] = 10⁻¹⁴ à 25 °C (pKe = 14).
+Constante d’acidité $K_a$ :: $K_a = \dfrac{[\ce{A-}][\ce{H3O+}]}{[\ce{AH}]\, c^0}$
+Relation entre $\text{p}K_a$ et $K_a$ :: $\text{p}K_a = -\log K_a$
+Relation pH, $\text{p}K_a$ et espèces conjuguées :: $\text{pH} = \text{p}K_a + \log\left(\dfrac{[\ce{A-}]_{\text{eq}}}{[\ce{AH}]_{\text{eq}}}\right)$
+Domaine de prédominance de l’acide :: $\text{pH} < \text{p}K_a$
+Acide fort dans l’eau :: Réaction totale avec l’eau : $\text{pH} = -\log\left(\dfrac{C}{c^0}\right)$.
+Plus un acide est fort, plus son $\text{p}K_a$ est… :: petit.
+Produit ionique de l’eau :: $K_e = \dfrac{[\ce{H3O+}][\ce{HO-}]}{(c^0)^2} = 10^{-14}$ à 25 °C ($\text{p}K_e = 14$).
 Qu’est-ce qu’une solution tampon ? :: Solution dont le pH varie peu par ajout modéré d’acide, de base ou par dilution.
 ## 11 | Ondes mécaniques et lumineuses
-Effet Doppler :: Décalage de fréquence perçue quand l’émetteur et le récepteur sont en mouvement l’un par rapport à l’autre.
+Effet Doppler :: Décalage de fréquence perçue quand l’émetteur et le récepteur sont en mouvement l’un par rapport à l’autre : $\dfrac{\Delta f}{f_{\text{émetteur}}} = \dfrac{v}{c - v}$ (source qui s’approche).
 Source qui s’approche : la fréquence perçue est… :: plus grande (son plus aigu).
-Condition d’un phénomène de diffraction marqué :: La taille de l’ouverture a est de l’ordre de grandeur de la longueur d’onde λ (ou plus petite).
-Écart angulaire de diffraction :: θ = λ / a
-Interférences constructives :: Différence de marche δ = k λ (k entier).
-Interférences destructives :: δ = (k + ½) λ
-Interfrange (fentes d’Young) :: i = λ D / b
-Niveau d’intensité sonore :: L = 10 log(I / I₀), en dB, avec I₀ = 10⁻¹² W/m².
+Condition d’un phénomène de diffraction marqué :: La taille de l’ouverture $a$ est de l’ordre de grandeur de la longueur d’onde $\lambda$ (ou plus petite).
+Écart angulaire de diffraction :: $\theta = \dfrac{\lambda}{a}$
+Interférences constructives :: Différence de marche $\delta = k \lambda$ ($k$ entier).
+Interférences destructives :: $\delta = \left(k + \dfrac{1}{2}\right) \lambda$
+Interfrange (fentes d’Young distantes de $b$) :: $i = \dfrac{\lambda D}{b}$
+Niveau d’intensité sonore :: $L = 10 \log\left(\dfrac{I}{I_0}\right)$, en dB, avec $I_0 = 10^{-12}~\mathrm{W.m^{-2}}$.
 ## 12 | Structure et optimisation en chimie organique
 Comment augmenter le rendement d’une estérification ? :: Mettre un réactif en excès ou éliminer un produit (l’eau) au fur et à mesure.
 Rôle du chauffage à reflux :: Accélérer la réaction sans perte de matière.
-Définition du rendement :: η = n(produit obtenu) / n(produit max)
+Définition du rendement :: $\eta = \dfrac{n_{\text{exp}}}{n_{\text{th}}} = \dfrac{m_{\text{exp}}}{m_{\text{th}}}$
 Les trois catégories de réactions en chimie organique :: Substitution, addition, élimination.
-Qu’est-ce qu’un site donneur de doublet ? :: Atome portant un doublet non liant ou une liaison multiple, riche en électrons (δ−).
+Qu’est-ce qu’un site donneur de doublet ? :: Atome portant un doublet non liant ou une liaison multiple, riche en électrons ($\delta^-$).
 Que représente une flèche courbe ? :: Le déplacement d’un doublet d’électrons d’un site donneur vers un site accepteur.
-Groupe caractéristique d’un ester :: –COO– (R–COO–R′)
+Groupe caractéristique d’un ester :: $-\mathrm{COO}-$ ($\mathrm{R{-}COO{-}R'}$)
 Polymère : définition :: Macromolécule formée par la répétition d’un motif.
 ## 13 | Thermodynamique
-Premier principe :: ΔU = W + Q
-Énergie thermique pour échauffer un corps :: Q = m c ΔT
+Premier principe :: $\Delta E = \Delta U + \Delta E_\text{mécanique} = Q + W$ ; pour un système au repos : $\Delta U = Q + W$.
+Énergie thermique pour échauffer un corps :: $\Delta U = m \times c \times \Delta T = m \times c \times (T_f - T_i)$
 Les trois modes de transfert thermique :: Conduction, convection, rayonnement.
-Résistance thermique :: Φ = ΔT / Rth, avec Rth = e / (λ S).
-Loi de Newton du refroidissement :: Φ = h S (T − Text) ; la température tend exponentiellement vers Text.
-Gaz parfait :: P V = n R T (T en kelvins).
-Conversion °C → K :: T(K) = θ(°C) + 273,15
+Flux thermique et résistance thermique :: $\Phi = \dfrac{Q}{\Delta t} = \dfrac{\Delta T}{R_\text{th}}$, avec $R_\text{th} = \dfrac{e}{\lambda \times S}$.
+Loi phénoménologique de Newton :: $\Phi = h\,S\,(T - T_\text{amb})$, d’où $T(t) = (T_0 - T_\text{amb})\,\mathrm{e}^{-t/\tau} + T_\text{amb}$ avec $\tau = \dfrac{C}{hS}$.
+Équation d’état du gaz parfait :: $pV = nRT$ ($T$ en kelvins).
+Conversion °C → K :: $T(\mathrm{K}) = \theta(^\circ\mathrm{C}) + 273{,}15$
 Sens spontané d’un transfert thermique :: Du corps chaud vers le corps froid.
 ## 14 | Dynamique d’un système électrique
-Relation charge-tension d’un condensateur :: q = C u
-Intensité et charge :: i = dq/dt = C du/dt
-Constante de temps d’un dipôle RC :: τ = R C
-Charge d’un condensateur : u(t) :: u(t) = E (1 − e^(−t/τ))
-Décharge d’un condensateur : u(t) :: u(t) = E e^(−t/τ)
-Valeur de u à t = τ pendant la charge :: 63 % de E.
-Au bout de combien de temps le condensateur est-il chargé ? :: Environ 5τ (99 %).
-Énergie stockée dans un condensateur :: E = ½ C u²
+Relation charge-tension d’un condensateur :: $q = C \times u_C$
+Intensité et charge :: $i(t) = \dfrac{\mathrm{d}q}{\mathrm{d}t}(t) = C \times \dfrac{\mathrm{d}u_C}{\mathrm{d}t}(t)$
+Constante de temps d’un dipôle RC :: $\tau = R \times C$
+Charge d’un condensateur : équation et solution :: $\dfrac{\mathrm{d}u_C}{\mathrm{d}t}(t) = -\dfrac{1}{\tau}\,u_C(t) + \dfrac{E}{\tau}$, d’où $u_C(t) = E\left(1 - \mathrm{e}^{-t/\tau}\right)$
+Décharge d’un condensateur : équation et solution :: $\dfrac{\mathrm{d}u_C}{\mathrm{d}t}(t) = -\dfrac{1}{\tau}\,u_C(t)$, d’où $u_C(t) = E\,\mathrm{e}^{-t/\tau}$
+Valeur de $u_C$ à $t = \tau$ pendant la charge :: $63~\%$ de $E$.
+Au bout de combien de temps le condensateur est-il chargé ? :: Environ $5\tau$ ($99~\%$).
+Énergie stockée dans un condensateur :: $E = \dfrac{1}{2}\, C\, u_C^2$
 ## 15 | Lunette astronomique
 Composition d’une lunette astronomique :: Un objectif (grande focale) et un oculaire (petite focale), convergents.
-Lunette afocale :: Le foyer image de l’objectif est confondu avec le foyer objet de l’oculaire.
-Grossissement d’une lunette afocale :: G = θ′ / θ = f′₁ / f′₂
+Lunette afocale :: Le foyer image de l’objectif est confondu avec le foyer objet de l’oculaire : $F'_1 = F_2$.
+Grossissement d’une lunette afocale :: $G = \dfrac{\alpha'}{\alpha} = \dfrac{f'_1}{f'_2}$
 Intérêt d’une lunette afocale :: L’image finale est à l’infini : l’œil observe sans fatigue.
-Image donnée par l’objectif d’un astre :: Image intermédiaire A₁B₁ dans son plan focal image.
+Image donnée par l’objectif d’un astre :: Image intermédiaire $A_1B_1$ dans son plan focal image, de taille $A_1B_1 = f'_1 \times \alpha$.
 Construction : rayon passant par le centre optique :: Il n’est pas dévié.
-Construction : rayon parallèle à l’axe :: Il ressort en passant par le foyer image F′.
+Construction : rayon parallèle à l’axe :: Il ressort en passant par le foyer image $F'$.
 ## 16 | La lumière : un flux de photons
-Énergie d’un photon :: E = h ν = h c / λ
-Constante de Planck :: h = 6,63 × 10⁻³⁴ J·s
-Effet photoélectrique :: Émission d’électrons par un métal éclairé, si ν dépasse une fréquence seuil.
-Bilan énergétique de l’effet photoélectrique :: h ν = Wextraction + Ec,max
+Énergie d’un photon :: $\mathcal{E} = h\nu = \dfrac{hc}{\lambda}$
+Constante de Planck :: $h = 6{,}63 \times 10^{-34}~\mathrm{J.s}$
+Effet photoélectrique :: Émission d’électrons par un métal éclairé, si $\nu$ dépasse une fréquence seuil $\nu_S$.
+Bilan énergétique de l’effet photoélectrique :: $\mathcal{E}_{c,\max} = h\nu - W_S = h(\nu - \nu_S)$, avec $W_S$ le travail d’extraction.
 Pourquoi l’effet photoélectrique prouve le modèle particulaire ? :: L’émission dépend de la fréquence et non de l’intensité lumineuse.
-Rendement d’une cellule photovoltaïque :: η = Pélectrique / Plumineuse reçue
-Conversion eV → J :: 1 eV = 1,60 × 10⁻¹⁹ J
+Rendement d’une cellule photovoltaïque :: $\eta = \dfrac{P_\text{élec}}{P_\text{lum}} = \dfrac{P_\text{élec}}{E \times S}$
+Conversion eV → J :: $1~\mathrm{eV} = 1{,}60 \times 10^{-19}~\mathrm{J}$
 ## 17 | Mécanique des fluides
-Poussée d’Archimède :: Π = ρfluide × Vimmergé × g, verticale vers le haut.
-Débit volumique :: Dv = S × v (m³/s)
-Conservation du débit :: S₁ v₁ = S₂ v₂ : là où la section diminue, la vitesse augmente.
-Relation de Bernoulli :: P + ½ ρ v² + ρ g z = constante le long d’une ligne de courant.
+Poussée d’Archimède :: $\overrightarrow{\Pi} = -\rho_\text{fluide}\, V_\text{immergé}\, \overrightarrow{g}$ : verticale, vers le haut, de valeur $\Pi = \rho_\text{fluide} \times g \times V_\text{immergé}$.
+Débit volumique :: $Q_v = S \times v$ (en $\mathrm{m^3.s^{-1}}$)
+Conservation du débit :: $Q_v = S_1 v_1 = S_2 v_2$ : là où la section diminue, la vitesse augmente.
+Relation de Bernoulli :: $P + \dfrac{1}{2}\rho v^2 + \rho g z = \text{constante}$ le long d’un tube de courant.
 Effet Venturi :: Dans un rétrécissement, la vitesse augmente et la pression diminue.
-Loi fondamentale de la statique des fluides :: PB − PA = ρ g (zA − zB)
-Unités de pression :: Pa (1 bar = 10⁵ Pa)
+Loi fondamentale de la statique des fluides :: $P_2 - P_1 = -\rho g (z_2 - z_1)$, soit $\Delta P = \rho g h$ en descendant d’une hauteur $h$.
+Force pressante et pression :: $P = \dfrac{F}{S}$ : la pression $P$ est un scalaire, la force pressante $\overrightarrow{F}$ un vecteur.
+Unités de pression :: $\mathrm{Pa}$ ($1~\mathrm{bar} = 10^{5}~\mathrm{Pa}$)

@@ -1,119 +1,121 @@
 ## 01 | Puissance et énergie
-Relation énergie-puissance :: E = P × Δt
-Rendement :: η = Putile / Pabsorbée
-Rendement global d’une chaîne :: η = η₁ × η₂ × …
-Puissance électrique :: P = U I
-Énergie en kWh :: E(kWh) = P(kW) × Δt(h)
+Relation énergie-puissance :: $P_{moy} = \dfrac{\Delta E}{\Delta t}$, soit $\Delta E = P \times \Delta t$
+Puissance instantanée :: $P(t) = \dfrac{\mathrm{d}E}{\mathrm{d}t}$
+Rendement :: $\eta = \dfrac{E_{\text{utile}}}{E_{\text{absorbée}}} = \dfrac{P_{\text{utile}}}{P_{\text{absorbée}}}$
+Rendement global d’une chaîne :: $\eta = \eta_1 \times \eta_2 \times \ldots$
+Puissance électrique :: $P = U \times I$
+Énergie en kWh :: $E(\mathrm{kWh}) = P(\mathrm{kW}) \times \Delta t(\mathrm{h})$ ; $1~\mathrm{kWh} = 3{,}6 \times 10^{6}~\mathrm{J}$
 Pertes :: Énergie non utile, souvent dissipée en chaleur.
 ## 02 | Conduction et résistance thermique
-Flux thermique :: Φ = ΔT / Rth (en W)
-Résistance thermique d’une paroi plane :: Rth = e / (λ S)
-Conductivité thermique λ :: Plus λ est petite, plus le matériau est isolant.
-Parois en série :: Rth = R₁ + R₂ + …
-Énergie perdue pendant Δt :: Q = Φ × Δt
+Flux thermique :: $\Phi = \dfrac{\Delta E}{\Delta t}$ (en W), et en conduction $\Phi = \lambda \cdot S \cdot \dfrac{T_1 - T_2}{e} = \dfrac{T_1 - T_2}{R_{th}}$
+Résistance thermique d’une paroi plane :: $R_{th} = \dfrac{e}{\lambda\, S}$
+Conductivité thermique $\lambda$ :: Plus $\lambda$ est petite, plus le matériau est isolant.
+Parois en série :: $R_{th\text{-totale}} = R_{th1} + R_{th2} + \dots + R_{thn}$
+Énergie perdue pendant $\Delta t$ :: $Q = \Phi \times \Delta t$
 Sens du transfert :: Du chaud vers le froid.
 ## 03 | Changements d’état et transferts thermiques
-Énergie de changement d’état :: Q = m L
-Énergie pour une variation de température :: Q = m c ΔT
+Énergie de changement d’état :: $Q = m \times L$
+Énergie pour une variation de température :: $Q = m \times c \times \Delta T$
 Fusion, vaporisation, sublimation :: Endothermiques : elles absorbent de l’énergie.
-Palier de changement d’état :: La température reste constante pendant le changement d’état d’un corps pur.
+Palier de changement d’état :: La température reste constante ($\Delta T = 0$) pendant le changement d’état d’un corps pur.
 Pompe à chaleur :: Transfère de l’énergie d’une source froide vers une source chaude en consommant du travail.
-Coefficient de performance d’une PAC :: COP = Qchaud / W
+Coefficient de performance d’une PAC :: $COP = \dfrac{Q_{\text{chaud}}}{W}$
 ## 04 | Énergie transportée par la lumière
-Énergie d’un photon :: E = h c / λ
-Puissance lumineuse reçue :: P = E × S (E : éclairement en W/m²)
-Rendement d’un panneau photovoltaïque :: η = Pélec / Plum
+Énergie d’un photon :: $E = h \cdot f = \dfrac{h\,c}{\lambda}$
+Puissance lumineuse reçue :: $P = E \times S$ ($E$ : éclairement en $\mathrm{W.m^{-2}}$)
+Rendement d’un panneau photovoltaïque :: $\eta = \dfrac{P_{\text{crête}}}{P_{\text{absorbée}}}$
 Effet photoélectrique :: Un photon d’énergie suffisante arrache un électron.
-Énergie produite par un panneau :: E = Pélec × Δt
+Énergie produite par un panneau :: $E = P_{\text{élec}} \times \Delta t$
 Influence de l’inclinaison :: Le panneau reçoit le plus d’énergie face au Soleil.
 ## 05 | Énergie mécanique et rotation
-Énergie cinétique de translation :: Ec = ½ m v²
-Énergie cinétique de rotation :: Ec = ½ J ω²
-Couple d’une force :: C = F × r (N·m)
-Puissance en rotation :: P = C × ω
-Vitesse angulaire :: ω = 2π n (n en tr/s)
-Conversion tr/min → rad/s :: ω = 2π N / 60
+Énergie cinétique de translation :: $E_c = \dfrac{1}{2}\, m\, v^2$
+Énergie cinétique de rotation :: $E_c = \dfrac{1}{2}\, J\, \omega^2$
+Moment d’une force :: $\mathcal{M}(\overrightarrow{F}) = F \times d \times \sin(\alpha)$ ; moment d’un couple : $\mathcal{M}_C = F \times D$ (en $\mathrm{N.m}$)
+Puissance en rotation :: $P = \mathcal{M}_C \times \omega$
+Vitesse angulaire :: $\omega = \dfrac{\Delta \theta}{\Delta t}$ (en $\mathrm{rad.s^{-1}}$) et $v = R \times \omega$
+Conversion $\mathrm{tr.min^{-1}} \rightarrow \mathrm{rad.s^{-1}}$ :: $\omega = \dfrac{2\pi\, n}{60}$
 ## 06 | Principe fondamental de la dynamique et forces de frottement
-Principe fondamental de la dynamique :: ΣF⃗ = m a⃗
-Frottement solide :: Force opposée au glissement, liée à la réaction normale.
-Frottement fluide :: Augmente avec la vitesse.
+Principe fondamental de la dynamique :: $\sum \overrightarrow{F}_{\text{ext}} = m \cdot \overrightarrow{a}$, soit sur un axe $\sum F_x = m \cdot a_x$
+Frottement solide :: Force $\overrightarrow{F}_f$ opposée au glissement, de valeur $F_f = \mu \cdot R_n$.
+Frottement fluide :: Augmente avec la vitesse : $\overrightarrow{f} = -\alpha \times \overrightarrow{v}$ (vitesses faibles) ; $f = \beta \times v^2$ (vitesses élevées).
 Vitesse limite :: Les forces se compensent : mouvement uniforme.
-Principe d’inertie :: ΣF⃗ = 0⃗ ⇔ repos ou mouvement rectiligne uniforme.
-PFD en rotation :: ΣC = J × dω/dt
+Principe d’inertie :: $\sum \overrightarrow{F}_{\text{ext}} = \overrightarrow{0} \iff$ repos ou mouvement rectiligne uniforme.
+Théorème de l’énergie cinétique :: $\Delta E_c = \sum W_{AB}(\overrightarrow{F}_{\text{ext}})$, avec $W_{AB}(\overrightarrow{F}) = \overrightarrow{F} \cdot \overrightarrow{AB} = F \times AB \times \cos(\alpha)$
 ## 07 | Transformation chimique et générateurs électriques
 Pile :: Convertit l’énergie chimique en énergie électrique (réaction spontanée).
 Accumulateur :: Pile rechargeable : réaction forcée lors de la charge.
-Capacité d’une batterie :: Q = I × Δt, en A·h (1 A·h = 3 600 C).
-Énergie stockée :: E = U × Q
+Capacité d’une batterie :: $Q = I \times \Delta t$, en $\mathrm{A.h}$ ($1~\mathrm{A.h} = 3\,600~\mathrm{C}$).
+Énergie stockée :: $E = U \times Q$
 Électrolyse :: Transformation forcée par un générateur.
 Anode / cathode :: Anode : oxydation ; cathode : réduction.
 ## 08 | Réactions acido-basiques
-Acide / base :: Cède / capte un ion H⁺.
-pH :: pH = −log[H₃O⁺]
+Acide / base :: Cède / capte un ion $\ce{H+}$.
+pH :: $\text{pH} = -\log_{10} [\ce{H3O+}]$
 Neutralisation :: Acide + base → sel + eau ; elle est exothermique.
-Domaine de prédominance :: Acide si pH < pKa, base si pH > pKa.
-Dilution d’un acide :: Son pH augmente et se rapproche de 7.
+Domaine de prédominance :: Acide si $\text{pH} < \text{p}K_a$, base si $\text{pH} > \text{p}K_a$.
+Dilution d’un acide :: $C_1 \times V_1 = C_2 \times V_2$ et $F = \dfrac{C_1}{C_2} = \dfrac{V_2}{V_1}$ ; son pH augmente et se rapproche de 7.
 Précautions :: Lunettes, gants, verser l’acide dans l’eau.
 ## 09 | Combustion et énergie thermique
-Combustion complète :: Produits CO₂ et H₂O.
-Pouvoir calorifique inférieur (PCI) :: Énergie libérée sans récupérer la chaleur de condensation de l’eau.
-Pouvoir calorifique supérieur (PCS) :: Énergie libérée en récupérant la condensation de l’eau (chaudière à condensation).
-Énergie libérée :: Q = m × PC
-Émissions de CO₂ :: Contribution à l’effet de serre.
-Rendement d’une chaudière :: η = Qutile / Qcombustion
+Combustion complète :: Produits $\ce{CO2}$ et $\ce{H2O}$.
+Pouvoir calorifique inférieur (PCI) :: Énergie libérée sans récupérer la chaleur de condensation de l’eau : $Q_{\mathrm{PCI}} = m_{\text{combustible}} \times \mathrm{PCI}$
+Pouvoir calorifique supérieur (PCS) :: Énergie libérée en récupérant la condensation de l’eau : $Q_{\mathrm{PCS}} = m_{\text{combustible}} \times \mathrm{PCI} + m_\text{eau} \times L_{liquéfaction}$
+Énergie libérée :: $Q = m \times PC$
+Émissions de $\ce{CO2}$ :: Contribution à l’effet de serre.
+Rendement d’une chaudière :: $\eta = \dfrac{Q_{\text{utile}}}{Q_{\text{combustion}}}$
 ## 10 | Notions d’onde
 Onde progressive :: Perturbation qui se propage avec transport d’énergie.
-Célérité :: v = d / Δt
-Longueur d’onde :: λ = v / f
-Période et fréquence :: f = 1/T
+Célérité :: $v = \dfrac{d}{\Delta t}$
+Longueur d’onde :: $v = \lambda \times f$, soit $\lambda = \dfrac{v}{f}$
+Période et fréquence :: $f = \dfrac{1}{T}$
 Onde mécanique :: Nécessite un milieu matériel.
 Onde électromagnétique :: Peut se propager dans le vide.
 ## 11 | Ondes sonores
-Vitesse du son :: 340 m/s dans l’air, environ 1 500 m/s dans l’eau.
-Niveau d’intensité sonore :: L = 10 log(I/I₀), I₀ = 10⁻¹² W/m².
+Vitesse du son :: $340~\mathrm{m.s^{-1}}$ dans l’air, environ $1\,500~\mathrm{m.s^{-1}}$ dans l’eau.
+Niveau d’intensité sonore :: $L = 10 \log\left(\dfrac{I}{I_0}\right)$, $I_0 = 10^{-12}~\mathrm{W.m^{-2}}$.
 Ajout de deux sources identiques :: Le niveau augmente de 3 dB.
-Intensité et distance (source ponctuelle) :: I = P / (4π d²)
-Atténuation d’une paroi :: A = Lincident − Ltransmis
+Intensité et distance (source ponctuelle) :: $I = \dfrac{P}{S} = \dfrac{P_0}{4\pi R^{2}}$
+Atténuation d’une paroi :: $A = L_i - L_f$
 Domaine audible :: 20 Hz – 20 kHz
 ## 12 | Ondes électromagnétiques et transmission d’informations
-Relation λ et f :: λ = c / f
+Relation $\lambda$ et $f$ :: $\lambda = \dfrac{c}{f}$ ou $c = \lambda \times f$
 Numérisation :: Échantillonnage puis quantification.
-Critère de Shannon :: fe > 2 fmax
-Débit binaire :: D = N(bits) / Δt
-Atténuation en dB :: A = 10 log(Pe / Ps)
-Fibre optique :: Guidage de la lumière par réflexion totale.
+Critère de Shannon :: $f_e > 2 f_{\max}$
+Débit binaire :: $D = \dfrac{N_{\text{bits}}}{\Delta t}$
+Atténuation en dB :: $A = 10 \log\left(\dfrac{P_e}{P_s}\right)$
+Fibre optique :: Guidage de la lumière par réflexion totale : $\sin\theta_\ell = \dfrac{n_2}{n_1}$.
 ## 13 | Signaux et énergie électrique
-Valeur efficace sinusoïdale :: Ueff = Umax / √2
-Puissance active en alternatif :: P = Ueff Ieff cos φ
-Facteur de puissance :: cos φ = P / S
-Puissance apparente :: S = Ueff Ieff (V·A)
-Transformateur :: U₂ / U₁ = N₂ / N₁
+Valeur efficace sinusoïdale :: $A_\text{eff} = \dfrac{A_\text{max}}{\sqrt{2}}$
+Signal sinusoïdal :: $a(t) = A_\text{max} \times \sin(\omega t + \varphi)$, avec $\omega = 2\pi \times f = \dfrac{2\pi}{T}$
+Puissance active en alternatif :: $P = U_\text{eff} \times I_\text{eff} \times k$ (facteur de puissance $0 < k \leq 1$)
+Puissance apparente :: $S = U_\text{eff} \times I_\text{eff}$ (en $\mathrm{V.A}$)
+Transformateur :: $m = \dfrac{u_2}{u_1} = \dfrac{N_2}{N_1}$
 Redressement :: Transformation d’une tension alternative en tension de signe constant.
 ## 14 | Radioactivité et décroissance radioactive
-Désintégrations α, β⁻, β⁺ :: Émission de ⁴₂He, d’un électron, d’un positon.
-Lois de conservation :: Conservation de A et de Z.
-Demi-vie :: Durée pour que la moitié des noyaux se désintègrent.
-Loi de décroissance :: N(t) = N₀ e^(−λt)
-Activité :: A = λ N (Bq)
-Après n demi-vies :: Il reste N₀ / 2ⁿ noyaux.
+Désintégrations $\alpha$, $\beta^-$, $\beta^+$ :: Émission de ${}^{4}_{2}\mathrm{He}$, d’un électron ${}^{0}_{-1}\mathrm{e}$, d’un positon ${}^{0}_{1}\mathrm{e}$.
+Lois de conservation :: Conservation de $A$ et de $Z$.
+Demi-vie :: Durée pour que la moitié des noyaux se désintègrent : $t_{1/2} = \dfrac{\ln 2}{\lambda}$.
+Loi de décroissance :: $\dfrac{\mathrm{d}N}{\mathrm{d}t} = -\lambda N(t)$, d’où $N(t) = N_0\, e^{-\lambda t}$
+Activité :: $A = \lambda \times N$ (Bq)
+Après $n$ demi-vies :: Il reste $\dfrac{N_0}{2^n}$ noyaux.
 ## 15 | Énergie nucléaire
 Fission :: Un noyau lourd se casse en deux noyaux plus légers en libérant de l’énergie.
 Fusion :: Deux noyaux légers s’unissent (étoiles).
-Équivalence masse-énergie :: E = Δm × c²
-Défaut de masse :: La masse des produits est inférieure à celle des réactifs.
+Équivalence masse-énergie :: $\Delta E = \Delta m \times c^2$
+Défaut de masse :: $\Delta m = m_\text{réactifs} - m_\text{produits} > 0$ : la masse des produits est inférieure à celle des réactifs.
 Réaction en chaîne :: Les neutrons émis provoquent d’autres fissions ; contrôlée dans un réacteur.
 Combustible des centrales françaises :: L’uranium 235 (enrichi).
 ## 16 | Transport d’électricité
-Pourquoi transporter sous haute tension ? :: À puissance égale, l’intensité est plus faible : les pertes par effet Joule (R I²) diminuent.
-Pertes en ligne :: Pj = R I²
-Résistance d’un câble :: R = ρ L / S
-Transformateur élévateur / abaisseur :: Augmente / diminue la tension.
-Rendement de transport :: η = Preçue / Penvoyée
+Pourquoi transporter sous haute tension ? :: À puissance égale, l’intensité $I_\text{eff} = \dfrac{P}{U_\text{eff} \times k}$ est plus faible : les pertes par effet Joule diminuent.
+Pertes en ligne :: $P_\text{Joule} = R \times I^2$
+Résistance d’un câble :: $R = \dfrac{\rho\, L}{S}$
+Transformateur élévateur / abaisseur :: Élévateur si $N_2 > N_1$ ($u_2 > u_1$) ; abaisseur si $N_2 < N_1$.
+Rendement d’un transformateur :: $\eta = \dfrac{P_2}{P_1}$
 Réseau français :: Tensions de transport jusqu’à 400 kV.
 ## 17 | Statique des fluides
-Pression :: P = F / S
-Loi fondamentale :: ΔP = ρ g Δh
+Pression :: $P = \dfrac{F}{S}$, soit $F = P \times S$
+Pression relative :: $P_\text{rel} = P_\text{abs} - P_\text{atm}$
+Loi fondamentale :: $P_B - P_A = \rho \times g \times (z_A - z_B) = \rho \times g \times h$, soit $P_B = P_0 + \rho\, g\, h$
 Théorème de Pascal :: Une variation de pression se transmet intégralement dans un liquide.
-Vérin hydraulique :: F₂ / F₁ = S₂ / S₁
-Poussée d’Archimède :: Π = ρ V g
-Unités :: 1 bar = 10⁵ Pa
+Vérin hydraulique :: $\dfrac{F_2}{F_1} = \dfrac{S_2}{S_1}$
+Poussée d’Archimède :: $\overrightarrow{F}_A = -\rho_\text{fl}\, V\, \overrightarrow{g}$ : verticale, vers le haut, de valeur $F_A = \rho_\text{fl} \times V \times g$.
+Unités :: $1~\mathrm{bar} = 10^{5}~\mathrm{Pa}$

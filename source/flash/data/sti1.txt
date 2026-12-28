@@ -1,78 +1,78 @@
 ## 01 | Mesure et incertitudes
-Incertitude-type de type A :: u = s / √n, à partir de mesures répétées.
-Incertitude-type de type B :: Estimée à partir de l’instrument (ex. Δ / √3 pour une graduation).
-Écriture d’un résultat :: x = (valeur ± u) unité.
+Incertitude-type de type A :: $u(x) = \dfrac{s}{\sqrt{n}}$, à partir de $n$ mesures répétées d’écart-type $s$.
+Incertitude-type de type B :: Estimée à partir de l’instrument (ex. $u = \dfrac{\Delta}{\sqrt{3}}$ pour une graduation).
+Écriture d’un résultat :: $x = (x_{\text{mesuré}} \pm u(x))$ unité.
 Chiffres significatifs :: Le résultat ne doit pas être plus précis que les données utilisées.
-Écart normalisé :: z = |x − xréf| / u ; résultat compatible si z ≤ 2.
+Écart normalisé :: $z = \dfrac{|x - x_{\text{réf}}|}{u(x)}$ ; résultat compatible si $z \leq 2$.
 Unités de base du SI :: m, kg, s, A, K, mol, cd.
 ## 02 | L’énergie et ses enjeux
 Unité légale de l’énergie :: Le joule (J).
-Puissance :: P = E / Δt (W)
-Kilowattheure :: 1 kWh = 3,6 × 10⁶ J
-Rendement :: η = Eutile / Eabsorbée (< 1)
+Puissance :: $P = \dfrac{E}{\Delta t}$ (en W)
+Kilowattheure :: $1~\mathrm{kWh} = 3{,}6 \times 10^{6}~\mathrm{J}$
+Rendement :: $\eta = \dfrac{E_{\text{utile}}}{E_{\text{absorbée}}} < 1$
 Chaîne énergétique :: Réservoir → convertisseur → énergie utile + pertes.
 Énergies renouvelables :: Solaire, éolien, hydraulique, géothermie, biomasse.
 ## 03 | Énergie chimique et combustions
-Combustion complète :: Combustible + O₂ → CO₂ + H₂O
+Combustion complète :: Combustible + $\ce{O2}$ → $\ce{CO2}$ + $\ce{H2O}$
 Triangle du feu :: Combustible, comburant, énergie d’activation.
 Pouvoir calorifique :: Énergie libérée par kg (ou m³) de combustible.
-Combustion incomplète :: Produit du CO, gaz toxique et inodore.
-Énergie libérée :: Q = m × PC
+Combustion incomplète :: Produit du $\ce{CO}$, gaz toxique et inodore.
+Énergie libérée :: $Q = m \times PC$
 Combustible fossile :: Formé il y a des millions d’années : charbon, pétrole, gaz naturel.
 ## 04 | Circuits électriques en courant continu
-Loi d’Ohm :: U = R I
-Résistances en série :: Req = R₁ + R₂
-Résistances en parallèle :: 1/Req = 1/R₁ + 1/R₂
-Puissance électrique :: P = U I
-Effet Joule :: P = R I²
-Loi des nœuds / des mailles :: Somme des courants entrants = sortants ; somme des tensions d’une maille = 0.
+Loi d’Ohm :: $U = R \times I$
+Résistances en série :: $R_{eq} = R_1 + R_2$
+Résistances en parallèle :: $\dfrac{1}{R_{eq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$
+Puissance électrique :: $P = U \times I$
+Effet Joule :: $P = R \times I^2$
+Loi des nœuds / des mailles :: $\sum I_\text{entrant} = \sum I_\text{sortant}$ ; $\sum U = 0$ dans une maille.
 ## 05 | Signaux électriques périodiques
-Période et fréquence :: f = 1 / T
+Période et fréquence :: $f = \dfrac{1}{T}$
 Valeur moyenne d’un signal sinusoïdal :: Nulle.
-Valeur efficace d’une tension sinusoïdale :: Ueff = Umax / √2
+Valeur efficace d’une tension sinusoïdale :: $U_\text{eff} = \dfrac{U_\text{max}}{\sqrt{2}}$
 Tension du secteur en France :: 230 V efficaces, 50 Hz.
-Mesure à l’oscilloscope :: Période en nombre de divisions × base de temps.
+Mesure à l’oscilloscope :: Période = nombre de divisions × base de temps.
 Voltmètre en position AC :: Mesure la valeur efficace.
 ## 06 | Énergie interne et transferts thermiques
-Énergie thermique et température :: Q = m c ΔT
-Capacité thermique massique de l’eau :: c ≈ 4 180 J·kg⁻¹·K⁻¹
+Énergie thermique et température :: $Q = m \times c \times \Delta T$
+Capacité thermique massique de l’eau :: $c_\text{eau} \approx 4\,180~\mathrm{J.kg^{-1}.K^{-1}}$
 Modes de transfert :: Conduction, convection, rayonnement.
-Énergie de changement d’état :: Q = m L
-Isolant thermique :: Matériau de faible conductivité thermique λ.
-Kelvin et degré Celsius :: T(K) = θ(°C) + 273,15 ; un écart de 1 K = 1 °C.
+Énergie de changement d’état :: $Q = m \times L$
+Isolant thermique :: Matériau de faible conductivité thermique $\lambda$.
+Kelvin et degré Celsius :: $T(\mathrm{K}) = \theta(^\circ\mathrm{C}) + 273{,}15$ ; un écart de 1 K = 1 °C.
 ## 07 | Mouvements et forces
-Vitesse moyenne :: v = d / Δt
-Principe d’inertie :: Forces qui se compensent ⇔ repos ou mouvement rectiligne uniforme.
-Poids :: P = m g
-Principe des actions réciproques :: F⃗A/B = −F⃗B/A
-Mouvement de rotation : vitesse angulaire :: ω = 2π n (n en tr/s), en rad/s.
-Relation vitesse linéaire et angulaire :: v = R ω
+Vitesse moyenne :: $v = \dfrac{d}{\Delta t}$
+Principe d’inertie :: $\sum \overrightarrow{F}_{\text{ext}} = \overrightarrow{0} \iff$ repos ou mouvement rectiligne uniforme.
+Poids :: $\overrightarrow{P} = m\,\overrightarrow{g}$, de valeur $P = m \times g$
+Principe des actions réciproques :: $\overrightarrow{F}_{A/B} = -\overrightarrow{F}_{B/A}$
+Mouvement de rotation : vitesse angulaire :: $\omega = \dfrac{\Delta \theta}{\Delta t}$, en $\mathrm{rad.s^{-1}}$ ; $\omega = \dfrac{2\pi\, n}{60}$ avec $n$ en $\mathrm{tr.min^{-1}}$.
+Relation vitesse linéaire et angulaire :: $v = R \times \omega$
 ## 08 | Énergie mécanique
-Énergie cinétique :: Ec = ½ m v²
-Énergie potentielle de pesanteur :: Epp = m g z
-Énergie mécanique :: Em = Ec + Epp
-Conservation :: Sans frottements, Em reste constante.
-Travail d’une force :: W = F × d × cos α
-Puissance mécanique :: P = F × v
+Énergie cinétique :: $E_c = \dfrac{1}{2}\, m\, v^2$
+Énergie potentielle de pesanteur :: $E_{pp} = m\, g\, z$
+Énergie mécanique :: $E_m = E_c + E_{pp}$
+Conservation :: Sans frottements, $E_m$ reste constante.
+Travail d’une force :: $W_{AB}(\overrightarrow{F}) = \overrightarrow{F} \cdot \overrightarrow{AB} = F \times AB \times \cos(\alpha)$
+Puissance mécanique :: $P = F \times v$
 ## 09 | Énergie transportée par la lumière
-Énergie d’un photon :: E = h ν = h c / λ
-Éclairement (puissance surfacique) :: P = E × S, E en W/m².
+Énergie d’un photon :: $E = h \cdot f = \dfrac{h\,c}{\lambda}$
+Éclairement (puissance surfacique) :: $P = E \times S$, avec $E$ en $\mathrm{W.m^{-2}}$.
 Cellule photovoltaïque :: Convertit l’énergie lumineuse en énergie électrique.
-Rendement d’un panneau :: η = Pélec / Plum
+Rendement d’un panneau :: $\eta = \dfrac{P_{\text{élec}}}{P_{\text{lum}}}$
 Spectre solaire :: UV, visible et infrarouge.
-Ordre de grandeur de l’éclairement solaire au sol :: Environ 1 000 W/m² par beau temps.
+Ordre de grandeur de l’éclairement solaire au sol :: Environ $1\,000~\mathrm{W.m^{-2}}$ par beau temps.
 ## 10 | Matériaux et organisation de la matière
 Familles de matériaux :: Métaux, polymères, céramiques, composites.
 Solide cristallin :: Atomes ou ions rangés de façon ordonnée et périodique.
 Solide amorphe :: Organisation désordonnée (ex. le verre).
 Polymère :: Macromolécule formée de la répétition d’un motif.
 Matériau composite :: Association de matériaux non miscibles aux propriétés complémentaires.
-Masse volumique :: ρ = m / V
+Masse volumique :: $\rho = \dfrac{m}{V}$
 ## 11 | Solutions et sécurité au laboratoire
-Concentration en masse :: Cm = m / V
-Concentration en quantité de matière :: C = n / V
-Dilution :: C₀ V₀ = C₁ V₁
-pH :: pH < 7 acide, = 7 neutre, > 7 basique.
+Concentration en masse :: $C_m = \dfrac{m}{V}$
+Concentration en quantité de matière :: $c = \dfrac{n}{V}$
+Dilution :: $C_1 \times V_1 = C_2 \times V_2$
+pH :: $\text{pH} < 7$ acide, $= 7$ neutre, $> 7$ basique.
 Pictogrammes de danger :: Indiquent les risques : corrosif, inflammable, toxique…
 Équipement de protection :: Blouse, lunettes, gants.
 ## 12 | Oxydoréduction, corrosion et piles
@@ -80,26 +80,26 @@ Oxydant / réducteur :: Capte / cède des électrons.
 Corrosion du fer :: Oxydation du fer par le dioxygène et l’eau (rouille).
 Protection par anode sacrificielle :: Un métal plus réducteur (zinc) s’oxyde à la place du fer.
 Pile :: Convertit l’énergie chimique en énergie électrique.
-Anode d’une pile :: Lieu de l’oxydation, borne −.
+Anode d’une pile :: Lieu de l’oxydation, borne $\ominus$.
 Galvanisation :: Recouvrement de l’acier par une couche de zinc.
 ## 13 | Notion d’onde
 Onde :: Propagation d’une perturbation transportant de l’énergie, sans transport de matière.
 Onde mécanique / électromagnétique :: Mécanique : besoin d’un milieu ; électromagnétique : se propage aussi dans le vide.
-Célérité :: v = d / Δt
-Longueur d’onde :: λ = v T = v / f
+Célérité :: $v = \dfrac{d}{\Delta t}$
+Longueur d’onde :: $\lambda = v \times T = \dfrac{v}{f}$
 Onde transversale / longitudinale :: Perturbation perpendiculaire / parallèle à la propagation.
-Retard :: τ = d / v
+Retard :: $\tau = \dfrac{d}{v}$
 ## 14 | Ondes sonores
-Vitesse du son dans l’air :: Environ 340 m/s.
+Vitesse du son dans l’air :: Environ $340~\mathrm{m.s^{-1}}$.
 Domaine audible :: 20 Hz à 20 kHz.
-Niveau d’intensité sonore :: L = 10 log(I / I₀)
+Niveau d’intensité sonore :: $L = 10 \log\left(\dfrac{I}{I_0}\right)$
 Seuil de danger :: Environ 85 dB.
 Isolation phonique :: Réduire la transmission du son (matériaux absorbants, masse, double paroi).
 Ultrasons :: Fréquences supérieures à 20 kHz (échographie, sonar).
 ## 15 | Ondes électromagnétiques
-Vitesse dans le vide :: c = 3,00 × 10⁸ m/s
-Domaines :: Radio, micro-ondes, IR, visible, UV, X, γ.
+Vitesse dans le vide :: $c = 3{,}00 \times 10^{8}~\mathrm{m.s^{-1}}$
+Domaines :: Radio, micro-ondes, IR, visible, UV, X, $\gamma$.
 Domaine visible :: 400 – 800 nm.
-Relation λ, c, f :: λ = c / f
+Relation $\lambda$, $c$, $f$ :: $\lambda = \dfrac{c}{f}$
 Wi-Fi : fréquence :: 2,4 GHz ou 5 GHz.
-Les UV et X sont dangereux car… :: leurs photons sont très énergétiques (ionisants pour X et γ).
+Les UV et X sont dangereux car… :: leurs photons sont très énergétiques (ionisants pour X et $\gamma$).

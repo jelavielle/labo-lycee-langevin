@@ -34,11 +34,12 @@ Site réalisé par M. Lavielle avec l'aide de Claude, l'IA d'Anthropic (https://
 - les bibliothèques embarquées : three.js, PDF.js, Pyodide, NumPy, Matplotlib, polices Atkinson Hyperlegible et Fredoka ;
 - les outils de fabrication : Python, Manim Community, LuaLaTeX, FFmpeg, Playwright ;
 - les skills IA : manimce-best-practices (https://github.com/adithya-s-k/manim_skill) et Scientific Agent Skills (https://github.com/K-Dense-AI/scientific-agent-skills).
+- les skills de M. Lavielle (TP, DS, différenciation, animations Python, exploitation de données) : dossier [`skills/`](skills/), sous licence CC BY-SA 4.0, avec un `.zip` par skill à importer dans Claude.
 
 Pour les collègues qui veulent contribuer :
 
 - Vidéos : `source/videos/`. Une classe Manim par vidéo, rendu en 720p, puis `python3 source/videos/mkgal2.py videos` pour régénérer la galerie.
-- Flashcards : `source/flash/data/<niveau>.txt`, avec une carte par ligne au format `question :: réponse`. Les régénérer ensuite avec `python3 source/flash/mkflash.py lycee flash`.
+- Flashcards : `source/flash/data/<niveau>.txt`, avec une carte par ligne au format `question :: réponse` ; les formules s’écrivent en LaTeX entre `$…$` (vecteurs : `\overrightarrow{F}`), rendues par KaTeX à la génération (installer une fois avec `npm install` dans `source/flash`, Node requis). Les régénérer ensuite avec `python3 source/flash/mkflash.py lycee flash`.
 
 ## Licences
 

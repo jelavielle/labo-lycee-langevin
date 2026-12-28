@@ -1,6 +1,6 @@
 """mkflash.py lycee|college <dossier de sortie> : page flashcards (index.html) + counts.json
 Une carte par ligne dans data/<niveau>.txt : « question :: réponse » ; « ## clé | titre » ouvre un chapitre."""
-import sys, json, re, os
+import sys, json, re, os, html as H, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 site, out = sys.argv[1], sys.argv[2]
 D = os.path.join(HERE, 'data') + '/' if os.path.isdir(os.path.join(HERE, 'data')) else HERE + '/'
@@ -25,6 +25,20 @@ if site == 'lycee':
 else:
     names = [('c6', '6e'), ('c5', '5e'), ('c4', '4e'), ('c3', '3e'), ('dnb', 'Brevet')]
     data = parse(D + 'college.txt'); title, key = 'Labo Collège', 'labo-college-flash'
+MATH = re.compile(r'\$([^$]+)\$')
+def katex_all(texts):
+    r = subprocess.run(['node', os.path.join(HERE, 'katex', 'render.js')], input=json.dumps(texts), capture_output=True, text=True, check=True)
+    o = json.loads(r.stdout)
+    if o['err']: sys.exit('Erreurs KaTeX :\n' + '\n'.join(o['err']))
+    return dict(zip(texts, o['out']))
+segs = sorted({m for v in data.values() for c in v for q in c['c'] for t in q for m in MATH.findall(t)})
+KX = katex_all(segs) if segs else {}
+def rich(t):
+    parts = MATH.split(t)
+    return ''.join(KX[x] if i % 2 else H.escape(x, quote=False) for i, x in enumerate(parts))
+for v in data.values():
+    for c in v:
+        c['c'] = [[rich(q), rich(a)] for q, a in c['c']]
 OUT = []; counts = {}
 for k, n in names:
     chs = data[k]
