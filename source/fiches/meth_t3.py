@@ -1,0 +1,355 @@
+# Fiches méthode Terminale spé — chapitres 12 à 17 (fiches ciblées)
+F = {}
+
+F[(12, 1)] = dict(chap='Chapitre 12 · Structure et optimisation en chimie organique',
+titre='Comment nommer une molécule et représenter ses isomères ?',
+etapes=[
+('Repérer le groupe caractéristique', 'Il donne la famille et le suffixe : -ol (alcool), -al (aldéhyde), -one (cétone), acide -oïque, -oate de… (ester), -amine.'),
+('Trouver la chaîne principale', 'La plus longue chaîne carbonée contenant le groupe ; numérotation donnant au groupe le plus petit indice.'),
+('Nommer les ramifications', 'Méthyl, éthyl… avec leur position, devant le nom de la chaîne.'),
+('Écrire la formule topologique', 'Chaque sommet ou extrémité de segment est un carbone ; les H liés aux C ne sont pas écrits ; les autres atomes le sont.'),
+('SCHEMA', r'''\begin{tikzpicture}[line width=1pt,font=\small]
+\draw (0,0) -- (0.8,0.45) -- (1.6,0) -- (2.4,0.45) -- (3.1,0.05) node[right]{OH};
+\node[font=\footnotesize] at (1.6,-0.6) {butan-1-ol};
+\draw (5.6,0.2) -- (4.85,-0.25); \draw (5.6,0.2) -- (6.35,-0.25); \draw (5.6,0.2) -- (5.6,1.0); \draw (5.6,0.2) -- (5.6,-0.35) node[below]{OH};
+\node[font=\footnotesize] at (5.6,-1.15) {2-méthylpropan-2-ol};
+\end{tikzpicture}''', 'Deux isomères de formule brute $\\ce{C4H10O}$.'),
+('Chercher les isomères de constitution', 'Même formule brute, enchaînement différent : on déplace le groupe, on raccourcit la chaîne en créant des ramifications.'),
+('Vérifier', 'On recompte C, H et O sur chaque formule : la formule brute doit être identique.'),
+],
+exemple=('Trouver les quatre alcools de formule brute $\\ce{C4H10O}$ et les nommer.',
+[('1', 'Alcools : groupe hydroxyle –OH, suffixe -ol.'),
+ ('2', 'Chaîne de 4 C : –OH en bout (\\textbf{butan-1-ol}) ou sur le C2 (\\textbf{butan-2-ol}).'),
+ ('3', 'Chaîne de 3 C avec un méthyle sur le C2 : –OH en bout (\\textbf{2-méthylpropan-1-ol}) ou sur le C2 (\\textbf{2-méthylpropan-2-ol}).'),
+ ('4', 'Formules topologiques : voir le schéma pour deux d’entre eux.'),
+ ('6', 'Chacun contient 4 C, 10 H et 1 O : ce sont bien des isomères de constitution.')],
+'\\textbf{À retenir :} des isomères ont la même formule brute mais des propriétés différentes (températures d’ébullition, réactivité).'),
+pieges=['Compter une chaîne « tordue » comme une ramification : la chaîne principale est la plus longue.',
+ 'Dessiner deux fois la même molécule en la retournant.',
+ 'Oublier d’écrire le H du groupe –OH en formule topologique.'])
+
+F[(12, 3)] = dict(chap='Chapitre 12 · Structure et optimisation en chimie organique',
+titre='Comment exploiter un mécanisme réactionnel ?',
+etapes=[
+('Repérer les sites', 'Site \\textbf{donneur} de doublet : riche en électrons (doublet non liant, double liaison, $\\delta^-$). Site \\textbf{accepteur} : pauvre en électrons ($\\delta^+$, charge $+$).'),
+('Tracer les flèches courbes', 'Une flèche part \\textbf{d’un doublet} (liant ou non liant) et pointe vers l’atome qui le reçoit (ou vers la liaison qui se forme).'),
+('Identifier les espèces', 'Pour chaque espèce, on regarde si elle est formée puis consommée, ou consommée puis régénérée.'),
+('CHOIX', 'Quel rôle joue l’espèce ?', [
+  ('formée, puis consommée', 'intermédiaire réactionnel', 'n’apparaît pas dans le bilan'),
+  ('consommée, puis régénérée', 'catalyseur', 'n’apparaît pas dans le bilan')]),
+('Écrire l’équation de la réaction', 'On additionne les actes élémentaires et on simplifie.'),
+('Vérifier', 'Conservation des charges dans chaque acte élémentaire.'),
+],
+exemple=('Hydratation de l’éthène en milieu acide :\\\\ (1) $\\ce{CH2=CH2 + H+ -> CH3-CH2+}$ \\quad (2) $\\ce{CH3-CH2+ + H2O -> CH3-CH2-OH2+}$ \\quad (3) $\\ce{CH3-CH2-OH2+ -> CH3-CH2-OH + H+}$\\\\[2pt]Placer les flèches courbes, identifier les intermédiaires et le catalyseur, écrire le bilan.',
+[('1', 'En (1), la double liaison C=C est le site donneur, $\\ce{H+}$ l’accepteur ; en (2), le doublet non liant de O est donneur, $\\ce{C+}$ l’accepteur.'),
+ ('2', '(1) : flèche du doublet de C=C vers $\\ce{H+}$. (2) : flèche du doublet non liant de O vers $\\ce{C+}$. (3) : flèche du doublet O–H vers O.'),
+ ('3', '$\\ce{CH3-CH2+}$ et $\\ce{CH3-CH2-OH2+}$ sont formés puis consommés : \\textbf{intermédiaires}.'),
+ ('3', '$\\ce{H+}$ est consommé en (1) et régénéré en (3) : \\textbf{catalyseur}.'),
+ ('4', 'Bilan : $\\ce{CH2=CH2 + H2O -> CH3-CH2-OH}$.'),
+ ('5', 'Charges : (1) $+1 = +1$ ; (2) $+1 = +1$ ; (3) $+1 = +1$.')],
+'\\textbf{À retenir :} une flèche courbe représente le mouvement d’un \\textbf{doublet d’électrons}, jamais celui d’un atome.'),
+pieges=['Faire partir la flèche d’un atome ou d’une charge $+$.',
+ 'Écrire un intermédiaire ou le catalyseur dans l’équation bilan.',
+ 'Oublier de vérifier les charges de chaque acte élémentaire.'])
+
+F[(12, 4)] = dict(chap='Chapitre 12 · Structure et optimisation en chimie organique',
+titre='Comment identifier le type d’une réaction et construire une synthèse ?',
+etapes=[
+('Comparer réactifs et produits', 'On regarde les groupes caractéristiques et les liaisons multiples qui apparaissent ou disparaissent.'),
+('CHOIX', 'Que se passe-t-il ?', [
+  ('un atome ou un groupe en remplace un autre', 'substitution', ''),
+  ('deux réactifs donnent un produit, une liaison multiple disparaît', 'addition', ''),
+  ('un réactif donne deux produits, une liaison multiple apparaît', 'élimination', '')]),
+('Penser aussi aux autres catégories', 'Échange de $\\ce{H+}$ : acide-base ; échange d’électrons : oxydoréduction (alcool $\\rightarrow$ aldéhyde $\\rightarrow$ acide).'),
+('Construire une séquence', 'On part du produit visé et on remonte, étape par étape, avec la banque de réactions fournie.'),
+('Optimiser', 'Excès d’un réactif ou élimination d’un produit : meilleur rendement ; catalyseur, chauffage : réaction plus rapide.'),
+('Vérifier', 'Chaque étape doit transformer \\textbf{un seul} groupe à la fois.'),
+],
+exemple=('\\textbf{a.} Donner la catégorie : (1) $\\ce{CH2=CH2 + HBr -> CH3-CH2Br}$ ; (2) $\\ce{CH3-CH2OH -> CH2=CH2 + H2O}$ ; (3) $\\ce{CH3-CH2Br + HO- -> CH3-CH2OH + Br-}$.\\\\[2pt]\\textbf{b.} Proposer une séquence pour obtenir l’acide éthanoïque à partir de l’éthène.',
+[('1', '\\textbf{a.} (1) Deux réactifs, un produit, la double liaison disparaît : \\textbf{addition}.'),
+ ('1', '(2) Un réactif, deux produits, une double liaison apparaît : \\textbf{élimination}.'),
+ ('1', '(3) –Br remplacé par –OH : \\textbf{substitution}.'),
+ ('3', '\\textbf{b.} En remontant : acide éthanoïque $\\leftarrow$ éthanol (oxydation) $\\leftarrow$ éthène (addition d’eau).'),
+ ('4', 'Séquence : éthène $\\xrightarrow{\\text{addition de } \\ce{H2O}}$ éthanol $\\xrightarrow{\\text{oxydation}}$ acide éthanoïque.')],
+'\\textbf{À retenir :} une synthèse plus courte, sans solvant toxique et avec moins de déchets est plus respectueuse de l’environnement (chimie verte).'),
+pieges=['Confondre addition et substitution quand les deux réactifs « s’échangent » un atome.',
+ 'Oublier que l’oxydation d’un alcool est une oxydoréduction.',
+ 'Construire la séquence à partir du réactif sans regarder le produit visé.'])
+
+F[(13, 1)] = dict(chap='Chapitre 13 · Thermodynamique',
+titre='Comment utiliser l’équation d’état du gaz parfait ?',
+etapes=[
+('Vérifier le modèle', 'Gaz parfait : faible pression, interactions entre molécules négligeables.'),
+('Écrire l’équation d’état', '$pV = nRT$ avec $R = 8{,}314~\\mathrm{J.mol^{-1}.K^{-1}}$.'),
+('Convertir en unités SI', '$p$ en Pa ($1$ bar $= 10^5$ Pa) ; $V$ en $\\mathrm{m^3}$ ($1~\\mathrm{L} = 10^{-3}~\\mathrm{m^3}$) ; $T$ en K ($T = \\theta + 273{,}15$).'),
+('CHOIX', 'Combien d’états compare-t-on ?', [
+  ('un seul état', 'calcul direct', 'on isole $n$, $p$, $V$ ou $T$'),
+  ('deux états, $n$ fixé', 'on fait le rapport', 'ex. à $V$ constant : $\\dfrac{p_1}{T_1} = \\dfrac{p_2}{T_2}$')]),
+('Calculer', 'Formule littérale, puis application numérique.'),
+('Vérifier', 'Une augmentation de température à volume constant augmente la pression.'),
+],
+exemple=('Un pneu de $V = 25$ L est gonflé à $p_1 = 2{,}2$ bar à 20 °C. Après un long trajet, il est à 50 °C (volume inchangé).\\\\[2pt]\\textbf{a.} Calculer la quantité d’air. \\quad \\textbf{b.} Calculer la nouvelle pression.',
+[('1', 'Air à quelques bars : modèle du gaz parfait acceptable.'),
+ ('3', '$p_1 = 2{,}2\\times10^{5}$ Pa ; $V = 2{,}5\\times10^{-2}~\\mathrm{m^3}$ ; $T_1 = 293{,}15$ K ; $T_2 = 323{,}15$ K.'),
+ ('4', '\\textbf{a.} $n = \\dfrac{p_1 V}{R T_1} = \\dfrac{2{,}2\\times10^{5}\\times2{,}5\\times10^{-2}}{8{,}314\\times293{,}15} = 2{,}3$ mol.'),
+ ('4', '\\textbf{b.} $n$ et $V$ constants : $p_2 = p_1\\times\\dfrac{T_2}{T_1} = 2{,}2\\times\\dfrac{323{,}15}{293{,}15} = 2{,}4$ bar.'),
+ ('5', 'La pression a augmenté avec la température : on règle les pneus à froid.')],
+'\\textbf{À retenir :} dans $pV = nRT$, la température est \\textbf{toujours} en kelvins.'),
+pieges=['Laisser la température en °C.',
+ 'Laisser le volume en litres.',
+ 'Appliquer le modèle à un liquide.'])
+
+F[(13, 2)] = dict(chap='Chapitre 13 · Thermodynamique',
+titre='Comment faire un bilan d’énergie avec $\\Delta U = Q + W$ ?',
+etapes=[
+('Définir le système', 'Ce qui est étudié (l’eau, le métal…) ; le reste est l’extérieur.'),
+('Écrire le premier principe', '$\\Delta E = \\Delta U + \\Delta E_{\\text{mécanique}} = Q + W$ ; système au repos : $\\Delta U = Q + W$.'),
+('Identifier les transferts', '$Q$ : transfert thermique ; $W$ : travail (électrique, mécanique). Comptés \\textbf{positifs s’ils sont reçus} par le système.'),
+('Exprimer $\\Delta U$', 'Système incompressible : $\\Delta U = m\\times c\\times(T_f - T_i)$, $c$ en $\\mathrm{J.kg^{-1}.K^{-1}}$.'),
+('CHOIX', 'Comment l’énergie est-elle apportée ?', [
+  ('pendant une durée connue', 'avec une puissance', '$Q = P\\times\\Delta t$'),
+  ('par un autre corps', 'échange entre deux corps', '$Q_{\\text{reçu}} = -Q_{\\text{cédé}}$')]),
+('Conclure et vérifier', 'Signe de $Q$ cohérent ; rendement $\\eta = \\dfrac{\\text{énergie utile}}{\\text{énergie fournie}} < 1$.'),
+],
+exemple=('On chauffe $m = 400$ g d’eau de 15 °C à 60 °C avec un thermoplongeur de 1\\,000 W. L’opération dure 100 s. $c_{\\text{eau}} = 4\\,180~\\mathrm{J.kg^{-1}.K^{-1}}$.\\\\[2pt]Calculer l’énergie reçue par l’eau et le rendement du chauffage.',
+[('1', 'Système : l’eau.'),
+ ('3', 'L’eau reçoit un transfert thermique $Q > 0$ ; elle ne reçoit pas de travail : $W = 0$.'),
+ ('4', '$\\Delta U = Q = 0{,}400\\times4\\,180\\times(60 - 15) = 7{,}5\\times10^{4}$ J.'),
+ ('4', 'Énergie électrique fournie : $P\\times\\Delta t = 1\\,000\\times100 = 1{,}0\\times10^{5}$ J.'),
+ ('5', '$\\eta = \\dfrac{7{,}5\\times10^{4}}{1{,}0\\times10^{5}} = 0{,}75$ : 25 % de l’énergie est perdue vers l’extérieur.')],
+'\\textbf{À retenir :} le choix du système fixe les signes : ce que l’eau reçoit, l’extérieur le cède.'),
+pieges=['Oublier de définir le système avant d’écrire les signes.',
+ 'Mettre la masse en grammes avec $c$ en $\\mathrm{J.kg^{-1}.K^{-1}}$.',
+ 'Écrire $T_i - T_f$ au lieu de $T_f - T_i$.'])
+
+F[(13, 3)] = dict(chap='Chapitre 13 · Thermodynamique',
+titre='Comment calculer un flux thermique à travers une paroi ?',
+etapes=[
+('Repérer le sens du transfert', 'Spontanément, du corps \\textbf{chaud} vers le corps \\textbf{froid}.'),
+('Calculer la résistance thermique', '$R_{\\text{th}} = \\dfrac{e}{\\lambda\\times S}$ (en $\\mathrm{K.W^{-1}}$) ; $e$ en m, $\\lambda$ en $\\mathrm{W.m^{-1}.K^{-1}}$, $S$ en $\\mathrm{m^2}$.'),
+('CHOIX', 'Combien de couches ?', [
+  ('plusieurs couches successives', 'en série', '$R_{\\text{th,tot}} = R_{\\text{th},1} + R_{\\text{th},2}$'),
+  ('plusieurs parois côte à côte', 'en parallèle', '$\\dfrac{1}{R_{\\text{th,tot}}} = \\dfrac{1}{R_{\\text{th},1}} + \\dfrac{1}{R_{\\text{th},2}}$')]),
+('Calculer le flux', '$\\Phi = \\dfrac{T_1 - T_2}{R_{\\text{th}}}$ (en W).'),
+('Passer à l’énergie', '$Q = \\Phi\\times\\Delta t$.'),
+('Vérifier', 'Plus $R_{\\text{th}}$ est grande, plus la paroi est isolante.'),
+],
+exemple=('Un mur de $S = 10~\\mathrm{m^2}$ est en béton ($e = 20$ cm, $\\lambda = 0{,}80$) doublé de laine de verre ($e = 10$ cm, $\\lambda = 0{,}040~\\mathrm{W.m^{-1}.K^{-1}}$). Il fait 19 °C dedans et 4 °C dehors.\\\\[2pt]Comparer le flux avec et sans isolant ; énergie perdue en une journée avec isolant.',
+[('1', 'Le transfert va de l’intérieur (19 °C) vers l’extérieur (4 °C).'),
+ ('2', 'Béton : $R_1 = \\dfrac{0{,}20}{0{,}80\\times10} = 0{,}025~\\mathrm{K.W^{-1}}$ ; laine : $R_2 = \\dfrac{0{,}10}{0{,}040\\times10} = 0{,}25~\\mathrm{K.W^{-1}}$.'),
+ ('2', 'Couches en série : $R_{\\text{th,tot}} = 0{,}275~\\mathrm{K.W^{-1}}$.'),
+ ('3', 'Sans isolant : $\\Phi = \\dfrac{15}{0{,}025} = 600$ W ; avec : $\\Phi = \\dfrac{15}{0{,}275} = 55$ W.'),
+ ('4', '$Q = 55\\times86\\,400 = 4{,}7\\times10^{6}$ J par jour.'),
+ ('5', 'L’isolant divise les pertes par 11.')],
+'\\textbf{À retenir :} c’est la couche la plus isolante qui « fait » presque toute la résistance thermique.'),
+pieges=['Laisser l’épaisseur en cm.',
+ 'Additionner les conductivités $\\lambda$ au lieu des résistances.',
+ 'Inverser le sens du transfert thermique.'])
+
+F[(13, 4)] = dict(chap='Chapitre 13 · Thermodynamique',
+titre='Comment établir et exploiter la loi de refroidissement de Newton ?',
+etapes=[
+('Écrire le bilan pendant $\\mathrm{d}t$', 'Système incompressible de capacité thermique $C = m\\,c$ : $\\mathrm{d}U = C\\,\\mathrm{d}T = \\Phi\\,\\mathrm{d}t$.'),
+('Modéliser le flux (loi de Newton)', '$\\Phi = h\\times S\\times(T_{\\text{amb}} - T)$.'),
+('Écrire l’équation différentielle', '$\\dfrac{\\mathrm{d}T}{\\mathrm{d}t} = -\\dfrac{1}{\\tau}\\,T + \\dfrac{T_{\\text{amb}}}{\\tau}$ avec $\\tau = \\dfrac{C}{h\\times S}$.'),
+('Résoudre', 'Solution : $T(t) = T_{\\text{amb}} + (T_0 - T_{\\text{amb}})\\,e^{-t/\\tau}$, avec la condition initiale $T(0) = T_0$.'),
+('Exploiter', 'Durée pour atteindre $T$ : $t = \\tau\\,\\ln\\left(\\dfrac{T_0 - T_{\\text{amb}}}{T - T_{\\text{amb}}}\\right)$ ; à $t = \\tau$, 63 % de l’écart est comblé.'),
+('Vérifier', 'Quand $t \\to \\infty$, $T \\to T_{\\text{amb}}$ ; on peut dériver la solution pour la contrôler.'),
+],
+exemple=('Un café ($C = 1\\,045~\\mathrm{J.K^{-1}}$) à $T_0 = 80$ °C refroidit dans une pièce à 20 °C ; $h\\times S = 1{,}74~\\mathrm{W.K^{-1}}$.\\\\[2pt]\\textbf{a.} Calculer $\\tau$. \\quad \\textbf{b.} Au bout de combien de temps est-il à 50 °C ?',
+[('3', '\\textbf{a.} $\\tau = \\dfrac{1\\,045}{1{,}74} = 6{,}0\\times10^{2}$ s, soit 10 min.'),
+ ('4', '$T(t) = 20 + 60\\,e^{-t/600}$ (en °C).'),
+ ('5', '\\textbf{b.} $t = 600\\times\\ln\\left(\\dfrac{80 - 20}{50 - 20}\\right) = 600\\times\\ln 2 = 4{,}2\\times10^{2}$ s, soit 7 min.'),
+ ('6', 'L’écart à l’ambiante a été divisé par 2 en $\\tau\\ln 2$ : comme une demi-vie.')],
+'\\textbf{À retenir :} même forme mathématique que la charge d’un condensateur ou la décroissance radioactive.'),
+pieges=['Se tromper de signe dans le flux reçu par le système.',
+ 'Oublier $T_{\\text{amb}}$ dans la solution.',
+ 'Mélanger minutes et secondes dans $\\tau$.'])
+
+F[(13, 5)] = dict(chap='Chapitre 13 · Thermodynamique',
+titre='Comment estimer la température d’équilibre d’une planète ?',
+etapes=[
+('Calculer la puissance reçue', 'Puissance solaire interceptée par le disque : $F_S\\times\\pi R^2$.'),
+('Tenir compte de l’albédo', 'Une fraction $A$ est réfléchie : puissance absorbée $(1 - A)\\times F_S\\times\\pi R^2$.'),
+('Écrire la puissance émise', 'Loi de Stefan-Boltzmann sur toute la surface : $P_{\\text{émise}} = \\sigma\\times4\\pi R^2\\times T_{\\text{eq}}^4$.'),
+('Écrire l’équilibre', 'Puissance absorbée = puissance émise : $(1 - A)\\,F_S = 4\\,\\sigma\\,T_{\\text{eq}}^4$.'),
+('Isoler $T_{\\text{eq}}$', '$T_{\\text{eq}} = \\left(\\dfrac{(1 - A)\\,F_S}{4\\,\\sigma}\\right)^{1/4}$, en K.'),
+('CHOIX', 'Comment interpréter ?', [
+  ('l’albédo augmente', 'moins d’énergie absorbée', '$T_{\\text{eq}}$ diminue'),
+  ('écart avec la température réelle', 'effet de serre', 'l’atmosphère renvoie une partie du rayonnement')]),
+],
+exemple=('Calculer la température d’équilibre de la Terre, puis l’effet d’un albédo passant de 0,30 à 0,35.\\\\[2pt]{\\small $F_S = 1\\,361~\\mathrm{W.m^{-2}}$ ; $\\sigma = 5{,}67\\times10^{-8}~\\mathrm{W.m^{-2}.K^{-4}}$.}',
+[('2', 'Puissance absorbée : $(1 - 0{,}30)\\times1\\,361\\times\\pi R_T^2$.'),
+ ('4', '$(1 - 0{,}30)\\times1\\,361 = 4\\times5{,}67\\times10^{-8}\\times T_{\\text{eq}}^4$ (le rayon se simplifie).'),
+ ('5', '$T_{\\text{eq}} = \\left(\\dfrac{0{,}70\\times1\\,361}{4\\times5{,}67\\times10^{-8}}\\right)^{1/4} = 255$ K, soit $-18$ °C.'),
+ ('5', 'Avec $A = 0{,}35$ : $T_{\\text{eq}} = 250$ K, soit environ 5 °C de moins.'),
+ ('5', 'Température moyenne réelle : 15 °C ; l’écart de 33 °C est dû à l’effet de serre.')],
+'\\textbf{À retenir :} la fonte des glaces diminue l’albédo, donc réchauffe encore : c’est une rétroaction.'),
+pieges=['Oublier le facteur 4 (disque $\\pi R^2$ contre sphère $4\\pi R^2$).',
+ 'Prendre la racine carrée au lieu de la racine quatrième.',
+ 'Donner $T_{\\text{eq}}$ en °C dans la formule.'])
+
+F[(14, 1)] = dict(chap='Chapitre 14 · Dynamique d’un système électrique',
+titre='Comment établir l’équation différentielle d’un circuit RC ?',
+etapes=[
+('Schématiser et orienter', 'Convention récepteur pour $R$ et $C$ ; $q = C\\times u_C$ et $i(t) = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t} = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$.'),
+('Écrire la loi des mailles', 'Charge : $E = u_R + u_C$ ; décharge : $0 = u_R + u_C$ ; loi d’Ohm : $u_R = R\\times i$.'),
+('Remplacer $i$', '$E = R\\,C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} + u_C$.'),
+('Mettre sous forme canonique', '$\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}(t) = -\\dfrac{1}{\\tau}\\,u_C(t) + \\dfrac{E}{\\tau}$ avec $\\tau = R\\times C$.'),
+('Résoudre', 'Solution : $u_C(t) = k\\,e^{-t/\\tau} + E$ ; condition initiale $u_C(0) = 0$ donc $k = -E$ : $u_C(t) = E\\left(1 - e^{-t/\\tau}\\right)$.'),
+('Vérifier', 'On dérive et on remplace dans l’équation ; $\\tau$ est en secondes ($\\Omega\\times\\mathrm{F} = \\mathrm{s}$).'),
+],
+exemple=('Un condensateur de $C = 5{,}0~\\mu\\mathrm{F}$, initialement déchargé, se charge à travers $R = 10~\\mathrm{k}\\Omega$ sous $E = 5{,}0$ V.\\\\[2pt]Établir $u_C(t)$, puis calculer $u_C$ à $t = 100$ ms et le courant initial.',
+[('2', '$E = R\\,i + u_C$ avec $i = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}$.'),
+ ('4', '$\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = -\\dfrac{u_C}{\\tau} + \\dfrac{E}{\\tau}$ avec $\\tau = 10\\times10^{3}\\times5{,}0\\times10^{-6} = 5{,}0\\times10^{-2}$ s.'),
+ ('5', '$u_C(t) = 5{,}0\\left(1 - e^{-t/0{,}050}\\right)$ ; à 100 ms $= 2\\tau$ : $u_C = 5{,}0\\,(1 - e^{-2}) = 4{,}3$ V.'),
+ ('5', '$i(t) = C\\,\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t} = \\dfrac{E}{R}\\,e^{-t/\\tau}$ : $i(0) = \\dfrac{5{,}0}{10\\times10^{3}} = 0{,}50$ mA.'),
+ ('6', 'Le courant est maximal au début et s’annule quand le condensateur est chargé : cohérent.')],
+'\\textbf{À retenir :} la constante dans la solution se détermine \\textbf{toujours} avec la condition initiale.'),
+pieges=['Oublier le terme $\\dfrac{E}{\\tau}$ pour la charge.',
+ 'Prendre $k = E$ au lieu de $-E$.',
+ 'Oublier les préfixes : $\\mu\\mathrm{F} = 10^{-6}$ F, $\\mathrm{k}\\Omega = 10^{3}~\\Omega$.'])
+
+F[(15, 2)] = dict(chap='Chapitre 15 · Lunette astronomique',
+titre='Comment exploiter les données d’une lunette commerciale ?',
+etapes=[
+('Lire les données', '« 70/700 » : diamètre de l’objectif $D = 70$ mm et focale $f’_1 = 700$ mm ; l’oculaire est repéré par sa focale $f’_2$.'),
+('Calculer le grossissement', '$G = \\dfrac{f’_1}{f’_2}$ pour chaque oculaire.'),
+('CHOIX', 'Que cherche-t-on ?', [
+  ('l’angle sous lequel on voit l’objet', 'avec $G$', '$\\alpha’ = G\\times\\alpha$'),
+  ('le grossissement maximal utile', 'règle pratique', '$G_{max} \\approx 2\\times D$ ($D$ en mm)')]),
+('Calculer le diamètre du faisceau de sortie', 'Cercle oculaire : $d = \\dfrac{D}{G}$ ; il doit être plus petit que la pupille (environ 6 mm la nuit).'),
+('Choisir l’oculaire', 'Faible $G$ : grand champ, image lumineuse ; fort $G$ : détails, image plus sombre.'),
+('Vérifier', '$G$ sans unité ; angles en radians.'),
+],
+exemple=('Une lunette « 70/700 » est vendue avec deux oculaires de focales 25 mm et 10 mm. La Lune est vue à l’œil nu sous $\\alpha = 9{,}0\\times10^{-3}$ rad.\\\\[2pt]Calculer les grossissements, l’angle sous lequel on voit la Lune et le diamètre du faisceau de sortie.',
+[('1', '$D = 70$ mm ; $f’_1 = 700$ mm.'),
+ ('2', '$G = \\dfrac{700}{25} = 28$ \\quad et \\quad $G = \\dfrac{700}{10} = 70$.'),
+ ('2', '$\\alpha’ = 28\\times9{,}0\\times10^{-3} = 0{,}25$ rad et $\\alpha’ = 0{,}63$ rad.'),
+ ('3', 'Faisceau de sortie : $d = \\dfrac{70}{28} = 2{,}5$ mm et $d = \\dfrac{70}{70} = 1{,}0$ mm.'),
+ ('4', '$G = 70 < 2\\times70 = 140$ : l’oculaire de 10 mm reste utilisable.')],
+'\\textbf{À retenir :} un grand diamètre d’objectif collecte plus de lumière ; la focale fixe le grossissement.'),
+pieges=['Inverser $f’_1$ et $f’_2$ dans le grossissement.',
+ 'Croire qu’on peut grossir indéfiniment avec un oculaire plus court.',
+ 'Laisser les angles en degrés.'])
+
+F[(16, 2)] = dict(chap='Chapitre 16 · La lumière : un flux de photons',
+titre='Comment calculer le rendement d’un panneau photovoltaïque ?',
+etapes=[
+('Calculer la puissance lumineuse reçue', '$P_{\\text{lum}} = E\\times S$ ($E$ : éclairement en $\\mathrm{W.m^{-2}}$, $S$ en $\\mathrm{m^2}$).'),
+('Calculer la puissance électrique', '$P_{\\text{élec}} = U\\times I$, ou lue sur la notice (puissance crête).'),
+('Calculer le rendement', '$\\eta = \\dfrac{P_{\\text{élec}}}{P_{\\text{lum}}}$.'),
+('CHOIX', 'Que cherche-t-on ensuite ?', [
+  ('l’énergie produite', 'sur une durée', '$E_{\\text{élec}} = P_{\\text{élec}}\\times\\Delta t$'),
+  ('la surface nécessaire', 'pour une puissance visée', '$S = \\dfrac{P_{\\text{élec}}}{\\eta\\times E}$')]),
+('Convertir', 'En kWh : $1~\\mathrm{kWh} = 3{,}6\\times10^{6}$ J ; $P$ en kW et $\\Delta t$ en h.'),
+('Vérifier', 'Panneaux usuels : rendement de 15 à 22 % ; le reste est surtout dissipé sous forme thermique.'),
+],
+exemple=('Un panneau de $S = 1{,}7~\\mathrm{m^2}$ fournit $P_{\\text{élec}} = 340$ W ($U = 34$ V, $I = 10$ A) sous un éclairement $E = 1\\,000~\\mathrm{W.m^{-2}}$.\\\\[2pt]Calculer son rendement et l’énergie produite en une journée équivalente à 5 h de plein soleil.',
+[('1', '$P_{\\text{lum}} = 1\\,000\\times1{,}7 = 1{,}7\\times10^{3}$ W.'),
+ ('2', '$P_{\\text{élec}} = 34\\times10 = 340$ W.'),
+ ('3', '$\\eta = \\dfrac{340}{1\\,700} = 0{,}20$, soit 20 %.'),
+ ('4', '$E_{\\text{élec}} = 0{,}340~\\mathrm{kW}\\times5~\\mathrm{h} = 1{,}7$ kWh.'),
+ ('5', 'Rendement dans la fourchette usuelle : cohérent.')],
+'\\textbf{À retenir :} un photon n’est converti que si son énergie dépasse le seuil du matériau : c’est l’une des raisons d’un rendement limité.'),
+pieges=['Comparer une puissance à une énergie.',
+ 'Oublier la surface dans $P_{\\text{lum}}$.',
+ 'Mélanger W, kW, J et kWh.'])
+
+F[(17, 1)] = dict(chap='Chapitre 17 · Mécanique des fluides',
+titre='Comment calculer une pression et une force pressante dans un liquide ?',
+etapes=[
+('Repérer les deux points', 'Axe $z$ vertical vers le haut ; on note les altitudes $z_1$ et $z_2$.'),
+('Écrire la loi fondamentale', '$P_2 - P_1 = -\\rho\\,g\\,(z_2 - z_1)$ ; à une profondeur $h$ sous la surface : $P = P_0 + \\rho\\,g\\,h$.'),
+('Convertir', 'Pa, $\\mathrm{kg.m^{-3}}$, m ; $1$ bar $= 10^5$ Pa.'),
+('CHOIX', 'Que cherche-t-on ?', [
+  ('une pression', 'loi fondamentale', '$P = P_0 + \\rho\\,g\\,h$'),
+  ('une force sur une paroi', 'force pressante', '$F = P\\times S$ ; si l’autre face est à $P_0$ : $F = (P - P_0)\\times S$')]),
+('Calculer', 'Formule littérale, application numérique.'),
+('Vérifier', 'Dans l’eau, environ $+1$ bar tous les 10 m.'),
+],
+exemple=('Un sous-marin est à 100 m sous la surface de la mer ($\\rho = 1\\,025~\\mathrm{kg.m^{-3}}$). L’intérieur est à $P_0 = 1{,}013\\times10^{5}$ Pa. Un hublot a une surface $S = 0{,}050~\\mathrm{m^2}$.\\\\[2pt]Calculer la pression extérieure et la force que doit supporter le hublot.',
+[('1', 'Surface : $z_1$ ; hublot : 100 m plus bas.'),
+ ('2', '$P - P_0 = \\rho\\,g\\,h = 1\\,025\\times9{,}81\\times100 = 1{,}01\\times10^{6}$ Pa.'),
+ ('2', '$P = 1{,}013\\times10^{5} + 1{,}01\\times10^{6} = 1{,}11\\times10^{6}$ Pa, soit 11 bar.'),
+ ('3', '$F = (P - P_0)\\times S = 1{,}01\\times10^{6}\\times0{,}050 = 5{,}0\\times10^{4}$ N.'),
+ ('5', 'Soit le poids d’environ 5 tonnes : il faut un hublot très épais.')],
+'\\textbf{À retenir :} la pression ne dépend que de la profondeur, pas de la forme du récipient.'),
+pieges=['Oublier la pression atmosphérique.',
+ 'Se tromper de signe : la pression augmente en descendant.',
+ 'Prendre $P$ au lieu de $P - P_0$ quand les deux faces sont soumises à une pression.'])
+
+F[(17, 2)] = dict(chap='Chapitre 17 · Mécanique des fluides',
+titre='Comment utiliser la poussée d’Archimède ?',
+etapes=[
+('Définir le système et faire le bilan des forces', 'Poids $\\V{P} = m\\,\\V{g}$ et poussée d’Archimède $\\V{\\Pi}$.'),
+('Écrire la poussée', '$\\V{\\Pi} = -\\rho_{\\text{fluide}}\\,V_{\\text{immergé}}\\,\\V{g}$, de valeur $\\Pi = \\rho_{\\text{fluide}}\\times g\\times V_{\\text{immergé}}$, verticale vers le haut.'),
+('CHOIX', 'Comparer les masses volumiques', [
+  ('$\\rho_{\\text{solide}} < \\rho_{\\text{fluide}}$', 'il flotte', 'une partie seulement est immergée'),
+  ('$\\rho_{\\text{solide}} > \\rho_{\\text{fluide}}$', 'il coule', 'sauf s’il est retenu')]),
+('Écrire l’équilibre de flottaison', '$\\Pi = P$ : $\\rho_{\\text{fluide}}\\,g\\,V_{\\text{immergé}} = \\rho_{\\text{solide}}\\,g\\,V$.'),
+('Isoler l’inconnue', '$\\dfrac{V_{\\text{immergé}}}{V} = \\dfrac{\\rho_{\\text{solide}}}{\\rho_{\\text{fluide}}}$.'),
+('Vérifier', 'La fraction immergée est comprise entre 0 et 1.'),
+],
+exemple=('Un iceberg ($\\rho_{\\text{glace}} = 917~\\mathrm{kg.m^{-3}}$) flotte dans l’eau de mer ($\\rho = 1\\,025~\\mathrm{kg.m^{-3}}$).\\\\[2pt]Quelle fraction de son volume est immergée ?',
+[('1', 'Système : l’iceberg ; forces : poids et poussée d’Archimède.'),
+ ('3', '$917 < 1\\,025$ : il flotte, en équilibre.'),
+ ('3', '$\\rho_{\\text{eau}}\\,g\\,V_{\\text{immergé}} = \\rho_{\\text{glace}}\\,g\\,V$ ($g$ se simplifie).'),
+ ('4', '$\\dfrac{V_{\\text{immergé}}}{V} = \\dfrac{917}{1\\,025} = 0{,}895$, soit 89,5 %.'),
+ ('5', 'Seuls 10 % environ dépassent : c’est « la partie émergée de l’iceberg ».')],
+'\\textbf{À retenir :} la poussée dépend du volume \\textbf{immergé} et de la masse volumique du \\textbf{fluide}, pas de celle de l’objet.'),
+pieges=['Utiliser la masse volumique de l’objet dans la poussée.',
+ 'Utiliser le volume total pour un objet qui flotte.',
+ 'Dessiner la poussée vers le bas.'])
+
+F[(17, 3)] = dict(chap='Chapitre 17 · Mécanique des fluides',
+titre='Comment utiliser le débit et l’équation de continuité ?',
+etapes=[
+('Calculer les sections', '$S = \\pi\\,r^2 = \\pi\\,\\dfrac{d^2}{4}$ (en $\\mathrm{m^2}$).'),
+('Écrire le débit volumique', '$Q_v = S\\times v$ (en $\\mathrm{m^{3}.s^{-1}}$) ; aussi $Q_v = \\dfrac{V}{\\Delta t}$.'),
+('Écrire la conservation du débit', 'Fluide incompressible, écoulement permanent : $Q_v = S_1\\,v_1 = S_2\\,v_2$.'),
+('CHOIX', 'Que cherche-t-on ?', [
+  ('une vitesse dans un rétrécissement', 'continuité', '$v_2 = v_1\\times\\dfrac{S_1}{S_2}$'),
+  ('une durée de remplissage', 'débit', '$\\Delta t = \\dfrac{V}{Q_v}$')]),
+('Calculer', 'Si le diamètre est divisé par 2, la section est divisée par 4 et la vitesse multipliée par 4.'),
+('Vérifier', '$1~\\mathrm{L} = 10^{-3}~\\mathrm{m^3}$ ; la vitesse augmente là où le tuyau se rétrécit.'),
+],
+exemple=('L’eau circule à $v_1 = 1{,}5~\\mathrm{m.s^{-1}}$ dans un tuyau d’arrosage de diamètre 2,0 cm, terminé par une buse de diamètre 0,50 cm.\\\\[2pt]Calculer le débit, la vitesse en sortie et la durée pour remplir un seau de 10 L.',
+[('1', '$S_1 = \\pi\\times(1{,}0\\times10^{-2})^2 = 3{,}1\\times10^{-4}~\\mathrm{m^2}$.'),
+ ('2', '$Q_v = 3{,}14\\times10^{-4}\\times1{,}5 = 4{,}7\\times10^{-4}~\\mathrm{m^{3}.s^{-1}}$, soit 0,47 L/s.'),
+ ('3', '$v_2 = v_1\\times\\left(\\dfrac{d_1}{d_2}\\right)^2 = 1{,}5\\times4^2 = 24~\\mathrm{m.s^{-1}}$.'),
+ ('3', '$\\Delta t = \\dfrac{10\\times10^{-3}}{4{,}7\\times10^{-4}} = 21$ s.'),
+ ('5', 'La buse accélère le jet mais ne change pas le débit.')],
+'\\textbf{À retenir :} la vitesse varie comme l’inverse du \\textbf{carré} du diamètre.'),
+pieges=['Utiliser le diamètre au lieu du rayon dans $\\pi r^2$.',
+ 'Penser qu’un rétrécissement augmente le débit.',
+ 'Laisser des cm ou des litres dans le calcul.'])
+
+F[(17, 4)] = dict(chap='Chapitre 17 · Mécanique des fluides',
+titre='Comment appliquer le théorème de Bernoulli ?',
+etapes=[
+('Vérifier les conditions', 'Fluide parfait (sans frottement), incompressible, écoulement permanent ; deux points sur une même ligne de courant.'),
+('Écrire le théorème', '$P + \\tfrac12\\,\\rho\\,v^2 + \\rho\\,g\\,z = \\text{constante}$ entre les points 1 et 2.'),
+('CHOIX', 'Quelle situation ?', [
+  ('conduite horizontale qui se rétrécit (Venturi)', '$z_1 = z_2$', '$P_1 - P_2 = \\tfrac12\\,\\rho\\,(v_2^2 - v_1^2)$'),
+  ('vidange d’un réservoir', '$P_1 = P_2 = P_0$, $v_1 \\approx 0$', '$v_2 = \\sqrt{2\\,g\\,h}$ (Torricelli)')]),
+('Simplifier', 'On barre les termes égaux des deux côtés.'),
+('Isoler l’inconnue', 'Puis débit éventuel : $Q_v = S\\times v$.'),
+('Vérifier', 'Là où la vitesse augmente, la pression diminue.'),
+],
+exemple=('Un réservoir ouvert se vide par un petit orifice de diamètre 1,0 cm situé $h = 1{,}8$ m sous la surface libre.\\\\[2pt]Calculer la vitesse de sortie de l’eau et le débit.',
+[('1', 'Eau peu visqueuse, réservoir large : vitesse de la surface négligeable.'),
+ ('2', 'Point 1 : surface libre ($P_0$, $v_1 \\approx 0$, $z_1$) ; point 2 : orifice ($P_0$, $v_2$, $z_2 = z_1 - h$).'),
+ ('3', '$\\rho\\,g\\,z_1 = \\tfrac12\\,\\rho\\,v_2^2 + \\rho\\,g\\,z_2$ \\; donc \\; $v_2 = \\sqrt{2\\,g\\,h} = \\sqrt{2\\times9{,}81\\times1{,}8} = 5{,}9~\\mathrm{m.s^{-1}}$.'),
+ ('4', '$Q_v = \\pi\\times(0{,}50\\times10^{-2})^2\\times5{,}94 = 4{,}7\\times10^{-4}~\\mathrm{m^{3}.s^{-1}}$, soit 0,47 L/s.'),
+ ('5', 'C’est la vitesse d’une chute libre de 1,8 m : cohérent.')],
+'\\textbf{À retenir :} l’effet Venturi explique le pulvérisateur, la trompe à eau et une partie de la portance d’une aile.'),
+pieges=['Appliquer Bernoulli à deux points qui ne sont pas sur la même ligne de courant.',
+ 'Oublier que les deux points d’une vidange sont à la pression atmosphérique.',
+ 'Oublier le facteur $\\tfrac12$ devant $\\rho\\,v^2$.'])
+
+_R = {(12, 4): '11133', (17, 1): '12245', (17, 2): '12345', (17, 3): '12345'}
+for _k, _r in _R.items():
+    _e = F[_k]['exemple']
+    assert len(_r) == len(_e[1]), _k
+    F[_k]['exemple'] = (_e[0], [(a, t) for a, (_, t) in zip(_r, _e[1])], _e[2])

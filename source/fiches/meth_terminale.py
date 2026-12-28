@@ -218,7 +218,7 @@ pieges=['Oublier de convertir : cm en m, ms en s.',
  'Diviser $M_{i-1}M_{i+1}$ par $\\Delta t$ au lieu de $2\\,\\Delta t$.',
  'Croire que $\\V{a} = \\V{0}$ quand la valeur de la vitesse est constante : en mouvement circulaire uniforme, $\\V{a}$ est dirigé vers le centre.'])
 
-F[8] = dict(n=8, chap='Chapitre 8 · Mouvement dans un champ de gravitation',
+F[8] = dict(n=8, chap='Chapitre 8 · Lois de Kepler',
 titre='Comment étudier un satellite en orbite circulaire ?',
 etapes=[
 ('Système et référentiel', 'Le satellite (masse $m$) ; référentiel géocentrique (satellite de la Terre) ou héliocentrique (planète), supposé galiléen.'),
@@ -464,3 +464,13 @@ exemple=('\\textbf{a.} Pression subie par un plongeur à 20 m de profondeur ? ($
 pieges=['Confondre la pression $P$ (scalaire) et la force pressante $\\V{F}$ (vecteur) : $F = P \\times S$.',
  'Appliquer Bernoulli entre deux points qui ne sont pas sur le même tube de courant.',
  'Oublier que la poussée d’Archimède dépend du volume \\textbf{immergé} et de la masse volumique du \\textbf{fluide}, pas de l’objet.'])
+
+
+# ---- Découpage en fiches ciblées (n° chapitre.n) ----
+_OLD = dict(F); F.clear()
+for _k, _nk in {2: (2, 1), 4: (4, 3), 6: (6, 1), 7: (7, 1), (7, 2): (7, 2), 8: (8, 1), 10: (10, 3), 12: (12, 2), 14: (14, 2), 15: (15, 1), 16: (16, 1)}.items():
+    F[_nk] = _OLD[_k]
+import importlib as _il
+for _m in ('meth_t1', 'meth_t2', 'meth_t3'):
+    try: F.update(_il.import_module(_m).F)
+    except ModuleNotFoundError: pass

@@ -14,6 +14,7 @@ key = lambda k: k if isinstance(k, tuple) else (k, 1)
 for k, F in sorted(M.F.items(), key=lambda kv: key(kv[0])):
     ch, sub = key(k)
     if only and ch not in only: continue
-    name = 'Fiche-methode-ch%02d%s-%s' % (ch, '' if sub == 1 and not any(key(x) == (ch, 2) for x in M.F) else '-%d' % sub, slug(F['titre'].replace('Comment ', '').rstrip(' ?'))[:48])
+    F = dict(F, n='%d.%d' % (ch, sub))
+    name = 'Fiche-methode-%02d-%d-%s' % (ch, sub, slug(F['titre'].replace('Comment ', '').rstrip(' ?'))[:48])
     ok, pages, over, err = build(F, NIV[lv], out, name)
     print(('OK ' if ok and pages == 1 else 'PB ') + name, 'pages=%s' % pages, 'overfull=%s' % [round(float(o)) for o in over if float(o) > 2], err[-800:] if err else '')
