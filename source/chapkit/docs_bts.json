@@ -3,12 +3,28 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-00.pdf"
+  ],
+  [
+   "Fiche méthode 0.1 : Comment vérifier l’homogénéité d’une formule ?",
+   "docs/bts/fiches-methode/Fiche-methode-00-1-verifier-lhomogeneite-dune-formule.pdf"
+  ],
+  [
+   "Fiche méthode 0.2 : Comment mener une application numérique ?",
+   "docs/bts/fiches-methode/Fiche-methode-00-2-mener-une-application-numerique.pdf"
   ]
  ],
  "1": [
   [
    "Cours",
    "docs/bts/Cours-chapitre-01.pdf"
+  ],
+  [
+   "Fiche méthode 1.1 : Comment évaluer une incertitude de type A ?",
+   "docs/bts/fiches-methode/Fiche-methode-01-1-evaluer-une-incertitude-de-type-A.pdf"
+  ],
+  [
+   "Fiche méthode 1.2 : Comment évaluer une incertitude de type B avec la notice d’un appareil ?",
+   "docs/bts/fiches-methode/Fiche-methode-01-2-evaluer-une-incertitude-de-type-B-avec-la-notice.pdf"
   ],
   [
    "TP : Mesurages de grandeurs et incertitudes",
@@ -19,6 +35,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-02.pdf"
+  ],
+  [
+   "Fiche méthode 2.1 : Comment utiliser le diviseur de tension ?",
+   "docs/bts/fiches-methode/Fiche-methode-02-1-utiliser-le-diviseur-de-tension.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment calculer une résistance équivalente et une puissance dissipée ?",
+   "docs/bts/fiches-methode/Fiche-methode-02-2-calculer-une-resistance-equivalente-et-une-puiss.pdf"
   ],
   [
    "TD : énoncé",
@@ -43,6 +67,14 @@
    "docs/bts/Cours-chapitre-03.pdf"
   ],
   [
+   "Fiche méthode 3.1 : Comment caractériser un signal périodique ?",
+   "docs/bts/fiches-methode/Fiche-methode-03-1-caracteriser-un-signal-periodique.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment mesurer un déphasage ?",
+   "docs/bts/fiches-methode/Fiche-methode-03-2-mesurer-un-dephasage.pdf"
+  ],
+  [
    "TD : énoncé",
    "docs/bts/TD03-enonce.pdf"
   ],
@@ -65,6 +97,14 @@
    "docs/bts/Cours-chapitre-04.pdf"
   ],
   [
+   "Fiche méthode 4.1 : Comment exploiter le spectre d’un signal ?",
+   "docs/bts/fiches-methode/Fiche-methode-04-1-exploiter-le-spectre-dun-signal.pdf"
+  ],
+  [
+   "Fiche méthode 4.2 : Comment identifier un filtre avec des mesures ?",
+   "docs/bts/fiches-methode/Fiche-methode-04-2-identifier-un-filtre-avec-des-mesures.pdf"
+  ],
+  [
    "TD : énoncé",
    "docs/bts/TD04-enonce.pdf"
   ],
@@ -85,6 +125,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-05.pdf"
+  ],
+  [
+   "Fiche méthode 5.1 : Comment calculer une puissance et l’exprimer en dBm ?",
+   "docs/bts/fiches-methode/Fiche-methode-05-1-calculer-une-puissance-et-lexprimer-en-dBm.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment calculer un rapport signal sur bruit ?",
+   "docs/bts/fiches-methode/Fiche-methode-05-2-calculer-un-rapport-signal-sur-bruit.pdf"
   ],
   [
    "TD : énoncé",
@@ -117,6 +165,14 @@
    "docs/bts/Cours-chapitre-06.pdf"
   ],
   [
+   "Fiche méthode 6.1 : Comment calculer une impédance complexe ?",
+   "docs/bts/fiches-methode/Fiche-methode-06-1-calculer-une-impedance-complexe.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment réaliser une adaptation d’impédance ?",
+   "docs/bts/fiches-methode/Fiche-methode-06-2-realiser-une-adaptation-dimpedance.pdf"
+  ],
+  [
    "TD : énoncé",
    "docs/bts/TD06-enonce.pdf"
   ],
@@ -139,6 +195,14 @@
    "docs/bts/Cours-chapitre-07.pdf"
   ],
   [
+   "Fiche méthode 7.1 : Comment établir la transmittance d’un filtre RC ?",
+   "docs/bts/fiches-methode/Fiche-methode-07-1-etablir-la-transmittance-dun-filtre-RC.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment calculer le gain et le déphasage à une fréquence ?",
+   "docs/bts/fiches-methode/Fiche-methode-07-2-calculer-le-gain-et-le-dephasage-a-une-frequence.pdf"
+  ],
+  [
    "TD : énoncé",
    "docs/bts/TD07-enonce.pdf"
   ],
@@ -159,6 +223,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-08.pdf"
+  ],
+  [
+   "Fiche méthode 8.1 : Comment tracer et lire un diagramme de Bode asymptotique ?",
+   "docs/bts/fiches-methode/Fiche-methode-08-1-tracer-et-lire-un-diagramme-de-Bode-asymptotique.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment exploiter le diagramme de Bode d’un passe-bande ?",
+   "docs/bts/fiches-methode/Fiche-methode-08-2-exploiter-le-diagramme-de-Bode-dun-passe-bande.pdf"
   ],
   [
    "TD : énoncé",
@@ -187,6 +259,14 @@
    "docs/bts/Cours-chapitre-09.pdf"
   ],
   [
+   "Fiche méthode 9.1 : Comment étudier un montage amplificateur inverseur à ALI ?",
+   "docs/bts/fiches-methode/Fiche-methode-09-1-etudier-un-montage-amplificateur-inverseur-a-ALI.pdf"
+  ],
+  [
+   "Fiche méthode 9.2 : Comment étudier un montage sommateur inverseur ?",
+   "docs/bts/fiches-methode/Fiche-methode-09-2-etudier-un-montage-sommateur-inverseur.pdf"
+  ],
+  [
    "TD : énoncé",
    "docs/bts/TD09-enonce.pdf"
   ],
@@ -207,6 +287,14 @@
   [
    "Cours",
    "docs/bts/Cours-chapitre-10.pdf"
+  ],
+  [
+   "Fiche méthode 10.1 : Comment déterminer le quantum et le code d’un convertisseur analogique-numérique ?",
+   "docs/bts/fiches-methode/Fiche-methode-10-1-determiner-le-quantum-et-le-code-dun-convertisse.pdf"
+  ],
+  [
+   "Fiche méthode 10.2 : Comment choisir une fréquence d’échantillonnage ?",
+   "docs/bts/fiches-methode/Fiche-methode-10-2-choisir-une-frequence-dechantillonnage.pdf"
   ],
   [
    "TD : énoncé",
