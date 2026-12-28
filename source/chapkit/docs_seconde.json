@@ -9,6 +9,18 @@
    "docs/seconde/fiches/Fiche-ch01-1.pdf"
   ],
   [
+   "Fiche méthode 1.1 : Comment identifier une espèce chimique ?",
+   "docs/seconde/fiches-methode/Fiche-methode-01-1-identifier-une-espece-chimique.pdf"
+  ],
+  [
+   "Fiche méthode 1.2 : Comment calculer une masse volumique et une densité ?",
+   "docs/seconde/fiches-methode/Fiche-methode-01-2-calculer-une-masse-volumique-et-une-densite.pdf"
+  ],
+  [
+   "Fiche méthode 1.3 : Comment établir la composition d’un mélange ?",
+   "docs/seconde/fiches-methode/Fiche-methode-01-3-etablir-la-composition-dun-melange.pdf"
+  ],
+  [
    "TP : Tests d’identification de gaz",
    "docs/seconde/TP-01-Tests-didentification-de-gaz.pdf"
   ],
@@ -35,6 +47,22 @@
    "docs/seconde/fiches/Fiche-ch02-1.pdf"
   ],
   [
+   "Fiche méthode 2.1 : Comment calculer une concentration en masse ?",
+   "docs/seconde/fiches-methode/Fiche-methode-02-1-calculer-une-concentration-en-masse.pdf"
+  ],
+  [
+   "Fiche méthode 2.2 : Comment préparer une solution par dissolution ?",
+   "docs/seconde/fiches-methode/Fiche-methode-02-2-preparer-une-solution-par-dissolution.pdf"
+  ],
+  [
+   "Fiche méthode 2.3 : Comment préparer une solution par dilution ?",
+   "docs/seconde/fiches-methode/Fiche-methode-02-3-preparer-une-solution-par-dilution.pdf"
+  ],
+  [
+   "Fiche méthode 2.4 : Comment déterminer une concentration par étalonnage ?",
+   "docs/seconde/fiches-methode/Fiche-methode-02-4-determiner-une-concentration-par-etalonnage.pdf"
+  ],
+  [
    "TP : Incertitude et choix de la verrerie",
    "docs/seconde/TP-02-Incertitude-et-choix-de-la-verrerie.pdf"
   ],
@@ -51,6 +79,14 @@
   [
    "Fiche : Décrire un mouvement : référentiel, trajectoire, vitesse",
    "docs/seconde/fiches/Fiche-ch03-1.pdf"
+  ],
+  [
+   "Fiche méthode 3.1 : Comment décrire le mouvement d’un système ?",
+   "docs/seconde/fiches-methode/Fiche-methode-03-1-decrire-le-mouvement-dun-systeme.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment calculer et représenter une vitesse ?",
+   "docs/seconde/fiches-methode/Fiche-methode-03-2-calculer-et-representer-une-vitesse.pdf"
   ],
   [
    "TP : Trajectoires et référentiels",
@@ -75,6 +111,18 @@
    "docs/seconde/fiches/Fiche-ch04-1.pdf"
   ],
   [
+   "Fiche méthode 4.1 : Comment faire le bilan des forces sur un système ?",
+   "docs/seconde/fiches-methode/Fiche-methode-04-1-faire-le-bilan-des-forces-sur-un-systeme.pdf"
+  ],
+  [
+   "Fiche méthode 4.2 : Comment calculer un poids ou une force gravitationnelle ?",
+   "docs/seconde/fiches-methode/Fiche-methode-04-2-calculer-un-poids-ou-une-force-gravitationnelle.pdf"
+  ],
+  [
+   "Fiche méthode 4.3 : Comment utiliser le principe d’inertie ?",
+   "docs/seconde/fiches-methode/Fiche-methode-04-3-utiliser-le-principe-dinertie.pdf"
+  ],
+  [
    "TP : Le curling, forces et interactions",
    "docs/seconde/TP-04-Le-curling-forces-et-interactions.pdf"
   ],
@@ -93,6 +141,18 @@
    "docs/seconde/fiches/Fiche-ch05-1.pdf"
   ],
   [
+   "Fiche méthode 5.1 : Comment déterminer la composition d’un atome ?",
+   "docs/seconde/fiches-methode/Fiche-methode-05-1-determiner-la-composition-dun-atome.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment écrire la formule d’un composé ionique ?",
+   "docs/seconde/fiches-methode/Fiche-methode-05-2-ecrire-la-formule-dun-compose-ionique.pdf"
+  ],
+  [
+   "Fiche méthode 5.3 : Comment comparer les tailles et les masses à l’échelle de l’atome ?",
+   "docs/seconde/fiches-methode/Fiche-methode-05-3-comparer-les-tailles-et-les-masses-a-lechelle-de.pdf"
+  ],
+  [
    "TP : Les familles chimiques",
    "docs/seconde/TP-05-Les-familles-chimiques.pdf"
   ]
@@ -105,6 +165,18 @@
   [
    "Fiche : Configuration électronique, ions stables, schéma de Lewis",
    "docs/seconde/fiches/Fiche-ch06-1.pdf"
+  ],
+  [
+   "Fiche méthode 6.1 : Comment exploiter une configuration électronique ?",
+   "docs/seconde/fiches-methode/Fiche-methode-06-1-exploiter-une-configuration-electronique.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment prévoir la charge d’un ion monoatomique ?",
+   "docs/seconde/fiches-methode/Fiche-methode-06-2-prevoir-la-charge-dun-ion-monoatomique.pdf"
+  ],
+  [
+   "Fiche méthode 6.3 : Comment établir et exploiter un schéma de Lewis ?",
+   "docs/seconde/fiches-methode/Fiche-methode-06-3-etablir-et-exploiter-un-schema-de-Lewis.pdf"
   ]
  ],
  "7": [
@@ -115,6 +187,22 @@
   [
    "Fiche : Quantité de matière et réactif limitant",
    "docs/seconde/fiches/Fiche-ch07-1.pdf"
+  ],
+  [
+   "Fiche méthode 7.1 : Comment calculer une quantité de matière ?",
+   "docs/seconde/fiches-methode/Fiche-methode-07-1-calculer-une-quantite-de-matiere.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment écrire et ajuster une équation de réaction ?",
+   "docs/seconde/fiches-methode/Fiche-methode-07-2-ecrire-et-ajuster-une-equation-de-reaction.pdf"
+  ],
+  [
+   "Fiche méthode 7.3 : Comment trouver le réactif limitant ?",
+   "docs/seconde/fiches-methode/Fiche-methode-07-3-trouver-le-reactif-limitant.pdf"
+  ],
+  [
+   "Fiche méthode 7.4 : Comment calculer l’énergie d’un changement d’état ?",
+   "docs/seconde/fiches-methode/Fiche-methode-07-4-calculer-lenergie-dun-changement-detat.pdf"
   ],
   [
    "TP : Le liquide magique",
@@ -139,6 +227,18 @@
    "docs/seconde/fiches/Fiche-ch08-1.pdf"
   ],
   [
+   "Fiche méthode 8.1 : Comment mesurer la vitesse de propagation d’un son ?",
+   "docs/seconde/fiches-methode/Fiche-methode-08-1-mesurer-la-vitesse-de-propagation-dun-son.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment mesurer la période et la fréquence d’un son ?",
+   "docs/seconde/fiches-methode/Fiche-methode-08-2-mesurer-la-periode-et-la-frequence-dun-son.pdf"
+  ],
+  [
+   "Fiche méthode 8.3 : Comment caractériser un son et ses risques ?",
+   "docs/seconde/fiches-methode/Fiche-methode-08-3-caracteriser-un-son-et-ses-risques.pdf"
+  ],
+  [
    "TP : La nature du son",
    "docs/seconde/TP-08-La-nature-du-son.pdf"
   ],
@@ -161,6 +261,18 @@
    "docs/seconde/fiches/Fiche-ch09-1.pdf"
   ],
   [
+   "Fiche méthode 9.1 : Comment utiliser la loi de Snell-Descartes ?",
+   "docs/seconde/fiches-methode/Fiche-methode-09-1-utiliser-la-loi-de-Snell-Descartes.pdf"
+  ],
+  [
+   "Fiche méthode 9.2 : Comment construire l’image donnée par une lentille ?",
+   "docs/seconde/fiches-methode/Fiche-methode-09-2-construire-limage-donnee-par-une-lentille.pdf"
+  ],
+  [
+   "Fiche méthode 9.3 : Comment exploiter un spectre d’émission ou d’absorption ?",
+   "docs/seconde/fiches-methode/Fiche-methode-09-3-exploiter-un-spectre-demission-ou-dabsorption.pdf"
+  ],
+  [
    "TP : Réfraction, indice de réfraction",
    "docs/seconde/TP-09-Refraction-indice-de-refraction.pdf"
   ],
@@ -181,6 +293,18 @@
   [
    "Fiche : Lois des circuits : nœuds, mailles et loi d'Ohm",
    "docs/seconde/fiches/Fiche-ch10-1.pdf"
+  ],
+  [
+   "Fiche méthode 10.1 : Comment utiliser les lois des mailles et des nœuds ?",
+   "docs/seconde/fiches-methode/Fiche-methode-10-1-utiliser-les-lois-des-mailles-et-des-nuds.pdf"
+  ],
+  [
+   "Fiche méthode 10.2 : Comment exploiter la caractéristique d’un dipôle et la loi d’Ohm ?",
+   "docs/seconde/fiches-methode/Fiche-methode-10-2-exploiter-la-caracteristique-dun-dipole-et-la-lo.pdf"
+  ],
+  [
+   "Fiche méthode 10.3 : Comment déterminer un point de fonctionnement ?",
+   "docs/seconde/fiches-methode/Fiche-methode-10-3-determiner-un-point-de-fonctionnement.pdf"
   ],
   [
    "TP : Lois en électricité",
