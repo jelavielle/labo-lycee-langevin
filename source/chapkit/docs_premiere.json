@@ -13,6 +13,10 @@
    "docs/premiere/fiches-methode/Fiche-methode-01-1-calculer-une-quantite-de-matiere.pdf"
   ],
   [
+   "Fiche méthode 1.2 : Comment préparer une solution par dissolution ou par dilution ?",
+   "docs/premiere/fiches-methode/Fiche-methode-01-2-preparer-une-solution-par-dissolution-ou-par-dil.pdf"
+  ],
+  [
    "TP : C’est schtroumpfement bleu !",
    "docs/premiere/TP-01-Cest-schtroumpfement-bleu.pdf"
   ]
@@ -31,6 +35,10 @@
    "docs/premiere/fiches-methode/Fiche-methode-02-1-trouver-le-reactif-limitant-et-letat-final.pdf"
   ],
   [
+   "Fiche méthode 2.2 : Comment doser une espèce colorée par étalonnage ?",
+   "docs/premiere/fiches-methode/Fiche-methode-02-2-doser-une-espece-coloree-par-etalonnage.pdf"
+  ],
+  [
    "TP : Dosage de l’eau de Dakin par une échelle de teintes",
    "docs/premiere/TP-02-Dosage-de-leau-de-Dakin-par-une-echelle-de-teintes.pdf"
   ]
@@ -45,8 +53,12 @@
    "docs/premiere/fiches/Fiche-ch03-1.pdf"
   ],
   [
-   "Fiche méthode 3.1 : Comment exploiter un titrage colorimétrique ?",
-   "docs/premiere/fiches-methode/Fiche-methode-03-1-exploiter-un-titrage-colorimetrique.pdf"
+   "Fiche méthode 3.1 : Comment écrire une demi-équation et une équation d’oxydoréduction ?",
+   "docs/premiere/fiches-methode/Fiche-methode-03-1-ecrire-une-demi-equation-et-une-equation-doxydor.pdf"
+  ],
+  [
+   "Fiche méthode 3.2 : Comment exploiter un titrage colorimétrique ?",
+   "docs/premiere/fiches-methode/Fiche-methode-03-2-exploiter-un-titrage-colorimetrique.pdf"
   ],
   [
    "TP : Découverte des réactions d’oxydoréduction",
@@ -89,8 +101,12 @@
    "docs/premiere/fiches/Fiche-ch05-1.pdf"
   ],
   [
-   "Fiche méthode 5.1 : Comment exploiter un diagramme de niveaux d’énergie ?",
-   "docs/premiere/fiches-methode/Fiche-methode-05-1-exploiter-un-diagramme-de-niveaux-denergie.pdf"
+   "Fiche méthode 5.1 : Comment calculer la fréquence et l’énergie d’un photon ?",
+   "docs/premiere/fiches-methode/Fiche-methode-05-1-calculer-la-frequence-et-lenergie-dun-photon.pdf"
+  ],
+  [
+   "Fiche méthode 5.2 : Comment exploiter un diagramme de niveaux d’énergie ?",
+   "docs/premiere/fiches-methode/Fiche-methode-05-2-exploiter-un-diagramme-de-niveaux-denergie.pdf"
   ]
  ],
  "6": [
@@ -103,8 +119,12 @@
    "docs/premiere/fiches/Fiche-ch06-1.pdf"
   ],
   [
-   "Fiche méthode 6.1 : Comment trouver la position et la taille d’une image ?",
-   "docs/premiere/fiches-methode/Fiche-methode-06-1-trouver-la-position-et-la-taille-dune-image.pdf"
+   "Fiche méthode 6.1 : Comment construire graphiquement l’image d’un objet ?",
+   "docs/premiere/fiches-methode/Fiche-methode-06-1-construire-graphiquement-limage-dun-objet.pdf"
+  ],
+  [
+   "Fiche méthode 6.2 : Comment trouver la position et la taille d’une image ?",
+   "docs/premiere/fiches-methode/Fiche-methode-06-2-trouver-la-position-et-la-taille-dune-image.pdf"
   ],
   [
    "TP : Les lentilles minces convergentes",
@@ -125,8 +145,12 @@
    "docs/premiere/fiches/Fiche-ch07-1.pdf"
   ],
   [
-   "Fiche méthode 7.1 : Comment savoir si une molécule est polaire ?",
-   "docs/premiere/fiches-methode/Fiche-methode-07-1-savoir-si-une-molecule-est-polaire.pdf"
+   "Fiche méthode 7.1 : Comment établir le schéma de Lewis d’une molécule ?",
+   "docs/premiere/fiches-methode/Fiche-methode-07-1-etablir-le-schema-de-Lewis-dune-molecule.pdf"
+  ],
+  [
+   "Fiche méthode 7.2 : Comment savoir si une molécule est polaire ?",
+   "docs/premiere/fiches-methode/Fiche-methode-07-2-savoir-si-une-molecule-est-polaire.pdf"
   ],
   [
    "TP : Géométrie et polarité des entités chimiques",
@@ -145,6 +169,10 @@
   [
    "Fiche méthode 8.1 : Comment nommer une molécule et identifier ses groupes ?",
    "docs/premiere/fiches-methode/Fiche-methode-08-1-nommer-une-molecule-et-identifier-ses-groupes.pdf"
+  ],
+  [
+   "Fiche méthode 8.2 : Comment exploiter un spectre infrarouge ?",
+   "docs/premiere/fiches-methode/Fiche-methode-08-2-exploiter-un-spectre-infrarouge.pdf"
   ]
  ],
  "9": [
@@ -157,8 +185,12 @@
    "docs/premiere/fiches/Fiche-ch09-1.pdf"
   ],
   [
-   "Fiche méthode 9.1 : Comment exploiter le retard et la longueur d’onde ?",
-   "docs/premiere/fiches-methode/Fiche-methode-09-1-exploiter-le-retard-et-la-longueur-donde.pdf"
+   "Fiche méthode 9.1 : Comment utiliser le retard d’une onde ?",
+   "docs/premiere/fiches-methode/Fiche-methode-09-1-utiliser-le-retard-dune-onde.pdf"
+  ],
+  [
+   "Fiche méthode 9.2 : Comment exploiter le retard et la longueur d’onde ?",
+   "docs/premiere/fiches-methode/Fiche-methode-09-2-exploiter-le-retard-et-la-longueur-donde.pdf"
   ],
   [
    "TP : Les ondes ultrasonores",
@@ -179,8 +211,12 @@
    "docs/premiere/fiches/Fiche-ch10-1.pdf"
   ],
   [
-   "Fiche méthode 10.1 : Comment relier la variation de vitesse aux forces ?",
-   "docs/premiere/fiches-methode/Fiche-methode-10-1-relier-la-variation-de-vitesse-aux-forces.pdf"
+   "Fiche méthode 10.1 : Comment tracer un vecteur vitesse sur une chronophotographie ?",
+   "docs/premiere/fiches-methode/Fiche-methode-10-1-tracer-un-vecteur-vitesse-sur-une-chronophotogra.pdf"
+  ],
+  [
+   "Fiche méthode 10.2 : Comment relier la variation de vitesse aux forces ?",
+   "docs/premiere/fiches-methode/Fiche-methode-10-2-relier-la-variation-de-vitesse-aux-forces.pdf"
   ],
   [
    "TP : Vecteur vitesse et chute libre",
@@ -201,8 +237,12 @@
    "docs/premiere/fiches/Fiche-ch11-1.pdf"
   ],
   [
-   "Fiche méthode 11.1 : Comment utiliser l’énergie mécanique ?",
-   "docs/premiere/fiches-methode/Fiche-methode-11-1-utiliser-lenergie-mecanique.pdf"
+   "Fiche méthode 11.1 : Comment utiliser le travail d’une force et le théorème de l’énergie cinétique ?",
+   "docs/premiere/fiches-methode/Fiche-methode-11-1-utiliser-le-travail-dune-force-et-le-theoreme-de.pdf"
+  ],
+  [
+   "Fiche méthode 11.2 : Comment utiliser l’énergie mécanique ?",
+   "docs/premiere/fiches-methode/Fiche-methode-11-2-utiliser-lenergie-mecanique.pdf"
   ],
   [
    "TP : Énergie cinétique et travail du poids",
@@ -221,6 +261,10 @@
   [
    "Fiche méthode 12.1 : Comment calculer l’énergie libérée par une combustion ?",
    "docs/premiere/fiches-methode/Fiche-methode-12-1-calculer-lenergie-liberee-par-une-combustion.pdf"
+  ],
+  [
+   "Fiche méthode 12.2 : Comment estimer une énergie de réaction avec les énergies de liaison ?",
+   "docs/premiere/fiches-methode/Fiche-methode-12-2-estimer-une-energie-de-reaction-avec-les-energie.pdf"
   ],
   [
    "TP : Énergie libérée par une combustion",
@@ -253,6 +297,10 @@
   [
    "Fiche méthode 14.1 : Comment calculer le rendement d’une synthèse ?",
    "docs/premiere/fiches-methode/Fiche-methode-14-1-calculer-le-rendement-dune-synthese.pdf"
+  ],
+  [
+   "Fiche méthode 14.2 : Comment identifier un produit par chromatographie sur couche mince ?",
+   "docs/premiere/fiches-methode/Fiche-methode-14-2-identifier-un-produit-par-chromatographie-sur-co.pdf"
   ]
  ],
  "15": [
@@ -267,6 +315,10 @@
   [
    "Fiche méthode 15.1 : Comment calculer une force d’interaction et un champ ?",
    "docs/premiere/fiches-methode/Fiche-methode-15-1-calculer-une-force-dinteraction-et-un-champ.pdf"
+  ],
+  [
+   "Fiche méthode 15.2 : Comment caractériser un champ électrique ou de gravitation ?",
+   "docs/premiere/fiches-methode/Fiche-methode-15-2-caracteriser-un-champ-electrique-ou-de-gravitati.pdf"
   ]
  ],
  "16": [
@@ -279,8 +331,12 @@
    "docs/premiere/fiches/Fiche-ch16-1.pdf"
   ],
   [
-   "Fiche méthode 16.1 : Comment faire le bilan de puissance d’un convertisseur ?",
-   "docs/premiere/fiches-methode/Fiche-methode-16-1-faire-le-bilan-de-puissance-dun-convertisseur.pdf"
+   "Fiche méthode 16.1 : Comment exploiter la charge électrique et un générateur réel ?",
+   "docs/premiere/fiches-methode/Fiche-methode-16-1-exploiter-la-charge-electrique-et-un-generateur-.pdf"
+  ],
+  [
+   "Fiche méthode 16.2 : Comment faire le bilan de puissance d’un convertisseur ?",
+   "docs/premiere/fiches-methode/Fiche-methode-16-2-faire-le-bilan-de-puissance-dun-convertisseur.pdf"
   ]
  ],
  "17": [

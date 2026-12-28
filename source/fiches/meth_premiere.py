@@ -410,3 +410,10 @@ exemple=('Un plongeur descend à 10,0 m de profondeur dans l’eau ($\\rho = 1{,
 pieges=['Oublier la pression atmosphérique en surface.',
  'Se tromper de signe : la pression est plus grande au point le plus bas.',
  'Appliquer la loi de Mariotte si la température varie.'])
+
+# ---- Découpage en fiches ciblées (n° chapitre.n) ----
+_OLD = dict(F); F.clear()
+for _k, _s in {1: 1, 2: 1, 3: 2, 4: 1, 5: 2, 6: 2, 7: 2, 8: 1, 9: 2, 10: 2, 11: 2, 12: 1, 13: 1, 14: 1, 15: 1, 16: 2, 17: 1}.items():
+    F[(_k, _s)] = _OLD[_k]
+import meth_p2 as _p2
+F.update(_p2.F)
