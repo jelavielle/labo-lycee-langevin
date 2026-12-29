@@ -95,7 +95,28 @@ class C08V3(Lecon):
         self.add(p)
         self.legende("Chaque planète décrit une ellipse dont le Soleil occupe un des foyers.", wait=0)
         self.play(Mt.animate.set_value(TAU), run_time=4, rate_func=linear)
+        # éléments de l'ellipse : grand axe, petit axe, foyers
+        ga = Line(C0 + LEFT * a, C0 + RIGHT * a, color=BLEU, stroke_width=3)
+        pa = Line(C0 + DOWN * b, C0 + UP * b, color=VERT, stroke_width=4)
+        l2b = mt("2b", size=36, color=VERT).next_to(C0 + UP * b * 0.55, RIGHT, buff=0.15)
+        F2 = Dot(C0 + LEFT * c, color=WHITE, radius=0.09)
+        lF = mt("F", size=36).next_to(S, UP, buff=0.28)
+        lF2 = mt("F'", size=36).next_to(F2, UP, buff=0.2)
+        ba = BraceBetweenPoints(C0 + LEFT * a, C0 + RIGHT * a, DOWN, buff=0.35, color=BLEU)
+        l2a = mt("2a", size=36, color=BLEU).next_to(ba, DOWN, buff=0.1)
+        self.play(Create(ga), run_time=1.0)
+        self.legende("Le grand axe, de longueur $2a$ : $a$ est le demi-grand axe.", wait=0)
+        self.play(GrowFromCenter(ba), Write(l2a))
+        self.wait(1.2)
+        self.play(Create(pa), Write(l2b), run_time=1.0)
+        self.legende("Le petit axe, de longueur $2b$, perpendiculaire au grand axe.", wait=1.2)
+        self.play(FadeIn(F2, scale=0.5), Write(lF), Write(lF2))
+        self.legende("Les deux foyers $F$ et $F'$ sont sur le grand axe. Le Soleil occupe le foyer $F$.", wait=2.0)
+        self.play(FadeOut(VGroup(ga, pa, l2b, F2, lF, lF2, ba, l2a)), FadeOut(self._leg), run_time=0.8)
+        self._leg = None
+        self.wait(0.4)
         self.titre_haut("2e loi : la loi des aires", JAUNE)
+        self.wait(0.4)
         def aire(m0, m1, col):
             pts = [S] + [pos(m) for m in np.linspace(m0, m1, 30)]
             return Polygon(*pts, stroke_width=0, fill_color=col, fill_opacity=0.5)
