@@ -119,7 +119,7 @@ class C11V4(Lecon):
             return g
         ap = always_redraw(apres)
         self.add(ap)
-        la = always_redraw(lambda: mt(r"a=%.1f\,\lambda" % (a.get_value() / 0.8), size=38, color=JAUNE).to_corner(UR, buff=0.8).shift(DOWN * 0.5))
+        la = always_redraw(lambda: mt(r"a=%s\,\lambda" % nf(a.get_value() / 0.8, 1), size=38, color=JAUNE).to_corner(UR, buff=0.8).shift(DOWN * 0.5))
         self.add(la)
         self.legende(r"Quand l'ouverture est grande devant $\lambda$, l'onde continue tout droit.", wait=1.5)
         self.play(a.animate.set_value(0.6), run_time=2)

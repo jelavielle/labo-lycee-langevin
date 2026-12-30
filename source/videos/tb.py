@@ -10,6 +10,11 @@ TPL = TexTemplate()
 TPL.add_to_preamble(r"\usepackage[version=4]{mhchem}\usepackage{amssymb}\usepackage[T1]{fontenc}")
 
 
+def nf(x, d=1):
+    """Nombre écrit à la française pour LaTeX (virgule décimale)."""
+    return (f"%.{d}f" % x).replace(".", "{,}")
+
+
 def fr(t, size=34, color=WHITE, **k):
     """Texte simple (police sans empattement)."""
     return Text(t, font="DejaVu Sans", font_size=size, color=color, **k)

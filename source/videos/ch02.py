@@ -23,7 +23,7 @@ class C02V1(Lecon):
         eq = mt(r"y=k\,x", size=60, color=BLEU).shift(RIGHT * 3.8 + UP * 1)
         self.play(Write(eq))
         self.legende(r"Proportionnalité : une \textbf{droite qui passe par l'origine}.")
-        kk = always_redraw(lambda: mt(r"k=%.1f" % k.get_value(), size=44, color=JAUNE).next_to(eq, DOWN, buff=0.5))
+        kk = always_redraw(lambda: mt(r"k=%s" % nf(k.get_value(), 1), size=44, color=JAUNE).next_to(eq, DOWN, buff=0.5))
         self.add(kk)
         self.play(FadeOut(pts))
         self.play(k.animate.set_value(1.6), run_time=2)

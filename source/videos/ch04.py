@@ -21,7 +21,7 @@ class C04V1(Lecon):
         self.play(Create(ax), Write(lx), Write(ly))
         k = ValueTracker(1.0)
         c = always_redraw(lambda: ax.plot(lambda x: np.exp(-k.get_value() * x), x_range=[0, 5], color=BLEU, stroke_width=5))
-        e = always_redraw(lambda: mt(r"y=e^{-%.1f\,x}" % k.get_value(), size=48, color=BLEU).to_corner(UR, buff=1.0).shift(DOWN * 0.8))
+        e = always_redraw(lambda: mt(r"y=e^{-%s\,x}" % nf(k.get_value(), 1), size=48, color=BLEU).to_corner(UR, buff=1.0).shift(DOWN * 0.8))
         self.play(Create(c), Write(e))
         self.legende(r"$e^{0}=1$ et $e^{-kx}$ tend vers 0 sans jamais l'atteindre.", wait=0)
         self.play(k.animate.set_value(2.5), run_time=2)

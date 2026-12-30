@@ -40,7 +40,7 @@ class C03V1(Lecon):
         a = ValueTracker(1.0)
         tg = always_redraw(lambda: ax.plot(lambda x: f(a.get_value()) + df(a.get_value()) * (x - a.get_value()), x_range=[max(0, a.get_value() - 1.8), min(6, a.get_value() + 1.8)], color=JAUNE, stroke_width=4))
         p = always_redraw(lambda: Dot(ax.c2p(a.get_value(), f(a.get_value())), color=JAUNE))
-        val = always_redraw(lambda: mt(r"f'(a)=%.2f" % df(a.get_value()), size=44, color=JAUNE).to_corner(UR, buff=1.2).shift(DOWN * 0.6))
+        val = always_redraw(lambda: mt(r"f'(a)=%s" % nf(df(a.get_value()), 2), size=44, color=JAUNE).to_corner(UR, buff=1.2).shift(DOWN * 0.6))
         self.play(Create(tg), FadeIn(p), Write(val))
         self.legende(r"Le nombre dérivé $f'(a)$ est le \textbf{coefficient directeur de la tangente} en $a$.", wait=0)
         self.play(a.animate.set_value(5.0), run_time=4)

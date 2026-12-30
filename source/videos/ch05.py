@@ -109,7 +109,7 @@ class C05V4(Lecon):
             p.add_updater(upd)
         self.add(*P)
         self.legende("Les réactifs réagissent quand ils se rencontrent avec assez d'énergie.", wait=3)
-        th = always_redraw(lambda: tx(r"température $\times %.1f$" % T.get_value(), 32, ORANGE).next_to(boite, UP))
+        th = always_redraw(lambda: tx(r"agitation des particules $\times\,%s$" % nf(T.get_value(), 1), 32, ORANGE).next_to(boite, UP))
         self.add(th)
         self.play(T.animate.set_value(3.0), run_time=2)
         self.legende(r"Plus la \textbf{température} est élevée, plus les chocs sont fréquents et efficaces.", wait=3)

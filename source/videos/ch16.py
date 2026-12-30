@@ -44,7 +44,7 @@ class C16V2(Lecon):
         lv = [-13.6, -3.4, -1.51, -0.85]
         y = lambda E: 2.4 + 4.5 * (E / 13.6)
         L = VGroup(*[Line(LEFT * 2.5, RIGHT * 2.5, color=WHITE).move_to([-1, y(E) * 0 + [ -2.2, 0.2, 1.2, 1.9][i], 0]) for i, E in enumerate(lv)])
-        labs = VGroup(*[mt(r"%.2f\ \mathrm{eV}" % E, size=28).next_to(l, LEFT) for l, E in zip(L, lv)])
+        labs = VGroup(*[mt(r"%s\ \mathrm{eV}" % nf(E, 2), size=28).next_to(l, LEFT) for l, E in zip(L, lv)])
         self.play(Create(L), Write(labs))
         e1 = Dot(L[1].get_center(), color=JAUNE, radius=0.12)
         self.play(FadeIn(e1))
@@ -137,7 +137,7 @@ class C16V5(Lecon):
         self.titre_haut("La diode électroluminescente")
         self.legende("Processus inverse : un électron perd de l'énergie en émettant un photon, d'énergie proche du gap.")
         cols = [(470, "bleue"), (530, "verte"), (625, "rouge")]
-        g = VGroup(*[VGroup(Circle(radius=0.5, color=wl_color(l), fill_opacity=0.9), tx(n, 28).shift(DOWN * 0.9), mt(r"%.2f\ \mathrm{eV}" % (1240 / l), size=30).shift(DOWN * 1.5)) for l, n in cols]).arrange(RIGHT, buff=1.6)
+        g = VGroup(*[VGroup(Circle(radius=0.5, color=wl_color(l), fill_opacity=0.9), tx(n, 28).shift(DOWN * 0.9), mt(r"%s\ \mathrm{eV}" % nf(1240 / l, 2), size=30).shift(DOWN * 1.5)) for l, n in cols]).arrange(RIGHT, buff=1.6)
         self.play(LaggedStart(*[FadeIn(x) for x in g], lag_ratio=0.3))
         self.legende(r"$E = \dfrac{hc}{\lambda}$ : une DEL bleue demande plus d'énergie qu'une DEL rouge.")
         self.bilan([r"\eta=\frac{P_{elec}}{P_{lum}}", tx("Photovoltaïque : photon absorbé $\\to$ électron libéré"), tx("DEL : électron $\\to$ photon émis")])
