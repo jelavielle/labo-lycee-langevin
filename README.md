@@ -38,7 +38,7 @@ Site réalisé par M. Lavielle avec l'aide de Claude, l'IA d'Anthropic (https://
 
 Pour les collègues qui veulent contribuer :
 
-- Vidéos : `source/videos/`. Une classe Manim par vidéo, rendu en 720p, puis `python3 source/videos/mkgal2.py videos` pour régénérer la galerie.
+- Vidéos : `source/videos/`. Une classe Manim par vidéo, rendu en 1080p, puis `python3 source/videos/mkgal2.py videos` pour régénérer la galerie.
 - Flashcards : `source/flash/data/<niveau>.txt`, avec une carte par ligne au format `question :: réponse` ; les formules s’écrivent en LaTeX entre `$…$` (vecteurs : `\overrightarrow{F}`), rendues par KaTeX à la génération (installer une fois avec `npm install` dans `source/flash`, Node requis). Les régénérer ensuite avec `python3 source/flash/mkflash.py lycee flash`.
 
 ## Licences
