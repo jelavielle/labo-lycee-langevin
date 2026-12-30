@@ -18,6 +18,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Remplacements, dans l'ordre (les plus précis d'abord).
 R = [
+    # nom de l'auteur : initiales seulement sur les sites publics
+    ('publié par <b>M. Jérémy Lavielle</b>', 'publié par <b>J. L.</b> (identité communiquée à l’hébergeur, conformément à l’article 6-III-2 de la loi pour la confiance dans l’économie numérique)'),
+    ('M. Jérémy Lavielle', 'J. L.'), ('Jérémy Lavielle', 'J. L.'), ('M. Lavielle', 'J. L.'), ('JÉRÉMY LAVIELLE', 'J. L.'),
+    # liens qui contiennent le nom (dépôts GitHub et La Forge du site d'origine)
+    ('https://github.com/jelavielle/labo-lycee-langevin/blob/main/skills/README.md', 'README.md'),
+    ('https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/tppc', 'tppc/SKILL.md'),
+    ('https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/dspc', 'dspc/SKILL.md'),
+    ('https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/differenciationpc', 'differenciationpc/SKILL.md'),
+    ('https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/animpc', 'animpc/SKILL.md'),
+    ('https://github.com/jelavielle/labo-lycee-langevin/tree/main/skills/datapc', 'datapc/SKILL.md'),
+    ('(mode d’emploi dans <a href="README.md" rel="noopener">le README des skills</a>)', '(mode d’emploi dans <a href="skills/README.md" rel="noopener">le README des skills</a>)'),
+    (', ou ticket sur <a href="https://forge.apps.education.fr/jerlav/labo-lycee-langevin/-/issues" rel="noopener">La Forge</a> (compte de l’Éducation nationale)', ''),
+    (', ou ticket sur <a href="https://forge.apps.education.fr/jerlav/labo-college/-/issues" rel="noopener">La Forge</a> (compte de l’Éducation nationale)', ''),
     (', professeur de physique-chimie au lycée Paul Langevin de Beauvais, qui', ', professeur de physique-chimie, qui'),
     ('professeur au lycée Paul Langevin de Beauvais', 'professeur de physique-chimie'),
     (' au lycée Paul Langevin de Beauvais', ''),
@@ -35,6 +48,12 @@ R = [
     ('Labo Lycée Langevin', 'Laboratoire PC Lycée'),
     ('Labo Collège', 'Laboratoire PC Collège'),
     ('Labo Prépa', 'Laboratoire PC Prépa'),
+]
+
+# Paragraphes et puces qui renvoient aux dépôts au nom de l'auteur
+RX = [
+    (re.compile(r'<li>Code source : <a href="https://github\.com/jelavielle/[^<]*</a>[^<]*<a href="https://forge\.apps\.education\.fr/jerlav/[^<]*</a>\.</li>'), '<li>Code source : disponible sur demande, avec le bouton « Signaler · Idée ».</li>'),
+    (re.compile(r'<p>Le code source est aussi déposé sur GitHub[^<]*<a href="https://github\.com/jelavielle/[^<]*</a>\.</p>'), ''),
 ]
 TEXTE = ('.html', '.htm', '.js', '.mjs', '.json', '.css', '.svg', '.xml', '.txt', '.md', '.webmanifest')
 SAUTE = {'.git', 'source', 'node_modules'}
@@ -66,12 +85,33 @@ for d, ds, fs in os.walk(ROOT):
         t = s
         for a, b in R:
             t = t.replace(a, b)
+        for a, b in RX:
+            t = a.sub(b, t)
         if t != s:
             open(p, 'w', encoding='utf-8').write(t); n_fic += 1
 
-# 3. contrôle : il ne doit rester « Langevin » que dans les liens vers le code source
+# 3. PDF : nom de l'auteur -> initiales, « Lycée Paul Langevin » -> nom du site (si PyMuPDF est installé)
+try:
+    sys.path.insert(0, HERE)
+    from anonymise_pdf import anonymise
+    site = 'Laboratoire PC Collège' if os.path.exists(os.path.join(ROOT, 'docs', 'c6')) else 'Laboratoire PC Lycée'
+    n_an = 0
+    for d, ds, fs in os.walk(os.path.join(ROOT, 'docs')):
+        for f in fs:
+            if f.endswith('.pdf'):
+                p = os.path.join(d, f)
+                try:
+                    if anonymise(p, site=site):
+                        os.replace(p + '.tmp', p); n_an += 1
+                except Exception as e:
+                    print('PDF non traité :', p, e)
+    print('%d PDF anonymisés' % n_an)
+except ImportError:
+    print('PyMuPDF absent : PDF non anonymisés')
+
+# 4. contrôle : il ne doit rester « Langevin » que dans les liens vers le code source
 reste = []
-ok = re.compile(r'(github\.com/jelavielle|forge\.apps\.education\.fr/jerlav)/labo-lycee-langevin')
+ok = re.compile(r'(github\.com/jelavielle|forge\.apps\.education\.fr/jerlav)/labo-(lycee-langevin|college)|jerlav\.forge')
 for d, ds, fs in os.walk(ROOT):
     ds[:] = [x for x in ds if x not in SAUTE]
     for f in fs:
@@ -79,7 +119,7 @@ for d, ds, fs in os.walk(ROOT):
             p = os.path.join(d, f)
             try:
                 for i, l in enumerate(open(p, encoding='utf-8'), 1):
-                    if 'angevin' in ok.sub('', l):
+                    if re.search('angevin|avielle|J[ée]r[ée]my', ok.sub('', l)):
                         reste.append('%s:%d' % (os.path.relpath(p, ROOT), i))
             except UnicodeDecodeError:
                 pass
