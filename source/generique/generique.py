@@ -41,8 +41,8 @@ R = [
     (' — Terminale spé, Lycée Paul Langevin.', ' — Terminale spé.'),
     ('Labo Lycée Langevin (Beauvais)', 'Laboratoire PC Lycée'),
     # adresses des sites publiés (le code source reste sur les dépôts d'origine)
-    ('jerlav.forge.apps.education.fr/labo-lycee-langevin', 'jerlav.forge.apps.education.fr/laboratoire-pc-lycee'),
-    ('jerlav.forge.apps.education.fr/labo-college', 'jerlav.forge.apps.education.fr/laboratoire-pc-college'),
+    ('jerlav.forge.apps.education.fr/labo-lycee-langevin', 'laboratoire-pc.forge.apps.education.fr/laboratoire-pc-lycee'),
+    ('jerlav.forge.apps.education.fr/labo-college', 'laboratoire-pc.forge.apps.education.fr/laboratoire-pc-college'),
     ('data-repo="labo-lycee-langevin"', 'data-repo="laboratoire-pc-lycee"'),
     ('data-repo="labo-college"', 'data-repo="laboratoire-pc-college"'),
     ('Labo Lycée Langevin', 'Laboratoire PC Lycée'),
@@ -111,7 +111,7 @@ except ImportError:
 
 # 4. contrôle : il ne doit rester « Langevin » que dans les liens vers le code source
 reste = []
-ok = re.compile(r'(github\.com/jelavielle|forge\.apps\.education\.fr/jerlav)/labo-(lycee-langevin|college)|jerlav\.forge')
+ok = re.compile(r'(github\.com/jelavielle|forge\.apps\.education\.fr/jerlav)/labo-(lycee-langevin|college)')
 for d, ds, fs in os.walk(ROOT):
     ds[:] = [x for x in ds if x not in SAUTE]
     for f in fs:
@@ -119,7 +119,7 @@ for d, ds, fs in os.walk(ROOT):
             p = os.path.join(d, f)
             try:
                 for i, l in enumerate(open(p, encoding='utf-8'), 1):
-                    if re.search('angevin|avielle|J[ée]r[ée]my', ok.sub('', l)):
+                    if re.search('angevin|avielle|J[ée]r[ée]my|jerlav', ok.sub('', l)):
                         reste.append('%s:%d' % (os.path.relpath(p, ROOT), i))
             except UnicodeDecodeError:
                 pass
