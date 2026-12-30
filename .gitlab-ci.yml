@@ -6,7 +6,7 @@ pages:
     entrypoint: [""]
   script:
     - git clone --depth 1 https://github.com/jelavielle/labo-lycee-langevin.git src
-    - rm -rf src/.git src/source
+    - rm -rf src/.git src/source src/videos/v  # vidéos servies à part (videos-lycee) : limite de taille des Pages
     - mv src public
   artifacts:
     paths:

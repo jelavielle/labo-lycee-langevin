@@ -48,6 +48,8 @@ h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 4px}
 </style>
 <main class="wrap" id="main"></main>
 <script>
+const VB=location.hostname.endsWith('forge.apps.education.fr')?'https://laboratoire-pc.forge.apps.education.fr/videos-lycee/v/':'v/';
+
 {
 const D=__DATA__;
 const lv=document.getElementById('lv'),nav=document.getElementById('nav'),main=document.getElementById('main'),lvn=document.getElementById('lvname');
@@ -61,7 +63,7 @@ function show(){
   lv.innerHTML=D.map(x=>`<a href="#${x.k}-${x.ch[0].id}"${x===L?' aria-current="page"':''}>${esc(x.n)}</a>`).join('');
   nav.innerHTML=L.ch.map(x=>`<a href="#${L.k}-${x.id}"${x===c?' aria-current="page"':''}>${esc(lab(x))}</a>`).join('');
   main.innerHTML=`<h2>${esc(typeof c.l==='number'?'Chapitre '+c.l:c.l)} · ${esc(c.t)}</h2><p class="kick">${esc(L.n)} · ${c.v.length} vidéo${c.v.length>1?'s':''}</p><div class="grid">`+
-   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="v/${s}.mp4#t=1.5"></video><div><small>${k+1} · ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
+   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="${VB}${s}.mp4#t=1.5"></video><div><small>${k+1} · ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
    `<div class="nav2">${i>0?`<a href="#${L.k}-${L.ch[i-1].id}">← ${esc(lab(L.ch[i-1]))}</a>`:'<span></span>'}${i<L.ch.length-1?`<a href="#${L.k}-${L.ch[i+1].id}">${esc(lab(L.ch[i+1]))} →</a>`:''}</div>`;
 }
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
