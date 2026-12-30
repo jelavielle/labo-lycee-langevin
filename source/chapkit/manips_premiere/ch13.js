@@ -1,7 +1,7 @@
-{/* Première ch13 : dissolution d'un solide ionique */
+{/* Première ch13 : dissolution d’un solide ionique */
 //@include tpkit.js
 const SOL=[['NaCl','chlorure de sodium',58.5,[['Na⁺',1],['Cl⁻',1]]],['CaCl₂','chlorure de calcium',111,[['Ca²⁺',1],['Cl⁻',2]]],['Na₂SO₄','sulfate de sodium',142,[['Na⁺',2],['SO₄²⁻',1]]],['FeCl₃','chlorure de fer (III)',162.2,[['Fe³⁺',1],['Cl⁻',3]]]];
-ADD('dissolution','Dissoudre un solide ionique',{title:'Préparer une solution ionique et calculer les concentrations des ions',kick:'Paillasse virtuelle · balance et fiole jaugée',
+ADD('dissolution','Dissoudre un solide ionique',{title:'Préparer une solution ionique et calculer les concentrations des ions',kick:'Paillasse virtuelle : balance et fiole jaugée',
 mission(){return{s:PICK([0,1,2,3]),c:PICK([.05,.1,.2])}},init(){return{m:0,in:false,ans:{}}},
 missionHTML:M=>{const s=SOL[M.s];return`<p><b>Mission :</b> prépare V = 100,0 mL d’une solution de ${s[1]} ${s[0]} de concentration en soluté apporté C = ${fr(M.c,2)} mol/L (M = ${fr(s[2],1)} g/mol). Écris l’équation de dissolution, puis donne les concentrations des ions.</p>`},
 objs(){return[]},

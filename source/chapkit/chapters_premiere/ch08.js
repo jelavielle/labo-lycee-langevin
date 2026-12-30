@@ -60,10 +60,10 @@ const EXO={kick:'Exercice',vars:()=>({nm:PICK(NAMES),fam:Math.floor(Math.random(
  {title:'La formule brute',kind:'num',html:v=>`<p>${v.nm[2]} est un alcane à ${v.nm[0]+v.nm[1].length} atomes de carbone.</p>`,q:'Combien d’atomes d’hydrogène contient-il ?',a:v=>2*(v.nm[0]+v.nm[1].length)+2,tol:.001,hints:['Alcane : C<sub>n</sub>H<sub>2n+2</sub>.'],frame:(p,c,v)=>topo(160,200,v.nm[0],v.nm[1])},
  {title:'Une famille',kind:'choice',html:v=>`<p>Voici une molécule.</p>`,q:'À quelle famille appartient-elle ?',opts:['alcool','aldéhyde','cétone','acide carboxylique'],a:v=>v.fam,hints:['Repère le groupe caractéristique, en rouge.','Un C=O en bout de chaîne : aldéhyde ; dans la chaîne : cétone.'],frame:(p,c,v)=>familles(1,v.fam)},
  {title:'Un spectre IR',kind:'choice',html:`<p>On analyse un liquide inconnu par spectroscopie infrarouge.</p>`,q:'Quelle liaison est révélée par la bande la plus marquée ?',opts:v=>['O–H (alcool)','C=O','O–H (acide), très large, avec C=O'],a:v=>({ethanol:0,propanone:1,acide:2})[v.ir],hints:['O–H : large vers 3 300 cm⁻¹ ; C=O : fine vers 1 700 cm⁻¹.'],frame:(p,c,v)=>spectreIR(1,v.ir,false)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire une formule topologique.</li><li>Nommer un alcane ramifié.</li><li>Reconnaître une famille par son groupe caractéristique.</li><li>Exploiter un spectre infrarouge.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un flacon inconnu au spectromètre IR.</p>`,frame:p=>familles(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire une formule topologique.</li><li>Nommer un alcane ramifié.</li><li>Reconnaître une famille par son groupe caractéristique.</li><li>Exploiter un spectre infrarouge.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un flacon inconnu au spectromètre IR.</p>`,frame:p=>familles(1)}]};
 
 /* paillasse : identifier un flacon au spectromètre IR */
-const DEF={title:'Identifier un liquide par spectroscopie IR',kick:'Paillasse virtuelle · spectroscopie IR',
+const DEF={title:'Identifier un liquide par spectroscopie IR',kick:'Paillasse virtuelle : spectroscopie IR',
 mission(){return{k:PICK(Object.keys(COMP))}},
 init(){return{run:0,done:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un flacon a perdu son étiquette. Il contient de l’éthanol, de l’éthanal, de la propanone ou de l’acide éthanoïque. Enregistre son spectre IR, puis identifie sa <b>famille</b>.</p><p class="small">Indice : éthanal et propanone ont tous deux une liaison C=O. Tu peux aussi faire le test à la 2,4-DNPH (positif pour aldéhyde et cétone) et à la liqueur de Fehling (positif pour l’aldéhyde seulement).</p>`,
@@ -82,5 +82,5 @@ demo:[['a','run'],['f',(S,M)=>{S.run=1;S.done=true;S.ans.f=COMP[M.k].fam}]]};
 window.CHAP={num:8,level:'premiere',chip:'8',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Composés organiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

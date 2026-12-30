@@ -8,7 +8,7 @@ const at=(x,y,e,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${CO[e]
 /* 1. la mole : paquets */
 function mole(p){let s='';const k=Math.floor(ease(seg(p,0,.6))*24);for(let i=0;i<24;i++){if(i>=k)break;const x=70+(i%8)*34,y=90+Math.floor(i/8)*34;s+=at(x,y,'C',10)}s+=`<rect x="50" y="70" width="280" height="110" rx="10" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4"/>`+T(190,205,'une mole = 6,02 × 10²³ entités',{s:15,b:1,c:'var(--acc-ink)'});
   s+=`<rect x="400" y="80" width="140" height="70" rx="10" style="fill:#444"/>`+T(470,122,'12,0 g de C',{s:15,b:1,c:'#fff'});if(p>.6)s+=T(300,280,'n = N / N_{A}',{s:24,b:1})+T(300,315,'N_{A} = 6,02 × 10²³ mol⁻¹',{s:15});return s}
-/* 2. masse d'une molécule */
+/* 2. masse d’une molécule */
 function masseMol(p){let s='';s+=at(250,180,'O',22)+at(200,215,'H',14)+at(300,215,'H',14);if(p>.3)s+=T(300,90,'m(H₂O) = 2 m(H) + m(O)',{s:20,b:1});if(p>.55)s+=T(300,280,'≈ 2 × 1 × m_{N} + 16 × m_{N} = 18 m_{N}',{s:17});if(p>.8)s+=T(300,320,'= 18 × 1,67 × 10⁻²⁷ kg ≈ 3,0 × 10⁻²⁶ kg',{s:17,b:1,c:'var(--acc-ink)'});return s}
 /* 3. compter dans un échantillon */
 function compter(p){let s=`<rect x="80" y="250" width="200" height="40" rx="6" style="fill:#333"/><rect x="100" y="258" width="110" height="24" rx="3" style="fill:#111"/>`+T(155,276,'18,0 g',{s:14,b:1,c:'#7fffb0'})+`<path d="M130 170 L130 245 L230 245 L230 170" style="fill:#cfe3f3;stroke:var(--ink);stroke-width:2"/>`;
@@ -17,7 +17,7 @@ function compter(p){let s=`<rect x="80" y="250" width="200" height="40" rx="6" s
 function etats(p){const P=[[120,'solide'],[300,'liquide'],[480,'gaz']];let s='';const t=p*6;P.forEach(([x,n],i)=>{s+=`<rect x="${x-70}" y="90" width="140" height="140" rx="10" style="fill:#f4f8fc;stroke:var(--ink);stroke-width:2"/>`+T(x,255,n,{s:15,b:1});for(let j=0;j<16;j++){let px,py;if(i===0){px=x-45+(j%4)*30+2*Math.sin(t*20+j);py=110+Math.floor(j/4)*30}else if(i===1){px=x-50+(((j*37+t*30*(1+j%3)*(j%2?1:-1))%100)+100)%100;py=140+(((j*29+t*25*(j%3?1:-1))%80)+80)%80}else{if(j>7)continue;px=x-60+((j*53+t*90*(j%2?1:-1))%120+120)%120;py=100+((j*71+t*70)%120+120)%120}s+=`<circle cx="${px}" cy="${py}" r="7" style="fill:var(--acc)"/>`}});
   if(p>.4)s+=arrow(195,150,225,150,'var(--mouvement)')+T(210,135,'fusion',{s:11,b:1})+arrow(375,150,405,150,'var(--mouvement)')+T(390,135,'vaporisation',{s:11,b:1});if(p>.6)s+=arrow(225,190,195,190,'var(--acc)')+T(210,210,'solidification',{s:10})+arrow(405,190,375,190,'var(--acc)')+T(390,210,'liquéfaction',{s:10});
   if(p>.8)s+=T(300,320,'apporter de l’énergie : endothermique (→)',{s:14,b:1,c:'var(--mouvement)'})+T(300,345,'libérer de l’énergie : exothermique (←)',{s:14,b:1,c:'var(--acc-ink)'});return s}
-/* 5. énergie de changement d'état */
+/* 5. énergie de changement d’état */
 function energie(p){const pts=[];for(let i=0;i<=100*p;i++){const q=i/100*1200;let th=q<40?-20+q/2:q<374?0:(q-374)/4.18;pts.push([q,Math.min(100,th)])}const Pl=plot(80,40,460,280,[0,1200],[-25,110],[{pts,c:'var(--energie)',w:3}],'énergie reçue (kJ) pour 1 kg','θ (°C)',{tx:[0,300,600,900,1200],ty:[-20,0,20,40,60,80,100]});let s=Pl.svg;
   if(p>.35)s+=`<line x1="${Pl.X(40)}" x2="${Pl.X(374)}" y1="${Pl.Y(8)}" y2="${Pl.Y(8)}" style="stroke:var(--acc);stroke-width:2"/>`+T(Pl.X(207),Pl.Y(8)-10,'fusion : E = m × L = 334 kJ',{s:13,b:1,c:'var(--acc-ink)'});return s}
 /* 6. ajuster une équation */
@@ -46,11 +46,11 @@ const EXO={kick:'Exercice',vars:()=>({N:PICK([1.2,3.0,4.5,9.03])*1e23,m:PICK([9,
  {title:'Nombre de molécules',kind:'num',html:v=>`<p>Un verre contient ${v.m} g d’eau ; m(H₂O) = 3,01 × 10⁻²⁶ kg.</p>`,q:'Combien de molécules (écris par exemple 6,0×10^23) ?',a:v=>v.m/1000/3.01e-26,tol:.02,hints:['N = m / m<sub>entité</sub>, avec m en kg.'],frame:compter},
  {title:'Énergie de fusion',kind:'num',html:v=>`<p>On fait fondre ${fr(v.mL,2)} kg de glace à 0 °C. L<sub>fusion</sub> = 334 kJ/kg.</p>`,q:'Énergie à apporter, en kJ ?',u:'kJ',a:v=>v.mL*334,tol:.01,hints:['E = m × L.'],frame:energie},
  {title:'Réactif limitant',kind:'choice',html:v=>`<p>C + O₂ → CO₂. On mélange ${v.n1} mol de carbone et ${v.n2} mol de dioxygène.</p>`,q:'Quel est le réactif limitant ?',opts:['le carbone','le dioxygène','aucun : mélange stœchiométrique'],a:v=>v.n1<v.n2?0:v.n1>v.n2?1:2,hints:['1 mol de C réagit avec 1 mol de O₂.'],frame:p=>limitant(p?1:.5)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser la mole : n = N / N<sub>A</sub>.</li><li>Calculer une énergie de changement d’état.</li><li>Ajuster une équation et trouver le réactif limitant.</li></ul></div><p>Dans <b>Manipuler</b>, ajuste toi-même des équations.</p>`,frame:ajuster}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser la mole : n = N / N<sub>A</sub>.</li><li>Calculer une énergie de changement d’état.</li><li>Ajuster une équation et trouver le réactif limitant.</li></ul></div><p>Dans <b>Manipuler</b>, ajuste toi-même des équations.</p>`,frame:ajuster}]};
 
 /* paillasse : ajuster des équations */
 const EQS=[{r:[['CH4',{C:1,H:4}],['O2',{O:2}]],p:[['CO2',{C:1,O:2}],['H2O',{H:2,O:1}]],sol:[1,2,1,2]},{r:[['H2',{H:2}],['O2',{O:2}]],p:[['H2O',{H:2,O:1}]],sol:[2,1,2]},{r:[['Fe',{Fe:1}],['O2',{O:2}]],p:[['Fe2O3',{Fe:2,O:3}]],sol:[4,3,2]},{r:[['C3H8',{C:3,H:8}],['O2',{O:2}]],p:[['CO2',{C:1,O:2}],['H2O',{H:2,O:1}]],sol:[1,5,3,4]},{r:[['Al',{Al:1}],['O2',{O:2}]],p:[['Al2O3',{Al:2,O:3}]],sol:[4,3,2]},{r:[['N2',{N:2}],['H2',{H:2}]],p:[['NH3',{N:1,H:3}]],sol:[1,3,2]},{r:[['Na',{Na:1}],['Cl2',{Cl:2}]],p:[['NaCl',{Na:1,Cl:1}]],sol:[2,1,2]},{r:[['C2H6O',{C:2,H:6,O:1}],['O2',{O:2}]],p:[['CO2',{C:1,O:2}],['H2O',{H:2,O:1}]],sol:[1,3,2,3]}];
-const DEF={title:'Ajuster des équations de réaction',kick:'Paillasse virtuelle · conservation des atomes',
+const DEF={title:'Ajuster des équations de réaction',kick:'Paillasse virtuelle : conservation des atomes',
 mission(){const L=[...EQS.keys()].sort(()=>Math.random()-.5).slice(0,3);return{L}},
 init(){return{i:0,c:null,done:0}},
 missionHTML:M=>`<p><b>Mission :</b> ajuste les trois équations avec les plus petits nombres stœchiométriques entiers, de sorte que chaque élément soit présent en même nombre à gauche et à droite.</p>`,
@@ -70,5 +70,5 @@ demo:[0,1,2].map(()=>['f',(S,M,B)=>{S.c=[...DEF.eq(S,M).sol];B.act('ok')}])};
 window.CHAP={num:7,level:'seconde',chip:'7',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Compter et transformer la matière',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

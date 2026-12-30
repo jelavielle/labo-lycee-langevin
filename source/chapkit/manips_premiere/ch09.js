@@ -1,6 +1,6 @@
 {/* Première ch09 : TP 11 du professeur, célérité du son */
 //@include tpkit.js
-ADD('celerite','Mesurer la célérité du son',{title:'Mesurer la célérité du son et son incertitude',kick:'Paillasse virtuelle · salves, deux récepteurs et oscilloscope',
+ADD('celerite','Mesurer la célérité du son',{title:'Mesurer la célérité du son et son incertitude',kick:'Paillasse virtuelle : salves, deux récepteurs et oscilloscope',
 mission(){return{v:PICK([340,343,346]),d:PICK([.5,.6,.8])}},init(){return{L:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> deux récepteurs sont distants de d = ${fr(M.d*100,0)} cm (± 0,5 cm). Un émetteur envoie des salves : mesure le retard Δt plusieurs fois, calcule la célérité moyenne, puis son incertitude-type u(v) = s ÷ √n (s : écart-type des valeurs).</p>`,
 objs(){return[]},

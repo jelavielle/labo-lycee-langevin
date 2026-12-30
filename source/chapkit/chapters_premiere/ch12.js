@@ -47,10 +47,10 @@ const EXO={kick:'Exercice',vars:()=>{const F=PICK(FUELS);const n=F[2],al=F[3];co
  {title:'Ajuster l’oxygène',kind:'num',html:v=>`<p>${sub(v.F[1])} + … O₂ → ${v.F[2]>1?v.F[2]+' ':''}CO₂ + ${v.F[2]+1} H₂O</p>`,q:'Coefficient devant O₂ (éventuellement décimal) ?',a:v=>v.o,tol:.001,hints:['Compte les O dans les produits, retire ceux du combustible s’il y en a, puis divise par 2.'],frame:(p,c,v)=>T(300,200,sub(v.F[1])+' + … O₂ → '+(v.F[2]>1?v.F[2]+' ':'')+'CO₂ + '+(v.F[2]+1)+' H₂O',{s:24,b:1})},
  {title:'Quantité de combustible',kind:'num',html:v=>`<p>On brûle m = ${v.m} g de ${v.F[0]}. M = ${v.M} g·mol⁻¹.</p>`,q:'Calcule la quantité de matière brûlée.',u:'mol',a:v=>v.nmol,tol:.02,hints:['n = m / M.'],frame:p=>diagE(1)},
  {title:'Énergie libérée',kind:'num',html:v=>`<p>Énergie molaire de combustion : E<sub>r</sub> = ${v.F[4]} kJ·mol⁻¹ ; n = ${fr(v.nmol,3)} mol.</p>`,q:'Calcule l’énergie de réaction E (avec son signe).',u:'kJ',a:v=>v.E,tol:.02,hints:['E = n × E<sub>r</sub> : elle est négative.'],frame:p=>diagE(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Ajuster une équation de combustion.</li><li>Calculer l’énergie libérée : E = n E<sub>r</sub> = − m PC.</li><li>Expliquer les dangers d’une combustion incomplète.</li></ul></div><p>Dans <b>Manipuler</b>, mesure le pouvoir calorifique de l’éthanol.</p>`,frame:p=>pcs(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Ajuster une équation de combustion.</li><li>Calculer l’énergie libérée : E = n E<sub>r</sub> = − m PC.</li><li>Expliquer les dangers d’une combustion incomplète.</li></ul></div><p>Dans <b>Manipuler</b>, mesure le pouvoir calorifique de l’éthanol.</p>`,frame:p=>pcs(1)}]};
 
-/* paillasse : pouvoir calorifique de l'éthanol */
-const DEF={title:'Mesurer le pouvoir calorifique de l’éthanol',kick:'Paillasse virtuelle · combustion',
+/* paillasse : pouvoir calorifique de l’éthanol */
+const DEF={title:'Mesurer le pouvoir calorifique de l’éthanol',kick:'Paillasse virtuelle : combustion',
 mission(){return{me:PICK([200,250,300]),eff:PICK([.35,.4,.45]),m1:PICK([182.36,175.48,190.12]),T0:PICK([18.2,19.5,20.4])}},
 init(){return{on:false,burn:0,w:[],th:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> une lampe à alcool chauffe une canette contenant <b>${M.me} g d’eau</b>. Pèse la lampe, relève la température, allume, puis éteins quand l’eau a gagné une vingtaine de degrés. Pèse de nouveau et relève la température finale. Calcule le <b>pouvoir calorifique expérimental</b> de l’éthanol, en MJ·kg⁻¹.</p><p class="small">c<sub>eau</sub> = 4 180 J·kg⁻¹·°C⁻¹. On suppose que toute l’énergie reçue par l’eau vient de la combustion.</p>`,
@@ -77,5 +77,5 @@ demo:[['a','pese'],['a','temp'],['f',(S,M)=>{S.burn=1.6}],['a','pese'],['a','tem
 window.CHAP={num:12,level:'premiere',chip:'12',theme:'energie',themeName:'Première spé · L’énergie : conversions et transferts',title:'Combustions',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

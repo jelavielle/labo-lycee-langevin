@@ -15,13 +15,13 @@ const EXO={vars:()=>({al:PICK([52.7,66.5,-39]),l:PICK([1,2]),c:PICK([.05,.1,.2])
  {title:'Loi de Biot',kind:'num',html:v=>`<p>[α] = ${fr(v.al,1)} °·dm⁻¹·mL·g⁻¹ ; ℓ = ${v.l} dm ; c = ${fr(v.c,2)} g/mL.</p>`,q:'α (en °) ?',u:'°',a:v=>v.al*v.l*v.c,tol:.01,hints:['α = [α] ℓ c.'],frame:p=>biot(1)},
  {title:'Concentration',kind:'num',html:v=>`<p>On mesure α = ${fr(v.al*v.l*v.c,2)}° avec ℓ = ${v.l} dm et [α] = ${fr(v.al,1)}.</p>`,q:'c (en g/mL) ?',u:'g/mL',a:v=>v.c,tol:.01,hints:['c = α / ([α] ℓ).'],frame:p=>biot(1)},
  {title:'Mécanisme',kind:'choice',html:'<p>Une substitution sur un carbone asymétrique donne un mélange racémique.</p>',q:'Quel mécanisme est le plus probable ?',opts:['SN1 (carbocation plan)','SN2 (une seule étape)','Addition','Élimination'],a:0,why:[,'SN2 donne une inversion de configuration, pas un racémique.','Ce n’est pas une addition.','Ce n’est pas une élimination.'],hints:['Un intermédiaire plan peut être attaqué des deux côtés.'],frame:NEW[1].frame},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs, écrire des flèches courbes.</li><li>Relier SN1/SN2 et stéréochimie.</li><li>Utiliser la loi de Biot.</li></ul></div>',frame:p=>biot(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs, écrire des flèches courbes.</li><li>Relier SN1/SN2 et stéréochimie.</li><li>Utiliser la loi de Biot.</li></ul></div>',frame:p=>biot(1)}]};
 window.CHAP=ST2({n:4,f:'spcl',th:'matiere',t:'Mécanismes réactionnels et stéréochimie',cours:[...NEW.slice(0,2),...CRS(A),...NEW.slice(2)],tabs:[MECASL.stlTab,{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},TB(A,'chiralite')]});
 }
 {/* paillasse ajoutée : loi de Biot au polarimètre de Laurent */
 //@include tpkit.js
-ADD('biot','Polarimètre et loi de Biot',{title:'Vérifier la loi de Biot et doser du saccharose',kick:'Paillasse virtuelle · polarimètre de Laurent',
-views:[{id:'graph',t:()=>'📈 α = f(c)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,250],[0,35],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'c (g/L)','α (°)',{tx:[0,50,100,150,200,250],ty:[0,5,10,15,20,25,30,35]}).svg}],
+ADD('biot','Polarimètre et loi de Biot',{title:'Vérifier la loi de Biot et doser du saccharose',kick:'Paillasse virtuelle : polarimètre de Laurent',
+views:[{id:'graph',t:()=>'α = f(c)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,250],[0,35],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'c (g/L)','α (°)',{tx:[0,50,100,150,200,250],ty:[0,5,10,15,20,25,30,35]}).svg}],
 mission(){return{cx:PICK([65,90,135,170])}},init(){return{c:50,rot:0,pts:[],ans:null,x:false}},
 missionHTML:()=>`<p><b>Mission :</b> le saccharose est une espèce chirale : sa solution fait tourner le plan de polarisation de la lumière d’un angle α = [α] × ℓ × c (ℓ = 2,00 dm). Pour chaque solution étalon, tourne l’analyseur jusqu’à l’égalité d’éclairement des deux plages, relève α, puis dose la solution inconnue.</p><p class="small">[α] = 66,5 °·dm⁻¹·g⁻¹·mL ; c en g/mL dans la formule.</p>`,
 objs(){return[]},

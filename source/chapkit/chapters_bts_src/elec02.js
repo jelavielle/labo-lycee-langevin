@@ -29,11 +29,11 @@ const EXO={vars:()=>({E:PICK([4.5,6,9,12]),r:PICK([.5,1,1.5,2]),Rc:PICK([4,6,10,
  {title:'Tension sous charge',kind:'num',html:v=>`<p>Source : E = ${fr(v.E,1)} V, r = ${fr(v.r,1)} Ω. Charge R<sub>C</sub> = ${v.Rc} Ω.</p>`,q:'Tension U aux bornes de la charge (en V) ?',u:'V',a:v=>v.E*v.Rc/(v.Rc+v.r),tol:.01,hints:['I = E / (r + R_C), puis U = R_C × I.'],frame:(p,c,v)=>thev(1,v.E,v.r,1)},
  {title:'Courant de court-circuit',kind:'num',html:v=>`<p>Même source : E = ${fr(v.E,1)} V, r = ${fr(v.r,1)} Ω.</p>`,q:'Intensité de court-circuit (en A) ?',u:'A',a:v=>v.E/v.r,tol:.01,hints:['U = 0 ⇒ I = E / r.'],frame:icc},
  {title:'Rendement d’un régulateur',kind:'num',html:v=>`<p>Un régulateur linéaire abaisse ${fr(v.Ue,1)} V en 3,3 V pour un courant de 0,20 A.</p>`,q:'Rendement (en %) ?',u:'%',a:v=>3.3/v.Ue*100,tol:.01,hints:['Le même courant traverse l’entrée et la sortie : η = U_s / U_e.'],frame:rend},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Modéliser une source réelle par E et r.</li><li>Calculer la tension sous charge et le courant de court-circuit.</li><li>Calculer un rendement.</li></ul></div><p>Dans <b>Manipuler</b>, caractérise une pile.</p>`,frame:p=>carac(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Modéliser une source réelle par E et r.</li><li>Calculer la tension sous charge et le courant de court-circuit.</li><li>Calculer un rendement.</li></ul></div><p>Dans <b>Manipuler</b>, caractérise une pile.</p>`,frame:p=>carac(1)}]};
 
-/* paillasse : caractéristique d'une pile */
+/* paillasse : caractéristique d’une pile */
 const RH=[100,47,22,10,6.8,4.7,3.3,2.2];
-const DEF={title:'Caractériser une pile : E et r',kick:'Paillasse virtuelle · modèle de Thévenin',
+const DEF={title:'Caractériser une pile : E et r',kick:'Paillasse virtuelle : modèle de Thévenin',
 mission(){return{E:RND(4.3,4.7,2),r:RND(.8,2.2,2),Rc:PICK([3,4,5])}},
 objs(){return[]},
 init(){return{pts:[],k:0,ans:{}}},
@@ -55,5 +55,5 @@ window.CHAP={num:2,level:'bts',drill:'bts-elec02',chip:'2',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'alim',label:'Limiter le courant',type:'slides',kick:'Animation',slides:[{title:'Limite à 1 A',dur:7,html:'<p>La charge de 8 Ω demande 0,625 A : la limite n’est pas atteinte (CV).</p>',frame:p=>alim(p,1)},{title:'Limite à 0,2 A',dur:7,html:'<p>La limite est atteinte : l’alimentation passe en CC et sa tension baisse à 1,6 V.</p>',frame:p=>alim(p,.2)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

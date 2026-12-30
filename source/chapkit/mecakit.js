@@ -1,4 +1,4 @@
-/* Mécanismes réactionnels animés : atomes, doublets non liants, charges, flèches courbes, passage d'un état au suivant */
+/* Mécanismes réactionnels animés : atomes, doublets non liants, charges, flèches courbes, passage d’un état au suivant */
 const MECA=window.MECA=window.MECA||(()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),sg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t<.5?2*t*t:1-2*(1-t)*(1-t),lp_=(a,b,k)=>a+(b-a)*k;
 const ARC='light-dark(#b0391b,#ff8f70)',INK='var(--ink)';
@@ -55,7 +55,7 @@ function scene(o,p){let s=title(o.title,o.sub);const N=(o.arrows||[]).length,k=e
 /* plusieurs étapes à la suite dans une seule diapo */
 function play(list,p,o={}){const n=list.length,i=Math.min(n-1,Math.floor(p*n)),q=p*n-i;const st=list[i];
   return scene({...st,title:(o.prefix||'')+st.title,tag:st.tag},Math.min(1,q*1.05))}
-/* chaîne d'actes élémentaires : cases en serpentin */
+/* chaîne d’actes élémentaires : cases en serpentin */
 function chain(o,p){let s=title(o.title,o.sub);const pos=[[82,145],[300,145],[518,145],[518,295],[300,295],[82,295]],W=140,H=70;const it=o.items;
   const ap=i=>o.static?1:sg(p,i*.12,i*.12+.09);
   for(let i=0;i<it.length-1;i++){const op=ap(i+1);if(op<=0)continue;const[a,b]=[pos[i],pos[i+1]];let x1,y1,x2,y2;
@@ -98,12 +98,12 @@ const S4=MECA.S(A4,B4);
 const A5=up(A4,{C:{ch:null,lac:null},O2:{lp:[0,90]},H2:{x:345,y:345,ch:'+',chA:-60,lac:180}});
 const S5=MECA.S(A5,[...B4.filter(b=>!(b[0]==='O2'&&b[1]==='H2')).map(b=>b[0]==='C'&&b[1]==='O2'?['C','O2',2]:b)]);
 const steps=[
- {title:'Étape 1 · protonation',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:0},t:{at:'Hp'},c:-30}],tag:'l’acide est protoné'},
- {title:'Étape 1 bis · forme carbocation',sub:'écriture mésomère de la même entité',A:S1,B:S1m,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'le carbone porte une lacune : site accepteur'},
- {title:'Étape 2 · addition de l’alcool',sub:'le doublet de O (alcool) comble la lacune du carbone',A:S1a,B:S2,arrows:[{f:{lp:'O3',a:90},t:{at:'C'},c:-60}],tag:'intermédiaire réactionnel tétraédrique'},
- {title:'Étape 3 · prototropie',sub:'un ion H⁺ passe d’un oxygène à l’autre',A:S2,B:S3,arrows:[{f:{lp:'O1',a:0},t:{at:'H3'},c:-40},{f:{b:['O3','H3']},t:{at:'O3'},c:18}],tag:'un bon groupe partant se forme : H₂O'},
- {title:'Étape 4 · départ d’une molécule d’eau',sub:'le doublet de la liaison C−O part avec l’oxygène',A:S3,B:S4,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-26}],tag:'carbocation + eau'},
- {title:'Étape 5 · déprotonation',sub:'C=O se reforme, H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{lp:'O2',a:180},t:{at:'C'},c:-30},{f:{b:['O2','H2']},t:{at:'O2'},c:24}],tag:'ester + H⁺ (régénéré)'}];
+ {title:'Étape 1 : protonation',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:0},t:{at:'Hp'},c:-30}],tag:'l’acide est protoné'},
+ {title:'Étape 1 bis : forme carbocation',sub:'écriture mésomère de la même entité',A:S1,B:S1m,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'le carbone porte une lacune : site accepteur'},
+ {title:'Étape 2 : addition de l’alcool',sub:'le doublet de O (alcool) comble la lacune du carbone',A:S1a,B:S2,arrows:[{f:{lp:'O3',a:90},t:{at:'C'},c:-60}],tag:'intermédiaire réactionnel tétraédrique'},
+ {title:'Étape 3 : prototropie',sub:'un ion H⁺ passe d’un oxygène à l’autre',A:S2,B:S3,arrows:[{f:{lp:'O1',a:0},t:{at:'H3'},c:-40},{f:{b:['O3','H3']},t:{at:'O3'},c:18}],tag:'un bon groupe partant se forme : H₂O'},
+ {title:'Étape 4 : départ d’une molécule d’eau',sub:'le doublet de la liaison C−O part avec l’oxygène',A:S3,B:S4,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-26}],tag:'carbocation + eau'},
+ {title:'Étape 5 : déprotonation',sub:'C=O se reforme, H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{lp:'O2',a:180},t:{at:'C'},c:-30},{f:{b:['O2','H2']},t:{at:'O2'},c:24}],tag:'ester + H⁺ (régénéré)'}];
 const chainO={title:'Le mécanisme de l’estérification',sub:'5 actes élémentaires',items:['acide\ncarboxylique','acide protoné\n(carbocation)','intermédiaire\ntétraédrique','après\nprototropie','carbocation\n+ eau','ester\n+ eau'],
   steps:[{t:'+ H⁺'},{t:'+ R′−OH'},{t:'prototropie'},{t:'− H₂O'},{t:'− H⁺'}],inter:[1,2,3,4]};
 return{S0,S1,S1m,S1a,S2,S3,S4,S5,steps,chain:chainO}})();
@@ -128,7 +128,7 @@ const sn1b={title:'Deux étapes · 2 : HO⁻ attaque le carbocation',sub:'(CH₃
 return{sn2,sn1a,sn1b}})();
 window.SUBST=SUBST;
 
-/* ===== Diapos prêtes à l'emploi ===== */
+/* ===== Diapos prêtes à l’emploi ===== */
 const MECASL=window.MECASL||(()=>{const sc=o=>p=>MECA.scene(o,p),E=ESTER,X=SUBST;
 const stepHTML=[
  `<p>L’acide sulfurique est modélisé par H⁺. Un doublet non liant de l’oxygène du groupe C=O (<b>site donneur</b>) se lie à l’ion H⁺, qui porte une lacune (<b>site accepteur</b>).</p><p>L’oxygène porte alors une charge ⊕.</p>`,
@@ -155,8 +155,8 @@ const qEster=[
  Q('Le sens de la flèche','À l’étape 2, la flèche courbe qui forme la liaison C−O part…',['du doublet non liant de l’oxygène de l’alcool vers le carbone','du carbone vers l’oxygène de l’alcool','de l’hydrogène de l’alcool vers le carbone'],0,[,'Une flèche courbe part d’un doublet (site donneur), jamais d’un atome pauvre en électrons.','L’hydrogène n’a pas de doublet non liant.'],['Une flèche part toujours d’un site donneur : un doublet.'],stat(E.steps[2]),'<p>La flèche de l’étape 2 est tracée.</p>'),
  Q('Un intermédiaire ?','Laquelle de ces espèces n’est PAS un intermédiaire réactionnel ?',['L’acide protoné (étape 1)','L’intermédiaire tétraédrique (étape 2)','L’ester (étape 5)'],2,['Il est formé à l’étape 1 puis consommé à l’étape 2 : c’est un intermédiaire.','Il est formé puis consommé : c’est un intermédiaire.'],['Un intermédiaire est formé puis consommé : il n’apparaît pas dans le bilan.'],chainFrame({static:1})),
  Q('D’où vient l’oxygène ?','L’oxygène qui relie les deux chaînes carbonées dans l’ester vient…',['de l’alcool','du groupe OH de l’acide','de l’eau'],0,[,'Le groupe OH de l’acide part avec l’eau à l’étape 4.','L’eau est un produit, elle ne fournit pas d’atome à l’ester.'],['Suis l’oxygène en bleu au fil des étapes.'],()=>MECA.scene(E.steps[5],1),'<p>Dans l’animation, l’oxygène de l’alcool est en bleu.</p>')];
-const endE={title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs.</li><li>Tracer et lire une flèche courbe.</li><li>Reconnaître actes élémentaires, intermédiaires et catalyseur.</li><li>Décrire le mécanisme de l’estérification.</li></ul></div>`,frame:chainFrame({static:1})};
-/* onglet complet de l'estérification (Terminale spé ch. 12, STL synthèses) */
+const endE={title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs.</li><li>Tracer et lire une flèche courbe.</li><li>Reconnaître actes élémentaires, intermédiaires et catalyseur.</li><li>Décrire le mécanisme de l’estérification.</li></ul></div>`,frame:chainFrame({static:1})};
+/* onglet complet de l’estérification (Terminale spé ch. 12, STL synthèses) */
 const esterTab={id:'mecanisme',label:'Mécanisme de l’estérification',type:'slides',kick:'Mécanisme',slides:[
  {title:'Une équation, plusieurs étapes',dur:9,html:`<p>L’équation R−COOH + R′−OH ⇄ R−COO−R′ + H₂O ne dit pas <b>comment</b> les liaisons se font et se défont.</p><p>Le <b>mécanisme réactionnel</b> décrit la suite des <b>actes élémentaires</b> réellement subis par les entités. En catalyse acide, il en compte cinq.</p>`,frame:chainFrame()},
  {title:'Les sites donneurs et accepteurs',dur:9,html:`<p>Un <b>site donneur</b> de doublet est riche en électrons : doublet non liant, liaison multiple, charge −.</p><p>Un <b>site accepteur</b> est pauvre en électrons : atome δ+ (C lié à O, plus électronégatif), charge +.</p>`,frame:siteFrame},
@@ -177,7 +177,7 @@ const notionsTab={id:'mecanisme',label:'Mécanisme réactionnel',type:'slides',k
  Q('Le sens de la flèche','Dans l’attaque de HO⁻ sur le carbone, la flèche part…',['du doublet non liant de l’oxygène vers le carbone','du carbone vers l’oxygène','du chlore vers l’oxygène'],0,[,'Le carbone δ+ est accepteur : la flèche y arrive, elle n’en part pas.','Le chlore n’intervient pas dans cette liaison.'],['La flèche va du donneur vers l’accepteur.'],stat(X.sn2,.3)),
  Q('Intermédiaire ou catalyseur ?','Le carbocation (CH₃)₃C⁺ est…',['un intermédiaire réactionnel : formé puis consommé','un catalyseur : consommé puis régénéré','un réactif'],0,[,'Un catalyseur est d’abord consommé puis régénéré ; le carbocation est d’abord formé puis consommé.','Il n’est pas présent au départ.'],['Est-il présent au début ? à la fin ?'],stat(X.sn1a,1)),
  Q('Le catalyseur','Dans le mécanisme de l’estérification, l’ion H⁺ est…',['un intermédiaire réactionnel','un catalyseur','un produit'],1,['Un intermédiaire est formé puis consommé : H⁺ est consommé puis régénéré.',,'Il est libéré à la fin, mais il avait été consommé au début.'],['Où H⁺ intervient-il, où est-il libéré ?'],catFrame),
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer équation de réaction et mécanisme.</li><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître un acte élémentaire, un intermédiaire réactionnel, un catalyseur.</li></ul></div>`,frame:chainFrame({static:1})}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer équation de réaction et mécanisme.</li><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître un acte élémentaire, un intermédiaire réactionnel, un catalyseur.</li></ul></div>`,frame:chainFrame({static:1})}]};
 /* onglet STL SPCL : substitutions (SN2, SN1) + estérification */
 const stlTab={id:'mecanim',label:'Mécanismes animés',type:'slides',kick:'Mécanisme',slides:[
  {title:'La flèche courbe',dur:9,html:`<p>Une flèche courbe représente le déplacement d’un doublet d’électrons, d’un <b>site donneur</b> (doublet non liant, liaison, charge −) vers un <b>site accepteur</b> (δ+, charge +).</p>`,frame:siteFrame},

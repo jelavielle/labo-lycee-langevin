@@ -1,6 +1,6 @@
 {
 const Chem={};
-/* pH d'un mélange acide HA (Ca, Va, pKa) + soude (Cb, Vb) + eau Vw — volumes en mL */
+/* pH d’un mélange acide HA (Ca, Va, pKa) + soude (Cb, Vb) + eau Vw — volumes en mL */
 Chem.pH=function({Ca,Va,pKa,Cb,Vb,Vw=0}){const V=Va+Vb+Vw,ca=Ca*Va/V,cb=Cb*Vb/V,Ka=10**-pKa,Kw=1e-14;
   const f=h=>cb+h-Kw/h-ca*Ka/(Ka+h);let lo=-14,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2;f(10**m)>0?hi=m:lo=m}return-(lo+hi)/2};
 Chem.noise=(s)=>s*(Math.random()+Math.random()+Math.random()-1.5)*1.15;
@@ -53,7 +53,7 @@ ${probe?`<path d="M268 330V130" class="w" style="stroke-width:7;stroke-linecap:b
       if(els.mtr)els.mtr.textContent=S.meter||'—'}};
 };
 
-/* pH d'une solution d'acide (type 'a') ou de base (type 'b') de concentration c, couple de pKa donné ; fort si pKa null */
+/* pH d’une solution d’acide (type 'a') ou de base (type 'b') de concentration c, couple de pKa donné ; fort si pKa null */
 Chem.pHsol=function(c,type,pKa){const Kw=1e-14,Ka=pKa==null?(type==='a'?1e4:1e-18):10**-pKa;
   const f=type==='a'?h=>h-Kw/h-c*Ka/(Ka+h):h=>h+c*h/(h+Ka)-Kw/h;let lo=-15,hi=1;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(10**m)>0?hi=m:lo=m}return-(lo+hi)/2};
 Chem.F=96500;

@@ -28,11 +28,11 @@ const EXO={vars:()=>({R:PICK([1,2.2,4.7,10]),C:PICK([10,22,47,100]),H:PICK([.5,.
  {title:'Gain en décibels',kind:'num',html:v=>`<p>La transmittance vaut H = ${fr(v.H,2)}.</p>`,q:'Gain G (en dB) ?',u:'dB',a:v=>20*Math.log10(v.H),tol:.02,hints:['G = 20 log H : il est négatif si H < 1.'],frame:gain},
  {title:'Loin de la coupure',kind:'num',html:v=>`<p>Passe-bas du 1er ordre ; on se place à f = ${v.k} f<sub>c</sub>.</p>`,q:'Gain approximatif (en dB) ?',u:'dB',a:v=>-20*Math.log10(v.k),tol:.03,hints:['Pente −20 dB par décade : une décade = fréquence × 10.'],frame:p=>bodePB(1)},
  {title:'Choisir un filtre',kind:'choice',html:`<p>Un capteur de température délivre une tension lentement variable, perturbée par un bruit à 50 Hz et au-delà.</p>`,q:'Quel filtre placer avant le CAN ?',opts:['Un passe-bas de fréquence de coupure de l’ordre du hertz.','Un passe-haut de fréquence de coupure 1 kHz.','Un passe-bande centré sur 50 Hz.','Aucun filtre.'],a:0,why:[,'Il supprimerait le signal utile.','Il garderait justement le bruit.','Le bruit serait conservé.'],hints:['Le signal utile est très basse fréquence.'],frame:p=>filtre(1)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une fréquence de coupure et un gain en dB.</li><li>Lire et tracer un diagramme de Bode.</li><li>Choisir le type de filtre adapté.</li></ul></div><p>Dans <b>Manipuler</b>, relève un diagramme de Bode.</p>`,frame:p=>bodePB(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une fréquence de coupure et un gain en dB.</li><li>Lire et tracer un diagramme de Bode.</li><li>Choisir le type de filtre adapté.</li></ul></div><p>Dans <b>Manipuler</b>, relève un diagramme de Bode.</p>`,frame:p=>bodePB(1)}]};
 
 /* paillasse : relevé de Bode, identification de C */
 const FQ=[20,50,100,200,500,1000,2000,5000,1e4,2e4,5e4];
-const DEF={title:'Relever le diagramme de Bode d’un filtre',kick:'Paillasse virtuelle · GBF, oscilloscope, échelle log',
+const DEF={title:'Relever le diagramme de Bode d’un filtre',kick:'Paillasse virtuelle : GBF, oscilloscope, échelle log',
 mission(){return{C:PICK([22,33,47,68,100,150]),R:4700,hp:PICK([0,1])}},
 objs(){return[]},
 init(){return{k:5,pts:[],ans:{}}},
@@ -53,5 +53,5 @@ window.CHAP={num:10,level:'bts',drill:'bts-sig03',chip:'10',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'bruit',label:'Filtrer un bruit',type:'slides',kick:'Animation',slides:[{title:'Un signal bruité',dur:10,html:'<p>Un signal utile à 100 Hz, perturbé par un bruit à 3 kHz, traverse un passe-bas de fréquence de coupure 300 Hz.</p>',frame:p=>filtre(p)},{title:'Coupure trop haute',dur:9,html:'<p>Avec f<sub>c</sub> = 3 kHz, le bruit passe presque intégralement.</p>',frame:p=>filtre(p,3000)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

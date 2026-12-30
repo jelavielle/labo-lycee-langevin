@@ -22,7 +22,7 @@ const BK={
  I(x,y,dir,lab,c=C3){const a={r:0,l:Math.PI,u:-Math.PI/2,d:Math.PI/2}[dir];const h=9;return`<path d="M${x+h*Math.cos(a)} ${y+h*Math.sin(a)}L${x-h*Math.cos(a-.6)} ${y-h*Math.sin(a-.6)}L${x-h*Math.cos(a+.6)} ${y-h*Math.sin(a+.6)}z" style="fill:${c}"/>`+T(x+(dir==='u'||dir==='d'?14:0),y+(dir==='u'||dir==='d'?5:-12),lab,{s:15,b:1,c,a:dir==='u'||dir==='d'?'start':'middle'})},
  box(x,y,w,h,t1,t2,c=ACC,fill='var(--acc-soft)'){return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:${fill};stroke:${c};stroke-width:2"/>`+T(x+w/2,y+h/2+(t2?-4:5),t1,{s:14,b:1})+(t2?T(x+w/2,y+h/2+16,t2,{s:12,c:MUT}):'')},
  chain(B,y,p,w=100,gap=18,x0){const n=B.length,W=n*w+(n-1)*gap,X=x0!==undefined?x0:(600-W)/2;let s='';B.forEach((b,i)=>{if(p<i/(n+1))return;const x=X+i*(w+gap);s+=BK.box(x,y,w,64,b[0],b[1],b[2]||ACC,b[3]);if(i)s+=arrow(x-gap,y+32,x-2,y+32,INK)});return s},
- /* écran d'oscilloscope : tr=[{f:t=>V, vd:V par div, c, off:div}] ; td : s par div */
+ /* écran d’oscilloscope : tr=[{f:t=>V, vd:V par div, c, off:div}] ; td : s par div */
  osc(x,y,w,h,tr,td,p=1,o={}){const nx=10,ny=8,dx=w/nx,dy=h/ny;let s=`<rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="10" style="fill:#1b2430"/><rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:#0f1a14"/>`;
   for(let i=1;i<nx;i++)s+=`<line x1="${x+i*dx}" y1="${y}" x2="${x+i*dx}" y2="${y+h}" style="stroke:#2f4a3a;stroke-width:${i===5?1.6:1}"/>`;for(let j=1;j<ny;j++)s+=`<line x1="${x}" y1="${y+j*dy}" x2="${x+w}" y2="${y+j*dy}" style="stroke:#2f4a3a;stroke-width:${j===4?1.6:1}"/>`;
   const id='cl'+Math.random().toString(36).slice(2,8);s+=`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`;
@@ -39,11 +39,11 @@ const BK={
   if(o.pts)o.pts.forEach(([f,g])=>{s+=`<circle cx="${X(f)}" cy="${Y(g)}" r="5" style="fill:${C3}"/>`});
   return s+'</g>'},
  bx(x,w,f0,f1,f){return x+(Math.log10(f)-Math.log10(f0))/(Math.log10(f1)-Math.log10(f0))*w},
- /* spectre d'amplitude : lines=[[f,A]] */
+ /* spectre d’amplitude : lines=[[f,A]] */
  spec(x,y,w,h,lines,fmax,amax,p=1,o={}){const X=f=>x+f/fmax*w,Y=a=>y+h-a/amax*h;let s=`<line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" style="stroke:${INK};stroke-width:1.6"/><line x1="${x}" y1="${y+h}" x2="${x}" y2="${y}" style="stroke:${INK};stroke-width:1.6"/>`+T(x+w,y+h+34,o.xl||'f',{s:13,b:1,a:'end'})+T(x,y-8,o.yl||'amplitude',{s:13,b:1,a:'start'});
   (o.tx||[]).forEach(f=>{s+=T(X(f),y+h+16,o.txl?o.txl(f):String(f),{s:12,c:MUT})});
   lines.forEach(([f,a],i)=>{if(p<i/lines.length)return;s+=`<line x1="${X(f)}" y1="${y+h}" x2="${X(f)}" y2="${Y(a)}" style="stroke:${o.c||ACC};stroke-width:6;stroke-linecap:round"/>`});return s},
- /* plaque d'essai stylisée */
+ /* plaque d’essai stylisée */
  board(x,y,w,h){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:#f4efe4;stroke:#c9bfa8;stroke-width:2"/>`;for(let i=0;i<w/14-1;i++)for(let j=0;j<h/14-1;j++)if(j%6)s+=`<rect x="${x+10+i*14}" y="${y+10+j*14}" width="4" height="4" style="fill:#cfc5ae"/>`;return s},
  /* multimètre compact */
  dmm(x,y,val,unit,mode='V',c='#f2c94c'){return`<rect x="${x}" y="${y}" width="120" height="150" rx="14" style="fill:${c};stroke:${INK};stroke-width:2"/><rect x="${x+12}" y="${y+14}" width="96" height="44" rx="4" style="fill:#cfe3c8;stroke:${INK}"/>`+T(x+100,y+46,val,{s:22,b:1,c:'#222',a:'end'})+T(x+60,y+80,unit,{s:14,b:1,c:'#222'})+`<circle cx="${x+60}" cy="${y+112}" r="20" style="fill:#333"/>`+T(x+60,y+117,mode,{s:13,b:1,c:'#fff'})}

@@ -20,7 +20,7 @@ function poids(p){let s='';[['Terre',9.81,'#7fb0de',130],['Lune',1.62,'#cfcfcf',
 /* 5. gravitation */
 function gravit(p){const d=lerp(360,160,ease(seg(p,0,.7)));const A=[300-d/2,210],B=[300+d/2,210];const F=Math.min(150,30*(360/d)**2/3);let s=`<circle cx="${A[0]}" cy="${A[1]}" r="34" style="fill:#7fb0de"/><circle cx="${B[0]}" cy="${B[1]}" r="20" style="fill:#cfcfcf"/>`;
   s+=arrow(A[0]+34,210,A[0]+34+F*.5,210,'var(--energie)')+arrow(B[0]-20,210,B[0]-20-F*.5,210,'var(--energie)');s+=T(300,80,'F = G m_{A} m_{B} ÷ d²',{s:22,b:1});s+=T(300,320,'d = '+fr(d/100,1)+' unités',{s:14,c:'var(--mut)'});if(p>.75)s+=T(300,360,'d divisée par 2 : F multipliée par 4',{s:15,b:1,c:'var(--acc-ink)'});return s}
-/* 6. principe d'inertie */
+/* 6. principe d’inertie */
 function inertie(p){let s=`<rect x="20" y="260" width="560" height="14" style="fill:#dbe9f4;stroke:var(--line)"/>`;for(let i=0;i<8;i++){if(i/8>p)continue;const x=50+i*68;s+=`<rect x="${x-18}" y="242" width="36" height="18" rx="5" style="fill:var(--ink);opacity:${i===Math.min(7,Math.floor(p*8))?1:.25}"/>`}
   if(p>.3)s+=arrow(300,242,300,190,'var(--matiere)')+T(312,198,'R⃗',{s:15,b:1,c:'var(--matiere)',a:'start'})+arrow(300,251,300,310,'var(--mouvement)')+T(312,308,'P⃗',{s:15,b:1,c:'var(--mouvement)',a:'start'});
   if(p>.6)s+=T(300,90,'les forces se compensent',{s:17,b:1});if(p>.8)s+=T(300,120,'→ mouvement rectiligne uniforme (ou immobilité)',{s:15,b:1,c:'var(--acc-ink)'});return s}
@@ -40,12 +40,12 @@ const EXO={kick:'Exercice',vars:()=>({m:PICK([.5,2,5,12,60,75]),astre:PICK([['la
  {title:'Terre et Lune',kind:'num',html:`<p>m<sub>Terre</sub> = 5,97 × 10²⁴ kg ; m<sub>Lune</sub> = 7,35 × 10²² kg ; d = 3,84 × 10⁸ m ; G = 6,67 × 10⁻¹¹ N·m²·kg⁻².</p>`,q:'Valeur de la force exercée par la Terre sur la Lune (écris par exemple 2,0×10^20) ?',u:'N',a:6.67e-11*5.97e24*7.35e22/3.84e8/3.84e8,tol:.02,hints:['F = G m<sub>A</sub> m<sub>B</sub> / d².'],frame:gravit},
  {title:'Actions réciproques',kind:'choice',html:`<p>La Terre attire la Lune avec la force calculée.</p>`,q:'La Lune attire-t-elle la Terre ?',opts:['oui, avec une force de même valeur','oui, mais avec une force beaucoup plus faible','non'],a:0,hints:['Principe des actions réciproques.'],frame:reciproque},
  {title:'Principe d’inertie',kind:'choice',html:`<p>Un parachutiste descend à vitesse constante, en ligne droite.</p>`,q:'Les forces qui s’exercent sur lui :',opts:['se compensent','ne se compensent pas'],a:0,frame:inertie},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Modéliser une action par une force.</li><li>Calculer un poids et une force gravitationnelle.</li><li>Utiliser le principe d’inertie.</li></ul></div><p>Dans <b>Manipuler</b>, mesure g au dynamomètre.</p>`,frame:poids}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Modéliser une action par une force.</li><li>Calculer un poids et une force gravitationnelle.</li><li>Utiliser le principe d’inertie.</li></ul></div><p>Dans <b>Manipuler</b>, mesure g au dynamomètre.</p>`,frame:poids}]};
 
 /* paillasse : dynamomètre et masses marquées */
 const MASSES=[50,100,200,500];
-const DEF={views:[{id:'graph',t:()=>'📈 P = f(m)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,12],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'m (kg)','P (N)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8,10,12]}).svg}],
-title:'Mesurer l’intensité de la pesanteur',kick:'Paillasse virtuelle · dynamomètre',
+const DEF={views:[{id:'graph',t:()=>'P = f(m)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,12],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'m (kg)','P (N)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8,10,12]}).svg}],
+title:'Mesurer l’intensité de la pesanteur',kick:'Paillasse virtuelle : dynamomètre',
 mission(){return{g:PICK([9.81,9.78,9.83])}},
 init(){return{hung:[],pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> accroche des masses marquées au dynamomètre, relève le poids P pour plusieurs masses, puis détermine l’<b>intensité de la pesanteur g</b> du laboratoire (P = m g).</p>`,
@@ -59,7 +59,7 @@ draw(S,M,E){const m=DEF.m(S);const P=m*M.g;let s=`<rect x="200" y="20" width="20
 controls(S,M){return[{label:'Accrocher',items:MASSES.map(g=>({t:'+ '+g+' g',a:'h'+g})).concat([{t:'Tout décrocher',a:'clr'}])},{label:'Mesures',items:[{t:'Noter (m ; P)',a:'note'}]},{label:'Résultat',items:[{inp:'g',ph:'g =',u:'N/kg'},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){if(a[0]==='h'){const g=+a.slice(1);if(DEF.m(S)+g/1000>1.01)return E.err('Attention : le dynamomètre est gradué jusqu’à 10 N. Ne le surcharge pas.','over');S.hung.push(g);return true}
   if(a==='clr'){S.hung=[];return true}if(a==='note'){const m=DEF.m(S);if(!m)return E.say('Accroche d’abord une masse.');if(S.pts.some(q=>Math.abs(q[0]-m)<1e-9))return E.say('Déjà noté.');S.pts.push([m,Math.round(m*M.g*100)/100]);return true}
-  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 mesures.');const g=E.inp('g');S.ans.g=g;S.ans.ok=E.cmp(g,M.g,Math.abs(g-M.g)<=.1);return S.ans.ok?E.ok('Bravo : g ≈ '+fr(M.g,2)+' N/kg (pente de la droite P = f(m)).'):E.err('g = P / m, avec m en kg : c’est la pente de la droite.','g')}},
+  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 mesures.');const g=E.inp('g');S.ans.g=g;S.ans.ok=E.cmp(g,M.g,Math.abs(g-M.g)<=.1);return S.ans.ok?E.ok('Exact : g ≈ '+fr(M.g,2)+' N/kg (pente de la droite P = f(m)).'):E.err('g = P / m, avec m en kg : c’est la pente de la droite.','g')}},
 hint(S,M){if(S.pts.length<3)return 'Accroche différentes masses et note (m ; P) à chaque fois.';return 'g = P / m (m en kg).'},
 bilan(S,M,E){return{items:[[S.pts.length>=3,'Au moins 3 mesures'],[!E.has('over'),'Dynamomètre non surchargé'],[!!S.ans.ok,'Intensité de la pesanteur trouvée','g = '+fr(M.g,2)+' N/kg']],html:'<p class="small">P est proportionnel à m : la droite passe par l’origine.</p>'}},
 demo:[['a','h100'],['a','note'],['a','h200'],['a','note'],['a','h500'],['a','note'],['i','g',(S,M)=>fr(M.g,2)],['a','check']]};
@@ -67,5 +67,5 @@ demo:[['a','h100'],['a','note'],['a','h200'],['a','note'],['a','h500'],['a','not
 window.CHAP={num:4,level:'seconde',chip:'4',theme:'mouvement',themeName:'Seconde · Mouvement et interactions',title:'Modéliser une action mécanique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

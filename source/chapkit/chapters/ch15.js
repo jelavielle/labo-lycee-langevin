@@ -24,7 +24,7 @@ const EXO={kick:'Exercice guidé',vars:()=>({f1:PICK([40,50,60,80,100,120]),f2:P
  {title:'Un astre',kind:'num',html:v=>`<p>Lunette : f′₁ = ${v.f1} cm ; f′₂ = ${v.f2} cm. Diamètre apparent d’un astre à l’œil nu : α = ${FR(v.al,2)}°.</p>`,q:'Sous quel angle le voit-on dans la lunette ?',u:'°',a:v=>v.al*v.f1/v.f2,tol:.02,hints:['α′ = G × α.'],frame:p=>lunette(p)},
  {title:'Grossir davantage',kind:'choice',html:v=>`<p>On dispose d’un oculaire de ${FR(v.f3,v.f3%1?1:0)} cm.</p>`,q:v=>`Avec l’objectif de ${v.f1} cm, le grossissement devient…`,opts:v=>[FR(v.f3/v.f1,2),FR(v.f1/v.f3,1),FR(v.f1+v.f3,1)],a:1,frame:p=>lunette(p)},
  {title:'L’image finale',kind:'choice',html:`<p>Observe le sens des rayons émergents.</p>`,q:'L’image vue dans la lunette est…',opts:['droite','renversée'],a:1,frame:p=>lunette(p)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Construire la marche des rayons dans une lunette.</li><li>Régler une lunette afocale.</li><li>Calculer et utiliser le grossissement.</li></ul></div>`,frame:p=>lunette(p)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Construire la marche des rayons dans une lunette.</li><li>Régler une lunette afocale.</li><li>Calculer et utiliser le grossissement.</li></ul></div>`,frame:p=>lunette(p)}]};
 window.CHAP={num:15,theme:'ondes',themeName:'Ondes et signaux',title:'Lunette astronomique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'banc',label:'Régler une lunette',type:'slides',kick:'Animation',slides:SL_B},

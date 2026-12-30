@@ -1,5 +1,5 @@
 {
-/* Première spécialité · Chapitre 10 · Mouvement d'un système */
+/* Première spécialité · Chapitre 10 · Mouvement d’un système */
 const {t:T,arrow,bubble,ease,seg,lerp}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const sb=j=>String(j).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]);
@@ -36,7 +36,7 @@ function somme(p,F=[[110,-30],[-40,-90],[-70,120]]){let s='';const O=[200,220];s
   let c=[420,150];if(p>.25)F.forEach((f,i)=>{const k=ease(seg(p,.25+i*.15,.4+i*.15));if(k>0){s+=arrow(c[0],c[1],c[0]+f[0]*k,c[1]+f[1]*k,cols[i]);c=[c[0]+f[0]*k,c[1]+f[1]*k]}});
   const R=F.reduce((a,f)=>[a[0]+f[0],a[1]+f[1]],[0,0]);if(p>.8){const z=Math.hypot(R[0],R[1])<4;s+=z?T(470,330,'retour au point de départ : ΣF⃗ = 0⃗',{s:15,b:1,c:'var(--acc-ink)'}):arrow(420,150,420+R[0],150+R[1],'var(--ink)')+T(420+R[0]/2+30,150+R[1]/2,'ΣF⃗',{s:16,b:1})}
   return s}
-/* 6. principe d'inertie : palet sur glace */
+/* 6. principe d’inertie : palet sur glace */
 function inertie(p){let s=`<rect x="20" y="250" width="560" height="16" style="fill:#dbe9f4;stroke:var(--line)"/>`;for(let i=0;i<8;i++){const x=40+i*70*(.3+.7*Math.min(1,p*1.2));if(i/8<=p)s+=`<rect x="${x-18}" y="232" width="36" height="18" rx="5" style="fill:var(--ink);opacity:${i===Math.floor(p*8)?1:.25}"/>`}
   if(p>.3)s+=arrow(300,232,300,180,'var(--matiere)')+T(312,190,'R',{s:15,b:1,c:'var(--matiere)',a:'start'})+arrow(300,241,300,300,'var(--mouvement)')+T(312,298,'P',{s:15,b:1,c:'var(--mouvement)',a:'start'});
   if(p>.6)s+=T(300,90,'R + P = 0 : les forces se compensent',{s:17,b:1});if(p>.8)s+=T(300,120,'→ mouvement rectiligne uniforme : positions équidistantes',{s:15,b:1,c:'var(--acc-ink)'});return s}
@@ -60,7 +60,7 @@ const EXO={kick:'Exercice',vars:()=>{const dt=PICK([.04,.05,.06]),d=PICK([4.2,4.
  {title:'La vitesse en M₃',kind:'num',html:v=>`<p>Sur le document, M₂M₄ mesure <b>${fr(v.d,1)} cm</b>. Échelle : 1 cm sur le document ↔ ${fr(v.ech,1)} m en réalité. Δt = ${fr(v.dt*1000,0)} ms.</p>`,q:'Calcule la valeur de la vitesse v₃.',u:'m·s⁻¹',a:v=>v.v,tol:.03,hints:['Distance réelle : M₂M₄ = '+'longueur × échelle.','v₃ = M₂M₄ / (2Δt), avec Δt en secondes.'],frame:(p,c,v)=>vitesse(p?1:.45)},
  {title:'Le vecteur Δv',kind:'choice',html:`<p>On construit Δv₄ = v₅ − v₃ pour cette balle.</p>`,q:'Quelle est sa direction ?',opts:['horizontal, vers la droite','vertical, vers le bas','tangent à la trajectoire'],a:1,hints:['En chute libre, la seule force est le poids.'],frame:p=>p?deltaV(1):deltaV(.4)},
  {title:'La deuxième loi de Newton',kind:'choice',html:`<p>Un palet glisse sur la glace : poids et réaction du support se compensent.</p>`,q:'Son mouvement est :',opts:['rectiligne uniforme','ralenti','accéléré'],a:0,hints:['ΣF⃗ = 0⃗ ⇔ Δv⃗ = 0⃗.'],frame:p=>inertie(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir un référentiel.</li><li>Calculer et tracer un vecteur vitesse.</li><li>Construire Δv⃗ et le relier à ΣF⃗.</li></ul></div><p>Dans <b>Manipuler</b>, pointe une vidéo et retrouve g.</p>`,frame:p=>newton(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir un référentiel.</li><li>Calculer et tracer un vecteur vitesse.</li><li>Construire Δv⃗ et le relier à ΣF⃗.</li></ul></div><p>Dans <b>Manipuler</b>, pointe une vidéo et retrouve g.</p>`,frame:p=>newton(1)}]};
 
 window.CHAP={num:10,level:'premiere',chip:'10',theme:'mouvement',themeName:'Première spé · Mouvement et interactions',title:'Mouvement d’un système',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},

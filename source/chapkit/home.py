@@ -30,7 +30,7 @@ def acts(page):
     s=open('../site/'+page).read();out=[]
     titles=_re.findall(r"title:'([^']+)',kick:'Paillasse",s);ti=0
     for tid,lab,ty in _re.findall(r"\{id:'([\w-]+)',label:'([^']+)',type:'(\w+)'",s):
-        lab=_re.sub(r'\s*[🖐🎲]','',lab).strip()
+        lab=_re.sub(r'\s*[🖐]','',lab).strip()
         if tid=='alea':continue
         if ty=='slides' and tid!='cours':out.append(('anim','Animation : '+lab,page+'#'+tid))
         elif ty=='exo':out.append(('exo',lab,page+'#'+tid))
@@ -75,7 +75,7 @@ MAN=json.load(open(_MP[0])) if _MP else {}
 def acts_m(page):
     out=[]
     for tid,lab,ty,ti in MAN.get(page,[]):
-        lab=_re.sub(r'\s*[🖐🎲]','',lab).strip()
+        lab=_re.sub(r'\s*[🖐]','',lab).strip()
         if tid=='alea':out.append(('exo','Entraîne-toi : exercices à valeurs aléatoires',page+'#alea'));continue
         if ty=='slides' and tid!='cours':out.append(('anim','Animation : '+lab,page+'#'+tid))
         elif ty=='exo':out.append(('exo',lab,page+'#'+tid))
@@ -279,7 +279,7 @@ summary{{cursor:pointer;padding:12px 0;font-size:15px}}summary small{{color:var(
 ul{{list-style:none;margin:0 0 12px;padding:0}}li a{{display:flex;gap:10px;align-items:baseline;padding:7px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}}li a:hover{{background:var(--soft)}}
 .k{{flex:none;min-width:170px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}}
 </style></head><body><div class="wrap"><a class="back" href="../index.html">← Accueil</a><h1>Atelier Python</h1>
-<p class="lead">Tous les programmes Python du site, rangés par niveau et par chapitre. Chacun s'ouvre dans l'atelier : tu peux le lire, le modifier et l'exécuter directement dans le navigateur, comme dans Thonny, puis télécharger ta version.</p>
+<p class="lead">Tous les programmes Python du site, rangés par niveau et par chapitre. Chacun s’ouvre dans l’atelier : tu peux le lire, le modifier et l’exécuter directement dans le navigateur, comme dans Thonny, puis télécharger ta version.</p>
 <a class="free" href="run.html">▶ Éditeur libre : écrire mon propre programme</a>
 <nav class="lv">{''.join(_nav)}</nav>{''.join(_secs)}</div>
 <script>{open('../chapkit/mobile.js').read()}</script></body></html>"""

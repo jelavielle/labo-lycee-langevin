@@ -48,10 +48,10 @@ const EXO={kick:'Exercice',vars:()=>{const d=PICK([1.02,1.36,1.70,2.04,2.38]),v=
  {title:'La célérité',kind:'num',html:v=>`<p>d = ${fr(v.d,2)} m ; τ = ${fr(v.tau*1000,2)} ms.</p>`,q:'Calcule la célérité du son.',u:'m·s⁻¹',a:340,tol:.02,hints:['v = d / τ, avec τ en secondes.'],frame:(p,c,v)=>retard(1,v.d)},
  {title:'La période',kind:'num',html:v=>`<p>Un haut-parleur émet un son de fréquence f = ${v.f} Hz.</p>`,q:'Quelle est sa période, en ms ?',u:'ms',a:v=>1000/v.f,tol:.01,hints:['T = 1 / f.'],frame:p=>double(1)},
  {title:'La longueur d’onde',kind:'num',html:v=>`<p>f = ${v.f} Hz ; v = 340 m·s⁻¹.</p>`,q:'Calcule la longueur d’onde.',u:'m',a:v=>340/v.f,tol:.01,hints:['λ = v / f.'],frame:p=>lamVT(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer onde transversale et longitudinale.</li><li>Mesurer un retard et calculer une célérité.</li><li>Relier T, f, λ et v.</li></ul></div><p>Dans <b>Manipuler</b>, mesure la longueur d’onde d’ultrasons, comme en TP.</p>`,frame:p=>double(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer onde transversale et longitudinale.</li><li>Mesurer un retard et calculer une célérité.</li><li>Relier T, f, λ et v.</li></ul></div><p>Dans <b>Manipuler</b>, mesure la longueur d’onde d’ultrasons, comme en TP.</p>`,frame:p=>double(1)}]};
 
-/* paillasse : longueur d'onde d'ultrasons à 40 kHz */
-const DEF={title:'Mesurer la longueur d’onde d’ultrasons',kick:'Paillasse virtuelle · ultrasons',
+/* paillasse : longueur d’onde d’ultrasons à 40 kHz */
+const DEF={title:'Mesurer la longueur d’onde d’ultrasons',kick:'Paillasse virtuelle : ultrasons',
 mission(){return{v:PICK([338,340,343,346]),f:40000}},
 init(){return{x:5,marks:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> l’émetteur envoie des ultrasons de fréquence <b>f = 40,0 kHz</b>. Le récepteur R₁ est fixe, R₂ est mobile. Déplace R₂ pour que ses signaux soient <b>en phase</b> avec ceux de R₁, repère plusieurs positions en phase successives, déduis λ, puis la célérité v des ultrasons.</p>`,
@@ -65,7 +65,7 @@ draw(S,M,E){const lam=M.v/M.f*1000;let s=`<rect x="30" y="140" width="40" height
 controls(S,M){return[{label:'Récepteur R₂',items:[{t:'← 1 mm',a:'m1'},{t:'← 0,1',a:'m01'},{t:'0,1 →',a:'p01'},{t:'1 mm →',a:'p1'}]},{label:'Mesures',items:[{t:'Repérer cette position',a:'mark'},{inp:'lam',ph:'λ =',u:'mm'},{inp:'v',ph:'v =',u:'m/s'},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){const lam=M.v/M.f*1000;const st={m1:-1,m01:-.1,p01:.1,p1:1}[a];if(st!=null){S.x=Math.max(0,Math.min(70,Math.round((S.x+st)*10)/10));return true}
   if(a==='mark'){const ph=2*Math.PI*S.x/lam;if(Math.cos(ph)<.99)return E.err('Les signaux ne sont pas en phase : ajuste la position de R₂.','phase');S.marks.push(S.x);return E.ok('Position repérée : x = '+fr(S.x,1)+' mm.')}
-  if(a==='check'){const l=E.inp('lam'),v=E.inp('v');S.ans={l,v};if(S.marks.length<2)return E.say('Repère au moins deux positions en phase (idéalement éloignées de plusieurs λ).');const okl=E.cmp(l,lam,Math.abs(l-lam)<=.04*lam),okv=E.cmp(v,M.v,Math.abs(v-M.v)<=.04*M.v);return okl&&okv?E.ok('Bravo : λ ≈ '+fr(lam,2)+' mm et v = λ f ≈ '+Math.round(M.v)+' m/s.'):E.err(okl?'v = λ × f, avec λ en mètres et f = 40 000 Hz.':'λ = distance entre deux positions en phase consécutives ; mesure plutôt sur 10 λ et divise par 10.','calc')}},
+  if(a==='check'){const l=E.inp('lam'),v=E.inp('v');S.ans={l,v};if(S.marks.length<2)return E.say('Repère au moins deux positions en phase (idéalement éloignées de plusieurs λ).');const okl=E.cmp(l,lam,Math.abs(l-lam)<=.04*lam),okv=E.cmp(v,M.v,Math.abs(v-M.v)<=.04*M.v);return okl&&okv?E.ok('Exact : λ ≈ '+fr(lam,2)+' mm et v = λ f ≈ '+Math.round(M.v)+' m/s.'):E.err(okl?'v = λ × f, avec λ en mètres et f = 40 000 Hz.':'λ = distance entre deux positions en phase consécutives ; mesure plutôt sur 10 λ et divise par 10.','calc')}},
 hint(S,M){if(S.marks.length<1)return 'Déplace R₂ jusqu’à ce que les deux courbes soient superposées (en phase), puis repère la position.';if(S.marks.length<2)return 'Éloigne R₂ en comptant 10 positions en phase successives, et repère la dernière.';return 'λ = (distance entre deux repères) / (nombre de λ entre eux) ; v = λ × f.'},
 bilan(S,M,E){const lam=M.v/M.f*1000;return{items:[[S.marks.length>=2,'Positions en phase repérées'],[!E.has('phase'),'Pas de repère hors phase'],[S.ans.l!=null&&Math.abs(S.ans.l-lam)<=.04*lam,'Longueur d’onde trouvée','λ = '+fr(lam,2)+' mm'],[S.ans.v!=null&&Math.abs(S.ans.v-M.v)<=.04*M.v,'Célérité calculée','v = '+M.v+' m/s']],html:'<p class="small">Mesurer sur 10 λ divise l’incertitude sur λ par 10.</p>'}},
 demo:[['f',(S,M)=>{S.x=0}],['a','mark'],['f',(S,M)=>{S.x=Math.round(10*M.v/M.f*1000*10)/10;S.x=10*M.v/M.f*1000}],['a','mark'],['i','lam',(S,M)=>(M.v/M.f*1000).toFixed(2).replace('.',',')],['i','v',(S,M)=>String(M.v)],['a','check']]};
@@ -73,5 +73,5 @@ demo:[['f',(S,M)=>{S.x=0}],['a','mark'],['f',(S,M)=>{S.x=Math.round(10*M.v/M.f*1
 window.CHAP={num:9,level:'premiere',chip:'9',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Ondes mécaniques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

@@ -1,5 +1,5 @@
 {
-/* BTS Ciel · Électricité · Chapitre 6 · Chaîne d'action : commande MLI */
+/* BTS Ciel · Électricité · Chapitre 6 · Chaîne d’action : commande MLI */
 //@include btskit.js
 function chaineA(p){return BK.chain([['ordre','microcontrôleur'],['préactionneur','transistor, pont en H'],['actionneur','moteur, relais'],['effecteur','roue, ventilateur']],150,p,118,16)+(p>.8?T(300,290,'l’énergie vient de l’alimentation de puissance, l’ordre du microcontrôleur',{s:15,b:1,c:AI}):'')+(p>.55?T(300,100,'information (faible puissance) → énergie (forte puissance)',{s:15,b:1}):'')}
 function mli(p,a=.3,V=12){const X=t=>90+t/3*440,Y=u=>300-u/14*220;let s=plot(90,80,440,220,[0,3],[0,14],[],'t (en périodes)','u (V)',{tx:[0,1,2,3],ty:[0,4,8,12]});let d='';const k=ease(seg(p,0,.55));for(let i=0;i<=600*k;i++){const t=i/600*3,u=(t%1)<a?V:0;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(u).toFixed(1)}s+=`<path d="${d}" style="fill:none;stroke:${ACC};stroke-width:2.5"/>`;
@@ -30,11 +30,11 @@ const EXO={vars:()=>({V:PICK([5,9,12,24]),a:PICK([.2,.25,.4,.6,.75]),f:PICK([490
  {title:'Durée à l’état haut',kind:'num',html:v=>`<p>La fréquence de la MLI est ${v.f} Hz.</p>`,q:'Durée de l’état haut (en µs) ?',u:'µs',a:v=>v.a/v.f*1e6,tol:.01,hints:['T = 1 / f ; t_haut = α T.'],frame:(p,c,v)=>mli(1,v.a,v.V)},
  {title:'Rapport cyclique à programmer',kind:'num',html:v=>`<p>Le moteur doit recevoir ${v.Ur} V en moyenne sous 12 V. La MLI est codée sur ${v.n} bits (valeur 0 à ${2**v.n-1}).</p>`,q:'Valeur numérique à écrire dans le registre ?',a:v=>Math.round(v.Ur/12*(2**v.n-1)),tol:.005,hints:['α = ⟨u⟩ / 12.','Valeur = α × (2ⁿ − 1), arrondie.'],frame:p=>mli(1,.5)},
  {title:'Sécurité du pont en H',kind:'choice',html:`<p>Un pont en H commande un moteur.</p>`,q:'Quelle combinaison est interdite ?',opts:['K1 et K4 fermés.','K2 et K3 fermés.','K1 et K3 fermés.','Tous ouverts.'],a:2,why:['C’est le sens direct.','C’est le sens inverse.',,'Le moteur s’arrête en roue libre.'],hints:['K1 et K3 sont sur la même branche verticale.'],frame:p=>pontH(1)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une chaîne d’action.</li><li>Calculer la valeur moyenne d’une MLI et programmer un rapport cyclique.</li><li>Expliquer le rôle du transistor, de la diode de roue libre et du pont en H.</li></ul></div><p>Dans <b>Manipuler</b>, règle la vitesse d’un ventilateur.</p>`,frame:p=>moteur(1,.6)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une chaîne d’action.</li><li>Calculer la valeur moyenne d’une MLI et programmer un rapport cyclique.</li><li>Expliquer le rôle du transistor, de la diode de roue libre et du pont en H.</li></ul></div><p>Dans <b>Manipuler</b>, règle la vitesse d’un ventilateur.</p>`,frame:p=>moteur(1,.6)}]};
 
 /* paillasse : ventilateur de baie réseau en MLI */
 const FR=[490,1000,4000,10000,25000];
-const DEF={title:'Régler le ventilateur d’une baie réseau',kick:'Paillasse virtuelle · MLI et moteur à courant continu',
+const DEF={title:'Régler le ventilateur d’une baie réseau',kick:'Paillasse virtuelle : MLI et moteur à courant continu',
 mission(){return{n:PICK([1800,2400,3000]),k:250,R0:.4}},
 objs(){return[]},
 init(){return{d:128,fi:0,diode:false,on:false,ans:{}}},
@@ -58,5 +58,5 @@ window.CHAP={num:6,level:'bts',drill:'bts-elec06',chip:'6',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'vitesse',label:'MLI et vitesse',type:'slides',kick:'Animation',slides:[{title:'α = 25 %',dur:7,html:'<p>Valeur moyenne faible : le moteur tourne lentement.</p>',frame:p=>mli(p,.25)+''},{title:'Le moteur à 25 %',dur:6,html:'<p>Vitesse proportionnelle à ⟨u⟩.</p>',frame:p=>moteur(p,.25)},{title:'α = 80 %',dur:7,html:'<p>Valeur moyenne élevée.</p>',frame:p=>mli(p,.8)},{title:'Le moteur à 80 %',dur:6,html:'<p>Le moteur tourne plus de trois fois plus vite.</p>',frame:p=>moteur(p,.8)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

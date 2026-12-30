@@ -25,11 +25,11 @@ const EXO={vars:()=>({U:PICK([3.3,5,12]),I:PICK([.12,.25,.5]),h:PICK([2,8,24]),Q
  {title:'Énergie',kind:'num',html:v=>`<p>Elle fonctionne ${v.h} h par jour.</p>`,q:'Énergie consommée par jour (en Wh) ?',u:'Wh',a:v=>v.U*v.I*v.h,tol:.01,hints:['W = P × Δt avec Δt en heures donne des Wh.'],frame:bilanE},
  {title:'Courant moyen',kind:'num',html:v=>`<p>Un capteur consomme ${v.Ia} mA pendant ${v.ta} s, puis 0,010 mA en veille ; il recommence toutes les ${v.Tp} s.</p>`,q:'Courant moyen (en mA) ?',u:'mA',a:v=>(v.Ia*v.ta+.01*(v.Tp-v.ta))/v.Tp,tol:.02,hints:['I_moy = (I_a t_a + I_v t_v) / T, avec t_v = T − t_a.'],frame:(p,c,v)=>profil(1,v.Ia,v.ta,.01,v.Tp)},
  {title:'Autonomie',kind:'num',html:v=>{const Im=(v.Ia*v.ta+.01*(v.Tp-v.ta))/v.Tp;return`<p>Courant moyen : ${fr(Im,3)} mA. Batterie : ${v.Q} mAh.</p>`},q:'Autonomie (en jours) ?',u:'jours',a:v=>v.Q/((v.Ia*v.ta+.01*(v.Tp-v.ta))/v.Tp)/24,tol:.02,hints:['Δt = Q / I_moy donne des heures ; divise par 24.'],frame:(p,c,v)=>batt(1,v.Q,10)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une puissance, une énergie, un rendement.</li><li>Calculer un courant moyen avec un mode veille.</li><li>Estimer l’autonomie d’un objet sur batterie.</li></ul></div><p>Dans <b>Manipuler</b>, dimensionne un capteur connecté.</p>`,frame:p=>profil(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une puissance, une énergie, un rendement.</li><li>Calculer un courant moyen avec un mode veille.</li><li>Estimer l’autonomie d’un objet sur batterie.</li></ul></div><p>Dans <b>Manipuler</b>, dimensionne un capteur connecté.</p>`,frame:p=>profil(1)}]};
 
-/* paillasse : autonomie d'un capteur LoRa */
+/* paillasse : autonomie d’un capteur LoRa */
 const PER=[10,30,60,120,300,600,900,1800,3600],QS=[1000,2600,3400,6800,13000];
-const DEF={title:'Dimensionner l’alimentation d’un capteur connecté',kick:'Paillasse virtuelle · énergie et autonomie',
+const DEF={title:'Dimensionner l’alimentation d’un capteur connecté',kick:'Paillasse virtuelle : énergie et autonomie',
 mission(){return{days:PICK([180,365,730]),pmax:PICK([600,900]),Ia:PICK([40,45]),ta:PICK([1.2,1.5]),Iv:PICK([.005,.008])}},
 objs(){return[]},
 init(){return{k:2,q:1,ans:{}}},
@@ -50,5 +50,5 @@ window.CHAP={num:5,level:'bts',drill:'bts-elec05',chip:'5',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'veille',label:'Le rôle de la veille',type:'slides',kick:'Animation',slides:[{title:'Une mesure par minute',dur:8,html:'<p>Le courant moyen reste dominé par les émissions.</p>',frame:p=>profil(p,40,2,.01,60)},{title:'Une mesure toutes les 5 minutes',dur:8,html:'<p>Le courant moyen est presque divisé par 5 : l’autonomie est multipliée d’autant.</p>',frame:p=>profil(p,40,2,.01,300)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

@@ -114,13 +114,13 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 <a class="btn" id="dl" href="#">Télécharger le .py</a>
 <label class="btn" for="file">Ouvrir un .py<input type="file" id="file" accept=".py,text/x-python,text/plain"></label></div>
 <div class="wrap">
-<p class="info" id="info">Python tourne directement dans ton navigateur : rien n'est installé ni envoyé. Le premier lancement télécharge Python (environ 25 Mo), ensuite il démarre plus vite.</p>
-<div class="edhead"><b id="fname">programme.py</b><span class="mod" id="mod">modifié</span><button type="button" id="reset" hidden>↺ Revenir au code d'origine</button><span style="flex:1"></span><span><kbd>Ctrl</kbd> + <kbd>Entrée</kbd> exécute · <kbd>Tab</kbd> indente</span></div>
+<p class="info" id="info">Python tourne directement dans ton navigateur : rien n’est installé ni envoyé. Le premier lancement télécharge Python (environ 25 Mo), ensuite il démarre plus vite.</p>
+<div class="edhead"><b id="fname">programme.py</b><span class="mod" id="mod">modifié</span><button type="button" id="reset" hidden>↺ Revenir au code d’origine</button><span style="flex:1"></span><span><kbd>Ctrl</kbd> + <kbd>Entrée</kbd> exécute · <kbd>Tab</kbd> indente</span></div>
 <div class="ed" id="ed"><pre id="gut">1</pre><div class="area"><pre id="hl" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code Python"></textarea></div></div>
 <div id="msg"><span id="mt">Chargement…</span><div id="bar2"><i></i></div></div>
 <div id="stage"></div>
 <div id="out" aria-live="polite"></div>
-<p class="tip">Tu peux modifier le code puis cliquer sur <b>▶ Exécuter</b> : ta version reste enregistrée dans ce navigateur. Les programmes sont écrits pour <b>Thonny</b> : pour les utiliser chez toi ou au lycée, télécharge le fichier et ouvre-le dans Thonny (avec les paquets numpy et matplotlib installés). Dans le site, seuls numpy, matplotlib et scipy sont disponibles. Une boucle qui ne s'arrête jamais bloque la page : recharge-la.</p>
+<p class="tip">Tu peux modifier le code puis cliquer sur <b>▶ Exécuter</b> : ta version reste enregistrée dans ce navigateur. Les programmes sont écrits pour <b>Thonny</b> : pour les utiliser chez toi ou au lycée, télécharge le fichier et ouvre-le dans Thonny (avec les paquets numpy et matplotlib installés). Dans le site, seuls numpy, matplotlib et scipy sont disponibles. Une boucle qui ne s’arrête jamais bloque la page : recharge-la.</p>
 </div>
 <script>
 (()=>{const Q=new URLSearchParams(location.search),F=Q.get('f')||'',R=Q.get('r'),D=(Q.get('d')||'').split('|').filter(Boolean);

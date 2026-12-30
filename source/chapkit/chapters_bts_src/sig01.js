@@ -29,11 +29,11 @@ const EXO={vars:()=>({nd:PICK([4,5,8]),td:PICK([.1,.2,.5,1]),U:PICK([3.3,5,12]),
  {title:'Valeur efficace d’un rectangle',kind:'num',html:v=>`<p>Même signal : 0 V – ${fr(v.U,1)} V, α = ${fr(v.a*100,0)} %.</p>`,q:'Valeur efficace (en V) ?',u:'V',a:v=>v.U*Math.sqrt(v.a),tol:.01,hints:['U_eff = U_max × √α.'],frame:eff},
  {title:'Composante continue',kind:'num',html:v=>`<p>u(t) = ${v.off} + ${v.Um} sin(ωt), en volts.</p>`,q:'Valeur crête à crête (en V) ?',u:'V',a:v=>2*v.Um,tol:.01,hints:['U_max = offset + amplitude ; U_min = offset − amplitude.'],frame:aire},
  {title:'Couplage AC',kind:'choice',html:v=>`<p>On observe u(t) = ${v.off} + ${v.Um} sin(ωt) en couplage AC.</p>`,q:'Qu’affiche l’oscilloscope ?',opts:['Une sinusoïde centrée sur 0 V.','Une tension continue.','Rien.','La même courbe qu’en couplage DC.'],a:0,why:[,'La partie alternative est conservée.','Le signal reste visible.','La composante continue est supprimée.'],hints:['Le couplage AC supprime la valeur moyenne.'],frame:aire},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Mesurer T, f, α, U<sub>cc</sub> à l’oscilloscope.</li><li>Calculer valeur moyenne et valeur efficace.</li><li>Choisir les réglages de l’oscilloscope.</li></ul></div><p>Dans <b>Manipuler</b>, règle un oscilloscope sur un signal inconnu.</p>`,frame:p=>mesures(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Mesurer T, f, α, U<sub>cc</sub> à l’oscilloscope.</li><li>Calculer valeur moyenne et valeur efficace.</li><li>Choisir les réglages de l’oscilloscope.</li></ul></div><p>Dans <b>Manipuler</b>, règle un oscilloscope sur un signal inconnu.</p>`,frame:p=>mesures(1)}]};
 
 /* paillasse : oscilloscope sur un signal inconnu */
 const VD=[.05,.1,.2,.5,1,2,5],TD=[1e-6,2e-6,5e-6,1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3];
-const DEF={title:'Caractériser un signal à l’oscilloscope',kick:'Paillasse virtuelle · oscilloscope numérique',
+const DEF={title:'Caractériser un signal à l’oscilloscope',kick:'Paillasse virtuelle : oscilloscope numérique',
 mission(){const kind=PICK(['pwm','sin']);return{kind,f:PICK([400,800,1250,2000,5000,12500,25000]),U:PICK([3.3,5,12]),a:PICK([.2,.3,.4,.6,.75]),A:PICK([.4,.8,1.5,3]),off:PICK([0,.5,1])}},
 objs(){return[]},
 init(){return{vd:5,td:1e-3,trig:false,ans:{}}},
@@ -56,5 +56,5 @@ window.CHAP={num:8,level:'bts',drill:'bts-sig01',chip:'8',theme:'ondes',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'trigger',label:'Le déclenchement',type:'slides',kick:'Animation',slides:[{title:'Stabiliser l’image',dur:12,html:'<p>Sans déclenchement, chaque balayage commence à un instant quelconque : l’image défile. Le trigger fait démarrer chaque balayage au même point du signal.</p>',frame:trig}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

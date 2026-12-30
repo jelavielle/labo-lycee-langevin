@@ -19,11 +19,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;try{if(window.top!==win
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

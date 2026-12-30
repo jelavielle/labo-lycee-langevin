@@ -1,5 +1,5 @@
 {
-/* Seconde · Chapitre 10 · Circuits électriques et loi d'Ohm */
+/* Seconde · Chapitre 10 · Circuits électriques et loi d’Ohm */
 const {t:T,arrow,bubble,ease,seg,lerp,plot}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const W=(pts,c='var(--ink)')=>`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" style="fill:none;stroke:${c};stroke-width:3"/>`;
@@ -19,7 +19,7 @@ function noeuds(p,I1=.3,I2=.2){let s=W([[60,90],[400,90]])+W([[400,90],[540,60]]
 function mailles(p){let s=W([[80,90],[500,90],[500,290],[80,290],[80,90]])+gen(80,190)+res(230,90)+lamp(500,190)+res(330,290,false,'R₂');
   if(p>.2)s+=T(40,190,'6,0 V',{s:14,b:1,c:'var(--energie)',a:'end'});if(p>.4)s+=T(230,50,'2,5 V',{s:14,b:1,c:'var(--matiere)'});if(p>.55)s+=T(540,190,'1,5 V',{s:14,b:1,c:'var(--matiere)',a:'start'});if(p>.7)s+=T(330,330,'2,0 V',{s:14,b:1,c:'var(--matiere)'});
   if(p>.85)s+=T(300,380,'loi des mailles : 6,0 = 2,5 + 1,5 + 2,0',{s:17,b:1,c:'var(--acc-ink)'});s+=T(300,200,'voltmètre : en dérivation',{s:13,c:'var(--mut)'});return s}
-/* 4. loi d'Ohm */
+/* 4. loi d’Ohm */
 function ohm(p,R=100){const pts=[];for(let i=0;i<=8;i++)pts.push([i,i*R/100]);const Pl=plot(90,40,450,290,[0,9],[0,9],[{pts:pts.slice(0,Math.ceil(ease(seg(p,0,.5))*9)),dots:1,c:'var(--acc)'},...(p>.5?[{pts:[[0,0],[9,9*R/100]],c:'var(--acc)',w:2}]:[])],'I (mA)','U (V)',{tx:[0,3,6,9],ty:[0,3,6,9]});let s=Pl.svg;
   if(p>.65)s+=T(Pl.X(3),Pl.Y(7.5),'droite passant par l’origine',{s:14,b:1})+T(Pl.X(3),Pl.Y(6.6),'U = R × I',{s:20,b:1,c:'var(--acc-ink)'});if(p>.85)s+=T(Pl.X(6.5),Pl.Y(1.5),'pente : R = 1 000 Ω',{s:14,b:1});return s}
 /* 5. point de fonctionnement */
@@ -44,11 +44,11 @@ const EXO={kick:'Exercice',vars:()=>({I1:PICK([.12,.2,.25,.35]),I2:PICK([.08,.15
  {title:'Loi d’Ohm',kind:'num',html:v=>`<p>Un conducteur ohmique de résistance R = ${v.R} Ω est traversé par I = ${v.I} mA.</p>`,q:'Tension à ses bornes ?',u:'V',a:v=>v.R*v.I/1000,tol:.01,hints:['U = R × I, avec I en ampères.'],frame:p=>ohm(1,100)},
  {title:'Calculer une résistance',kind:'num',html:v=>`<p>On mesure U = ${fr(v.R*v.I/1000,2)} V et I = ${v.I} mA.</p>`,q:'Calcule R.',u:'Ω',a:v=>v.R,tol:.01,hints:['R = U / I.'],frame:p=>ohm(1,100)},
  {title:'Brancher les appareils',kind:'choice',html:`<p>On veut mesurer la tension aux bornes d’une lampe.</p>`,q:'Le voltmètre se branche :',opts:['en dérivation aux bornes de la lampe','en série avec la lampe'],a:0,frame:mailles},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les lois des nœuds et des mailles.</li><li>Appliquer la loi d’Ohm.</li><li>Exploiter une caractéristique et un capteur.</li></ul></div><p>Dans <b>Manipuler</b>, trace la caractéristique d’une résistance inconnue.</p>`,frame:fonctionnement}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les lois des nœuds et des mailles.</li><li>Appliquer la loi d’Ohm.</li><li>Exploiter une caractéristique et un capteur.</li></ul></div><p>Dans <b>Manipuler</b>, trace la caractéristique d’une résistance inconnue.</p>`,frame:fonctionnement}]};
 
-/* paillasse : loi d'Ohm */
-const DEF={views:[{id:'graph',t:()=>'📈 U = f(I)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,90],[0,13],[{pts:S.pts,dots:1,c:'var(--acc)'}],'I (mA)','U (V)',{tx:[0,30,60,90],ty:[0,4,8,12]}).svg}],
-title:'Déterminer une résistance inconnue',kick:'Paillasse virtuelle · loi d’Ohm',
+/* paillasse : loi d’Ohm */
+const DEF={views:[{id:'graph',t:()=>'U = f(I)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,90],[0,13],[{pts:S.pts,dots:1,c:'var(--acc)'}],'I (mA)','U (V)',{tx:[0,30,60,90],ty:[0,4,8,12]}).svg}],
+title:'Déterminer une résistance inconnue',kick:'Paillasse virtuelle : loi d’Ohm',
 mission(){return{R:PICK([150,220,330,470,680])}},
 init(){return{U:0,pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le générateur réglable alimente une résistance inconnue. Fais varier la tension, relève U et I avec le voltmètre et l’ampèremètre, puis détermine la résistance R.</p>`,
@@ -60,7 +60,7 @@ draw(S,M,E){let s=W([[100,100],[500,100],[500,300],[100,300],[100,100]])+gen(100
 controls(S,M){return[{label:'Générateur',items:[{t:'− 1 V',a:'m1'},{t:'+ 1 V',a:'p1'},{t:'+ 0,5 V',a:'p05'}]},{label:'Mesures',items:[{t:'Noter (I ; U)',a:'note'}]},{label:'Résultat',items:[{inp:'R',ph:'R =',u:'Ω'},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){const st={m1:-1,p1:1,p05:.5}[a];if(st!=null){S.U=Math.max(0,Math.min(12,Math.round((S.U+st)*10)/10));return true}
   if(a==='note'){if(S.U===0)return E.say('Règle d’abord une tension non nulle.');if(S.pts.some(q=>q[1]===S.U))return E.say('Déjà noté.');S.pts.push([Math.round(DEF.I(S,M)*10)/10,S.U]);return true}
-  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 points.');const R=E.inp('R');S.ans.R=R;S.ans.ok=E.cmp(R,M.R,Math.abs(R-M.R)<=.04*M.R);return S.ans.ok?E.ok('Bravo : R = '+M.R+' Ω.'):E.err('R = U / I, avec I en ampères (1 mA = 0,001 A).','R')}},
+  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 points.');const R=E.inp('R');S.ans.R=R;S.ans.ok=E.cmp(R,M.R,Math.abs(R-M.R)<=.04*M.R);return S.ans.ok?E.ok('Exact : R = '+M.R+' Ω.'):E.err('R = U / I, avec I en ampères (1 mA = 0,001 A).','R')}},
 hint(S,M){if(S.pts.length<3)return 'Note plusieurs couples (I ; U) pour des tensions différentes.';return 'R = U / I, I en A : c’est la pente de U = f(I).'},
 bilan(S,M,E){return{items:[[S.pts.length>=3,'Au moins 3 mesures'],[!!S.ans.ok,'Résistance déterminée','R = '+M.R+' Ω']],html:'<p class="small">La caractéristique est une droite passant par l’origine : c’est un conducteur ohmique.</p>'}},
 demo:[['a','p1'],['a','p1'],['a','note'],['a','p1'],['a','p1'],['a','note'],['a','p1'],['a','p1'],['a','note'],['i','R',(S,M)=>String(M.R)],['a','check']]};
@@ -68,5 +68,5 @@ demo:[['a','p1'],['a','p1'],['a','note'],['a','p1'],['a','p1'],['a','note'],['a'
 window.CHAP={num:10,level:'seconde',chip:'10',theme:'energie',themeName:'Seconde · Ondes et signaux',title:'Circuits électriques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

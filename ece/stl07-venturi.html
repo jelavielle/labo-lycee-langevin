@@ -310,7 +310,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -382,7 +382,7 @@ G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+see
 }
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -423,7 +423,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -610,13 +610,13 @@ window.ECE=function(X){
     document.querySelectorAll('.steps li').forEach((l,j)=>l.className=L(j).done?'done':j===k?'cur':'');
     shelf.hidden=S.kind!=='mat';svg.style.visibility=S.kind==='mat'?'hidden':'visible';
     const refs=new Set(S.docs||[]);if(!S.nodoc)String((V(S.html)||'')+' '+(V(S.q)||'')).replace(/docs?\s*(\d)(?:\s*(?:et|,)\s*(\d))?/gi,(m,a,c)=>{refs.add(+a);if(c)refs.add(+c)});
-    let b=[...refs].sort().map(n=>X.docs[n-1]?`<details class="docin" open><summary>📄 ${X.docs[n-1].t}</summary>${V(X.docs[n-1].html)}</details>`:'').join('')+`<div>${V(S.html)||''}</div>`;
+    let b=[...refs].sort().map(n=>X.docs[n-1]?`<details class="docin" open><summary>${X.docs[n-1].t}</summary>${V(X.docs[n-1].html)}</details>`:'').join('')+`<div>${V(S.html)||''}</div>`;
     if(S.kind==='num')b+=`<div class="q"><p class="lab">${V(S.q)}</p><div class="row"><input type="text" inputmode="decimal" class="ans" aria-label="Réponse"><span>${V(S.u)||''}</span></div>${S.fmt?`<p class="small">${V(S.fmt)}</p>`:''}</div>`;
     if(S.kind==='choice')b+=`<div class="q"><p class="lab">${V(S.q)}</p>${V(S.opts).map((o,j)=>`<label class="opt"><input type="radio" name="ch" value="${j}"><span>${o}</span></label>`).join('')}</div>`;
     if(S.kind==='mat'){b+=`<div class="q"><p class="lab">${V(S.q)||'Clique sur le matériel de l’étagère pour le poser sur ta paillasse.'}</p><p id="mc" class="small"></p></div>`;shelfHTML(S)}
     if(S.kind==='order'){ctx.ord=S.steps.map((s,j)=>j).sort(()=>Math.random()-.5);b+=`<div class="q"><p class="lab">${V(S.q)}</p><div class="order">${ctx.ord.map(j=>`<button data-j="${j}">${S.steps[j]}</button>`).join('')}</div></div>`}
     if(S.kind==='do')b+=`<div class="q"><p class="lab">${V(S.q)||'Réalise la manipulation.'}</p></div>`;
-    if(S.kind==='appel')b+=`<div class="appel"><p class="lab">📣 Appelle l’examinateur</p><p>${V(S.ask)}</p><p class="small">Avant d’appeler, vérifie que tu es prêt :</p>${V(S.check).map((c,j)=>`<label class="opt"><input type="checkbox" class="ck" value="${j}"><span>${c}</span></label>`).join('')}</div><div class="resp" hidden></div>`;
+    if(S.kind==='appel')b+=`<div class="appel"><p class="lab">Appelle l’examinateur</p><p>${V(S.ask)}</p><p class="small">Avant d’appeler, vérifie que tu es prêt :</p>${V(S.check).map((c,j)=>`<label class="opt"><input type="checkbox" class="ck" value="${j}"><span>${c}</span></label>`).join('')}</div><div class="resp" hidden></div>`;
     if(S.kind==='measure')b+=measureHTML(S);
     if(S.kind==='text')b+=`<div class="q"><p class="lab">${V(S.q)}</p><textarea class="txt" rows="5" aria-label="Ta réponse">${esc(st.get('txt'+k,''))}</textarea></div><div class="model" hidden><p class="lab">Exemple de réponse attendue</p><div>${V(S.model)}</div><p class="lab" style="margin-top:10px">Ma réponse contient :</p>${S.crit.map((c,j)=>`<label class="opt"><input type="checkbox" class="cr" value="${j}"><span>${c}</span></label>`).join('')}</div>`;
     if(S.kind==='end')b+=`<div id="endg"></div>`;
@@ -631,7 +631,7 @@ window.ECE=function(X){
     if(S.kind==='end'){L(k).done=1;save();grid($('#endg'))}
     if(solved)done(true)}
   function fb(t,good){const e=q('.fb');e.innerHTML=t;e.className='fb '+(good?'ok':'ko')}
-  function done(silent){const S=X.parts[k];solved=true;L(k).done=1;save();if(!silent)fb(V(S.ok)||'Bravo, c’est juste !',true);
+  function done(silent){const S=X.parts[k];solved=true;L(k).done=1;save();if(!silent)fb(V(S.ok)||'Oui, c’est juste.',true);
     const go=q('.b-go');go.disabled=false;go.textContent=k<X.parts.length-1?'Continuer ▶':'Voir la grille';document.querySelectorAll('.steps li')[k].className='done'}
   function offerAide(S,apply){const a=q('.aide');if(!a.hidden)return;a.hidden=false;a.innerHTML=`<p><b>Tu bloques ?</b> À l’ECE, tu peux demander de l’aide à l’examinateur. Elle est donnée, mais elle compte dans l’évaluation.</p><button class="ghost" id="bAide">Demander une aide à l’examinateur</button>`;
     $('#bAide').onclick=()=>{L(k).aide++;save();a.innerHTML=`<p class="exam"><b>L’examinateur :</b> ${V(S.aide)||'Voici la réponse attendue.'}</p>`;apply()}}
@@ -709,7 +709,7 @@ window.ECE=function(X){
 Object.assign(window.ECE,{fr,sig,linfit,ICON});
 }
 
-/* générateur de sujets d'ECE à partir d'une description compacte */
+/* générateur de sujets d’ECE à partir d’une description compacte */
 window.ECEGEN=function(o){const {t:T,plot}=G,{sig,fr}=ECE,I=window.ECEICON;
  const scene=o.scene||(p=>{const good=o.mat.filter(m=>m[3]);let s=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`+T(300,50,o.title,{s:17,b:1});
   good.forEach((m,i)=>{const k=Math.max(0,Math.min(1,p*good.length*1.4-i)),x=60+(i%4)*130,y=110+Math.floor(i/4)*130;s+=`<g transform="translate(${x},${y+(1-k)*20}) scale(1.4)" style="opacity:${k}"><svg width="70" height="70" viewBox="0 0 70 70">${I[m[2]]||''}</svg></g>`+(k>.5?T(x+50,y+118,m[1].split(' (')[0].slice(0,22),{s:11,c:'var(--mut)'}):'')});return s});
@@ -889,7 +889,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -1007,7 +1007,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -1058,11 +1058,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

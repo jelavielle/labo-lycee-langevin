@@ -4,7 +4,7 @@ Chaque fiche est un dict :
   n, chap (« Chapitre 7 · Mouvement dans un champ uniforme »), titre (« Comment … ? »),
   etapes : liste de (titre, texte) ; un élément ('CHOIX', question, [(cas, outil), …]) insère un aiguillage,
            un élément ('SCHEMA', code TikZ, légende) insère un schéma ;
-  exemple : (énoncé, [(numéro d'étape, texte), …], conclusion) ;
+  exemple : (énoncé, [(numéro d’étape, texte), …], conclusion) ;
   pieges : liste de textes.
 """
 import os, re, subprocess

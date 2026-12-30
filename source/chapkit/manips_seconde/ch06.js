@@ -1,8 +1,8 @@
-{/* Seconde ch06 : formule d'un solide ionique */
+{/* Seconde ch06 : formule d’un solide ionique */
 //@include tpkit.js
 const CAT=[['Na⁺','sodium',1],['Mg²⁺','magnésium',2],['Al³⁺','aluminium',3],['Ca²⁺','calcium',2]],AN=[['Cl⁻','chlorure',1],['O²⁻','oxyde',2]];
 const sub=n=>n>1?'₂₃'[n-2]:'';const nom=(c,a)=>(a[0][0]==='C'?'chlorure':'oxyde')+' de '+c[1];
-ADD('ionique','Formule d’un solide ionique',{title:'Écrire la formule d’un solide ionique',kick:'Paillasse virtuelle · assembler des ions',
+ADD('ionique','Formule d’un solide ionique',{title:'Écrire la formule d’un solide ionique',kick:'Paillasse virtuelle : assembler des ions',
 mission(){const L=SHUF([[0,0],[1,0],[2,1],[3,1],[1,1],[2,0]]).slice(0,3);return{L}},init(){return{k:0,nc:0,na:0}},
 missionHTML:()=>`<p><b>Mission :</b> un solide ionique est électriquement neutre. Pour chaque composé, ajoute des cations et des anions jusqu’à obtenir un ensemble neutre, puis valide la formule.</p>`,
 objs(){return[]},

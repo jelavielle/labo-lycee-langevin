@@ -28,12 +28,12 @@ const EXO={vars:()=>({m:RND(15,17,2),V:PICK([20,25]),k:Math.floor(Math.random()*
  {title:'Le rôle du témoin',kind:'choice',html:'<p>On teste en parallèle une solution qui contient l’ion recherché.</p>',q:'Cette solution est…',opts:['un témoin','un blanc','un étalon de pH'],a:0,hints:['Le blanc ne contient pas l’espèce ; le témoin la contient.'],frame:temoin},
  {title:'La masse volumique',kind:'num',html:v=>`<p>${v.V} mL d’un liquide ont une masse de ${fr(v.m,2)} g.</p>`,q:'Masse volumique (en g/mL) ?',u:'g/mL',a:v=>v.m/v.V,tol:.005,hints:['ρ = m / V.'],frame:rho},
  {title:'Identifier le liquide',kind:'choice',html:v=>`<p>ρ = ${fr(v.m/v.V,3)} g/mL. Valeurs tabulées : cyclohexane 0,779 ; éthanol 0,789 ; acétone 0,784 ; eau 0,998 ; glycérol 1,26.</p>`,q:'La masse volumique seule permet-elle d’identifier le liquide à coup sûr ?',opts:['oui','non : plusieurs liquides ont des valeurs proches'],a:v=>v.m/v.V>.74&&v.m/v.V<.83?1:0,hints:['Compare avec l’incertitude de ta mesure.'],frame:rho},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Identifier des ions par des tests, avec un témoin.</li><li>Utiliser une température de fusion ou une masse volumique.</li><li>Exploiter des spectres UV-visible et IR.</li></ul></div><p>Dans <b>Manipuler</b>, identifie les ions d’une solution inconnue.</p>`,frame:tests}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Identifier des ions par des tests, avec un témoin.</li><li>Utiliser une température de fusion ou une masse volumique.</li><li>Exploiter des spectres UV-visible et IR.</li></ul></div><p>Dans <b>Manipuler</b>, identifie les ions d’une solution inconnue.</p>`,frame:tests}]};
 
-/* paillasse : tests d'ions */
+/* paillasse : tests d’ions */
 const SALTS=[['Cu²⁺','SO₄²⁻','sulfate de cuivre(II)'],['Fe³⁺','Cl⁻','chlorure de fer(III)'],['Fe²⁺','SO₄²⁻','sulfate de fer(II)'],['Zn²⁺','Cl⁻','chlorure de zinc'],['Cu²⁺','Cl⁻','chlorure de cuivre(II)'],['Zn²⁺','SO₄²⁻','sulfate de zinc']];
 const R3=['soude','nitrate d’argent','chlorure de baryum'];
-const DEF={title:'Identifier les ions d’une solution',kick:'Paillasse virtuelle · tests d’ions',
+const DEF={title:'Identifier les ions d’une solution',kick:'Paillasse virtuelle : tests d’ions',
 mission(){return{s:PICK(SALTS)}},
 init(){return{tubes:[],ca:null,an:null}},
 missionHTML:M=>`<p><b>Mission :</b> une solution S contient un sel dissous (un cation et un anion). Verse quelques gouttes de chaque réactif dans un nouveau tube de S, observe, puis identifie le cation et l’anion.</p>`,
@@ -53,8 +53,8 @@ demo:[['a','r0'],['a','r1'],['a','r2'],['f',(S,M,B)=>{B.act('C'+M.s[0]);B.act('A
 window.CHAP={num:4,level:'stl1',fam:'spcl',drill:'stl1-spcl4',chip:'4',theme:'matiere',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Analyses physico-chimiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:[...SLX,...STL.sl(A,'cours',0,1),...STL.sl(B,'cours',6)]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Tests d’ions 🖐',type:'manip',def:DEF},
- STL.tab(B,'paillasse',{id:'ir',label:'Spectre IR 🖐'})]};
+ {id:'paillasse',label:'Tests d’ions',type:'manip',def:DEF},
+ STL.tab(B,'paillasse',{id:'ir',label:'Spectre IR'})]};
 
 /* paillasses ajoutées dans les pages sources */
 {const C=window.CHAP;{const t=STL.tab(B,'groupes');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='groupes'))C.tabs.splice(k+1,0,t)}}

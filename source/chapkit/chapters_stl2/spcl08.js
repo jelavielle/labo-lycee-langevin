@@ -1,5 +1,5 @@
 {
-/* Terminale STL · SPCL · Chapitre 8 · Transmettre et stocker l'information */
+/* Terminale STL · SPCL · Chapitre 8 · Transmettre et stocker l’information */
 //@include stl2kit.js
 //@use A chapters_stl1/spcl10.js
 //@use F chapters_bts_src/sig06.js
@@ -12,5 +12,5 @@ const NEW=[
  ...STL.sl(F,'cours',2,3,6),
  {title:'Les afficheurs',dur:12,html:'<p>Un écran est une matrice de <b>pixels</b>, chacun formé de trois sous-pixels rouge, vert, bleu (synthèse additive). Chaque intensité est codée sur 8 bits.</p>',frame:pix},
  SF('Stocker l’information','<p>La taille d’un fichier non compressé est le nombre total de bits à mémoriser. La <b>compression</b> réduit la taille (avec ou sans perte).</p>',['image : pixels × 24 bits','son : f_{e} × n × voies × durée','1 octet = 8 bits ; 1 Mo = 10⁶ octets'])];
-window.CHAP=ST2({n:8,f:'spcl',th:'ondes',t:'Transmettre et stocker l’information',cours:[...NEW.slice(0,4),...CRS(A),...STL.sl(N,'cours',1,2,4),...NEW.slice(4)],tabs:[TB(A,'can'),TB(A,'exercice'),TB(A,'paillasse',{label:'Thermistance et CAN 🖐'}),TB(F,'paillasse',{id:'liaison',label:'Choisir un support 🖐'})]});
+window.CHAP=ST2({n:8,f:'spcl',th:'ondes',t:'Transmettre et stocker l’information',cours:[...NEW.slice(0,4),...CRS(A),...STL.sl(N,'cours',1,2,4),...NEW.slice(4)],tabs:[TB(A,'can'),TB(A,'exercice'),TB(A,'paillasse',{label:'Thermistance et CAN'}),TB(F,'paillasse',{id:'liaison',label:'Choisir un support'})]});
 }

@@ -32,7 +32,7 @@ const EXO={vars:()=>({u1:RND(.8,1.4,2),ds:PICK([.04,.05,.08,.1]),E:5,R:PICK([4.7
  {title:'Le pont diviseur',kind:'num',html:v=>`<p>E = 5,0 V ; R = ${fr(v.R,1)} kΩ ; la thermistance vaut R(θ) = ${fr(v.Rt,1)} kΩ.</p>`,q:'Tension de sortie U (en V) ?',u:'V',a:v=>5*v.R/(v.R+v.Rt),tol:.01,hints:['U = E × R / (R + R(θ)).'],frame:pont},
  {title:'Le quantum',kind:'num',html:v=>`<p>CAN de ${v.n} bits, pleine échelle 5,0 V.</p>`,q:'Quantum q (en mV) ?',u:'mV',a:v=>5000/2**v.n,tol:.01,hints:['q = 5,0 V / 2ⁿ, puis en mV.'],frame:(p,c,v)=>can(1,3)},
  {title:'La résolution en température',kind:'num',html:v=>`<p>q = ${fr(5000/2**v.n,2)} mV ; s = ${fr(v.ds,2)} V/°C.</p>`,q:'Plus petite variation de température détectable (en °C) ?',u:'°C',a:v=>5/2**v.n/v.ds,tol:.02,hints:['Δθ = q / s, avec q en volts.'],frame:transfert},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une chaîne de mesure et ses blocs.</li><li>Calculer une sensibilité, une tension de pont diviseur, un quantum.</li><li>Évaluer la résolution d’une chaîne.</li></ul></div><p>Dans <b>Manipuler</b>, conçois une chaîne de mesure de température.</p>`,frame:chaine}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une chaîne de mesure et ses blocs.</li><li>Calculer une sensibilité, une tension de pont diviseur, un quantum.</li><li>Évaluer la résolution d’une chaîne.</li></ul></div><p>Dans <b>Manipuler</b>, conçois une chaîne de mesure de température.</p>`,frame:chaine}]};
 
 /* paillasse : concevoir une chaîne de mesure */
 const RS=[1,4.7,10,47,100],BITS=[8,10,12];
@@ -40,7 +40,7 @@ const Rth=th=>10*Math.exp(3950*(1/(th+273.15)-1/298.15));
 const Us=(R,th)=>5*R/(R+Rth(th));
 const sens=R=>(Us(R,35)-Us(R,25))/10;
 const res=(R,n)=>5/2**n/sens(R);
-const DEF={title:'Concevoir une chaîne de mesure de température',kick:'Paillasse virtuelle · capteur et CAN',
+const DEF={title:'Concevoir une chaîne de mesure de température',kick:'Paillasse virtuelle : capteur et CAN',
 mission(){return{tg:PICK([.1,.2,.5])}},
 init(){return{R:1,n:8,traced:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un aquarium doit être surveillé entre 25 et 35 °C avec une résolution de <b>${fr(M.tg,1)} °C</b> ou mieux. La thermistance CTN (10 kΩ à 25 °C) est placée dans un pont diviseur alimenté en 5,0 V.</p><ol><li>Choisis R et le nombre de bits du CAN, puis trace la caractéristique.</li><li>Calcule la sensibilité s entre 25 et 35 °C, puis la résolution q / s.</li><li>Valide la chaîne : la résolution doit être atteinte avec le CAN <b>le moins cher</b> (le moins de bits).</li></ol>`,
@@ -64,12 +64,12 @@ window.CHAP={num:10,level:'stl1',fam:'spcl',drill:'stl1-spcl10',chip:'10',theme:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'can',label:'Le CAN en 8 bits',type:'slides',kick:'Animation',slides:[{title:'Un CAN de 3 bits',dur:8,html:'<p>Avec 3 bits, seulement 8 valeurs : la conversion est grossière.</p>',frame:p=>can(p,3)},{title:'Un CAN de 8 bits',dur:8,html:'<p>Avec 8 bits, 256 valeurs : le quantum est 32 fois plus petit.</p>',frame:p=>can(p,8)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : étalonner un capteur de pression */
 //@include tpkit.js
-ADD('pression','Étalonner un capteur de pression',{title:'Étalonner un capteur de pression',kick:'Paillasse virtuelle · seringue, manomètre et voltmètre',
-views:[{id:'graph',t:()=>'📈 U = f(P)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[60,200],[0,4.5],[{pts:S.pts,dots:1,c:'var(--energie)'}],'P (kPa)','U (V)',{tx:[60,100,140,180],ty:[0,1,2,3,4]}).svg}],
+ADD('pression','Étalonner un capteur de pression',{title:'Étalonner un capteur de pression',kick:'Paillasse virtuelle : seringue, manomètre et voltmètre',
+views:[{id:'graph',t:()=>'U = f(P)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[60,200],[0,4.5],[{pts:S.pts,dots:1,c:'var(--energie)'}],'P (kPa)','U (V)',{tx:[60,100,140,180],ty:[0,1,2,3,4]}).svg}],
 mission(){return{a:PICK([.02,.022,.025]),b:PICK([.1,.2]),px:PICK([85,125,160])}},init(){return{P:100,pts:[],ans:{}}},
 missionHTML:()=>`<p><b>Mission :</b> la tension U délivrée par le capteur est une fonction affine de la pression : U = a × P + b. Fais varier la pression avec la seringue, relève U et P (manomètre de référence), détermine a, puis mesure la pression inconnue d’un ballon.</p>`,
 objs(){return[]},

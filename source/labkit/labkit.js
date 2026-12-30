@@ -130,7 +130,7 @@ ${[['crObj','Objectif',C.cr.obj],['crProt','Protocole',C.cr.prot],['crExp','Expl
   for(const b of document.querySelectorAll('[data-chk]'))b.onclick=()=>{const i=+b.dataset.chk,d=D[i],fb=$('#fb'+i);let ok=false,msg='';
     if(d.ch){const r=document.querySelector(`input[name=r${i}]:checked`);if(!r){fb.textContent='Choisis une réponse.';return}ok=+r.value===d.a;msg=ok?(d.ok||'Exact !'):(d.ko||'Non, relis le coup de pouce.')}
     else{const v=num($('#in'+i).value);if(!isFinite(v)){fb.textContent='Écris un nombre (virgule acceptée).';return}const e=(v-d.a)/d.a;ok=Math.abs(e)<=d.tol;
-      msg=ok?'Bravo ! Valeur attendue : '+sig(d.a,3)+' '+d.u+'.'+(d.ok?' '+d.ok:''):'Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+' ('+fr(Math.abs(e)*100,0)+' % d’écart).'}
+      msg=ok?'C’est bon. Valeur attendue : '+sig(d.a,3)+' '+d.u+'.'+(d.ok?' '+d.ok:''):'Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+' ('+fr(Math.abs(e)*100,0)+' % d’écart).'}
     fb.textContent=msg;$('#df'+i).classList.toggle('ok',ok);if(ok){solved[i]=1;st.set('defis',solved)}score()};score();
 
   /* compte rendu */

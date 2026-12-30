@@ -1,4 +1,4 @@
-"""Reprise d'une fiche méthode d'un autre niveau (même notion), avec un nouvel en-tête de chapitre."""
+"""Reprise d’une fiche méthode d’un autre niveau (même notion), avec un nouvel en-tête de chapitre."""
 import copy, importlib, re
 
 def _walk(x, f):

@@ -1,4 +1,4 @@
-/* générateur de sujets d'ECE à partir d'une description compacte */
+/* générateur de sujets d’ECE à partir d’une description compacte */
 window.ECEGEN=function(o){const {t:T,plot}=G,{sig,fr}=ECE,I=window.ECEICON;
  const scene=o.scene||(p=>{const good=o.mat.filter(m=>m[3]);let s=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`+T(300,50,o.title,{s:17,b:1});
   good.forEach((m,i)=>{const k=Math.max(0,Math.min(1,p*good.length*1.4-i)),x=60+(i%4)*130,y=110+Math.floor(i/4)*130;s+=`<g transform="translate(${x},${y+(1-k)*20}) scale(1.4)" style="opacity:${k}"><svg width="70" height="70" viewBox="0 0 70 70">${I[m[2]]||''}</svg></g>`+(k>.5?T(x+50,y+118,m[1].split(' (')[0].slice(0,22),{s:11,c:'var(--mut)'}):'')});return s});

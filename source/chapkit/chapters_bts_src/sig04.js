@@ -28,11 +28,11 @@ const EXO={vars:()=>({fm:PICK([3.4,8,15,20]),n:PICK([8,10,12,16]),E:PICK([3.3,5]
  {title:'Quantum',kind:'num',html:v=>`<p>CAN ${v.n} bits, pleine échelle ${fr(v.E,1)} V.</p>`,q:'Quantum (en mV) ?',u:'mV',a:v=>v.E/2**v.n*1000,tol:.01,hints:['q = E / 2ⁿ.'],frame:p=>quant(1,3)},
  {title:'Débit',kind:'num',html:v=>`<p>f<sub>e</sub> = ${fr(v.fe,1)} kHz ; ${v.n} bits ; ${v.v} voie(s).</p>`,q:'Débit (en kbit/s) ?',u:'kbit/s',a:v=>v.fe*v.n*v.v,tol:.01,hints:['D = f_e × n × voies ; kHz × bit = kbit/s.'],frame:chaineN},
  {title:'Repliement',kind:'num',html:v=>`<p>Un signal de ${v.f} kHz est échantillonné à 10 kHz, sans filtre anti-repliement.</p>`,q:'Fréquence apparente après reconstruction (en kHz) ?',u:'kHz',a:v=>10-v.f,tol:.01,hints:['f > f_e / 2 : la fréquence apparente vaut |f − f_e|.'],frame:p=>ech(1,1.8,2,{alias:1})},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer le critère de Shannon.</li><li>Calculer un quantum et un débit.</li><li>Expliquer le repliement et le filtre anti-repliement.</li></ul></div><p>Dans <b>Manipuler</b>, numérise un capteur de vibrations.</p>`,frame:p=>moy(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer le critère de Shannon.</li><li>Calculer un quantum et un débit.</li><li>Expliquer le repliement et le filtre anti-repliement.</li></ul></div><p>Dans <b>Manipuler</b>, numérise un capteur de vibrations.</p>`,frame:p=>moy(1)}]};
 
 /* paillasse : choisir fe et n pour un capteur de vibrations */
 const FE=[200,500,1000,2000,5000,10000],NB=[8,10,12,16];
-const DEF={title:'Numériser un capteur de vibrations',kick:'Paillasse virtuelle · échantillonnage et quantification',
+const DEF={title:'Numériser un capteur de vibrations',kick:'Paillasse virtuelle : échantillonnage et quantification',
 mission(){for(;;){const M={fm:PICK([180,350,700,1500]),res:PICK([2,5,10]),dmax:PICK([20,40,80])};if(FE.some(fe=>NB.some(n=>fe>2*M.fm&&3.3/2**n*1000<=M.res&&fe*n/1000<=M.dmax)))return M}},
 objs(){return[]},
 init(){return{i:0,j:0,ans:{}}},
@@ -53,5 +53,5 @@ window.CHAP={num:11,level:'bts',drill:'bts-sig04',chip:'11',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'shannon',label:'Échantillonner trop lentement',type:'slides',kick:'Animation',slides:[{title:'f_e = 8 f',dur:7,html:'<p>Beaucoup d’échantillons par période : la sinusoïde est bien décrite.</p>',frame:p=>ech(p,1,8)},{title:'f_e = 2,5 f',dur:7,html:'<p>Juste au-dessus du critère de Shannon.</p>',frame:p=>ech(p,1,2.5)},{title:'f_e = 1,25 f',dur:8,html:'<p>Critère non respecté : les échantillons décrivent une fausse sinusoïde lente.</p>',frame:p=>ech(p,1.6,2,{alias:1})}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

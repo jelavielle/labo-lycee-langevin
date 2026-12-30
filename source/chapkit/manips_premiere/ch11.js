@@ -1,6 +1,6 @@
-{/* Première ch11 : énergie d'un pendule */
+{/* Première ch11 : énergie d’un pendule */
 //@include tpkit.js
-ADD('pendule','Énergies d’un pendule',{title:'Suivre les énergies d’un pendule',kick:'Paillasse virtuelle · pointage vidéo d’un pendule',
+ADD('pendule','Énergies d’un pendule',{title:'Suivre les énergies d’un pendule',kick:'Paillasse virtuelle : pointage vidéo d’un pendule',
 mission(){return{L:PICK([.5,.8,1]),a0:PICK([20,30,40]),m:PICK([.1,.2]),fr:Math.random()<.5}},init(){return{k:0,pts:[],ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> une bille de ${fr(M.m*1000,0)} g est suspendue à un fil de ${fr(M.L*100,0)} cm et lâchée avec un angle de ${M.a0}°. Fais défiler la vidéo, relève les énergies cinétique et potentielle de pesanteur, puis dis si l’énergie mécanique se conserve.</p>`,
 objs(){return[]},

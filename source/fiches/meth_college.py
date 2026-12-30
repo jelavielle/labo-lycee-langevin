@@ -1,4 +1,4 @@
-# Fiches méthode — collège (6e, 5e, 4e, 3e, brevet) ; numéros d'exemple = position dans la liste des étapes
+# Fiches méthode — collège (6e, 5e, 4e, 3e, brevet) ; numéros d’exemple = position dans la liste des étapes
 COL = {'c6': {}, 'c5': {}, 'c4': {}, 'c3': {}, 'dnb': {}}
 CH = {'c6': ['La matière qui nous entoure : états, masse et volume', 'Mélanges et solutions', 'Décrire un mouvement', 'L’énergie autour de nous', 'Lumière et son : des signaux'],
       'c5': ['États de la matière et changements d’état', 'Corps purs et mélanges', 'Dissolution et solubilité', 'Séparer les constituants d’un mélange', 'Décrire un mouvement : trajectoire et vitesse', 'Sources et formes d’énergie', 'Le circuit électrique : série et dérivation', 'La lumière : sources et propagation'],

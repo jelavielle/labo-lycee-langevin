@@ -49,10 +49,10 @@ const EXO={kick:'Exercice',vars:()=>{const qa=PICK([1,2,3])*1e-9,qb=PICK([2,4,5]
  {title:'Attractive ou répulsive ?',kind:'choice',html:`<p>Les charges sont de signes contraires.</p>`,q:'La force est :',opts:['attractive','répulsive'],a:0,frame:p=>coulomb(p?1:.4)},
  {title:'Champ entre deux plaques',kind:'num',html:v=>`<p>Deux plaques distantes de d = ${v.dp*100} cm sont soumises à U = ${v.U} V.</p>`,q:'Calcule la valeur du champ E.',u:'V·m⁻¹',a:v=>v.E,tol:.01,hints:['E = U / d, avec d en mètres.'],frame:p=>plaques(.45)},
  {title:'Force sur un électron',kind:'choice',html:`<p>Un électron est placé entre les plaques.</p>`,q:'Dans quel sens est la force électrique qu’il subit ?',opts:['vers la plaque positive','vers la plaque négative'],a:0,hints:['F⃗ = q E⃗ avec q négative : F⃗ est opposée à E⃗.'],frame:p=>plaques(.45)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les lois de Coulomb et de la gravitation.</li><li>Représenter un champ par ses lignes de champ.</li><li>Calculer E = U / d et F = |q| × E.</li></ul></div><p>Dans <b>Manipuler</b>, refais l’expérience de Millikan.</p>`,frame:pesanteur}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les lois de Coulomb et de la gravitation.</li><li>Représenter un champ par ses lignes de champ.</li><li>Calculer E = U / d et F = |q| × E.</li></ul></div><p>Dans <b>Manipuler</b>, refais l’expérience de Millikan.</p>`,frame:pesanteur}]};
 
 /* paillasse : expérience de Millikan simplifiée */
-const DEF={title:'Immobiliser une gouttelette chargée (Millikan)',kick:'Paillasse virtuelle · champ uniforme',
+const DEF={title:'Immobiliser une gouttelette chargée (Millikan)',kick:'Paillasse virtuelle : champ uniforme',
 mission(){const n=PICK([2,3,4,5,6,7]);const m=PICK([2.8,3.2,3.6,4.1])*1e-15;return{n,m,d:5e-3}},
 init(){return{U:0,y:120,v:0,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> une gouttelette d’huile chargée négativement, de masse <b>m = ${fr(M.m*1e15,1)} × 10⁻¹⁵ kg</b>, tombe entre deux plaques distantes de <b>d = 5,0 mm</b>. Règle la tension U pour l’<b>immobiliser</b> : alors qE = mg. Déduis sa charge |q|, puis le nombre n de charges élémentaires qu’elle porte.</p><p class="small">g = 9,81 N·kg⁻¹ ; e = 1,6 × 10⁻¹⁹ C. La plaque du haut est positive.</p>`,
@@ -66,7 +66,7 @@ tick(dt,S,M){const Fe=S.U/DEF.Ueq(M);S.v=(1-Fe)*25;S.y+=S.v*dt;if(S.y>318){S.y=3
 controls(S,M){return[{label:'Tension',items:[{t:'− 10 V',a:'m10'},{t:'− 1 V',a:'m1'},{t:'+ 1 V',a:'p1'},{t:'+ 10 V',a:'p10'},{t:'Relancer la goutte',a:'reset'}]},{label:'Résultats',items:[{inp:'q',ph:'|q| =',u:'× 10⁻¹⁹ C'},{inp:'n',ph:'n =',u:''},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){const st={m10:-10,m1:-1,p1:1,p10:10}[a];if(st!=null){S.U=Math.max(0,Math.min(1000,S.U+st));return true}if(a==='reset'){S.y=120;return true}
   if(a==='check'){const Ue=DEF.Ueq(M);if(Math.abs(S.U-Ue)/Ue>.012)return E.err('La goutte n’est pas immobile : ajuste U.','U');const q=M.m*9.81*M.d/S.U,qi=E.inp('q'),ni=E.inp('n');S.ans={q:qi,n:ni};const okq=E.cmp(qi*1e-19,q,Math.abs(qi*1e-19-q)/q<.04),okn=ni===M.n;S.ans.ok=okq&&okn;
-   return S.ans.ok?E.ok('Bravo : |q| = '+fr(q*1e19,1)+' × 10⁻¹⁹ C = '+M.n+' e.'):E.err(okq?'n = |q| / e, entier.':'|q| = m g d / U, avec d en mètres.','calc')}},
+   return S.ans.ok?E.ok('Exact : |q| = '+fr(q*1e19,1)+' × 10⁻¹⁹ C = '+M.n+' e.'):E.err(okq?'n = |q| / e, entier.':'|q| = m g d / U, avec d en mètres.','calc')}},
 hint(S,M){const Ue=DEF.Ueq(M);if(Math.abs(S.U-Ue)/Ue>.012)return S.U<Ue?'La goutte tombe : augmente U pour augmenter la force électrique.':'La goutte monte : diminue U.';return 'À l’équilibre : |q| U / d = m g.'},
 bilan(S,M,E){return{items:[[Math.abs(S.U-DEF.Ueq(M))/DEF.Ueq(M)<=.012,'Goutte immobilisée','U ≈ '+Math.round(DEF.Ueq(M))+' V'],[!!S.ans.ok,'Charge et nombre n trouvés','n = '+M.n]],html:'<p class="small">Millikan (1909) a montré ainsi que la charge électrique est quantifiée.</p>'}},
 demo:[['f',(S,M)=>{S.U=Math.round(DEF.Ueq(M))}],['i','q',(S,M)=>(M.m*9.81*M.d/S.U*1e19).toFixed(2).replace('.',',')],['i','n',(S,M)=>String(M.n)],['a','check']]};
@@ -74,5 +74,5 @@ demo:[['f',(S,M)=>{S.U=Math.round(DEF.Ueq(M))}],['i','q',(S,M)=>(M.m*9.81*M.d/S.
 window.CHAP={num:15,level:'premiere',chip:'15',theme:'mouvement',themeName:'Première spé · Mouvement et interactions',title:'Interactions et champs',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

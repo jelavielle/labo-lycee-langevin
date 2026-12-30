@@ -1,7 +1,7 @@
 {/* Paillasse ch09 : construire une pile Daniell et mesurer sa f.é.m. */
 const {t:T,beaker,bottle,meter}=G;const CU='rgba(60,120,230,.45)',ZN='rgba(220,225,230,.5)';
 const BK=[{x:170},{x:310}];
-const DEF={title:'Construire une pile Daniell',kick:'Paillasse virtuelle · piles',help:'Prends un objet puis clique sur sa destination. Pour câbler : prends un fil, puis clique sur deux bornes. Pour retirer un fil, clique sur sa croix ✕.',
+const DEF={title:'Construire une pile Daniell',kick:'Paillasse virtuelle : piles',help:'Prends un objet puis clique sur sa destination. Pour câbler : prends un fil, puis clique sur deux bornes. Pour retirer un fil, clique sur sa croix ✕.',
 mission(){const cc=PICK([.1,.5,1]),cz=PICK([.1,.5,1]);return{cc,cz,E:1.10+.0296*Math.log10(cc/cz)}},
 init(){return{bk:[{s:null,l:null},{s:null,l:null}],pont:false,wires:[],wp:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> réaliser la pile cuivre/zinc avec une solution de sulfate de cuivre ([Cu²⁺] = ${E_(M.cc)} mol/L) et une solution de sulfate de zinc ([Zn²⁺] = ${E_(M.cz)} mol/L), mesurer sa <b>tension à vide</b> et déterminer sa <b>polarité</b>.</p>`,
@@ -46,5 +46,5 @@ bilan(S,M,E){const ok=S.bk.every(b=>b.s&&b.l&&b.s===b.l);return{items:[[ok&&!E.h
   html:'<p class="small">Au pôle − (zinc) : Zn → Zn²⁺ + 2 e⁻ (oxydation). Au pôle + (cuivre) : Cu²⁺ + 2 e⁻ → Cu (réduction).</p>'}},
 demo:[['c','fc'],['c','b0'],['c','fz'],['c','b1'],['c','cu'],['c','b0'],['c','zn'],['c','b1'],['c','pont'],['c','b0'],['c','fil'],['c','tcu'],['c','tV'],['c','fil'],['c','tzn'],['c','tC'],['i','e',(S,M)=>M.E.toFixed(2).replace('.',',')],['a','check'],['a','pcu']]};
 function E_(x){return String(x).replace('.',',')}
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }

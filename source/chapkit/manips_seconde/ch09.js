@@ -1,4 +1,4 @@
-{/* Seconde ch09 : partie « lentilles » reprise de la Première (sans la relation de conjugaison) + banc d'optique niveau Seconde */
+{/* Seconde ch09 : partie « lentilles » reprise de la Première (sans la relation de conjugaison) + banc d’optique niveau Seconde */
 const SAVE=window.CHAP;
 //@include chapters_premiere/ch06.js
 const L=window.CHAP;window.CHAP=SAVE;
@@ -6,7 +6,7 @@ const lensSlides=L.tabs.find(t=>t.id==='cours').slides.filter(s=>!/Conjugaison/.
 const C=window.CHAP;const ci=C.tabs.findIndex(t=>t.id==='cours');
 C.tabs.splice(ci+1,0,{id:'lentilles',label:'Les lentilles',type:'slides',kick:'Cours',slides:lensSlides});
 const {t:T,ease,seg,lerp}=G;const fr=(x,d)=>x.toFixed(d).replace('.',',');
-const DEFL={title:'Banc d’optique : distance focale et grandissement',kick:'Paillasse virtuelle · lentille convergente',
+const DEFL={title:'Banc d’optique : distance focale et grandissement',kick:'Paillasse virtuelle : lentille convergente',
 mission(){return{f:PICK([8,10,12.5,15,20])}},
 init(){return{step:0,obj:'loin',OA:-60,E:30,ans:{}}},
 missionHTML:M=>`<p><b>Mission 1 :</b> vise un objet très éloigné (le paysage par la fenêtre). Déplace l’écran jusqu’à une image <b>nette</b> : la distance lentille-écran est alors la distance focale f′.</p><p><b>Mission 2 :</b> utilise maintenant l’objet lumineux (lettre F de 2,0 cm). Place l’objet et l’écran pour obtenir une image nette <b>de même taille</b> que l’objet, renversée : mesure le grandissement.</p>`,
@@ -25,19 +25,19 @@ draw(S,M,E){const sc=4.2,o=250,ay=190;const {OAp,g}=DEFL.img(S,M);const blur=OAp
 controls(S,M){return[{label:'Écran',items:[{t:'← 1 cm',a:'e-1'},{t:'← 0,5',a:'e-.5'},{t:'0,5 →',a:'e.5'},{t:'1 cm →',a:'e1'}]},{label:'Objet',items:[{t:S.obj==='loin'?'Prendre la lettre F':'Viser le paysage',a:'obj'},{t:'← 1 cm',a:'o-1'},{t:'1 cm →',a:'o1'}]},{label:'Résultats',items:[{inp:'f',ph:'f′ =',u:'cm'},{t:'Valider f′',a:'vf'},{inp:'g',ph:'γ =',u:''},{t:'Valider γ',a:'vg'}]}]},
 act(a,S,M,E){if(a[0]==='e'){S.E=Math.max(2,Math.min(80,Math.round((S.E+parseFloat(a.slice(1)))*10)/10));return true}if(a==='obj'){S.obj=S.obj==='loin'?'F':'loin';return true}
   if(a[0]==='o'){S.OA=Math.max(-80,Math.min(-2,S.OA+parseFloat(a.slice(1))));return true}
-  if(a==='vf'){if(S.obj!=='loin')return E.say('Pour trouver f′, vise d’abord un objet très éloigné.');if(Math.abs(S.E-M.f)>.6)return E.err('L’image n’est pas nette : déplace l’écran.','net');const f=E.inp('f');if(!E.cmp(f,M.f,!(Math.abs(f-M.f)>.6)))return E.err('Lis la distance lentille-écran sur la règle.','f');S.ans.f=true;return E.ok('Bravo : f′ = '+fr(M.f,1)+' cm. Passe à la mission 2 avec la lettre F.')}
-  if(a==='vg'){if(S.obj==='loin')return E.say('Prends la lettre F comme objet.');const {OAp,g}=DEFL.img(S,M);if(OAp<=0||Math.abs(S.E-OAp)>.8)return E.err('L’image n’est pas nette sur l’écran.','net2');if(Math.abs(Math.abs(g)-1)>.06)return E.err('L’image n’a pas la même taille que l’objet : déplace l’objet (puis l’écran).','taille');const gi=E.inp('g');if(!E.cmp(gi,g,!(Math.abs(gi-g)>.08)))return E.err('γ = A′B′ / AB, négatif car l’image est renversée.','g');S.ans.g=true;return E.ok('Bravo : γ ≈ −1 lorsque l’objet est à 2f′ de la lentille.')}},
+  if(a==='vf'){if(S.obj!=='loin')return E.say('Pour trouver f′, vise d’abord un objet très éloigné.');if(Math.abs(S.E-M.f)>.6)return E.err('L’image n’est pas nette : déplace l’écran.','net');const f=E.inp('f');if(!E.cmp(f,M.f,!(Math.abs(f-M.f)>.6)))return E.err('Lis la distance lentille-écran sur la règle.','f');S.ans.f=true;return E.ok('Exact : f′ = '+fr(M.f,1)+' cm. Passe à la mission 2 avec la lettre F.')}
+  if(a==='vg'){if(S.obj==='loin')return E.say('Prends la lettre F comme objet.');const {OAp,g}=DEFL.img(S,M);if(OAp<=0||Math.abs(S.E-OAp)>.8)return E.err('L’image n’est pas nette sur l’écran.','net2');if(Math.abs(Math.abs(g)-1)>.06)return E.err('L’image n’a pas la même taille que l’objet : déplace l’objet (puis l’écran).','taille');const gi=E.inp('g');if(!E.cmp(gi,g,!(Math.abs(gi-g)>.08)))return E.err('γ = A′B′ / AB, négatif car l’image est renversée.','g');S.ans.g=true;return E.ok('Exact : γ ≈ −1 lorsque l’objet est à 2f′ de la lentille.')}},
 hint(S,M){if(!S.ans.f)return S.obj==='loin'?'Déplace l’écran jusqu’à ce que le paysage soit net.':'Clique sur « Viser le paysage ».';return 'Image de même taille : essaie OA = 2 × f′, puis cherche l’image nette.'},
 bilan(S,M,E){return{items:[[!!S.ans.f,'Distance focale mesurée','f′ = '+fr(M.f,1)+' cm'],[!!S.ans.g,'Image de même taille obtenue','γ = −1, objet à 2f′']],html:'<p class="small">Une image réelle est toujours renversée : le grandissement est négatif.</p>'}},
 demo:[['f',(S,M)=>{S.E=M.f}],['i','f',(S,M)=>fr(M.f,1)],['a','vf'],['a','obj'],['f',(S,M)=>{S.OA=-2*M.f;S.E=2*M.f}],['i','g',()=>'-1'],['a','vg']]};
-const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique 🖐',type:'manip',def:DEFL});
+const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique',type:'manip',def:DEFL});
 }
-{/* Seconde ch09 : spectres d'étoiles (TP 20 du professeur) */
+{/* Seconde ch09 : spectres d’étoiles (TP 20 du professeur) */
 //@include tpkit.js
 const RAIES={H:[410,434,486,656],He:[447,502,588,668],Na:[589,590],Ca:[393,397,423],Fe:[438,496,527]};
 const X=l=>60+(l-380)/(720-380)*480,hue=l=>l<440?270-(l-380)*1.2:l<490?200-(l-440)*1.4:l<580?130-(l-490)*.95:l<645?45-(l-580)*.6:0;
 const band=(y,lines,lab,abs)=>{let s=abs?'':`<rect x="${X(380)}" y="${y}" width="${X(720)-X(380)}" height="34" style="fill:#111"/>`;if(abs)for(let l=380;l<720;l+=4)s+=`<rect x="${X(l)}" y="${y}" width="${480/85+.5}" height="34" style="fill:${abs?`hsl(${hue(l)},85%,55%)`:'#111'}"/>`;lines.forEach(l=>s+=`<rect x="${X(l)-1.5}" y="${y}" width="3" height="34" style="fill:${abs?'#111':`hsl(${hue(l)},90%,60%)`}"/>`);return s+T(52,y+22,lab,{s:13,b:1,a:'end'})};
-ADD('etoiles','Spectres d’étoiles',{title:'Identifier les éléments présents dans une étoile',kick:'Paillasse virtuelle · spectroscope',
+ADD('etoiles','Spectres d’étoiles',{title:'Identifier les éléments présents dans une étoile',kick:'Paillasse virtuelle : spectroscope',
 mission(){const el=SHUF(Object.keys(RAIES)).slice(0,PICK([2,3]));return{el}},init(){return{ch:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> le spectre de la lumière d’une étoile présente des raies noires. Compare-les aux spectres d’émission des éléments de référence et sélectionne les éléments présents dans l’atmosphère de l’étoile.</p><p class="small">Une raie d’absorption et une raie d’émission d’un même élément ont la même longueur d’onde.</p>`,
 objs(){return[]},

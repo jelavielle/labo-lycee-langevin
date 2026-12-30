@@ -35,10 +35,10 @@ const EXO={vars:()=>({nd:PICK([4,5,8]),td:PICK([.1,.2,.5,1]),U:PICK([3.3,5,12]),
  {title:'Valeur moyenne',kind:'num',html:v=>`<p>Signal rectangulaire entre 0 et ${fr(v.U,1)} V, de rapport cyclique ${fr(v.a*100,0)} %.</p>`,q:'⟨u⟩ (en V) ?',u:'V',a:v=>v.a*v.U,tol:.01,hints:['Aire d’un motif = U × αT ; on divise par T.'],frame:F(3)},
  {title:'Crête à crête',kind:'num',html:v=>`<p>u(t) = ${v.off} + ${v.Um} × cos(ωt), en volts.</p>`,q:'U<sub>cc</sub> (en V) ?',u:'V',a:v=>2*v.Um,tol:.01,hints:['U_max = ⟨u⟩ + U_m ; U_min = ⟨u⟩ − U_m.'],frame:F(3)},
  {title:'Phase à l’origine',kind:'num',html:v=>`<p>Le premier maximum d’un cosinus arrive T/${v.k} <b>après</b> t = 0.</p>`,q:'φ (en rad) ?',u:'rad',a:v=>-2*Math.PI/v.k,tol:.01,hints:['|φ| = 2π τ / T ; maximum en retard : φ < 0.'],frame:p=>cosw(1,3,1,-Math.PI/3,{ref:1,lab:' '})},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Qualifier un signal et repérer son motif.</li><li>Mesurer T, f, ω, α, U<sub>cc</sub>, ⟨u⟩, U<sub>m</sub>.</li><li>Écrire u(t) = U<sub>m</sub> cos(ωt + φ) et déterminer φ.</li></ul></div>`,frame:p=>cosw(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Qualifier un signal et repérer son motif.</li><li>Mesurer T, f, ω, α, U<sub>cc</sub>, ⟨u⟩, U<sub>m</sub>.</li><li>Écrire u(t) = U<sub>m</sub> cos(ωt + φ) et déterminer φ.</li></ul></div>`,frame:p=>cosw(1)}]};
 
-/* paillasse : écrire l'expression de u(t) à partir de l'oscilloscope */
-const DEF2={title:'Écrire l’expression d’un signal sinusoïdal',kick:'Paillasse virtuelle · oscilloscope',
+/* paillasse : écrire l’expression de u(t) à partir de l’oscilloscope */
+const DEF2={title:'Écrire l’expression d’un signal sinusoïdal',kick:'Paillasse virtuelle : oscilloscope',
 mission(){return{Um:PICK([1.5,2,2.5,3,3.5]),f:PICK([200,250,500,1000,2000]),ph:PICK(PH)}},
 objs(){return[]},
 init(){return{ans:{}}},
@@ -56,6 +56,6 @@ window.CHAP={num:3,level:'bts',drill:'bts-c03',chip:'3',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'phase',label:'La phase à l’origine',type:'slides',kick:'Animation',slides:PH.slice(0,6).map(([v,l])=>({title:'φ = '+l,dur:6,html:'<p>En pointillé, le cosinus de phase nulle.</p>',frame:p=>cosw(p,3,1,v,{ref:1,lab:'u(t) = 3 cos(ωt '+(v?(v>0?'+ ':'')+l.replace('−','− '):'')+')'})})),},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(G1,'paillasse',{label:'Manipuler : régler l’oscilloscope 🖐'}),
- {id:'expression',label:'Manipuler : écrire u(t) 🖐',type:'manip',def:DEF2}]};
+ STL.tab(G1,'paillasse',{label:'Manipuler : régler l’oscilloscope'}),
+ {id:'expression',label:'Manipuler : écrire u(t)',type:'manip',def:DEF2}]};
 }

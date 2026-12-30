@@ -1,6 +1,6 @@
-{/* Première ch16 : puissance et rendement d'un moteur */
+{/* Première ch16 : puissance et rendement d’un moteur */
 //@include tpkit.js
-ADD('moteur','Rendement d’un moteur',{title:'Mesurer le rendement d’un petit moteur',kick:'Paillasse virtuelle · moteur qui soulève une masse',
+ADD('moteur','Rendement d’un moteur',{title:'Mesurer le rendement d’un petit moteur',kick:'Paillasse virtuelle : moteur qui soulève une masse',
 mission(){return{m:PICK([.1,.2,.3]),h:.5,eta:RND(.25,.45,2),U:PICK([6,9,12])}},init(){return{run:false,t:null,I:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un moteur alimenté sous U = ${M.U} V soulève une masse m = ${fr(M.m*1000,0)} g de h = 50 cm. Mesure l’intensité I et la durée Δt de la montée, puis calcule la puissance électrique reçue, la puissance mécanique utile et le rendement.</p><p class="small">P<sub>élec</sub> = U × I ; P<sub>méca</sub> = m × g × h ÷ Δt ; g = 9,81 N/kg</p>`,
 objs(){return[]},

@@ -28,11 +28,11 @@ const EXO={vars:()=>({R1:PICK([1,2.2,4.7,10]),R2:PICK([10,22,47,100]),ue:PICK([.
  {title:'Non-inverseur',kind:'num',html:v=>`<p>Amplificateur non inverseur : R₁ = ${fr(v.R1,1)} kΩ, R₂ = ${v.R2} kΩ, u<sub>e</sub> = ${fr(v.ue,2)} V.</p>`,q:'u<sub>s</sub> (en V) ?',u:'V',a:v=>(1+v.R2/v.R1)*v.ue,tol:.01,hints:['u_s = (1 + R₂ / R₁) u_e.'],frame:p=>ali(1)},
  {title:'Inverseur',kind:'num',html:v=>`<p>Amplificateur inverseur : R₁ = ${fr(v.R1,1)} kΩ, R₂ = ${v.R2} kΩ, u<sub>e</sub> = ${fr(v.ue,2)} V.</p>`,q:'u<sub>s</sub> (en V) ?',u:'V',a:v=>-v.R2/v.R1*v.ue,tol:.01,hints:['u_s = −(R₂ / R₁) u_e : attention au signe.'],frame:p=>ali(1,1)},
  {title:'Gain nécessaire',kind:'num',html:v=>`<p>Un capteur délivre au maximum ${fr(v.umax,2)} V ; le CAN a une pleine échelle de 3,3 V.</p>`,q:'Gain nécessaire ?',a:v=>3.3/v.umax,tol:.01,hints:['G = E_PE / u_max.'],frame:adapt},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une chaîne de mesure et caractériser un capteur.</li><li>Utiliser les montages à ALI de base.</li><li>Adapter un signal à la pleine échelle d’un CAN.</li></ul></div><p>Dans <b>Manipuler</b>, conçois l’amplificateur d’un capteur.</p>`,frame:chaineM}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une chaîne de mesure et caractériser un capteur.</li><li>Utiliser les montages à ALI de base.</li><li>Adapter un signal à la pleine échelle d’un CAN.</li></ul></div><p>Dans <b>Manipuler</b>, conçois l’amplificateur d’un capteur.</p>`,frame:chaineM}]};
 
 /* paillasse : non-inverseur pour adapter un capteur au CAN */
 const E24=[10,11,12,13,15,16,18,20,22,24,27,30,33,36,39,43,47,51,56,62,68,75,82,91];
-const DEF={title:'Adapter un capteur à l’entrée d’un CAN',kick:'Paillasse virtuelle · amplificateur non inverseur',
+const DEF={title:'Adapter un capteur à l’entrée d’un CAN',kick:'Paillasse virtuelle : amplificateur non inverseur',
 mission(){return{um:PICK([.3,.4,.5,.6,.8]),E:3.3,R1:10}},
 objs(){return[]},
 init(){return{i:10,ans:{}}},
@@ -53,5 +53,5 @@ window.CHAP={num:12,level:'bts',drill:'bts-sig05',chip:'12',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'ali',label:'Les montages à ALI',type:'slides',kick:'Animation',slides:[{title:'Non inverseur',dur:7,html:'<p>Gain positif, au moins égal à 1.</p>',frame:p=>ali(p)},{title:'Inverseur',dur:7,html:'<p>Gain négatif ; impédance d’entrée R₁.</p>',frame:p=>ali(p,1)},{title:'Suiveur',dur:7,html:'<p>Gain 1, adaptateur d’impédance.</p>',frame:suiveur}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

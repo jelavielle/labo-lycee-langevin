@@ -31,11 +31,11 @@ const EXO={vars:()=>({P:PICK([1,10,100,.1]),A:PICK([3,6,10,20]),al:PICK([20,25,3
  {title:'Atténuation',kind:'num',html:v=>`<p>Un câble atténue de ${v.A} dB.</p>`,q:'Par combien la puissance est-elle divisée ?',a:v=>10**(v.A/10),tol:.02,hints:['P_e / P_s = 10^(A/10).'],frame:db},
  {title:'Longueur de câble',kind:'num',html:v=>`<p>Une paire torsadée atténue de ${v.al} dB par 100 m à 100 MHz. Longueur : ${v.L} m.</p>`,q:'Atténuation totale (en dB) ?',u:'dB',a:v=>v.al*v.L/100,tol:.01,hints:['A = α × L.'],frame:p=>att(1)},
  {title:'Angle limite',kind:'num',html:v=>`<p>Fibre : n₁ = ${fr(v.n1,2)} (cœur), n₂ = ${fr(v.n2,2)} (gaine).</p>`,q:'Angle limite de réflexion totale (en °) ?',u:'°',a:v=>Math.asin(v.n2/v.n1)*180/Math.PI,tol:.01,hints:['sin i_lim = n₂ / n₁.'],frame:fibre},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir un support de transmission.</li><li>Calculer en dB et en dBm.</li><li>Expliquer l’adaptation d’impédance, la liaison différentielle, la fibre.</li></ul></div><p>Dans <b>Manipuler</b>, fais un bilan de liaison.</p>`,frame:supports}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir un support de transmission.</li><li>Calculer en dB et en dBm.</li><li>Expliquer l’adaptation d’impédance, la liaison différentielle, la fibre.</li></ul></div><p>Dans <b>Manipuler</b>, fais un bilan de liaison.</p>`,frame:supports}]};
 
 /* paillasse : bilan de liaison filaire */
 const SUP=[{n:'paire torsadée Cat 6',a:200,max:100,c:1},{n:'coaxial RG-6',a:120,max:500,c:2},{n:'fibre multimode 850 nm',a:3,max:2000,c:3},{n:'fibre monomode 1 310 nm',a:.4,max:40000,c:4}];
-const DEF={title:'Choisir le support d’une liaison',kick:'Paillasse virtuelle · bilan de liaison en dB',
+const DEF={title:'Choisir le support d’une liaison',kick:'Paillasse virtuelle : bilan de liaison en dB',
 mission(){return{L:PICK([60,300,1500,8000]),Pe:PICK([0,-3]),S:PICK([-18,-20]),m:3}},
 objs(){return[]},
 init(){return{k:0,ans:{}}},
@@ -55,5 +55,5 @@ window.CHAP={num:13,level:'bts',drill:'bts-sig06',chip:'13',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'echo',label:'Échos sur une ligne',type:'slides',kick:'Animation',slides:[{title:'Ligne ouverte',dur:8,html:'<p>Une ligne non terminée renvoie l’impulsion vers l’émetteur.</p>',frame:p=>reflex(p,0)},{title:'Ligne adaptée',dur:8,html:'<p>Terminée par sa résistance caractéristique, la ligne absorbe l’onde.</p>',frame:p=>reflex(p,1)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

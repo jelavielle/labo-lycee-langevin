@@ -16,13 +16,13 @@ const EXO={vars:()=>({k:PICK([0,1,2,3])}),stages:[
  {title:'Z ou E ?',kind:'choice',html:'<p>Dans le but-2-ène dessiné, les deux groupes CH₃ sont du même côté de la double liaison.</p>',q:'Isomère ?',opts:['Z','E','R','S'],a:0,why:[,'E : de part et d’autre.','R/S concerne un carbone asymétrique.','R/S concerne un carbone asymétrique.'],hints:['Même côté : zusammen.'],frame:p=>ze(1,1)},
  {title:'Nombre de stéréoisomères',kind:'num',html:'<p>Une molécule possède 3 carbones asymétriques (et aucune symétrie particulière).</p>',q:'Nombre maximal de stéréoisomères ?',a:8,tol:.001,hints:['2ⁿ.'],frame:D([{p:['2³ = 8']}],{fs:22,x:40})},
  {title:'Relation',kind:'choice',html:'<p>On compare les stéréoisomères (2R,3R) et (2R,3S).</p>',q:'Ils sont :',opts:['diastéréoisomères','énantiomères','identiques','isomères de constitution'],a:0,why:[,'Pour des énantiomères, toutes les configurations s’inversent.','Les configurations diffèrent.','Même enchaînement d’atomes.'],hints:['Une seule configuration change.'],frame:D([{p:['(R,R) / (S,S) : énantiomères']},{p:['(R,R) / (R,S) : diastéréoisomères']}],{fs:20,x:40})},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Classer des substituants par les règles CIP.</li><li>Attribuer R/S et Z/E.</li><li>Distinguer énantiomères et diastéréoisomères.</li></ul></div>',frame:p=>ze(1,0)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Classer des substituants par les règles CIP.</li><li>Attribuer R/S et Z/E.</li><li>Distinguer énantiomères et diastéréoisomères.</li></ul></div>',frame:p=>ze(1,0)}]};
 window.CHAP=ST2({n:1,f:'pcm',th:'matiere',t:'Stéréochimie',cours:[...CRS(A),...NEW],tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},TB(A,'chiralite')]});
 }
 {/* paillasse ajoutée : configuration R ou S */
 //@include tpkit.js
 const MOLS=[{n:'butan-2-ol',g:['OH','C₂H₅','CH₃','H'],cw:true},{n:'acide lactique',g:['OH','COOH','CH₃','H'],cw:false},{n:'2-chlorobutane',g:['Cl','C₂H₅','CH₃','H'],cw:false},{n:'alanine',g:['NH₂','COOH','CH₃','H'],cw:true},{n:'1-bromo-1-chloroéthane',g:['Br','Cl','CH₃','H'],cw:true}];
-ADD('rs','Configuration R ou S',{title:'Attribuer la configuration R ou S d’un carbone asymétrique',kick:'Paillasse virtuelle · modèle moléculaire',
+ADD('rs','Configuration R ou S',{title:'Attribuer la configuration R ou S d’un carbone asymétrique',kick:'Paillasse virtuelle : modèle moléculaire',
 mission(){return{ord:SHUF([0,1,2,3,4]).slice(0,3)}},init(){return{k:0,rk:[],turned:false}},
 missionHTML:()=>`<p><b>Mission :</b> pour chaque molécule, classe les quatre substituants du carbone asymétrique par priorité décroissante (règles CIP : numéro atomique), oriente le substituant de plus faible priorité vers l’arrière, puis donne la configuration.</p>`,
 objs(){return[]},

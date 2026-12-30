@@ -1,7 +1,7 @@
 {/* Paillasse Première ch03 : titrage colorimétrique du diiode (Bétadine) par le thiosulfate */
 const {t:T,beaker,burette,stirrer,drop}=G;const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const BX=300,BT=40;
-const DEF={title:'Titrer le diiode de la Bétadine',kick:'Paillasse virtuelle · titrage colorimétrique',
+const DEF={title:'Titrer le diiode de la Bétadine',kick:'Paillasse virtuelle : titrage colorimétrique',
 mission(){const c=PICK([3.2,3.6,4.0,4.4,4.8])*1e-3;return{c,ct:1e-2,V0:10,VE:2*c*10/1e-2}},
 init(){return{V:0,emp:false,noted:null,ans:{},over:false}},
 missionHTML:M=>`<p><b>Mission :</b> le bécher contient <b>V₀ = 10,0 mL</b> de Bétadine diluée (diiode I₂, brun-jaune). La burette contient du thiosulfate de sodium à <b>c = 1,00 × 10⁻² mol·L⁻¹</b>.</p><p>I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻</p><p>Repère l’équivalence le plus précisément possible (pense à l’empois d’amidon près de la fin), note V<sub>E</sub>, puis calcule la concentration en diiode.</p>`,
@@ -16,16 +16,16 @@ act(a,S,M,E){const st={v1:1,v05:.5,v01:.1}[a];if(st!=null){if(S.V>=25)return E.s
   if(a==='emp'){if(S.emp)return E.say('Déjà ajouté.');S.emp=true;if(S.V<M.VE*.6)E.say('L’empois est ajouté tôt : on le met plutôt quand la solution devient jaune pâle.');return true}
   if(a==='note'){if(S.V<M.VE)return E.err('La couleur du diiode est encore là : l’équivalence n’est pas atteinte.','early');S.noted=S.V;if(S.V-M.VE>.15||S.cross>.15)return E.err('Équivalence dépassée de trop : verse goutte à goutte près de la fin. Recommence pour être précis.','prec');return E.ok('Équivalence notée : V_E = '+fr(S.V,1)+' mL.')}
   if(a==='reset'){Object.assign(S,{V:0,emp:false,noted:null,over:false,cross:0});return E.say('Nouveau bécher de Bétadine diluée.')}
-  if(a==='check'){if(S.noted==null)return E.say('Note d’abord l’équivalence.');const c=E.inp('c'),ref=1e-2*S.noted/2/10*1e3;S.ans.c=c;S.ans.ok=E.cmp(c,ref,Math.abs(c-ref)<=.03*ref)&&Math.abs(S.noted-M.VE)<=.15;return S.ans.ok?E.ok('Bravo : [I₂] = c × V_E / (2 V₀) ≈ '+fr(ref,2)+' × 10⁻³ mol/L.'):E.err(E.cmp(c,ref,Math.abs(c-ref)<=.03*ref)?'Calcul juste, mais V_E est imprécis : refais le titrage goutte à goutte.':'À l’équivalence : n(I₂) = n(S₂O₃²⁻) / 2, donc [I₂] = c V_E / (2 V₀).','calc')}},
+  if(a==='check'){if(S.noted==null)return E.say('Note d’abord l’équivalence.');const c=E.inp('c'),ref=1e-2*S.noted/2/10*1e3;S.ans.c=c;S.ans.ok=E.cmp(c,ref,Math.abs(c-ref)<=.03*ref)&&Math.abs(S.noted-M.VE)<=.15;return S.ans.ok?E.ok('Exact : [I₂] = c × V_E / (2 V₀) ≈ '+fr(ref,2)+' × 10⁻³ mol/L.'):E.err(E.cmp(c,ref,Math.abs(c-ref)<=.03*ref)?'Calcul juste, mais V_E est imprécis : refais le titrage goutte à goutte.':'À l’équivalence : n(I₂) = n(S₂O₃²⁻) / 2, donc [I₂] = c V_E / (2 V₀).','calc')}},
 hint(S,M){if(S.V<M.VE*.6)return 'Verse par 1 mL tant que la teinte brune reste nette.';if(!S.emp)return 'La solution pâlit : ajoute l’empois d’amidon, la solution devient bleu foncé.';if(S.noted==null)return 'Verse goutte à goutte : l’équivalence est atteinte quand le bleu disparaît.';return '[I₂] = c × V_E / (2 V₀).'},
 bilan(S,M,E){return{items:[[S.emp,'Empois d’amidon utilisé'],[S.noted!=null&&Math.abs(S.noted-M.VE)<=.15,'Équivalence repérée à la goutte près','V_E = '+fr(M.VE,1)+' mL'],[!!S.ans.ok,'Concentration calculée','[I₂] = '+fr(M.c*1e3,2)+' × 10⁻³ mol/L']],html:'<p class="small">L’empois d’amidon rend visible la moindre trace de diiode (bleu foncé).</p>'}},
 demo:[['f',(S,M)=>{S.V=Math.floor(M.VE*10-3)/10}],['a','emp'],['a','v01'],['a','v01'],['a','v01'],['a','v01'],['f',(S,M)=>{S.V=Math.ceil(M.VE*10-1e-9)/10;S.cross=.1}],['a','note'],['i','c',(S,M)=>(1e-2*S.noted/20*1e3).toFixed(3).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
-{/* Première ch03 : TP 3 du professeur, découverte de l'oxydoréduction */
+{/* Première ch03 : TP 3 du professeur, découverte de l’oxydoréduction */
 //@include tpkit.js
 const EXP=[{m:'Zn',s:'Cu²⁺',r:1,obs:'un dépôt rouge de cuivre se forme sur la lame de zinc ; la solution bleue se décolore.',ox:'Cu²⁺ + 2 e⁻ → Cu',red:'Zn → Zn²⁺ + 2 e⁻'},{m:'Cu',s:'Ag⁺',r:1,obs:'des cristaux d’argent apparaissent ; la solution bleuit.',ox:'Ag⁺ + e⁻ → Ag',red:'Cu → Cu²⁺ + 2 e⁻'},{m:'Fe',s:'Cu²⁺',r:1,obs:'un dépôt rouge de cuivre recouvre le clou ; la solution verdit légèrement.',ox:'Cu²⁺ + 2 e⁻ → Cu',red:'Fe → Fe²⁺ + 2 e⁻'},{m:'Cu',s:'Zn²⁺',r:0,obs:'il ne se passe rien.'}];
-ADD('decouverte','Découvrir l’oxydoréduction',{title:'Métaux et ions métalliques : qui réagit ?',kick:'Paillasse virtuelle · lames métalliques et solutions',
+ADD('decouverte','Découvrir l’oxydoréduction',{title:'Métaux et ions métalliques : qui réagit ?',kick:'Paillasse virtuelle : lames métalliques et solutions',
 mission(){return{ord:SHUF([0,1,2,3]).slice(0,3)}},init(){return{k:0,seen:false,st:0}},
 missionHTML:()=>`<p><b>Mission :</b> plonge chaque métal dans la solution indiquée et observe. S’il y a réaction, indique l’espèce qui gagne des électrons (elle est <b>réduite</b>) et celle qui en perd (elle est <b>oxydée</b>).</p>`,
 objs(){return[]},

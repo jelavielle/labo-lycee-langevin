@@ -1,4 +1,4 @@
-# Fiches méthode — BTS Ciel (numéros d'exemple = position dans la liste des étapes)
+# Fiches méthode — BTS Ciel (numéros d’exemple = position dans la liste des étapes)
 F = {}
 T = {0: 'Unités, formules littérales et applications numériques', 1: 'Mesures et incertitudes', 2: 'Systèmes électriques en régime continu',
      3: 'Représentations temporelles de signaux', 4: 'Représentations fréquentielles, systèmes filtrants', 5: 'Puissance, niveaux, rapport signal sur bruit',

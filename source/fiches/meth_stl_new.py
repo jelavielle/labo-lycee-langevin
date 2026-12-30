@@ -1,4 +1,4 @@
-# Fiches méthode propres aux séries STL (numéros d'exemple = position dans la liste des étapes)
+# Fiches méthode propres aux séries STL (numéros d’exemple = position dans la liste des étapes)
 F = {}
 def fiche(k, titre, etapes, enonce, lignes, retenir, pieges, pt=12):
     reg = lambda r: max(1, sum(1 for e in etapes[:int(r)] if e[0] not in ('CHOIX', 'SCHEMA')))

@@ -3,7 +3,7 @@
 /* TP4 : incertitude et choix de la verrerie */
 const VER=[['bécher de 100 mL',5],['éprouvette graduée de 25 mL',.5],['pipette graduée de 10 mL',.1],['pipette jaugée',.03]];
 const SIT=[{q:'Prélever exactement 10,0 mL de solution mère pour une dilution.',v:10,ok:3},{q:'Verser environ 50 mL d’eau pour rincer un flacon.',v:50,ok:0},{q:'Mesurer 18 mL d’éthanol pour une recette, à 1 mL près.',v:18,ok:1},{q:'Prélever 7,5 mL de solution, le plus précisément possible.',v:7.5,ok:2}];
-ADD('verrerie','Choisir la verrerie',{title:'Choisir la verrerie adaptée à la précision voulue',kick:'Paillasse virtuelle · incertitude de mesure',
+ADD('verrerie','Choisir la verrerie',{title:'Choisir la verrerie adaptée à la précision voulue',kick:'Paillasse virtuelle : incertitude de mesure',
 mission(){return{ord:SHUF([0,1,2,3]).slice(0,3)}},init(){return{k:0,done:[],u:null}},
 missionHTML:M=>`<p><b>Mission :</b> pour chaque situation, choisis la verrerie la plus adaptée : assez précise, sans gaspiller de temps. Pour la dernière, calcule l’incertitude relative u(V)/V.</p><table class="t"><tr><td>bécher</td><td>± 5 mL</td></tr><tr><td>éprouvette 25 mL</td><td>± 0,5 mL</td></tr><tr><td>pipette graduée 10 mL</td><td>± 0,1 mL</td></tr><tr><td>pipette jaugée (10,0 mL)</td><td>± 0,03 mL</td></tr></table>`,
 objs(){return[]},
@@ -21,7 +21,7 @@ demo:[0,1,2].map(i=>['f',(S,M,B)=>B.act('v'+SIT[M.ord[i]].ok)]).concat([['i','u'
 
 /* TP5 : dosage par étalonnage, échelle de teintes */
 const CM=[0.2,0.4,0.6,0.8,1.0];const col=c=>`rgba(40,90,200,${Math.min(1,.08+c*.85)})`;
-ADD('teintes','Échelle de teintes',{title:'Doser une solution avec une échelle de teintes',kick:'Paillasse virtuelle · dilutions et comparaison de couleurs',
+ADD('teintes','Échelle de teintes',{title:'Doser une solution avec une échelle de teintes',kick:'Paillasse virtuelle : dilutions et comparaison de couleurs',
 mission(){return{C0:PICK([2,5]),Cx:PICK([.3,.5,.7,.9])}},init(){return{made:[],ans:null,vm:{}}},
 missionHTML:M=>`<p><b>Mission :</b> à partir d’une solution mère de sulfate de cuivre de concentration C₀ = ${M.C0},0 g/L, prépare une échelle de teintes de 5 tubes (V = 10,0 mL chacun). Compare ensuite la solution inconnue S à l’échelle et donne un encadrement puis une estimation de sa concentration.</p><table class="t"><tr><td>tube</td>${CM.map((c,i)=>`<td>${i+1}</td>`).join('')}</tr><tr><td>C (g/L)</td>${CM.map(c=>`<td>${fr(c,1)}</td>`).join('')}</tr></table>`,
 objs(){return[]},

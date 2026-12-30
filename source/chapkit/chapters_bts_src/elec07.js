@@ -31,10 +31,10 @@ const EXO={vars:()=>({L:RND(3,15,2),pc:PICK([.5,.8,1]),dg:PICK([1,2,3]),xs:Array
  {title:'Incertitude-type',kind:'num',html:v=>`<p>a = ${fr(v.pc/100*v.L+v.dg*.01,3)} V.</p>`,q:'Incertitude-type u (en V) ?',u:'V',a:v=>(v.pc/100*v.L+v.dg*.01)/Math.sqrt(3),tol:.02,hints:['u = a / √3.'],frame:typeB},
  {title:'Série de mesures',kind:'num',html:v=>`<p>Six mesures d’une même tension (V) : ${v.xs.map(x=>fr(x,3)).join(' ; ')}.</p>`,q:'Incertitude-type u = s ÷ √n (en V) ?',u:'V',a:v=>{const m=v.xs.reduce((a,b)=>a+b)/6;return Math.sqrt(v.xs.reduce((a,x)=>a+(x-m)**2,0)/5)/Math.sqrt(6)},tol:.04,hints:['s : écart-type σ_{n−1} de la calculatrice.'],frame:p=>gauss(1,4.7,.05)},
  {title:'Écart normalisé',kind:'num',html:v=>{const m=v.xs.reduce((a,b)=>a+b)/6,u=Math.sqrt(v.xs.reduce((a,x)=>a+(x-m)**2,0)/5)/Math.sqrt(6);return`<p>Moyenne : ${fr(m,4)} V ; u = ${fr(u,4)} V ; tension de référence 4,700 V.</p>`},q:'z = |m − 4,700| ÷ u ?',a:v=>{const m=v.xs.reduce((a,b)=>a+b)/6,u=Math.sqrt(v.xs.reduce((a,x)=>a+(x-m)**2,0)/5)/Math.sqrt(6);return Math.abs(m-4.7)/u},tol:.06,hints:['Compatible si z ≤ 2.'],frame:p=>gauss(1,4.7,.05)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Brancher correctement les appareils.</li><li>Choisir le bon mode (DC, AC, TRMS).</li><li>Évaluer une incertitude de type A ou B et écrire le résultat.</li></ul></div><p>Dans <b>Manipuler</b>, contrôle une alimentation.</p>`,frame:typeB}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Brancher correctement les appareils.</li><li>Choisir le bon mode (DC, AC, TRMS).</li><li>Évaluer une incertitude de type A ou B et écrire le résultat.</li></ul></div><p>Dans <b>Manipuler</b>, contrôle une alimentation.</p>`,frame:typeB}]};
 
-/* paillasse : contrôle d'une sortie 5 V (série de mesures + choix du mode) */
-const DEF={title:'Contrôler la sortie d’un convertisseur',kick:'Paillasse virtuelle · multimètre et incertitudes',
+/* paillasse : contrôle d’une sortie 5 V (série de mesures + choix du mode) */
+const DEF={title:'Contrôler la sortie d’un convertisseur',kick:'Paillasse virtuelle : multimètre et incertitudes',
 mission(){return{m:RND(4.92,5.08,3),sd:RND(.012,.03,3),kind:PICK(['dc','pwm']),a:PICK([.3,.4,.6])}},
 objs(){return[]},
 init(){return{mode:'',xs:[],ans:{}}},
@@ -57,5 +57,5 @@ window.CHAP={num:7,level:'bts',drill:'bts-elec07',chip:'7',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'trms',label:'Pourquoi TRMS ?',type:'slides',kick:'Animation',slides:[{title:'Un signal carré',dur:10,html:'<p>Pour ce signal 0 V – 5 V de rapport cyclique 25 %, U<sub>eff</sub> = 5 × √0,25 = 2,5 V. Un multimètre non TRMS suppose une sinusoïde et se trompe.</p>',frame:trms}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

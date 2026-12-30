@@ -22,7 +22,7 @@ const axis=(y=200)=>`<line x1="20" x2="580" y1="${y}" y2="${y}" style="stroke:va
 function foyer(p){const O=320,f=120;let s=axis()+lens(O);s+=T(O-f,222,'F',{s:14,b:1})+T(O+f,222,'F′',{s:14,b:1})+`<circle cx="${O-f}" cy="200" r="3"/><circle cx="${O+f}" cy="200" r="3"/>`;const k=ease(seg(p,.1,.7));
   [-90,-45,45,90].forEach(h=>{const y=200+h;const xe=lerp(40,O+f+140,k);if(xe<=O)s+=ray(40,y,xe,y);else{s+=ray(40,y,O,y);const t=(xe-O)/f;s+=ray(O,y,O+f*Math.min(t,2.2),y-h*Math.min(t,2.2))}});
   if(p>.75)s+=T(O+f+10,150,'foyer image F′',{s:14,b:1,c:'#c0392b',a:'start'})+T(O+f/2,250,'f′ = OF′',{s:14,b:1})+T(300,380,'vergence C = 1 / f′ (en dioptries δ, f′ en m)',{s:15,b:1,c:'var(--acc-ink)'});return s}
-/* 4. construction d'image */
+/* 4. construction d’image */
 function image(p,xa=-240,h=-70,f=100){const O=320;const xi=1/(1/f+1/xa);const gam=xi/xa;const A=[O+xa,200],Bp=[O+xa,200+h],Ai=[O+xi,200],Bi=[O+xi,200+h*gam];let s=axis()+lens(O)+`<circle cx="${O-f}" cy="200" r="3"/><circle cx="${O+f}" cy="200" r="3"/>`+T(O-f,222,'F',{s:13,b:1})+T(O+f,222,'F′',{s:13,b:1})+T(O+6,222,'O',{s:13,b:1,a:'start'});
   s+=arrow(A[0],A[1],Bp[0],Bp[1],'var(--ink)')+T(A[0],222,'A',{s:13,b:1})+T(Bp[0]-12,Bp[1],'B',{s:13,b:1});
   if(p>.15){s+=ray(Bp[0],Bp[1],O,Bp[1]);s+=ray(O,Bp[1],lerp(O,Bi[0]+60,ease(seg(p,.15,.35))),lerp(Bp[1],Bi[1]+60*(Bi[1]-Bp[1])/(Bi[0]-O),ease(seg(p,.15,.35))))}
@@ -49,11 +49,11 @@ const EXO={kick:'Exercice',vars:()=>({i1:PICK([20,30,40,50,60]),n2:PICK([1.33,1.
  {title:'Sens de déviation',kind:'choice',html:`<p>En entrant dans un milieu plus réfringent (n₂ plus grand que n₁)…</p>`,q:'le rayon réfracté :',opts:['se rapproche de la normale','s’écarte de la normale','n’est pas dévié'],a:0,frame:p=>refraction(1,50,1,1.5)},
  {title:'Vergence',kind:'num',html:v=>`<p>Une lentille a une distance focale f′ = ${fr(v.f*100,0)} cm.</p>`,q:'Calcule sa vergence.',u:'δ',a:v=>1/v.f,tol:.01,hints:['C = 1 / f′, avec f′ en mètres.'],frame:foyer},
  {title:'Grandissement',kind:'num',html:v=>`<p>Un objet AB = ${v.AB} cm donne une image renversée de grandissement γ = ${fr(v.g,1)}.</p>`,q:'Quelle est la taille de l’image (valeur absolue), en cm ?',u:'cm',a:v=>Math.abs(v.g*v.AB),tol:.01,hints:['A′B′ = |γ| × AB.'],frame:p=>image(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer la loi de Snell-Descartes.</li><li>Construire l’image d’un objet par une lentille convergente.</li><li>Relier lentille et œil.</li></ul></div><p>Dans <b>Manipuler</b>, mesure l’indice d’un demi-cylindre de plexiglas.</p>`,frame:prisme}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer la loi de Snell-Descartes.</li><li>Construire l’image d’un objet par une lentille convergente.</li><li>Relier lentille et œil.</li></ul></div><p>Dans <b>Manipuler</b>, mesure l’indice d’un demi-cylindre de plexiglas.</p>`,frame:prisme}]};
 
-/* paillasse : indice d'un demi-cylindre */
-const DEF={views:[{id:'graph',t:()=>'📈 sin i₁ = f(sin i₂)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.8],[0,1],[{pts:S.pts.map(q=>[Math.sin(rad(q[1])),Math.sin(rad(q[0]))]),dots:1,c:'#e0302a'}],'sin i₂','sin i₁',{tx:[0,.2,.4,.6,.8],ty:[0,.2,.4,.6,.8,1]}).svg}],
-title:'Mesurer l’indice de réfraction du plexiglas',kick:'Paillasse virtuelle · rapporteur et demi-cylindre',
+/* paillasse : indice d’un demi-cylindre */
+const DEF={views:[{id:'graph',t:()=>'sin i₁ = f(sin i₂)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.8],[0,1],[{pts:S.pts.map(q=>[Math.sin(rad(q[1])),Math.sin(rad(q[0]))]),dots:1,c:'#e0302a'}],'sin i₂','sin i₁',{tx:[0,.2,.4,.6,.8],ty:[0,.2,.4,.6,.8,1]}).svg}],
+title:'Mesurer l’indice de réfraction du plexiglas',kick:'Paillasse virtuelle : rapporteur et demi-cylindre',
 mission(){return{n:PICK([1.45,1.49,1.52])}},
 init(){return{i1:20,pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un rayon laser arrive au centre de la face plane d’un demi-cylindre de plexiglas. Fais varier l’angle d’incidence i₁, relève l’angle de réfraction i₂ sur le rapporteur, puis détermine l’indice n du plexiglas (n<sub>air</sub> = 1,00).</p>`,
@@ -67,7 +67,7 @@ draw(S,M,E){const C=[260,210],R=160;let s=`<circle cx="${C[0]}" cy="${C[1]}" r="
 controls(S,M){return[{label:'Angle d’incidence',items:[{t:'− 10°',a:'m10'},{t:'− 1°',a:'m1'},{t:'+ 1°',a:'p1'},{t:'+ 10°',a:'p10'},{t:'Noter (i₁ ; i₂)',a:'note'}]},{label:'Résultat',items:[{inp:'n',ph:'n =',u:''},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){const st={m10:-10,m1:-1,p1:1,p10:10}[a];if(st!=null){S.i1=Math.max(0,Math.min(80,S.i1+st));return true}
   if(a==='note'){if(S.pts.some(q=>q[0]===S.i1))return E.say('Déjà noté.');if(S.i1===0)return E.say('À incidence nulle, le rayon n’est pas dévié : choisis un autre angle.');S.pts.push([S.i1,DEF.i2(S,M)]);return true}
-  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 couples d’angles.');const n=E.inp('n');S.ans.n=n;S.ans.ok=E.cmp(n,M.n,Math.abs(n-M.n)<=.04);return S.ans.ok?E.ok('Bravo : n ≈ '+fr(M.n,2)+' (pente de sin i₁ = f(sin i₂)).'):E.err('n = sin i₁ / sin i₂ (calculatrice en degrés), ou la pente du graphique.','n')}},
+  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 couples d’angles.');const n=E.inp('n');S.ans.n=n;S.ans.ok=E.cmp(n,M.n,Math.abs(n-M.n)<=.04);return S.ans.ok?E.ok('Exact : n ≈ '+fr(M.n,2)+' (pente de sin i₁ = f(sin i₂)).'):E.err('n = sin i₁ / sin i₂ (calculatrice en degrés), ou la pente du graphique.','n')}},
 hint(S,M){if(S.pts.length<3)return 'Note plusieurs couples (i₁ ; i₂), par exemple tous les 10°.';return 'n₁ sin i₁ = n sin i₂ avec n₁ = 1 : n = sin i₁ / sin i₂.'},
 bilan(S,M,E){return{items:[[S.pts.length>=3,'Au moins 3 mesures'],[!!S.ans.ok,'Indice déterminé','n = '+fr(M.n,2)]],html:'<p class="small">Le rayon arrive au centre du demi-cylindre : il n’est pas dévié en ressortant par la face courbe.</p>'}},
 demo:[['a','note'],['a','p10'],['a','note'],['a','p10'],['a','note'],['i','n',(S,M)=>fr(M.n,2)],['a','check']]};
@@ -75,5 +75,5 @@ demo:[['a','note'],['a','p10'],['a','note'],['a','p10'],['a','note'],['i','n',(S
 window.CHAP={num:9,level:'seconde',chip:'9',theme:'ondes',themeName:'Seconde · Ondes et signaux',title:'Optique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

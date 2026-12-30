@@ -2,7 +2,7 @@
 //@include tpkit.js
 /* TP8 : le curling, forces et interactions */
 const FS=[['poids',1],['réaction normale de la glace',1],['frottements de la glace',1],['force de poussée du joueur',0],['force de la vitesse',0],['action de l’air (négligeable)',0]];
-ADD('curling','Forces sur une pierre de curling',{title:'Inventaire des forces : la pierre de curling',kick:'Paillasse virtuelle · diagramme objet-interactions',
+ADD('curling','Forces sur une pierre de curling',{title:'Inventaire des forces : la pierre de curling',kick:'Paillasse virtuelle : diagramme objet-interactions',
 mission(){return{}},init(){return{sel:[],ok:false,q:null}},
 missionHTML:()=>`<p><b>Mission :</b> la pierre vient d’être lâchée et glisse sur la glace. Fais l’inventaire des forces qui s’exercent sur elle (sélectionne-les), puis valide. Explique ensuite pourquoi elle ralentit.</p>`,
 objs(){return[]},
@@ -19,10 +19,10 @@ bilan(S,M,E){return{items:[[S.ok,'Inventaire des forces complet'],[!E.has('inv')
 demo:[['a','s0'],['a','s1'],['a','s2'],['a','val'],['a','q1']]});
 
 /* TP9 : actions réciproques */
-ADD('reciproque','Actions réciproques',{title:'Vérifier le principe des actions réciproques',kick:'Paillasse virtuelle · deux dynamomètres',
+ADD('reciproque','Actions réciproques',{title:'Vérifier le principe des actions réciproques',kick:'Paillasse virtuelle : deux dynamomètres',
 mission(){return{}},init(){return{F:0,pts:[]}},
 missionHTML:()=>`<p><b>Mission :</b> deux dynamomètres A et B sont accrochés l’un à l’autre. Tire de plus en plus fort et relève les deux valeurs à chaque fois. Que peux-tu dire de F<sub>A/B</sub> et F<sub>B/A</sub> ?</p>`,
-views:[{id:'graph',t:()=>'📈 F(B/A) = f(F(A/B))',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,10],[0,10],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'F A/B (N)','F B/A (N)',{tx:[0,2,4,6,8,10],ty:[0,2,4,6,8,10]}).svg}],
+views:[{id:'graph',t:()=>'F(B/A) = f(F(A/B))',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,10],[0,10],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'F A/B (N)','F B/A (N)',{tx:[0,2,4,6,8,10],ty:[0,2,4,6,8,10]}).svg}],
 objs(){return[]},
 draw(S){const e=S.F*9;const dyn=(x,lab)=>`<rect x="${x}" y="170" width="120" height="30" rx="6" style="fill:var(--card);stroke:var(--ink)"/>`+T(x+60,160,lab,{s:14,b:1})+T(x+60,190,fr(S.F,1)+' N',{s:14,b:1,c:'var(--acc)'});
  return `<rect x="20" y="140" width="20" height="90" style="fill:#888"/>`+`<line x1="40" y1="185" x2="${120-e/2}" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+dyn(120-e/2,'A')+`<line x1="${240-e/2}" y1="185" x2="${300+e/2}" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+dyn(300+e/2,'B')+`<line x1="${420+e/2}" y1="185" x2="560" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+T(560,215,'main',{s:13})+LOG(S.pts.map(p=>'A/B : '+fr(p[0],1)+' N ; B/A : '+fr(p[1],1)+' N'),300,270,4)},
@@ -33,9 +33,9 @@ hint(){return 'Fais plusieurs mesures pour des forces différentes.'},
 bilan(S,M,E){return{items:[[S.pts.length>=3,'Plusieurs mesures relevées'],[S.c==='eq','Conclusion juste','mêmes valeurs, sens opposés']]}},
 demo:[['a','up'],['a','note'],['a','up'],['a','note'],['a','up'],['a','note'],['a','eq']]});
 
-/* TP10 : principe d'inertie */
+/* TP10 : principe d’inertie */
 const MV=[{q:'Un palet sur une table à coussin d’air, lancé puis laissé libre.',d:'rectiligne uniforme',c:true},{q:'Une balle lâchée sans vitesse.',d:'rectiligne accéléré',c:false},{q:'Une valise posée dans un train qui roule à vitesse constante (référentiel terrestre).',d:'rectiligne uniforme',c:true},{q:'Une voiture qui freine en ligne droite.',d:'rectiligne ralenti',c:false}];
-ADD('inertie','Principe d’inertie',{title:'Appliquer le principe d’inertie',kick:'Paillasse virtuelle · chronophotographies',
+ADD('inertie','Principe d’inertie',{title:'Appliquer le principe d’inertie',kick:'Paillasse virtuelle : chronophotographies',
 mission(){return{ord:SHUF([0,1,2,3])}},init(){return{k:0,st:0}},
 missionHTML:()=>`<p><b>Mission :</b> pour chaque mouvement, décris le mouvement à partir de la chronophotographie, puis dis si les forces qui s’exercent sur l’objet se compensent.</p><p class="small">Principe d’inertie : si les forces se compensent, l’objet est immobile ou en mouvement rectiligne uniforme, et réciproquement.</p>`,
 objs(){return[]},
@@ -43,7 +43,7 @@ draw(S,M){if(S.k>3)return T(300,200,'Les quatre situations sont traitées.',{s:1
  const vert=m.d.includes('accéléré');steps.forEach(d=>s+=`<circle cx="${vert?300:80+d}" cy="${vert?100+d*.5:200}" r="8" style="fill:var(--mouvement)"/>`);return s},
 controls(){return[{label:'Le mouvement est…',items:['rectiligne uniforme','rectiligne accéléré','rectiligne ralenti'].map(d=>({t:d,a:'d_'+d}))},{label:'Les forces…',items:[{t:'se compensent',a:'c1'},{t:'ne se compensent pas',a:'c0'}]}]},
 act(a,S,M,E){if(S.k>3)return E.say('Terminé.');const m=MV[M.ord[S.k]];if(a.startsWith('d_')){if(a.slice(2)!==m.d)return E.err('Regarde l’écart entre deux positions successives.','d');S.st=1;return E.ok('Exact. Les forces se compensent-elles ?')}
- if(a==='c1'||a==='c0'){if(!S.st)return E.say('Décris d’abord le mouvement.');if((a==='c1')!==m.c)return E.err('Applique le principe d’inertie au mouvement que tu viens de décrire.','c');S.k++;S.st=0;return E.ok(S.k>3?'Bravo, les quatre situations sont justes.':'Exact. Situation suivante.')}},
+ if(a==='c1'||a==='c0'){if(!S.st)return E.say('Décris d’abord le mouvement.');if((a==='c1')!==m.c)return E.err('Applique le principe d’inertie au mouvement que tu viens de décrire.','c');S.k++;S.st=0;return E.ok(S.k>3?'Les quatre situations sont justes.':'Exact. Situation suivante.')}},
 hint(){return 'Mouvement rectiligne uniforme ou immobilité ⇔ forces qui se compensent.'},
 bilan(S,M,E){return{items:[[S.k>3,'Quatre situations traitées'],[!E.has('c'),'Principe d’inertie bien appliqué'],[!E.has('d'),'Mouvements bien décrits']]}},
 demo:[0,1,2,3].map(i=>[['f',(S,M,B)=>B.act('d_'+MV[M.ord[i]].d)],['f',(S,M,B)=>B.act(MV[M.ord[i]].c?'c1':'c0')]]).flat()});

@@ -33,10 +33,10 @@ const EXO={vars:()=>({Um:PICK([5,10,12,325]),f:PICK([50,100,1000,2000]),dt:PICK(
  {title:'Déphasage',kind:'num',html:v=>`<p>À l’oscilloscope, deux sinusoïdes de période T = 4,0 ms sont décalées de Δt = ${fr(v.dt*4,1)} ms.</p>`,q:'Déphasage (en degrés) ?',u:'°',a:v=>360*v.dt,tol:.01,hints:['|φ| = 360° × Δt / T.'],frame:p=>dephas(1)},
  {title:'Impédance d’un condensateur',kind:'num',html:v=>`<p>C = ${v.C} nF ; f = ${v.f} Hz.</p>`,q:'Module de l’impédance Z<sub>C</sub> (en kΩ) ?',u:'kΩ',a:v=>1/(2*Math.PI*v.f*v.C*1e-9)/1000,tol:.02,hints:['Z_C = 1 / (C ω) = 1 / (2π f C), C en farads.'],frame:zc},
  {title:'Circuit RC série',kind:'num',html:v=>{const Zc=1/(2*Math.PI*v.f*v.C*1e-9)/1000;return`<p>R = ${fr(v.R,1)} kΩ en série avec ce condensateur (Z<sub>C</sub> = ${fr(Zc,2)} kΩ).</p>`},q:'Module de l’impédance totale (en kΩ) ?',u:'kΩ',a:v=>{const Zc=1/(2*Math.PI*v.f*v.C*1e-9)/1000;return Math.hypot(v.R,Zc)},tol:.02,hints:['|Z| = √(R² + Z_C²).'],frame:p=>rcz(1)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Caractériser une sinusoïde : amplitude, valeur efficace, pulsation.</li><li>Mesurer un déphasage.</li><li>Calculer une impédance et l’impédance d’un circuit série.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un condensateur inconnu.</p>`,frame:p=>rcz(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Caractériser une sinusoïde : amplitude, valeur efficace, pulsation.</li><li>Mesurer un déphasage.</li><li>Calculer une impédance et l’impédance d’un circuit série.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un condensateur inconnu.</p>`,frame:p=>rcz(1)}]};
 
-/* paillasse : déphasage d'un RC série → valeur de C */
-const DEF={title:'Identifier un condensateur par son déphasage',kick:'Paillasse virtuelle · oscilloscope deux voies',
+/* paillasse : déphasage d’un RC série → valeur de C */
+const DEF={title:'Identifier un condensateur par son déphasage',kick:'Paillasse virtuelle : oscilloscope deux voies',
 mission(){return{C:PICK([22,33,47,68,100,150]),R:1000}},
 objs(){return[]},
 init(){return{f:1000,td:2e-4,ans:{}}},
@@ -58,5 +58,5 @@ window.CHAP={num:4,level:'bts',drill:'bts-elec04',chip:'4',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'fresnel',label:'Vecteurs tournants',type:'slides',kick:'Animation',slides:[{title:'Deux vecteurs qui tournent ensemble',dur:10,html:'<p>Les deux vecteurs tournent à la même vitesse ω : l’angle entre eux, le déphasage, reste constant.</p>',frame:p=>fresnel(p)},{title:'Le déphasage à l’écran',dur:9,html:'<p>Sur l’oscilloscope, l’angle entre les vecteurs devient un décalage temporel Δt.</p>',frame:p=>dephas(p,Math.PI/2)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

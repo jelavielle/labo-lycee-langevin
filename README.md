@@ -4,16 +4,16 @@ Labos virtuels et cours animés de physique-chimie, Lycée Paul Langevin (Beauva
 
 Site en ligne : https://jerlav.forge.apps.education.fr/labo-lycee-langevin/
 
-Le site est fait de pages HTML autonomes, sans serveur, sans compte et sans collecte de données : on l'ouvre dans n'importe quel navigateur, sur ordinateur ou téléphone.
+Le site est fait de pages HTML autonomes, sans serveur, sans compte et sans collecte de données : on l’ouvre dans n’importe quel navigateur, sur ordinateur ou téléphone.
 
 ## Contenu
 
 | Dossier | Contenu |
 |---|---|
-| `index.html` | Page d'accueil |
-| `chapitres/` | 17 chapitres : cours animé, exercice guidé, paillasse à manipuler, exercices d'entraînement aléatoires |
+| `index.html` | Page d’accueil |
+| `chapitres/` | 17 chapitres : cours animé, exercice guidé, paillasse à manipuler, exercices d’entraînement aléatoires |
 | `labs/` | Labos virtuels (titrages, spectrophotométrie, condensateur, Kepler, Doppler…) |
-| `ece/` | Sujets d'entraînement aux ECE du bac |
+| `ece/` | Sujets d’entraînement aux ECE du bac |
 | `outils/` | Fiches de maths animées et gestes de laboratoire |
 | `source/` | Code source qui génère toutes les pages |
 
@@ -29,7 +29,7 @@ Le script régénère toutes les pages à partir de `source/` et les recopie à 
 
 ## Fabriqué avec
 
-Site réalisé par M. Lavielle avec l'aide de Claude, l'IA d'Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
+Site réalisé par M. Lavielle avec l’aide de Claude, l’IA d’Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
 
 - les bibliothèques embarquées : three.js, PDF.js, Pyodide, NumPy, Matplotlib, polices Atkinson Hyperlegible et Fredoka ;
 - les outils de fabrication : Python, Manim Community, LuaLaTeX, FFmpeg, Playwright ;
@@ -46,10 +46,10 @@ Pour les collègues qui veulent contribuer :
 - Contenus pédagogiques : **CC BY-SA 4.0** (voir `LICENCE-CONTENUS.md`)
 - Code : **MIT** (voir `LICENSE`)
 
-Les simulations sont idéalisées : elles servent à comprendre et à s'entraîner, et sont à confronter aux vraies mesures de TP.
+Les simulations sont idéalisées : elles servent à comprendre et à s’entraîner, et sont à confronter aux vraies mesures de TP.
 
 ## Données personnelles
 
-Le site ne demande aucun compte et ne collecte aucune donnée : pas de formulaire, pas de cookie, pas de statistiques de visite, pas de publicité. Polices et bibliothèques sont hébergées sur le site lui-même (dossier `assets/`), donc la page n'appelle aucun service extérieur. La progression des élèves est gardée uniquement dans le navigateur de leur appareil (stockage local) et n'est jamais envoyée.
+Le site ne demande aucun compte et ne collecte aucune donnée : pas de formulaire, pas de cookie, pas de statistiques de visite, pas de publicité. Polices et bibliothèques sont hébergées sur le site lui-même (dossier `assets/`), donc la page n’appelle aucun service extérieur. La progression des élèves est gardée uniquement dans le navigateur de leur appareil (stockage local) et n’est jamais envoyée.
 
-Seul l'hébergeur voit passer les connexions, comme pour tout site web.
+Seul l’hébergeur voit passer les connexions, comme pour tout site web.

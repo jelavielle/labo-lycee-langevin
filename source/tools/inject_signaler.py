@@ -1,4 +1,4 @@
-"""Ajoute le bouton « Signaler · Idée » aux pages HTML qui ne l’ont pas encore d'un site (idempotent).
+"""Ajoute le bouton « Signaler · Idée » aux pages HTML qui ne l’ont pas encore d’un site (idempotent).
 Usage : python3 inject_signaler.py <racine du site> <nom du dépôt sur La Forge>"""
 import os, sys
 root, repo = os.path.abspath(sys.argv[1]), sys.argv[2]

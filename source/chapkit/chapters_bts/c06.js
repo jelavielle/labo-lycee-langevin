@@ -1,5 +1,5 @@
 {
-/* BTS Ciel · Chapitre 6 · Impédances électriques, adaptations d'impédances (plan C06 de Dje) */
+/* BTS Ciel · Chapitre 6 · Impédances électriques, adaptations d’impédances (plan C06 de Dje) */
 //@include btskit.js
 //@use E4 chapters_bts_src/elec04.js
 //@use E2 chapters_bts_src/elec02.js
@@ -36,11 +36,11 @@ const EXO={vars:()=>({L:PICK([1,4.7,10]),C:PICK([10,47,100]),f:PICK([1,5,10]),R:
  {title:'Module',kind:'num',html:v=>`<p>Z = ${v.R} + j${v.X} (en Ω).</p>`,q:'|Z| (en Ω) ?',u:'Ω',a:v=>Math.hypot(v.R,v.X),tol:.01,hints:['|Z| = √(R² + X²).'],frame:p=>F(6)(p)},
  {title:'Argument',kind:'num',html:v=>`<p>Z = ${v.R} + j${v.X} (en Ω).</p>`,q:'φ (en rad) ?',u:'rad',a:v=>Math.atan(v.X/v.R),tol:.01,hints:['tan φ = X / R.'],frame:p=>F(6)(p)},
  {title:'Nature du filtrage',kind:'choice',html:`<p>Pont diviseur : une bobine L en haut, une résistance R en bas ; la sortie est prise aux bornes de R.</p>`,q:'Nature du filtrage ?',opts:['Passe-bas','Passe-haut','Passe-bande','Aucun filtrage'],a:0,why:[,'En HF la bobine est un interrupteur ouvert : la sortie est nulle.','La sortie n’est pas nulle en BF.','La sortie dépend de f.'],hints:['BF : bobine = fil ; HF : bobine = interrupteur ouvert.'],frame:bfhf},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser la notation complexe et les impédances de R, L, C.</li><li>Trouver la nature d’un filtre par les équivalents BF/HF.</li><li>Choisir une adaptation d’impédances en tension ou en puissance.</li></ul></div>`,frame:p=>pR(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser la notation complexe et les impédances de R, L, C.</li><li>Trouver la nature d’un filtre par les équivalents BF/HF.</li><li>Choisir une adaptation d’impédances en tension ou en puissance.</li></ul></div>`,frame:p=>pR(1)}]};
 
-/* paillasse : résistance de sortie d'un GBF et adaptation en puissance */
+/* paillasse : résistance de sortie d’un GBF et adaptation en puissance */
 const RL=[10,22,33,47,56,68,82,100,150,220,470,1000,1e6];
-const DEF2={title:'Mesurer la résistance de sortie d’un GBF',kick:'Paillasse virtuelle · modèle de Thévenin, adaptations',
+const DEF2={title:'Mesurer la résistance de sortie d’un GBF',kick:'Paillasse virtuelle : modèle de Thévenin, adaptations',
 mission(){return{Rs:PICK([47,50,56]),E:PICK([2,4,5])}},
 objs(){return[]},
 init(){return{k:12,ans:{}}},
@@ -59,6 +59,6 @@ window.CHAP={num:6,level:'bts',drill:'bts-c06',chip:'6',theme:'energie',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  STL.tab(E4,'fresnel'),
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(E4,'paillasse',{label:'Manipuler : identifier un condensateur 🖐'}),
- {id:'gbf',label:'Manipuler : résistance de sortie 🖐',type:'manip',def:DEF2}]};
+ STL.tab(E4,'paillasse',{label:'Manipuler : identifier un condensateur'}),
+ {id:'gbf',label:'Manipuler : résistance de sortie',type:'manip',def:DEF2}]};
 }

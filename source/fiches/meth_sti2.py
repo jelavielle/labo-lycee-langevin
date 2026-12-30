@@ -1,4 +1,4 @@
-# Fiches méthode — Terminale STI2D (numéros d'exemple = position dans la liste des étapes)
+# Fiches méthode — Terminale STI2D (numéros d’exemple = position dans la liste des étapes)
 F = {}
 T = {1: 'Puissance et énergie', 2: 'Conduction et résistance thermique', 3: 'Changements d’état et transferts thermiques',
      4: 'Énergie transportée par la lumière', 5: 'Énergie mécanique et rotation', 6: 'Principe fondamental de la dynamique et frottements',

@@ -73,10 +73,10 @@ const EXO={kick:'Exercice',vars:()=>({k:PICK(KEYS)}),stages:[
  {title:'La géométrie',kind:'choice',html:v=>`<p>${FORM[v.k]} est de type ${MOL[v.k].ty}.</p>`,q:'Quelle est sa géométrie ?',opts:['tétraédrique','pyramidale','coudée','triangulaire plane','linéaire'],a:v=>['tétraédrique','pyramidale','coudée','triangulaire plane','linéaire'].indexOf(MOL[v.k].geo),hints:['Les doublets se repoussent au maximum ; seule la position des atomes définit la forme.'],frame:(p,c,v)=>ball(300,200,v.k,p*2+1,.35,110,true)},
  {title:'Les liaisons',kind:'choice',html:v=>`<p>χ(H) = 2,20 ; χ(C) = 2,55 ; χ(N) = 3,04 ; χ(O) = 3,44 ; χ(Cl) = 3,16.</p>`,q:v=>'La liaison '+MOL[v.k].c+'–'+MOL[v.k].L[0]+' est-elle polarisée ?',opts:['oui','non'],a:v=>Math.abs(CHI[MOL[v.k].c]-CHI[MOL[v.k].L[0]])>=.4?0:1,hints:['Calcule Δχ et compare à 0,4.'],frame:(p,c,v)=>ball(300,200,v.k,1,.35,110,false)},
  {title:'La polarité',kind:'choice',html:v=>`<p>${FORM[v.k]} est ${MOL[v.k].geo}.</p>`,q:'La molécule est-elle polaire ?',opts:['polaire','apolaire'],a:v=>MOL[v.k].pol?0:1,hints:['Liaisons polarisées ? Si oui, la géométrie rend-elle G⁺ et G⁻ confondus ?'],frame:(p,c,v)=>ball(300,200,v.k,p*2,.35,110,true)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Écrire les formules d’une molécule.</li><li>Compter doublets liants et non liants.</li><li>Prévoir une géométrie avec la VSEPR.</li><li>Repérer une liaison polarisée et une molécule polaire.</li></ul></div><p>Dans <b>Manipuler</b>, fais tourner les modèles moléculaires.</p>`,frame:p=>geometries(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Écrire les formules d’une molécule.</li><li>Compter doublets liants et non liants.</li><li>Prévoir une géométrie avec la VSEPR.</li><li>Repérer une liaison polarisée et une molécule polaire.</li></ul></div><p>Dans <b>Manipuler</b>, fais tourner les modèles moléculaires.</p>`,frame:p=>geometries(1)}]};
 
 /* paillasse : modèles moléculaires à faire tourner */
-const DEF={title:'Modèles moléculaires',kick:'Paillasse virtuelle · géométrie et polarité',
+const DEF={title:'Modèles moléculaires',kick:'Paillasse virtuelle : géométrie et polarité',
 mission(){return{k:PICK(Object.keys(MOL))}},
 init(){return{ang:0,spin:true,lone:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> voici le modèle moléculaire de <b>${MOL[M.k].n}</b> (${FORM[M.k]}). Fais-le tourner, affiche les doublets non liants, puis indique son <b>type VSEPR</b>, sa <b>géométrie</b> et s’il est <b>polaire</b>.</p>`,
@@ -94,5 +94,5 @@ demo:[['a','lone'],['f',(S,M)=>{S.ans.g=MOL[M.k].geo;S.ans.p=MOL[M.k].pol}]]};
 window.CHAP={num:7,level:'premiere',chip:'7',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Structure et polarité des molécules',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

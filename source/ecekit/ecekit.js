@@ -98,13 +98,13 @@ window.ECE=function(X){
     document.querySelectorAll('.steps li').forEach((l,j)=>l.className=L(j).done?'done':j===k?'cur':'');
     shelf.hidden=S.kind!=='mat';svg.style.visibility=S.kind==='mat'?'hidden':'visible';
     const refs=new Set(S.docs||[]);if(!S.nodoc)String((V(S.html)||'')+' '+(V(S.q)||'')).replace(/docs?\s*(\d)(?:\s*(?:et|,)\s*(\d))?/gi,(m,a,c)=>{refs.add(+a);if(c)refs.add(+c)});
-    let b=[...refs].sort().map(n=>X.docs[n-1]?`<details class="docin" open><summary>📄 ${X.docs[n-1].t}</summary>${V(X.docs[n-1].html)}</details>`:'').join('')+`<div>${V(S.html)||''}</div>`;
+    let b=[...refs].sort().map(n=>X.docs[n-1]?`<details class="docin" open><summary>${X.docs[n-1].t}</summary>${V(X.docs[n-1].html)}</details>`:'').join('')+`<div>${V(S.html)||''}</div>`;
     if(S.kind==='num')b+=`<div class="q"><p class="lab">${V(S.q)}</p><div class="row"><input type="text" inputmode="decimal" class="ans" aria-label="Réponse"><span>${V(S.u)||''}</span></div>${S.fmt?`<p class="small">${V(S.fmt)}</p>`:''}</div>`;
     if(S.kind==='choice')b+=`<div class="q"><p class="lab">${V(S.q)}</p>${V(S.opts).map((o,j)=>`<label class="opt"><input type="radio" name="ch" value="${j}"><span>${o}</span></label>`).join('')}</div>`;
     if(S.kind==='mat'){b+=`<div class="q"><p class="lab">${V(S.q)||'Clique sur le matériel de l’étagère pour le poser sur ta paillasse.'}</p><p id="mc" class="small"></p></div>`;shelfHTML(S)}
     if(S.kind==='order'){ctx.ord=S.steps.map((s,j)=>j).sort(()=>Math.random()-.5);b+=`<div class="q"><p class="lab">${V(S.q)}</p><div class="order">${ctx.ord.map(j=>`<button data-j="${j}">${S.steps[j]}</button>`).join('')}</div></div>`}
     if(S.kind==='do')b+=`<div class="q"><p class="lab">${V(S.q)||'Réalise la manipulation.'}</p></div>`;
-    if(S.kind==='appel')b+=`<div class="appel"><p class="lab">📣 Appelle l’examinateur</p><p>${V(S.ask)}</p><p class="small">Avant d’appeler, vérifie que tu es prêt :</p>${V(S.check).map((c,j)=>`<label class="opt"><input type="checkbox" class="ck" value="${j}"><span>${c}</span></label>`).join('')}</div><div class="resp" hidden></div>`;
+    if(S.kind==='appel')b+=`<div class="appel"><p class="lab">Appelle l’examinateur</p><p>${V(S.ask)}</p><p class="small">Avant d’appeler, vérifie que tu es prêt :</p>${V(S.check).map((c,j)=>`<label class="opt"><input type="checkbox" class="ck" value="${j}"><span>${c}</span></label>`).join('')}</div><div class="resp" hidden></div>`;
     if(S.kind==='measure')b+=measureHTML(S);
     if(S.kind==='text')b+=`<div class="q"><p class="lab">${V(S.q)}</p><textarea class="txt" rows="5" aria-label="Ta réponse">${esc(st.get('txt'+k,''))}</textarea></div><div class="model" hidden><p class="lab">Exemple de réponse attendue</p><div>${V(S.model)}</div><p class="lab" style="margin-top:10px">Ma réponse contient :</p>${S.crit.map((c,j)=>`<label class="opt"><input type="checkbox" class="cr" value="${j}"><span>${c}</span></label>`).join('')}</div>`;
     if(S.kind==='end')b+=`<div id="endg"></div>`;
@@ -119,7 +119,7 @@ window.ECE=function(X){
     if(S.kind==='end'){L(k).done=1;save();grid($('#endg'))}
     if(solved)done(true)}
   function fb(t,good){const e=q('.fb');e.innerHTML=t;e.className='fb '+(good?'ok':'ko')}
-  function done(silent){const S=X.parts[k];solved=true;L(k).done=1;save();if(!silent)fb(V(S.ok)||'Bravo, c’est juste !',true);
+  function done(silent){const S=X.parts[k];solved=true;L(k).done=1;save();if(!silent)fb(V(S.ok)||'Oui, c’est juste.',true);
     const go=q('.b-go');go.disabled=false;go.textContent=k<X.parts.length-1?'Continuer ▶':'Voir la grille';document.querySelectorAll('.steps li')[k].className='done'}
   function offerAide(S,apply){const a=q('.aide');if(!a.hidden)return;a.hidden=false;a.innerHTML=`<p><b>Tu bloques ?</b> À l’ECE, tu peux demander de l’aide à l’examinateur. Elle est donnée, mais elle compte dans l’évaluation.</p><button class="ghost" id="bAide">Demander une aide à l’examinateur</button>`;
     $('#bAide').onclick=()=>{L(k).aide++;save();a.innerHTML=`<p class="exam"><b>L’examinateur :</b> ${V(S.aide)||'Voici la réponse attendue.'}</p>`;apply()}}

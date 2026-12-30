@@ -1,7 +1,7 @@
 {/* Paillasse ch05 : suivi cinétique par spectrophotométrie (formation de I₂) */
 const {t:T,beaker,pissette,spectro}=G;
 const I2=a=>`rgba(170,95,20,${Math.min(.8,.05+a*.55).toFixed(3)})`;
-const DEF={views:[{id:'graph',t:S=>'📈 A = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Lance le suivi au spectrophotomètre pour tracer A = f(t).',draw:S=>S.pts.length?G.plot(80,40,470,310,[0,30],[0,1.4],[{pts:S.pts,c:'var(--acc)',w:2.5}],'t (min)','A',{tx:[0,5,10,15,20,25,30],ty:[0,.2,.4,.6,.8,1,1.2,1.4]}).svg:''}],title:'Suivre une transformation lente',kick:'Paillasse virtuelle · cinétique',
+const DEF={views:[{id:'graph',t:S=>'A = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Lance le suivi au spectrophotomètre pour tracer A = f(t).',draw:S=>S.pts.length?G.plot(80,40,470,310,[0,30],[0,1.4],[{pts:S.pts,c:'var(--acc)',w:2.5}],'t (min)','A',{tx:[0,5,10,15,20,25,30],ty:[0,.2,.4,.6,.8,1,1.2,1.4]}).svg:''}],title:'Suivre une transformation lente',kick:'Paillasse virtuelle : cinétique',
 mission(){const th=PICK([20,25,30,35,40]),k20=.11+Math.random()*.04;return{th,k:k20*2**((th-20)/10),Amax:1+Math.random()*.15}},
 init(){return{bath:20,inB:{ki:false,h2:false},tb:{ki:20,h2:20},mixed:false,tmix:null,t0:null,cuve:{c:null,w:false,inn:false},blank:false,acq:false,tc:0,pts:[],ans:null,wall:0}},
 missionHTML:M=>`<p><b>Mission :</b> mélanger une solution d’iodure de potassium acidifiée et de l’eau oxygénée à <b>θ = ${M.th} °C</b>, suivre l’absorbance du diiode formé (λ = 470 nm) et déterminer le <b>temps de demi-réaction t<sub>1/2</sub></b>.</p>`,
@@ -38,7 +38,7 @@ act(a,S,M,E){if(a==='b-'||a==='b+'){if(S.mixed)return E.say('La réaction est la
   if(a==='chrono'){if(!S.mixed)return E.say('Le chronomètre se déclenche au moment du mélange.');if(S.t0!=null)return;S.t0=S.tmix;if(S.wall-S.tmix>2.5){E.err('Chronomètre déclenché trop tard : la date t = 0 doit être celle du mélange.','chrono')}else E.ok('Chronomètre lancé au mélange : t = 0.');return}
   if(a==='blank'){if(S.cuve.c!=='eau')return E.err('Le blanc se fait avec l’eau (le solvant).','blancFaux');S.blank=true;return E.ok('Blanc fait.')}
   if(a==='acq'){if(S.cuve.c!=='mix')return E.say('Mets le mélange dans la cuve pour suivre la réaction.');if(!S.blank)E.err('Le blanc n’a pas été fait : toutes les absorbances sont décalées.','pasBlanc');if(S.t0==null)E.err('Le chronomètre n’a pas été déclenché au mélange : impossible de dater les mesures.','chrono');S.acq=true;return E.say('Acquisition en cours (le temps est accéléré).')}
-  if(a==='check'){const v=E.inp('th'),ref=Math.log(2)/M.k;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)/ref<=.1)?E.ok('Bravo : t₁/₂ ≈ '+E.fr(ref,1)+' min, lu pour A = A_max/2.'):E.err('t₁/₂ se lit à l’abscisse du point d’ordonnée A_max / 2.','th')}},
+  if(a==='check'){const v=E.inp('th'),ref=Math.log(2)/M.k;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)/ref<=.1)?E.ok('Exact : t₁/₂ ≈ '+E.fr(ref,1)+' min, lu pour A = A_max/2.'):E.err('t₁/₂ se lit à l’abscisse du point d’ordonnée A_max / 2.','th')}},
 tick(dt,S,M,E){S.wall+=dt;let ch=false;for(const k of ['ki','h2']){const tg=S.inB[k]?S.bath:20;if(Math.abs(S.tb[k]-tg)>.05){S.tb[k]+=(tg-S.tb[k])*Math.min(1,dt*.8);ch=true}}
   if(S.mixed){const m=Math.abs(S.bath-M.th)<1&&S.inB.ki?M.k:M.k*2**((S.tb.ki-M.th)/10);S.tc+=dt*3;S.kEff=m;ch=true;if(S.acq&&S.cuve.inn&&S.tc<=30){const A=S.read;if(!S.pts.length||S.tc-S.pts[S.pts.length-1][0]>.25)S.pts.push([S.tc,+Math.max(0,A+(Math.random()-.5)*.008).toFixed(3)])}}
   return ch},
@@ -48,5 +48,5 @@ hint(S,M){if(!S.blank)return 'Fais d’abord le blanc : cuve remplie d’eau, es
 bilan(S,M,E){const ref=Math.log(2)/M.k;return{items:[[S.blank&&!E.has('pasBlanc'),'Blanc réalisé'],[S.bath===M.th&&!E.has('temp'),'Réactifs à la bonne température avant le mélange','θ = '+M.th+' °C'],[S.t0!=null&&!E.has('chrono'),'Chronomètre déclenché au mélange'],[!E.has('trace'),'Cuve essuyée'],[S.pts.length>20,'Courbe A(t) enregistrée jusqu’au plateau'],[S.ans!=null&&Math.abs(S.ans-ref)/ref<=.1,'Temps de demi-réaction','t₁/₂ ≈ '+E.fr(ref,1)+' min']],
   html:'<p class="small">La température est un facteur cinétique : plus elle est élevée, plus t₁/₂ est court.</p>'}},
 demo:[['c','pis'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','blank'],['c','cuve'],['f',(S,M,B)=>{S.hand=null;while(S.bath<M.th)B.act('b+');while(S.bath>M.th)B.act('b-')}],['c','ki'],['c','bain'],['c','h2'],['c','bain'],['t',10],['c','h2'],['c','ki'],['a','chrono'],['c','ki'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','acq'],['t',11],['i','th',(S,M)=>(Math.log(2)/M.k).toFixed(2).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }

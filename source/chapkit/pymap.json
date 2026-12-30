@@ -350,7 +350,7 @@
 "d": []
 },
 {
-"t": "Poussée d'Archimède",
+"t": "Poussée d’Archimède",
 "k": "anim",
 "f": "codes/terminale/17/Animation-Poussee-dArchimede.py",
 "d": []
@@ -374,7 +374,7 @@
 "d": []
 },
 {
-"t": "Poussée d'Archimède",
+"t": "Poussée d’Archimède",
 "k": "expl",
 "f": "codes/terminale/17/Explication-Poussee-dArchimede.py",
 "d": []
@@ -723,13 +723,13 @@
 ],
 "02": [
 {
-"t": "Tableau d'avancement",
+"t": "Tableau d’avancement",
 "k": "anim",
 "f": "codes/premiere/02/Animation-Tableau-davancement.py",
 "d": []
 },
 {
-"t": "Tableau d'avancement",
+"t": "Tableau d’avancement",
 "k": "expl",
 "f": "codes/premiere/02/Explication-Tableau-davancement.py",
 "d": []
@@ -755,13 +755,13 @@
 ],
 "03": [
 {
-"t": "Titrage d'oxydoréduction",
+"t": "Titrage d’oxydoréduction",
 "k": "anim",
 "f": "codes/premiere/03/Animation-Titrage-doxydoreduction.py",
 "d": []
 },
 {
-"t": "Titrage d'oxydoréduction",
+"t": "Titrage d’oxydoréduction",
 "k": "expl",
 "f": "codes/premiere/03/Explication-Titrage-doxydoreduction.py",
 "d": []
@@ -783,13 +783,13 @@
 ],
 "05": [
 {
-"t": "Photon et niveaux d'énergie",
+"t": "Photon et niveaux d’énergie",
 "k": "anim",
 "f": "codes/premiere/05/Animation-Photon-et-niveaux-denergie.py",
 "d": []
 },
 {
-"t": "Photon et niveaux d'énergie",
+"t": "Photon et niveaux d’énergie",
 "k": "expl",
 "f": "codes/premiere/05/Explication-Photon-et-niveaux-denergie.py",
 "d": []
@@ -955,13 +955,13 @@
 ],
 "13": [
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "anim",
 "f": "codes/premiere/13/Animation-Dissolution-dun-solide-ionique.py",
 "d": []
 },
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "expl",
 "f": "codes/premiere/13/Explication-Dissolution-dun-solide-ionique.py",
 "d": []
@@ -1141,13 +1141,13 @@
 ],
 "04": [
 {
-"t": "Forces et principe d'inertie",
+"t": "Forces et principe d’inertie",
 "k": "anim",
 "f": "codes/seconde/04/Animation-Forces-et-principe-dinertie.py",
 "d": []
 },
 {
-"t": "Forces et principe d'inertie",
+"t": "Forces et principe d’inertie",
 "k": "expl",
 "f": "codes/seconde/04/Explication-Forces-et-principe-dinertie.py",
 "d": []
@@ -1253,13 +1253,13 @@
 ],
 "10": [
 {
-"t": "Spectre et transmission d'un signal",
+"t": "Spectre et transmission d’un signal",
 "k": "anim",
 "f": "codes/sti2/10/Animation-Spectre-et-transmission-dun-signal.py",
 "d": []
 },
 {
-"t": "Spectre et transmission d'un signal",
+"t": "Spectre et transmission d’un signal",
 "k": "expl",
 "f": "codes/sti2/10/Explication-Spectre-et-transmission-dun-signal.py",
 "d": []
@@ -1389,13 +1389,13 @@
 ],
 "02": [
 {
-"t": "Résistance thermique d'un mur",
+"t": "Résistance thermique d’un mur",
 "k": "anim",
 "f": "codes/sti2/02/Animation-Resistance-thermique-dun-mur.py",
 "d": []
 },
 {
-"t": "Résistance thermique d'un mur",
+"t": "Résistance thermique d’un mur",
 "k": "expl",
 "f": "codes/sti2/02/Explication-Resistance-thermique-dun-mur.py",
 "d": []
@@ -1403,13 +1403,13 @@
 ],
 "03": [
 {
-"t": "Courbe de chauffage de l'eau",
+"t": "Courbe de chauffage de l’eau",
 "k": "anim",
 "f": "codes/sti2/03/Animation-Courbe-de-chauffage-de-leau.py",
 "d": []
 },
 {
-"t": "Courbe de chauffage de l'eau",
+"t": "Courbe de chauffage de l’eau",
 "k": "expl",
 "f": "codes/sti2/03/Explication-Courbe-de-chauffage-de-leau.py",
 "d": []
@@ -1729,13 +1729,13 @@
 "d": []
 },
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "anim",
 "f": "codes/premiere/13/Animation-Dissolution-dun-solide-ionique.py",
 "d": []
 },
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "expl",
 "f": "codes/premiere/13/Explication-Dissolution-dun-solide-ionique.py",
 "d": []
@@ -1769,13 +1769,13 @@
 "d": []
 },
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "anim",
 "f": "codes/premiere/13/Animation-Dissolution-dun-solide-ionique.py",
 "d": []
 },
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "expl",
 "f": "codes/premiere/13/Explication-Dissolution-dun-solide-ionique.py",
 "d": []
@@ -2113,13 +2113,13 @@
 ],
 "pcm11": [
 {
-"t": "Photon et niveaux d'énergie",
+"t": "Photon et niveaux d’énergie",
 "k": "anim",
 "f": "codes/premiere/05/Animation-Photon-et-niveaux-denergie.py",
 "d": []
 },
 {
-"t": "Photon et niveaux d'énergie",
+"t": "Photon et niveaux d’énergie",
 "k": "expl",
 "f": "codes/premiere/05/Explication-Photon-et-niveaux-denergie.py",
 "d": []
@@ -2309,13 +2309,13 @@
 "d": []
 },
 {
-"t": "Titrage d'oxydoréduction",
+"t": "Titrage d’oxydoréduction",
 "k": "anim",
 "f": "codes/premiere/03/Animation-Titrage-doxydoreduction.py",
 "d": []
 },
 {
-"t": "Titrage d'oxydoréduction",
+"t": "Titrage d’oxydoréduction",
 "k": "expl",
 "f": "codes/premiere/03/Explication-Titrage-doxydoreduction.py",
 "d": []
@@ -2865,13 +2865,13 @@
 "d": []
 },
 {
-"t": "Photon et niveaux d'énergie",
+"t": "Photon et niveaux d’énergie",
 "k": "anim",
 "f": "codes/premiere/05/Animation-Photon-et-niveaux-denergie.py",
 "d": []
 },
 {
-"t": "Photon et niveaux d'énergie",
+"t": "Photon et niveaux d’énergie",
 "k": "expl",
 "f": "codes/premiere/05/Explication-Photon-et-niveaux-denergie.py",
 "d": []
@@ -2917,13 +2917,13 @@
 ],
 "spcl02": [
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "anim",
 "f": "codes/premiere/13/Animation-Dissolution-dun-solide-ionique.py",
 "d": []
 },
 {
-"t": "Dissolution d'un solide ionique",
+"t": "Dissolution d’un solide ionique",
 "k": "expl",
 "f": "codes/premiere/13/Explication-Dissolution-dun-solide-ionique.py",
 "d": []
@@ -3177,25 +3177,25 @@
 "d": []
 },
 {
-"t": "Résistance thermique d'un mur",
+"t": "Résistance thermique d’un mur",
 "k": "anim",
 "f": "codes/sti2/02/Animation-Resistance-thermique-dun-mur.py",
 "d": []
 },
 {
-"t": "Résistance thermique d'un mur",
+"t": "Résistance thermique d’un mur",
 "k": "expl",
 "f": "codes/sti2/02/Explication-Resistance-thermique-dun-mur.py",
 "d": []
 },
 {
-"t": "Courbe de chauffage de l'eau",
+"t": "Courbe de chauffage de l’eau",
 "k": "anim",
 "f": "codes/sti2/03/Animation-Courbe-de-chauffage-de-leau.py",
 "d": []
 },
 {
-"t": "Courbe de chauffage de l'eau",
+"t": "Courbe de chauffage de l’eau",
 "k": "expl",
 "f": "codes/sti2/03/Explication-Courbe-de-chauffage-de-leau.py",
 "d": []
@@ -3209,7 +3209,7 @@
 "d": []
 },
 {
-"t": "Poussée d'Archimède",
+"t": "Poussée d’Archimède",
 "k": "anim",
 "f": "codes/terminale/17/Animation-Poussee-dArchimede.py",
 "d": []
@@ -3233,7 +3233,7 @@
 "d": []
 },
 {
-"t": "Poussée d'Archimède",
+"t": "Poussée d’Archimède",
 "k": "expl",
 "f": "codes/terminale/17/Explication-Poussee-dArchimede.py",
 "d": []

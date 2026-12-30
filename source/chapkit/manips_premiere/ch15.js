@@ -1,7 +1,7 @@
 {/* Première ch15 : champ électrostatique entre deux plaques */
 //@include tpkit.js
-ADD('champ','Champ entre deux plaques',{title:'Mesurer un champ électrostatique uniforme',kick:'Paillasse virtuelle · condensateur plan et sonde de tension',
-views:[{id:'graph',t:()=>'📈 V = f(x)',empty:'Note au moins 3 mesures.',draw:(S,M)=>S.pts.length<3?'':plot(80,40,440,290,[0,M.d*100],[0,M.U],[{pts:S.pts.map(p=>[p[0]*100,p[1]]),dots:1,c:'var(--mouvement)'}],'x (cm)','V (V)',{tx:[0,1,2,3,4,5,6].filter(v=>v<=M.d*100),ty:[0,M.U/4,M.U/2,3*M.U/4,M.U].map(v=>Math.round(v))}).svg}],
+ADD('champ','Champ entre deux plaques',{title:'Mesurer un champ électrostatique uniforme',kick:'Paillasse virtuelle : condensateur plan et sonde de tension',
+views:[{id:'graph',t:()=>'V = f(x)',empty:'Note au moins 3 mesures.',draw:(S,M)=>S.pts.length<3?'':plot(80,40,440,290,[0,M.d*100],[0,M.U],[{pts:S.pts.map(p=>[p[0]*100,p[1]]),dots:1,c:'var(--mouvement)'}],'x (cm)','V (V)',{tx:[0,1,2,3,4,5,6].filter(v=>v<=M.d*100),ty:[0,M.U/4,M.U/2,3*M.U/4,M.U].map(v=>Math.round(v))}).svg}],
 mission(){return{U:PICK([100,200,300]),d:PICK([.04,.05,.06])}},init(){return{x:0,pts:[],ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> deux plaques parallèles distantes de d = ${fr(M.d*100,0)} cm sont soumises à U = ${M.U} V. Déplace une sonde entre les plaques et relève le potentiel V(x) par rapport à la plaque négative. Déduis-en la valeur du champ E et vérifie E = U ÷ d.</p>`,
 objs(){return[]},

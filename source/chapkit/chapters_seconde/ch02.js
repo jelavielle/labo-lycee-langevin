@@ -44,10 +44,10 @@ const EXO={kick:'Exercice',vars:()=>({m:PICK([2.5,5,7.5,10,12]),V:PICK([100,200,
  {title:'Facteur de dilution',kind:'num',html:v=>`<p>On veut diluer ${v.F} fois la solution pour en obtenir ${v.Vf} mL.</p>`,q:'Quel volume de solution mère faut-il prélever ?',u:'mL',a:v=>v.Vf/v.F,tol:.01,hints:['V<sub>mère</sub> = V<sub>fille</sub> / F.'],frame:dilution},
  {title:'Concentration fille',kind:'num',html:v=>`<p>Solution mère : ${fr(v.m/(v.V/1000),0)} g/L, diluée ${v.F} fois.</p>`,q:'Concentration de la solution fille ?',u:'g/L',a:v=>v.m/(v.V/1000)/v.F,tol:.01,hints:['C<sub>fille</sub> = C<sub>mère</sub> / F.'],frame:dilution},
  {title:'Échelle de teintes',kind:'choice',html:`<p>La solution S a une teinte comprise entre celles des étalons à 4 et 6 g/L.</p>`,q:'Que peut-on dire de sa concentration ?',opts:['elle est comprise entre 4 et 6 g/L','elle vaut exactement 5 g/L','elle est supérieure à 6 g/L'],a:0,hints:['Une échelle de teintes donne un encadrement.'],frame:p=>teintes(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une concentration en masse.</li><li>Préparer une solution par dissolution ou dilution.</li><li>Déterminer une concentration par étalonnage.</li></ul></div><p>Dans <b>Manipuler</b>, réalise une dilution avec la bonne verrerie.</p>`,frame:p=>etalon(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une concentration en masse.</li><li>Préparer une solution par dissolution ou dilution.</li><li>Déterminer une concentration par étalonnage.</li></ul></div><p>Dans <b>Manipuler</b>, réalise une dilution avec la bonne verrerie.</p>`,frame:p=>etalon(1)}]};
 
 window.CHAP={num:2,level:'seconde',chip:'2',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Solutions aqueuses',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'bench',noPH:true,unit:'g/L',c0:[10,20,50,100],sol:'de sirop de menthe',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
+ {id:'paillasse',label:'Manipuler',type:'bench',noPH:true,unit:'g/L',c0:[10,20,50,100],sol:'de sirop de menthe',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
 }

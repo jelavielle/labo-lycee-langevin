@@ -247,7 +247,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -318,7 +318,7 @@ G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+see
   s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
 }
 
-/* Paillasse manipulable : l'élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
+/* Paillasse manipulable : l’élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
    Bench(P,cfg) → {enter,tick}. Toutes les grandeurs sont simulées (volumes, concentrations, pH). */
 window.Bench=(P,cfg)=>{
 const G=window.G,T=G.t,W=G.W,{beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,zoom,lerp,ease,seg}=G;
@@ -494,12 +494,12 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
     ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
-<div class="side"><p class="kick">Paillasse virtuelle · à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -554,7 +554,7 @@ return{enter(){S.dirty=true},tick}};
    def : mission() → M ; init(M) → S ; objs(S,M) → [{id,name,box:[x,y,w,h],pick}] ; draw(S,M,E) → svg ;
    use(h,o,S,M,E) ; click(o,S,M,E) (prioritaire, renvoie true si traité) ; act(a,S,M,E) ; tick(dt,S,M,E) → true si redessin ;
    controls(S,M) → [{label,items:[{t,a}|{t,h}|{inp,ph,u}]}] ; hint(S,M) ; bilan(S,M,E) → {items:[[ok,txt,det]],html} ;
-   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d'aide) */
+   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d’aide) */
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,9 +578,9 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
-  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
+  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
 function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect width="600" height="420" style="fill:var(--card)"/>`+(o||`<text x="300" y="205" text-anchor="middle" style="font:15px Arial,sans-serif;fill:var(--mut)">${V.empty||'Pas encore de mesure : retourne sur la paillasse.'}</text>`);S.dirty=false;return}let s=def.draw(S,M,E);const ob=def.objs(S,M)||[];
   if(S.hand){const b=ob.find(x=>x.id===S.hand);if(b&&b.box&&!b.nosel)s+=`<rect x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
@@ -605,8 +605,8 @@ function tick(dt){if(!S)return;let ch=false;
   if(ch||S.dirty)draw()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
-<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle · à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -620,7 +620,7 @@ const api={get S(){return S},get M(){return M},click,act,tick,setView,svgClick:(
 return{enter(){S&&(S.dirty=true)},tick}};
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -661,7 +661,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -895,7 +895,7 @@ window.Chap=function(CH){
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
     function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
-    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Oui, c’est juste.',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>{
 /* Seconde · Chapitre 9 · Optique : réfraction, lentilles, spectres */
@@ -1274,7 +1274,7 @@ const axis=(y=200)=>`<line x1="20" x2="580" y1="${y}" y2="${y}" style="stroke:va
 function foyer(p){const O=320,f=120;let s=axis()+lens(O);s+=T(O-f,222,'F',{s:14,b:1})+T(O+f,222,'F′',{s:14,b:1})+`<circle cx="${O-f}" cy="200" r="3"/><circle cx="${O+f}" cy="200" r="3"/>`;const k=ease(seg(p,.1,.7));
   [-90,-45,45,90].forEach(h=>{const y=200+h;const xe=lerp(40,O+f+140,k);if(xe<=O)s+=ray(40,y,xe,y);else{s+=ray(40,y,O,y);const t=(xe-O)/f;s+=ray(O,y,O+f*Math.min(t,2.2),y-h*Math.min(t,2.2))}});
   if(p>.75)s+=T(O+f+10,150,'foyer image F′',{s:14,b:1,c:'#c0392b',a:'start'})+T(O+f/2,250,'f′ = OF′',{s:14,b:1})+T(300,380,'vergence C = 1 / f′ (en dioptries δ, f′ en m)',{s:15,b:1,c:'var(--acc-ink)'});return s}
-/* 4. construction d'image */
+/* 4. construction d’image */
 function image(p,xa=-240,h=-70,f=100){const O=320;const xi=1/(1/f+1/xa);const gam=xi/xa;const A=[O+xa,200],Bp=[O+xa,200+h],Ai=[O+xi,200],Bi=[O+xi,200+h*gam];let s=axis()+lens(O)+`<circle cx="${O-f}" cy="200" r="3"/><circle cx="${O+f}" cy="200" r="3"/>`+T(O-f,222,'F',{s:13,b:1})+T(O+f,222,'F′',{s:13,b:1})+T(O+6,222,'O',{s:13,b:1,a:'start'});
   s+=arrow(A[0],A[1],Bp[0],Bp[1],'var(--ink)')+T(A[0],222,'A',{s:13,b:1})+T(Bp[0]-12,Bp[1],'B',{s:13,b:1});
   if(p>.15){s+=ray(Bp[0],Bp[1],O,Bp[1]);s+=ray(O,Bp[1],lerp(O,Bi[0]+60,ease(seg(p,.15,.35))),lerp(Bp[1],Bi[1]+60*(Bi[1]-Bp[1])/(Bi[0]-O),ease(seg(p,.15,.35))))}
@@ -1301,11 +1301,11 @@ const EXO={kick:'Exercice',vars:()=>({i1:PICK([20,30,40,50,60]),n2:PICK([1.33,1.
  {title:'Sens de déviation',kind:'choice',html:`<p>En entrant dans un milieu plus réfringent (n₂ plus grand que n₁)…</p>`,q:'le rayon réfracté :',opts:['se rapproche de la normale','s’écarte de la normale','n’est pas dévié'],a:0,frame:p=>refraction(1,50,1,1.5)},
  {title:'Vergence',kind:'num',html:v=>`<p>Une lentille a une distance focale f′ = ${fr(v.f*100,0)} cm.</p>`,q:'Calcule sa vergence.',u:'δ',a:v=>1/v.f,tol:.01,hints:['C = 1 / f′, avec f′ en mètres.'],frame:foyer},
  {title:'Grandissement',kind:'num',html:v=>`<p>Un objet AB = ${v.AB} cm donne une image renversée de grandissement γ = ${fr(v.g,1)}.</p>`,q:'Quelle est la taille de l’image (valeur absolue), en cm ?',u:'cm',a:v=>Math.abs(v.g*v.AB),tol:.01,hints:['A′B′ = |γ| × AB.'],frame:p=>image(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer la loi de Snell-Descartes.</li><li>Construire l’image d’un objet par une lentille convergente.</li><li>Relier lentille et œil.</li></ul></div><p>Dans <b>Manipuler</b>, mesure l’indice d’un demi-cylindre de plexiglas.</p>`,frame:prisme}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer la loi de Snell-Descartes.</li><li>Construire l’image d’un objet par une lentille convergente.</li><li>Relier lentille et œil.</li></ul></div><p>Dans <b>Manipuler</b>, mesure l’indice d’un demi-cylindre de plexiglas.</p>`,frame:prisme}]};
 
-/* paillasse : indice d'un demi-cylindre */
-const DEF={views:[{id:'graph',t:()=>'📈 sin i₁ = f(sin i₂)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.8],[0,1],[{pts:S.pts.map(q=>[Math.sin(rad(q[1])),Math.sin(rad(q[0]))]),dots:1,c:'#e0302a'}],'sin i₂','sin i₁',{tx:[0,.2,.4,.6,.8],ty:[0,.2,.4,.6,.8,1]}).svg}],
-title:'Mesurer l’indice de réfraction du plexiglas',kick:'Paillasse virtuelle · rapporteur et demi-cylindre',
+/* paillasse : indice d’un demi-cylindre */
+const DEF={views:[{id:'graph',t:()=>'sin i₁ = f(sin i₂)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.8],[0,1],[{pts:S.pts.map(q=>[Math.sin(rad(q[1])),Math.sin(rad(q[0]))]),dots:1,c:'#e0302a'}],'sin i₂','sin i₁',{tx:[0,.2,.4,.6,.8],ty:[0,.2,.4,.6,.8,1]}).svg}],
+title:'Mesurer l’indice de réfraction du plexiglas',kick:'Paillasse virtuelle : rapporteur et demi-cylindre',
 mission(){return{n:PICK([1.45,1.49,1.52])}},
 init(){return{i1:20,pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un rayon laser arrive au centre de la face plane d’un demi-cylindre de plexiglas. Fais varier l’angle d’incidence i₁, relève l’angle de réfraction i₂ sur le rapporteur, puis détermine l’indice n du plexiglas (n<sub>air</sub> = 1,00).</p>`,
@@ -1319,7 +1319,7 @@ draw(S,M,E){const C=[260,210],R=160;let s=`<circle cx="${C[0]}" cy="${C[1]}" r="
 controls(S,M){return[{label:'Angle d’incidence',items:[{t:'− 10°',a:'m10'},{t:'− 1°',a:'m1'},{t:'+ 1°',a:'p1'},{t:'+ 10°',a:'p10'},{t:'Noter (i₁ ; i₂)',a:'note'}]},{label:'Résultat',items:[{inp:'n',ph:'n =',u:''},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){const st={m10:-10,m1:-1,p1:1,p10:10}[a];if(st!=null){S.i1=Math.max(0,Math.min(80,S.i1+st));return true}
   if(a==='note'){if(S.pts.some(q=>q[0]===S.i1))return E.say('Déjà noté.');if(S.i1===0)return E.say('À incidence nulle, le rayon n’est pas dévié : choisis un autre angle.');S.pts.push([S.i1,DEF.i2(S,M)]);return true}
-  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 couples d’angles.');const n=E.inp('n');S.ans.n=n;S.ans.ok=E.cmp(n,M.n,Math.abs(n-M.n)<=.04);return S.ans.ok?E.ok('Bravo : n ≈ '+fr(M.n,2)+' (pente de sin i₁ = f(sin i₂)).'):E.err('n = sin i₁ / sin i₂ (calculatrice en degrés), ou la pente du graphique.','n')}},
+  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 couples d’angles.');const n=E.inp('n');S.ans.n=n;S.ans.ok=E.cmp(n,M.n,Math.abs(n-M.n)<=.04);return S.ans.ok?E.ok('Exact : n ≈ '+fr(M.n,2)+' (pente de sin i₁ = f(sin i₂)).'):E.err('n = sin i₁ / sin i₂ (calculatrice en degrés), ou la pente du graphique.','n')}},
 hint(S,M){if(S.pts.length<3)return 'Note plusieurs couples (i₁ ; i₂), par exemple tous les 10°.';return 'n₁ sin i₁ = n sin i₂ avec n₁ = 1 : n = sin i₁ / sin i₂.'},
 bilan(S,M,E){return{items:[[S.pts.length>=3,'Au moins 3 mesures'],[!!S.ans.ok,'Indice déterminé','n = '+fr(M.n,2)]],html:'<p class="small">Le rayon arrive au centre du demi-cylindre : il n’est pas dévié en ressortant par la face courbe.</p>'}},
 demo:[['a','note'],['a','p10'],['a','note'],['a','p10'],['a','note'],['i','n',(S,M)=>fr(M.n,2)],['a','check']]};
@@ -1327,10 +1327,10 @@ demo:[['a','note'],['a','p10'],['a','note'],['a','p10'],['a','note'],['i','n',(S
 window.CHAP={num:9,level:'seconde',chip:'9',theme:'ondes',themeName:'Seconde · Ondes et signaux',title:'Optique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
 
-{/* Seconde ch09 : partie « lentilles » reprise de la Première (sans la relation de conjugaison) + banc d'optique niveau Seconde */
+{/* Seconde ch09 : partie « lentilles » reprise de la Première (sans la relation de conjugaison) + banc d’optique niveau Seconde */
 const SAVE=window.CHAP;
 {
 /* Première spécialité · Chapitre 6 · Lentilles minces */
@@ -1363,7 +1363,7 @@ function foyers(p,f=4){let s=axe()+lensConv(260);s+=pt(OX,'O',-10)+pt(X(f),'F′
 function vergence(p){let s='';[[2,'+'],[4,'+'],[8,'+']].forEach(([f],i)=>{const y=80+i*110,k=ease(seg(p,i*.2,i*.2+.4));s+=`<line x1="30" x2="580" y1="${y}" y2="${y}" style="stroke:var(--line)"/><line x1="200" x2="200" y1="${y-40}" y2="${y+40}" style="stroke:var(--ink);stroke-width:3"/>`;
     for(const d of[-25,25])s+=ray([[30,y+d],[200,y+d],[200+f*30,y],[200+f*30+60,y-d*60/(f*30)]],R,k);s+=T(440,y-28,'f′ = '+f+' cm → C = '+fr(100/f,1)+' δ',{s:15,b:1})});
   if(p>.8)s+=bubble(70,370,460,'plus la lentille est convergente, plus f′ est petite et C grande');return s}
-/* 4-5. construction de l'image */
+/* 4-5. construction de l’image */
 function image(p,OA=-6,f=2,AB=1.5,show=3){let s=axe()+lensConv(300);const OAp=conj(OA,f),g=OAp/OA,ApBp=g*AB;
   s+=pt(X(f),'F′')+pt(X(-f),'F')+pt(OX,'O',-8)+objArrow(X(OA),AB,'var(--ink)','B')+T(X(OA),AY+20,'A',{s:14,b:1});
   const xB=X(OA),yB=Yc(AB),k1=ease(seg(p,0,.3)),k2=ease(seg(p,.25,.55)),k3=ease(seg(p,.5,.8));const real=OAp>0;
@@ -1381,7 +1381,7 @@ function deplacement(p){const OA=lerp(-11,-1.2,ease(seg(p,0,.9))),f=2.5,OAp=conj
   const real=OAp>0;s+=`<rect x="20" y="330" width="560" height="70" rx="12" style="fill:var(--card);stroke:var(--line)"/>`;
   s+=T(40,358,'OA = '+fr(OA,1)+' cm',{a:'start',s:15,b:1})+T(40,385,Math.abs(OA+f)<.15?'objet dans le plan focal : image à l’infini':real?('image réelle, renversée, '+(Math.abs(OAp/OA)>1?'agrandie':'rétrécie')):'image virtuelle, droite, agrandie : effet loupe',{a:'start',s:15,c:'var(--acc-ink)',b:1});return s}
 function conjug(p){return MK.deriv([{p:'\\frac{1}{OA′} − \\frac{1}{OA} = \\frac{1}{f′}',n:'relation de conjugaison (valeurs algébriques)'},{p:'γ = \\frac{A′B′}{AB} = \\frac{OA′}{OA}',n:'grandissement'},{p:'OA = −6 cm, f′ = 2 cm ⇒ OA′ = 3 cm',n:'exemple'},{p:'γ = \\frac{3}{−6} = −0,5',n:'renversée, deux fois plus petite'}],p,{fs:22,x:30,y:80})}
-/* 7. l'œil */
+/* 7. l’œil */
 function oeil(p){let s='';const cx=330;s+=`<ellipse cx="${cx+60}" cy="${AY}" rx="120" ry="110" style="fill:none;stroke:var(--ink);stroke-width:2"/>`+lensConv(110,cx)+`<path d="M${cx+175} ${AY-60}q12 60 0 120" style="fill:none;stroke:var(--energie);stroke-width:4"/>`;
   s+=T(cx,AY-75,'cristallin',{s:13,b:1})+T(cx+175,AY+85,'rétine',{s:13,b:1,c:'var(--energie)'});const k=ease(seg(p,.1,.7));
   for(const d of[-30,0,30])s+=ray([[30,AY-50+d*.2],[cx,AY+d],[cx+170,AY+40]],'var(--mouvement)',k);
@@ -1403,10 +1403,10 @@ const EXO={kick:'Exercice',vars:()=>{const f=PICK([2,2.5,3,4,5]),OA=-PICK([6,8,1
  {title:'La taille de l’image',kind:'num',html:v=>`<p>L’objet mesure AB = ${fr(v.AB,1)} cm ; γ = ${fr(v.g,3)}.</p>`,q:'Quelle est la hauteur A′B′ de l’image (valeur algébrique) ?',u:'cm',a:v=>v.g*v.AB,tol:.02,hints:['A′B′ = γ × AB.'],frame:(p,c,v)=>image(1,v.OA/2.5,v.f/2.5,v.AB)},
  {title:'La nature de l’image',kind:'choice',html:v=>`<p>OA′ = ${fr(v.OAp,2)} cm ; γ = ${fr(v.g,3)}.</p>`,q:'L’image est :',opts:['réelle, renversée, plus petite','réelle, renversée, plus grande','virtuelle, droite, plus grande'],a:v=>v.g>-1?0:1,hints:['OA′ > 0 : réelle ; γ < 0 : renversée ; |γ| compare les tailles.'],frame:(p,c,v)=>image(1,v.OA/2.5,v.f/2.5,v.AB)},
  {title:'La loupe',kind:'choice',html:`<p>On veut utiliser la lentille comme loupe.</p>`,q:'Où faut-il placer l’objet ?',opts:['avant le foyer objet F','entre F et la lentille','exactement en F'],a:1,why:['L’image serait réelle et renversée.','','L’image serait rejetée à l’infini.'],frame:p=>deplacement(.95)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une vergence.</li><li>Construire l’image d’un objet.</li><li>Utiliser la relation de conjugaison et le grandissement.</li><li>Prévoir la nature de l’image.</li></ul></div><p>Dans <b>Manipuler</b>, cherche toi-même l’image nette sur le banc d’optique.</p>`,frame:p=>image(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une vergence.</li><li>Construire l’image d’un objet.</li><li>Utiliser la relation de conjugaison et le grandissement.</li><li>Prévoir la nature de l’image.</li></ul></div><p>Dans <b>Manipuler</b>, cherche toi-même l’image nette sur le banc d’optique.</p>`,frame:p=>image(1)}]};
 
-/* paillasse : banc d'optique */
-const DEF={title:'Banc d’optique : trouver l’image nette',kick:'Paillasse virtuelle · lentille convergente',
+/* paillasse : banc d’optique */
+const DEF={title:'Banc d’optique : trouver l’image nette',kick:'Paillasse virtuelle : lentille convergente',
 mission(){return{f:PICK([8,10,12.5,15,20])}},
 init(){return{OA:-30,E:40,meas:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> la distance focale de cette lentille est inconnue. Place l’objet, déplace l’écran jusqu’à obtenir une image <b>nette</b>, note OA et OA′ pour au moins deux positions, puis déduis-en f′ par la relation de conjugaison.</p>`,
@@ -1425,7 +1425,7 @@ act(a,S,M,E){const OAp=1/(1/M.f+1/S.OA);
   if(a==='o-'||a==='o+'){S.OA=Math.max(-60,Math.min(-5,S.OA+(a==='o+'?5:-5)));return E.say('Objet en OA = '+fr(S.OA,0)+' cm.'+(S.OA>=-M.f?' Attention : l’objet est trop près, aucune image réelle.':''))}
   if(a[0]==='e'){const d=a.startsWith('e5')?5:.5;S.E=Math.max(1,Math.min(70,Math.round((S.E+(a.endsWith('+')?d:-d))*2)/2));return true}
   if(a==='note'){if(OAp<=0||Math.abs(S.E-OAp)>.6)return E.err('L’image n’est pas nette : déplace l’écran jusqu’à ce qu’elle le soit.','flou');S.meas.push([S.OA,S.E]);return E.ok('Mesure notée : OA = '+fr(S.OA,0)+' cm, OA′ = '+fr(S.E,1)+' cm.')}
-  if(a==='check'){const v=E.inp('f');S.ans.f=v;if(S.meas.length<2)return E.say('Note d’abord au moins deux couples (OA ; OA′) nets.');return E.cmp(v,M.f,Math.abs(v-M.f)<=.06*M.f)?E.ok('Bravo : f′ = '+fr(M.f,1)+' cm.'):E.err('1/f′ = 1/OA′ − 1/OA, avec OA négative.','f')}},
+  if(a==='check'){const v=E.inp('f');S.ans.f=v;if(S.meas.length<2)return E.say('Note d’abord au moins deux couples (OA ; OA′) nets.');return E.cmp(v,M.f,Math.abs(v-M.f)<=.06*M.f)?E.ok('Exact : f′ = '+fr(M.f,1)+' cm.'):E.err('1/f′ = 1/OA′ − 1/OA, avec OA négative.','f')}},
 hint(S,M){if(S.meas.length<1)return 'Place l’objet loin de la lentille (vers −40 cm), puis déplace l’écran jusqu’à l’image nette.';if(S.meas.length<2)return 'Change la position de l’objet et retrouve l’image nette.';return 'Calcule 1/OA′ − 1/OA pour une mesure : c’est 1/f′.'},
 bilan(S,M,E){return{items:[[S.meas.length>=2,'Au moins deux images nettes mesurées'],[!E.has('flou'),'Pas de mesure sur une image floue'],[S.ans.f!=null&&Math.abs(S.ans.f-M.f)<=.06*M.f,'Distance focale trouvée','f′ = '+fr(M.f,1)+' cm']],html:'<p class="small">L’image nette se forme en OA′ tel que 1/OA′ − 1/OA = 1/f′.</p>'}},
 demo:[['f',(S,M)=>{S.OA=-40;S.E=Math.round(1/(1/M.f-1/40)*2)/2}],['f',(S,M)=>{S.E=1/(1/M.f-1/40)}],['a','note'],['f',(S,M)=>{S.OA=-30;S.E=1/(1/M.f-1/30)}],['a','note'],['i','f',(S,M)=>String(M.f).replace('.',',')],['a','check']]};
@@ -1433,7 +1433,7 @@ demo:[['f',(S,M)=>{S.OA=-40;S.E=Math.round(1/(1/M.f-1/40)*2)/2}],['f',(S,M)=>{S.
 window.CHAP={num:6,level:'premiere',chip:'6',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Lentilles minces',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
 
 const L=window.CHAP;window.CHAP=SAVE;
@@ -1441,7 +1441,7 @@ const lensSlides=L.tabs.find(t=>t.id==='cours').slides.filter(s=>!/Conjugaison/.
 const C=window.CHAP;const ci=C.tabs.findIndex(t=>t.id==='cours');
 C.tabs.splice(ci+1,0,{id:'lentilles',label:'Les lentilles',type:'slides',kick:'Cours',slides:lensSlides});
 const {t:T,ease,seg,lerp}=G;const fr=(x,d)=>x.toFixed(d).replace('.',',');
-const DEFL={title:'Banc d’optique : distance focale et grandissement',kick:'Paillasse virtuelle · lentille convergente',
+const DEFL={title:'Banc d’optique : distance focale et grandissement',kick:'Paillasse virtuelle : lentille convergente',
 mission(){return{f:PICK([8,10,12.5,15,20])}},
 init(){return{step:0,obj:'loin',OA:-60,E:30,ans:{}}},
 missionHTML:M=>`<p><b>Mission 1 :</b> vise un objet très éloigné (le paysage par la fenêtre). Déplace l’écran jusqu’à une image <b>nette</b> : la distance lentille-écran est alors la distance focale f′.</p><p><b>Mission 2 :</b> utilise maintenant l’objet lumineux (lettre F de 2,0 cm). Place l’objet et l’écran pour obtenir une image nette <b>de même taille</b> que l’objet, renversée : mesure le grandissement.</p>`,
@@ -1460,17 +1460,17 @@ draw(S,M,E){const sc=4.2,o=250,ay=190;const {OAp,g}=DEFL.img(S,M);const blur=OAp
 controls(S,M){return[{label:'Écran',items:[{t:'← 1 cm',a:'e-1'},{t:'← 0,5',a:'e-.5'},{t:'0,5 →',a:'e.5'},{t:'1 cm →',a:'e1'}]},{label:'Objet',items:[{t:S.obj==='loin'?'Prendre la lettre F':'Viser le paysage',a:'obj'},{t:'← 1 cm',a:'o-1'},{t:'1 cm →',a:'o1'}]},{label:'Résultats',items:[{inp:'f',ph:'f′ =',u:'cm'},{t:'Valider f′',a:'vf'},{inp:'g',ph:'γ =',u:''},{t:'Valider γ',a:'vg'}]}]},
 act(a,S,M,E){if(a[0]==='e'){S.E=Math.max(2,Math.min(80,Math.round((S.E+parseFloat(a.slice(1)))*10)/10));return true}if(a==='obj'){S.obj=S.obj==='loin'?'F':'loin';return true}
   if(a[0]==='o'){S.OA=Math.max(-80,Math.min(-2,S.OA+parseFloat(a.slice(1))));return true}
-  if(a==='vf'){if(S.obj!=='loin')return E.say('Pour trouver f′, vise d’abord un objet très éloigné.');if(Math.abs(S.E-M.f)>.6)return E.err('L’image n’est pas nette : déplace l’écran.','net');const f=E.inp('f');if(!E.cmp(f,M.f,!(Math.abs(f-M.f)>.6)))return E.err('Lis la distance lentille-écran sur la règle.','f');S.ans.f=true;return E.ok('Bravo : f′ = '+fr(M.f,1)+' cm. Passe à la mission 2 avec la lettre F.')}
-  if(a==='vg'){if(S.obj==='loin')return E.say('Prends la lettre F comme objet.');const {OAp,g}=DEFL.img(S,M);if(OAp<=0||Math.abs(S.E-OAp)>.8)return E.err('L’image n’est pas nette sur l’écran.','net2');if(Math.abs(Math.abs(g)-1)>.06)return E.err('L’image n’a pas la même taille que l’objet : déplace l’objet (puis l’écran).','taille');const gi=E.inp('g');if(!E.cmp(gi,g,!(Math.abs(gi-g)>.08)))return E.err('γ = A′B′ / AB, négatif car l’image est renversée.','g');S.ans.g=true;return E.ok('Bravo : γ ≈ −1 lorsque l’objet est à 2f′ de la lentille.')}},
+  if(a==='vf'){if(S.obj!=='loin')return E.say('Pour trouver f′, vise d’abord un objet très éloigné.');if(Math.abs(S.E-M.f)>.6)return E.err('L’image n’est pas nette : déplace l’écran.','net');const f=E.inp('f');if(!E.cmp(f,M.f,!(Math.abs(f-M.f)>.6)))return E.err('Lis la distance lentille-écran sur la règle.','f');S.ans.f=true;return E.ok('Exact : f′ = '+fr(M.f,1)+' cm. Passe à la mission 2 avec la lettre F.')}
+  if(a==='vg'){if(S.obj==='loin')return E.say('Prends la lettre F comme objet.');const {OAp,g}=DEFL.img(S,M);if(OAp<=0||Math.abs(S.E-OAp)>.8)return E.err('L’image n’est pas nette sur l’écran.','net2');if(Math.abs(Math.abs(g)-1)>.06)return E.err('L’image n’a pas la même taille que l’objet : déplace l’objet (puis l’écran).','taille');const gi=E.inp('g');if(!E.cmp(gi,g,!(Math.abs(gi-g)>.08)))return E.err('γ = A′B′ / AB, négatif car l’image est renversée.','g');S.ans.g=true;return E.ok('Exact : γ ≈ −1 lorsque l’objet est à 2f′ de la lentille.')}},
 hint(S,M){if(!S.ans.f)return S.obj==='loin'?'Déplace l’écran jusqu’à ce que le paysage soit net.':'Clique sur « Viser le paysage ».';return 'Image de même taille : essaie OA = 2 × f′, puis cherche l’image nette.'},
 bilan(S,M,E){return{items:[[!!S.ans.f,'Distance focale mesurée','f′ = '+fr(M.f,1)+' cm'],[!!S.ans.g,'Image de même taille obtenue','γ = −1, objet à 2f′']],html:'<p class="small">Une image réelle est toujours renversée : le grandissement est négatif.</p>'}},
 demo:[['f',(S,M)=>{S.E=M.f}],['i','f',(S,M)=>fr(M.f,1)],['a','vf'],['a','obj'],['f',(S,M)=>{S.OA=-2*M.f;S.E=2*M.f}],['i','g',()=>'-1'],['a','vg']]};
-const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique 🖐',type:'manip',def:DEFL});
+const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique',type:'manip',def:DEFL});
 }
-{/* Seconde ch09 : spectres d'étoiles (TP 20 du professeur) */
+{/* Seconde ch09 : spectres d’étoiles (TP 20 du professeur) */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -1481,7 +1481,7 @@ const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const RAIES={H:[410,434,486,656],He:[447,502,588,668],Na:[589,590],Ca:[393,397,423],Fe:[438,496,527]};
 const X=l=>60+(l-380)/(720-380)*480,hue=l=>l<440?270-(l-380)*1.2:l<490?200-(l-440)*1.4:l<580?130-(l-490)*.95:l<645?45-(l-580)*.6:0;
 const band=(y,lines,lab,abs)=>{let s=abs?'':`<rect x="${X(380)}" y="${y}" width="${X(720)-X(380)}" height="34" style="fill:#111"/>`;if(abs)for(let l=380;l<720;l+=4)s+=`<rect x="${X(l)}" y="${y}" width="${480/85+.5}" height="34" style="fill:${abs?`hsl(${hue(l)},85%,55%)`:'#111'}"/>`;lines.forEach(l=>s+=`<rect x="${X(l)-1.5}" y="${y}" width="3" height="34" style="fill:${abs?'#111':`hsl(${hue(l)},90%,60%)`}"/>`);return s+T(52,y+22,lab,{s:13,b:1,a:'end'})};
-ADD('etoiles','Spectres d’étoiles',{title:'Identifier les éléments présents dans une étoile',kick:'Paillasse virtuelle · spectroscope',
+ADD('etoiles','Spectres d’étoiles',{title:'Identifier les éléments présents dans une étoile',kick:'Paillasse virtuelle : spectroscope',
 mission(){const el=SHUF(Object.keys(RAIES)).slice(0,PICK([2,3]));return{el}},init(){return{ch:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> le spectre de la lumière d’une étoile présente des raies noires. Compare-les aux spectres d’émission des éléments de référence et sélectionne les éléments présents dans l’atmosphère de l’étoile.</p><p class="small">Une raie d’absorption et une raie d’émission d’un même élément ont la même longueur d’onde.</p>`,
 objs(){return[]},
@@ -1639,7 +1639,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -1757,7 +1757,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -1808,11 +1808,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

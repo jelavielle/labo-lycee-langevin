@@ -1,5 +1,5 @@
 {
-/* BTS Ciel · Chapitre 5 · Puissance d'un signal variable, niveaux de puissance, rapport signal sur bruit (plan C05 de Dje) */
+/* BTS Ciel · Chapitre 5 · Puissance d’un signal variable, niveaux de puissance, rapport signal sur bruit (plan C05 de Dje) */
 //@include btskit.js
 //@use E7 chapters_bts_src/elec07.js
 const D=MG.D,box=MG.box;
@@ -48,10 +48,10 @@ const EXO={vars:()=>({Um:PICK([2,3,5,10]),Ue:PICK([2,5,12]),R:PICK([8,50,100]),P
  {title:'Du dBm à la puissance',kind:'num',html:v=>`<p>Un émetteur a un niveau de ${v.N} dBm.</p>`,q:'⟨P⟩ (en mW) ?',u:'mW',a:v=>10**(v.N/10),tol:.02,hints:['⟨P⟩ = 1 mW × 10^(N/10).'],frame:p=>''},
  {title:'Valeur efficace et spectre',kind:'num',html:v=>`<p>Spectre : ⟨u⟩ = ${v.m} V ; A₁ = ${v.A1} V ; A₂ = 1,0 V.</p>`,q:'U<sub>eff</sub> (en V) ?',u:'V',a:v=>Math.sqrt(v.m**2+v.A1**2/2+.5),tol:.01,hints:['U_eff = √(⟨u⟩² + A₁²/2 + A₂²/2).'],frame:p=>speP(1)},
  {title:'Rapport signal sur bruit',kind:'num',html:v=>`<p>P<sub>signal</sub> = ${sci(v.Ps,2)} W ; P<sub>bruit</sub> = ${sci(v.Pb,1)} W.</p>`,q:'SNR<sub>dB</sub> ?',u:'dB',a:v=>10*Math.log10(v.Ps/v.Pb),tol:.01,hints:['SNR = P_s / P_b, puis 10 log.'],frame:bruit},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une valeur efficace (motifs usuels, méthode de l’aire, spectre).</li><li>Calculer une puissance active et un niveau en dBm.</li><li>Calculer un rapport signal sur bruit.</li></ul></div>`,frame:bruit}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une valeur efficace (motifs usuels, méthode de l’aire, spectre).</li><li>Calculer une puissance active et un niveau en dBm.</li><li>Calculer un rapport signal sur bruit.</li></ul></div>`,frame:bruit}]};
 
 /* paillasse : analyseur de spectre */
-const DEF2={title:'Exploiter un analyseur de spectre',kick:'Paillasse virtuelle · valeur efficace, dBm, rapport signal sur bruit',
+const DEF2={title:'Exploiter un analyseur de spectre',kick:'Paillasse virtuelle : valeur efficace, dBm, rapport signal sur bruit',
 mission(){const kind=PICK(['carre','tri','mix']);let L;if(kind==='carre'){const Um=PICK([1,2]);L=[[0,PICK([0,.5])],...[1,3,5,7].map(n=>[n,4*Um/(n*Math.PI)])]}else if(kind==='tri'){const Um=PICK([2,3]);L=[[0,0],...[1,3,5].map(n=>[n,8*Um/(n*n*Math.PI**2)])]}else L=[[0,1],[1,1.5],[2,.8],[3,.4]];return{L,k:PICK([1,2]),R:50,Ub:PICK([.005,.01,.02])}},
 objs(){return[]},
 init(){return{ans:{}}},
@@ -72,11 +72,11 @@ window.CHAP={num:5,level:'bts',drill:'bts-c05',chip:'5',theme:'energie',themeNam
  {id:'bruit',label:'Bruit blanc, bruit rose',type:'slides',kick:'Animation',slides:[{title:'Bruit blanc',dur:8,html:'<p>Même puissance de bruit dans chaque hertz de bande.</p>',frame:p=>dsp(p,0)},{title:'Bruit rose',dur:8,html:'<p>Plus de bruit aux basses fréquences.</p>',frame:p=>dsp(p,1)},{title:'Signal bruité',dur:8,html:'<p>Le bruit se superpose au signal utile.</p>',frame:bruit}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  STL.tab(E7,'trms',{label:'Pourquoi TRMS ?'}),
- {id:'paillasse',label:'Manipuler : analyseur de spectre 🖐',type:'manip',def:DEF2}]};
+ {id:'paillasse',label:'Manipuler : analyseur de spectre',type:'manip',def:DEF2}]};
 }
 {/* paillasse ajoutée : rapport signal sur bruit et atténuation */
 //@include tpkit.js
-ADD('snr','Rapport signal sur bruit',{title:'Calculer un rapport signal sur bruit en décibels',kick:'Paillasse virtuelle · liaison avec atténuation',
+ADD('snr','Rapport signal sur bruit',{title:'Calculer un rapport signal sur bruit en décibels',kick:'Paillasse virtuelle : liaison avec atténuation',
 mission(){return{Pe:PICK([1,10,100]),att:PICK([3,6,10,20]),Pb:PICK([1e-6,1e-5])}},init(){return{ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un émetteur envoie un signal de puissance P<sub>e</sub> = ${M.Pe} mW dans un câble qui l’atténue de A = ${M.att} dB. À la réception, le bruit a une puissance P<sub>b</sub> = ${String(M.Pb*1e6)} × 10⁻⁶ mW. Calcule la puissance reçue P<sub>r</sub> puis le rapport signal sur bruit en dB.</p><p class="small">A = 10 log(P<sub>e</sub> ÷ P<sub>r</sub>) ; RSB = 10 log(P<sub>r</sub> ÷ P<sub>b</sub>)</p>`,
 objs(){return[]},

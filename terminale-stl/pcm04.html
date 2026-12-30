@@ -247,7 +247,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -318,7 +318,7 @@ G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+see
   s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
 }
 
-/* Paillasse manipulable : l'élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
+/* Paillasse manipulable : l’élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
    Bench(P,cfg) → {enter,tick}. Toutes les grandeurs sont simulées (volumes, concentrations, pH). */
 window.Bench=(P,cfg)=>{
 const G=window.G,T=G.t,W=G.W,{beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,zoom,lerp,ease,seg}=G;
@@ -494,12 +494,12 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
     ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
-<div class="side"><p class="kick">Paillasse virtuelle · à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -554,7 +554,7 @@ return{enter(){S.dirty=true},tick}};
    def : mission() → M ; init(M) → S ; objs(S,M) → [{id,name,box:[x,y,w,h],pick}] ; draw(S,M,E) → svg ;
    use(h,o,S,M,E) ; click(o,S,M,E) (prioritaire, renvoie true si traité) ; act(a,S,M,E) ; tick(dt,S,M,E) → true si redessin ;
    controls(S,M) → [{label,items:[{t,a}|{t,h}|{inp,ph,u}]}] ; hint(S,M) ; bilan(S,M,E) → {items:[[ok,txt,det]],html} ;
-   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d'aide) */
+   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d’aide) */
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,9 +578,9 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
-  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
+  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
 function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect width="600" height="420" style="fill:var(--card)"/>`+(o||`<text x="300" y="205" text-anchor="middle" style="font:15px Arial,sans-serif;fill:var(--mut)">${V.empty||'Pas encore de mesure : retourne sur la paillasse.'}</text>`);S.dirty=false;return}let s=def.draw(S,M,E);const ob=def.objs(S,M)||[];
   if(S.hand){const b=ob.find(x=>x.id===S.hand);if(b&&b.box&&!b.nosel)s+=`<rect x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
@@ -605,8 +605,8 @@ function tick(dt){if(!S)return;let ch=false;
   if(ch||S.dirty)draw()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
-<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle · à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -620,7 +620,7 @@ const api={get S(){return S},get M(){return M},click,act,tick,setView,svgClick:(
 return{enter(){S&&(S.dirty=true)},tick}};
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -661,7 +661,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -895,7 +895,7 @@ window.Chap=function(CH){
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
     function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
-    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Oui, c’est juste.',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>/* STL : réutiliser des onglets et des diapos des chapitres de spé */
 window.STL={
@@ -1282,7 +1282,7 @@ const BK={
  I(x,y,dir,lab,c=C3){const a={r:0,l:Math.PI,u:-Math.PI/2,d:Math.PI/2}[dir];const h=9;return`<path d="M${x+h*Math.cos(a)} ${y+h*Math.sin(a)}L${x-h*Math.cos(a-.6)} ${y-h*Math.sin(a-.6)}L${x-h*Math.cos(a+.6)} ${y-h*Math.sin(a+.6)}z" style="fill:${c}"/>`+T(x+(dir==='u'||dir==='d'?14:0),y+(dir==='u'||dir==='d'?5:-12),lab,{s:15,b:1,c,a:dir==='u'||dir==='d'?'start':'middle'})},
  box(x,y,w,h,t1,t2,c=ACC,fill='var(--acc-soft)'){return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:${fill};stroke:${c};stroke-width:2"/>`+T(x+w/2,y+h/2+(t2?-4:5),t1,{s:14,b:1})+(t2?T(x+w/2,y+h/2+16,t2,{s:12,c:MUT}):'')},
  chain(B,y,p,w=100,gap=18,x0){const n=B.length,W=n*w+(n-1)*gap,X=x0!==undefined?x0:(600-W)/2;let s='';B.forEach((b,i)=>{if(p<i/(n+1))return;const x=X+i*(w+gap);s+=BK.box(x,y,w,64,b[0],b[1],b[2]||ACC,b[3]);if(i)s+=arrow(x-gap,y+32,x-2,y+32,INK)});return s},
- /* écran d'oscilloscope : tr=[{f:t=>V, vd:V par div, c, off:div}] ; td : s par div */
+ /* écran d’oscilloscope : tr=[{f:t=>V, vd:V par div, c, off:div}] ; td : s par div */
  osc(x,y,w,h,tr,td,p=1,o={}){const nx=10,ny=8,dx=w/nx,dy=h/ny;let s=`<rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="10" style="fill:#1b2430"/><rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:#0f1a14"/>`;
   for(let i=1;i<nx;i++)s+=`<line x1="${x+i*dx}" y1="${y}" x2="${x+i*dx}" y2="${y+h}" style="stroke:#2f4a3a;stroke-width:${i===5?1.6:1}"/>`;for(let j=1;j<ny;j++)s+=`<line x1="${x}" y1="${y+j*dy}" x2="${x+w}" y2="${y+j*dy}" style="stroke:#2f4a3a;stroke-width:${j===4?1.6:1}"/>`;
   const id='cl'+Math.random().toString(36).slice(2,8);s+=`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`;
@@ -1299,11 +1299,11 @@ const BK={
   if(o.pts)o.pts.forEach(([f,g])=>{s+=`<circle cx="${X(f)}" cy="${Y(g)}" r="5" style="fill:${C3}"/>`});
   return s+'</g>'},
  bx(x,w,f0,f1,f){return x+(Math.log10(f)-Math.log10(f0))/(Math.log10(f1)-Math.log10(f0))*w},
- /* spectre d'amplitude : lines=[[f,A]] */
+ /* spectre d’amplitude : lines=[[f,A]] */
  spec(x,y,w,h,lines,fmax,amax,p=1,o={}){const X=f=>x+f/fmax*w,Y=a=>y+h-a/amax*h;let s=`<line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" style="stroke:${INK};stroke-width:1.6"/><line x1="${x}" y1="${y+h}" x2="${x}" y2="${y}" style="stroke:${INK};stroke-width:1.6"/>`+T(x+w,y+h+34,o.xl||'f',{s:13,b:1,a:'end'})+T(x,y-8,o.yl||'amplitude',{s:13,b:1,a:'start'});
   (o.tx||[]).forEach(f=>{s+=T(X(f),y+h+16,o.txl?o.txl(f):String(f),{s:12,c:MUT})});
   lines.forEach(([f,a],i)=>{if(p<i/lines.length)return;s+=`<line x1="${X(f)}" y1="${y+h}" x2="${X(f)}" y2="${Y(a)}" style="stroke:${o.c||ACC};stroke-width:6;stroke-linecap:round"/>`});return s},
- /* plaque d'essai stylisée */
+ /* plaque d’essai stylisée */
  board(x,y,w,h){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:#f4efe4;stroke:#c9bfa8;stroke-width:2"/>`;for(let i=0;i<w/14-1;i++)for(let j=0;j<h/14-1;j++)if(j%6)s+=`<rect x="${x+10+i*14}" y="${y+10+j*14}" width="4" height="4" style="fill:#cfc5ae"/>`;return s},
  /* multimètre compact */
  dmm(x,y,val,unit,mode='V',c='#f2c94c'){return`<rect x="${x}" y="${y}" width="120" height="150" rx="14" style="fill:${c};stroke:${INK};stroke-width:2"/><rect x="${x+12}" y="${y+14}" width="96" height="44" rx="4" style="fill:#cfe3c8;stroke:${INK}"/>`+T(x+100,y+46,val,{s:22,b:1,c:'#222',a:'end'})+T(x+60,y+80,unit,{s:14,b:1,c:'#222'})+`<circle cx="${x+60}" cy="${y+112}" r="20" style="fill:#333"/>`+T(x+60,y+117,mode,{s:13,b:1,c:'#fff'})}
@@ -1320,7 +1320,7 @@ const has=(C,id)=>C.tabs.some(t=>t.id===id);
 const SF=(title,html,lines,o={})=>({title,dur:o.dur||12,html,frame:D(lines.map(l=>typeof l==='string'?{p:[l]}:l),{fs:o.fs||20,x:o.x||30})});
 
 const A=(()=>{const SAVE=window.CHAP;
-/* Mécanismes réactionnels animés : atomes, doublets non liants, charges, flèches courbes, passage d'un état au suivant */
+/* Mécanismes réactionnels animés : atomes, doublets non liants, charges, flèches courbes, passage d’un état au suivant */
 const MECA=window.MECA=window.MECA||(()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),sg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t<.5?2*t*t:1-2*(1-t)*(1-t),lp_=(a,b,k)=>a+(b-a)*k;
 const ARC='light-dark(#b0391b,#ff8f70)',INK='var(--ink)';
@@ -1377,7 +1377,7 @@ function scene(o,p){let s=title(o.title,o.sub);const N=(o.arrows||[]).length,k=e
 /* plusieurs étapes à la suite dans une seule diapo */
 function play(list,p,o={}){const n=list.length,i=Math.min(n-1,Math.floor(p*n)),q=p*n-i;const st=list[i];
   return scene({...st,title:(o.prefix||'')+st.title,tag:st.tag},Math.min(1,q*1.05))}
-/* chaîne d'actes élémentaires : cases en serpentin */
+/* chaîne d’actes élémentaires : cases en serpentin */
 function chain(o,p){let s=title(o.title,o.sub);const pos=[[82,145],[300,145],[518,145],[518,295],[300,295],[82,295]],W=140,H=70;const it=o.items;
   const ap=i=>o.static?1:sg(p,i*.12,i*.12+.09);
   for(let i=0;i<it.length-1;i++){const op=ap(i+1);if(op<=0)continue;const[a,b]=[pos[i],pos[i+1]];let x1,y1,x2,y2;
@@ -1420,12 +1420,12 @@ const S4=MECA.S(A4,B4);
 const A5=up(A4,{C:{ch:null,lac:null},O2:{lp:[0,90]},H2:{x:345,y:345,ch:'+',chA:-60,lac:180}});
 const S5=MECA.S(A5,[...B4.filter(b=>!(b[0]==='O2'&&b[1]==='H2')).map(b=>b[0]==='C'&&b[1]==='O2'?['C','O2',2]:b)]);
 const steps=[
- {title:'Étape 1 · protonation',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:0},t:{at:'Hp'},c:-30}],tag:'l’acide est protoné'},
- {title:'Étape 1 bis · forme carbocation',sub:'écriture mésomère de la même entité',A:S1,B:S1m,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'le carbone porte une lacune : site accepteur'},
- {title:'Étape 2 · addition de l’alcool',sub:'le doublet de O (alcool) comble la lacune du carbone',A:S1a,B:S2,arrows:[{f:{lp:'O3',a:90},t:{at:'C'},c:-60}],tag:'intermédiaire réactionnel tétraédrique'},
- {title:'Étape 3 · prototropie',sub:'un ion H⁺ passe d’un oxygène à l’autre',A:S2,B:S3,arrows:[{f:{lp:'O1',a:0},t:{at:'H3'},c:-40},{f:{b:['O3','H3']},t:{at:'O3'},c:18}],tag:'un bon groupe partant se forme : H₂O'},
- {title:'Étape 4 · départ d’une molécule d’eau',sub:'le doublet de la liaison C−O part avec l’oxygène',A:S3,B:S4,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-26}],tag:'carbocation + eau'},
- {title:'Étape 5 · déprotonation',sub:'C=O se reforme, H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{lp:'O2',a:180},t:{at:'C'},c:-30},{f:{b:['O2','H2']},t:{at:'O2'},c:24}],tag:'ester + H⁺ (régénéré)'}];
+ {title:'Étape 1 : protonation',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:0},t:{at:'Hp'},c:-30}],tag:'l’acide est protoné'},
+ {title:'Étape 1 bis : forme carbocation',sub:'écriture mésomère de la même entité',A:S1,B:S1m,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'le carbone porte une lacune : site accepteur'},
+ {title:'Étape 2 : addition de l’alcool',sub:'le doublet de O (alcool) comble la lacune du carbone',A:S1a,B:S2,arrows:[{f:{lp:'O3',a:90},t:{at:'C'},c:-60}],tag:'intermédiaire réactionnel tétraédrique'},
+ {title:'Étape 3 : prototropie',sub:'un ion H⁺ passe d’un oxygène à l’autre',A:S2,B:S3,arrows:[{f:{lp:'O1',a:0},t:{at:'H3'},c:-40},{f:{b:['O3','H3']},t:{at:'O3'},c:18}],tag:'un bon groupe partant se forme : H₂O'},
+ {title:'Étape 4 : départ d’une molécule d’eau',sub:'le doublet de la liaison C−O part avec l’oxygène',A:S3,B:S4,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-26}],tag:'carbocation + eau'},
+ {title:'Étape 5 : déprotonation',sub:'C=O se reforme, H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{lp:'O2',a:180},t:{at:'C'},c:-30},{f:{b:['O2','H2']},t:{at:'O2'},c:24}],tag:'ester + H⁺ (régénéré)'}];
 const chainO={title:'Le mécanisme de l’estérification',sub:'5 actes élémentaires',items:['acide\ncarboxylique','acide protoné\n(carbocation)','intermédiaire\ntétraédrique','après\nprototropie','carbocation\n+ eau','ester\n+ eau'],
   steps:[{t:'+ H⁺'},{t:'+ R′−OH'},{t:'prototropie'},{t:'− H₂O'},{t:'− H⁺'}],inter:[1,2,3,4]};
 return{S0,S1,S1m,S1a,S2,S3,S4,S5,steps,chain:chainO}})();
@@ -1450,7 +1450,7 @@ const sn1b={title:'Deux étapes · 2 : HO⁻ attaque le carbocation',sub:'(CH₃
 return{sn2,sn1a,sn1b}})();
 window.SUBST=SUBST;
 
-/* ===== Diapos prêtes à l'emploi ===== */
+/* ===== Diapos prêtes à l’emploi ===== */
 const MECASL=window.MECASL||(()=>{const sc=o=>p=>MECA.scene(o,p),E=ESTER,X=SUBST;
 const stepHTML=[
  `<p>L’acide sulfurique est modélisé par H⁺. Un doublet non liant de l’oxygène du groupe C=O (<b>site donneur</b>) se lie à l’ion H⁺, qui porte une lacune (<b>site accepteur</b>).</p><p>L’oxygène porte alors une charge ⊕.</p>`,
@@ -1477,8 +1477,8 @@ const qEster=[
  Q('Le sens de la flèche','À l’étape 2, la flèche courbe qui forme la liaison C−O part…',['du doublet non liant de l’oxygène de l’alcool vers le carbone','du carbone vers l’oxygène de l’alcool','de l’hydrogène de l’alcool vers le carbone'],0,[,'Une flèche courbe part d’un doublet (site donneur), jamais d’un atome pauvre en électrons.','L’hydrogène n’a pas de doublet non liant.'],['Une flèche part toujours d’un site donneur : un doublet.'],stat(E.steps[2]),'<p>La flèche de l’étape 2 est tracée.</p>'),
  Q('Un intermédiaire ?','Laquelle de ces espèces n’est PAS un intermédiaire réactionnel ?',['L’acide protoné (étape 1)','L’intermédiaire tétraédrique (étape 2)','L’ester (étape 5)'],2,['Il est formé à l’étape 1 puis consommé à l’étape 2 : c’est un intermédiaire.','Il est formé puis consommé : c’est un intermédiaire.'],['Un intermédiaire est formé puis consommé : il n’apparaît pas dans le bilan.'],chainFrame({static:1})),
  Q('D’où vient l’oxygène ?','L’oxygène qui relie les deux chaînes carbonées dans l’ester vient…',['de l’alcool','du groupe OH de l’acide','de l’eau'],0,[,'Le groupe OH de l’acide part avec l’eau à l’étape 4.','L’eau est un produit, elle ne fournit pas d’atome à l’ester.'],['Suis l’oxygène en bleu au fil des étapes.'],()=>MECA.scene(E.steps[5],1),'<p>Dans l’animation, l’oxygène de l’alcool est en bleu.</p>')];
-const endE={title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs.</li><li>Tracer et lire une flèche courbe.</li><li>Reconnaître actes élémentaires, intermédiaires et catalyseur.</li><li>Décrire le mécanisme de l’estérification.</li></ul></div>`,frame:chainFrame({static:1})};
-/* onglet complet de l'estérification (Terminale spé ch. 12, STL synthèses) */
+const endE={title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs.</li><li>Tracer et lire une flèche courbe.</li><li>Reconnaître actes élémentaires, intermédiaires et catalyseur.</li><li>Décrire le mécanisme de l’estérification.</li></ul></div>`,frame:chainFrame({static:1})};
+/* onglet complet de l’estérification (Terminale spé ch. 12, STL synthèses) */
 const esterTab={id:'mecanisme',label:'Mécanisme de l’estérification',type:'slides',kick:'Mécanisme',slides:[
  {title:'Une équation, plusieurs étapes',dur:9,html:`<p>L’équation R−COOH + R′−OH ⇄ R−COO−R′ + H₂O ne dit pas <b>comment</b> les liaisons se font et se défont.</p><p>Le <b>mécanisme réactionnel</b> décrit la suite des <b>actes élémentaires</b> réellement subis par les entités. En catalyse acide, il en compte cinq.</p>`,frame:chainFrame()},
  {title:'Les sites donneurs et accepteurs',dur:9,html:`<p>Un <b>site donneur</b> de doublet est riche en électrons : doublet non liant, liaison multiple, charge −.</p><p>Un <b>site accepteur</b> est pauvre en électrons : atome δ+ (C lié à O, plus électronégatif), charge +.</p>`,frame:siteFrame},
@@ -1499,7 +1499,7 @@ const notionsTab={id:'mecanisme',label:'Mécanisme réactionnel',type:'slides',k
  Q('Le sens de la flèche','Dans l’attaque de HO⁻ sur le carbone, la flèche part…',['du doublet non liant de l’oxygène vers le carbone','du carbone vers l’oxygène','du chlore vers l’oxygène'],0,[,'Le carbone δ+ est accepteur : la flèche y arrive, elle n’en part pas.','Le chlore n’intervient pas dans cette liaison.'],['La flèche va du donneur vers l’accepteur.'],stat(X.sn2,.3)),
  Q('Intermédiaire ou catalyseur ?','Le carbocation (CH₃)₃C⁺ est…',['un intermédiaire réactionnel : formé puis consommé','un catalyseur : consommé puis régénéré','un réactif'],0,[,'Un catalyseur est d’abord consommé puis régénéré ; le carbocation est d’abord formé puis consommé.','Il n’est pas présent au départ.'],['Est-il présent au début ? à la fin ?'],stat(X.sn1a,1)),
  Q('Le catalyseur','Dans le mécanisme de l’estérification, l’ion H⁺ est…',['un intermédiaire réactionnel','un catalyseur','un produit'],1,['Un intermédiaire est formé puis consommé : H⁺ est consommé puis régénéré.',,'Il est libéré à la fin, mais il avait été consommé au début.'],['Où H⁺ intervient-il, où est-il libéré ?'],catFrame),
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer équation de réaction et mécanisme.</li><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître un acte élémentaire, un intermédiaire réactionnel, un catalyseur.</li></ul></div>`,frame:chainFrame({static:1})}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer équation de réaction et mécanisme.</li><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître un acte élémentaire, un intermédiaire réactionnel, un catalyseur.</li></ul></div>`,frame:chainFrame({static:1})}]};
 /* onglet STL SPCL : substitutions (SN2, SN1) + estérification */
 const stlTab={id:'mecanim',label:'Mécanismes animés',type:'slides',kick:'Mécanisme',slides:[
  {title:'La flèche courbe',dur:9,html:`<p>Une flèche courbe représente le déplacement d’un doublet d’électrons, d’un <b>site donneur</b> (doublet non liant, liaison, charge −) vers un <b>site accepteur</b> (δ+, charge +).</p>`,frame:siteFrame},
@@ -1567,7 +1567,7 @@ const EXO={kick:'Exercice guidé',vars:()=>{const th=PICK([40,50,60,75,80,90,100
  {title:'L’ordre de la réaction',kind:'choice',html:`<p>On trace ln([H₂O₂]/[H₂O₂]₀) en fonction du temps : on obtient une droite.</p>`,q:'Qu’en conclut-on ?',opts:['La vitesse est constante','La loi de vitesse est d’ordre 1 par rapport à H₂O₂','La réaction est totale'],a:1,why:['La vitesse diminue au cours du temps.','','La droite ne renseigne pas sur ce point.'],frame:(p,c,v)=>curveSlide(1,false,false,true,Math.log(2)/v.th)},
  {title:'La constante de vitesse',kind:'num',html:`<p>Pour une loi d’ordre 1, t½ = ln 2 / k.</p>`,q:'Calcule k.',u:'s⁻¹',a:v=>Math.log(2)/v.th,tol:.04,hints:v=>['k = ln 2 / '+v.th+'.'],frame:(p,c,v)=>curveSlide(1,false,false,true,Math.log(2)/v.th)},
  {title:'Un catalyseur',kind:'choice',html:`<p>On recommence en ajoutant des ions Fe³⁺, qui catalysent la réaction.</p>`,q:'Comment évolue la concentration finale en diiode ?',opts:['Elle augmente','Elle ne change pas : seule la durée est raccourcie','Elle diminue'],a:1,why:['Le catalyseur ne modifie pas l’état final.','','Le catalyseur ne modifie pas l’état final.'],frame:p=>factors(1,!p)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Suivre une transformation par spectrophotométrie.</li><li>Déterminer t½ et une vitesse volumique.</li><li>Identifier une loi d’ordre 1.</li><li>Prévoir l’effet d’un facteur cinétique ou d’un catalyseur.</li></ul></div>`,frame:p=>factors(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Suivre une transformation par spectrophotométrie.</li><li>Déterminer t½ et une vitesse volumique.</li><li>Identifier une loi d’ordre 1.</li><li>Prévoir l’effet d’un facteur cinétique ou d’un catalyseur.</li></ul></div>`,frame:p=>factors(1)}]};
 window.CHAP={num:5,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Évolution temporelle d’une transformation',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'suivi',label:'Réaliser un suivi cinétique',type:'slides',kick:'Animation',slides:SL_S},
@@ -1579,7 +1579,7 @@ window.CHAP={num:5,theme:'matiere',themeName:'Constitution et transformations de
 {/* Paillasse ch05 : suivi cinétique par spectrophotométrie (formation de I₂) */
 const {t:T,beaker,pissette,spectro}=G;
 const I2=a=>`rgba(170,95,20,${Math.min(.8,.05+a*.55).toFixed(3)})`;
-const DEF={views:[{id:'graph',t:S=>'📈 A = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Lance le suivi au spectrophotomètre pour tracer A = f(t).',draw:S=>S.pts.length?G.plot(80,40,470,310,[0,30],[0,1.4],[{pts:S.pts,c:'var(--acc)',w:2.5}],'t (min)','A',{tx:[0,5,10,15,20,25,30],ty:[0,.2,.4,.6,.8,1,1.2,1.4]}).svg:''}],title:'Suivre une transformation lente',kick:'Paillasse virtuelle · cinétique',
+const DEF={views:[{id:'graph',t:S=>'A = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Lance le suivi au spectrophotomètre pour tracer A = f(t).',draw:S=>S.pts.length?G.plot(80,40,470,310,[0,30],[0,1.4],[{pts:S.pts,c:'var(--acc)',w:2.5}],'t (min)','A',{tx:[0,5,10,15,20,25,30],ty:[0,.2,.4,.6,.8,1,1.2,1.4]}).svg:''}],title:'Suivre une transformation lente',kick:'Paillasse virtuelle : cinétique',
 mission(){const th=PICK([20,25,30,35,40]),k20=.11+Math.random()*.04;return{th,k:k20*2**((th-20)/10),Amax:1+Math.random()*.15}},
 init(){return{bath:20,inB:{ki:false,h2:false},tb:{ki:20,h2:20},mixed:false,tmix:null,t0:null,cuve:{c:null,w:false,inn:false},blank:false,acq:false,tc:0,pts:[],ans:null,wall:0}},
 missionHTML:M=>`<p><b>Mission :</b> mélanger une solution d’iodure de potassium acidifiée et de l’eau oxygénée à <b>θ = ${M.th} °C</b>, suivre l’absorbance du diiode formé (λ = 470 nm) et déterminer le <b>temps de demi-réaction t<sub>1/2</sub></b>.</p>`,
@@ -1616,7 +1616,7 @@ act(a,S,M,E){if(a==='b-'||a==='b+'){if(S.mixed)return E.say('La réaction est la
   if(a==='chrono'){if(!S.mixed)return E.say('Le chronomètre se déclenche au moment du mélange.');if(S.t0!=null)return;S.t0=S.tmix;if(S.wall-S.tmix>2.5){E.err('Chronomètre déclenché trop tard : la date t = 0 doit être celle du mélange.','chrono')}else E.ok('Chronomètre lancé au mélange : t = 0.');return}
   if(a==='blank'){if(S.cuve.c!=='eau')return E.err('Le blanc se fait avec l’eau (le solvant).','blancFaux');S.blank=true;return E.ok('Blanc fait.')}
   if(a==='acq'){if(S.cuve.c!=='mix')return E.say('Mets le mélange dans la cuve pour suivre la réaction.');if(!S.blank)E.err('Le blanc n’a pas été fait : toutes les absorbances sont décalées.','pasBlanc');if(S.t0==null)E.err('Le chronomètre n’a pas été déclenché au mélange : impossible de dater les mesures.','chrono');S.acq=true;return E.say('Acquisition en cours (le temps est accéléré).')}
-  if(a==='check'){const v=E.inp('th'),ref=Math.log(2)/M.k;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)/ref<=.1)?E.ok('Bravo : t₁/₂ ≈ '+E.fr(ref,1)+' min, lu pour A = A_max/2.'):E.err('t₁/₂ se lit à l’abscisse du point d’ordonnée A_max / 2.','th')}},
+  if(a==='check'){const v=E.inp('th'),ref=Math.log(2)/M.k;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)/ref<=.1)?E.ok('Exact : t₁/₂ ≈ '+E.fr(ref,1)+' min, lu pour A = A_max/2.'):E.err('t₁/₂ se lit à l’abscisse du point d’ordonnée A_max / 2.','th')}},
 tick(dt,S,M,E){S.wall+=dt;let ch=false;for(const k of ['ki','h2']){const tg=S.inB[k]?S.bath:20;if(Math.abs(S.tb[k]-tg)>.05){S.tb[k]+=(tg-S.tb[k])*Math.min(1,dt*.8);ch=true}}
   if(S.mixed){const m=Math.abs(S.bath-M.th)<1&&S.inB.ki?M.k:M.k*2**((S.tb.ki-M.th)/10);S.tc+=dt*3;S.kEff=m;ch=true;if(S.acq&&S.cuve.inn&&S.tc<=30){const A=S.read;if(!S.pts.length||S.tc-S.pts[S.pts.length-1][0]>.25)S.pts.push([S.tc,+Math.max(0,A+(Math.random()-.5)*.008).toFixed(3)])}}
   return ch},
@@ -1626,7 +1626,7 @@ hint(S,M){if(!S.blank)return 'Fais d’abord le blanc : cuve remplie d’eau, es
 bilan(S,M,E){const ref=Math.log(2)/M.k;return{items:[[S.blank&&!E.has('pasBlanc'),'Blanc réalisé'],[S.bath===M.th&&!E.has('temp'),'Réactifs à la bonne température avant le mélange','θ = '+M.th+' °C'],[S.t0!=null&&!E.has('chrono'),'Chronomètre déclenché au mélange'],[!E.has('trace'),'Cuve essuyée'],[S.pts.length>20,'Courbe A(t) enregistrée jusqu’au plateau'],[S.ans!=null&&Math.abs(S.ans-ref)/ref<=.1,'Temps de demi-réaction','t₁/₂ ≈ '+E.fr(ref,1)+' min']],
   html:'<p class="small">La température est un facteur cinétique : plus elle est élevée, plus t₁/₂ est court.</p>'}},
 demo:[['c','pis'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','blank'],['c','cuve'],['f',(S,M,B)=>{S.hand=null;while(S.bath<M.th)B.act('b+');while(S.bath>M.th)B.act('b-')}],['c','ki'],['c','bain'],['c','h2'],['c','bain'],['t',10],['c','h2'],['c','ki'],['a','chrono'],['c','ki'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','acq'],['t',11],['i','th',(S,M)=>(Math.log(2)/M.k).toFixed(2).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();
@@ -1784,7 +1784,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -1902,7 +1902,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -1953,11 +1953,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

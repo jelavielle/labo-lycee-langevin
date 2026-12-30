@@ -1,5 +1,5 @@
 {
-/* BTS Ciel · Électricité · Chapitre 1 · Lois générales de l'électricité */
+/* BTS Ciel · Électricité · Chapitre 1 · Lois générales de l’électricité */
 //@include btskit.js
 /* circuit de base : générateur + 2 résistances en série */
 function serie(p,o={}){let s='';s+=BK.wire([[120,230],[120,110],[300,110]])+BK.wire([[360,110],[480,110],[480,200]])+BK.wire([[480,260],[480,330],[120,330],[120,290]]);
@@ -51,12 +51,12 @@ const EXO={vars:()=>({R1:PICK([100,220,330,470]),R2:PICK([150,220,680,1000]),E:P
  {title:'Le pont diviseur',kind:'num',html:v=>`<p>E = ${v.E} V ; R₁ = ${fr(v.Rb,1)} kΩ (en haut) ; R₂ = ${fr(v.Ra,1)} kΩ (en bas). Sortie à vide.</p>`,q:'Tension de sortie U<sub>S</sub> (en V) ?',u:'V',a:v=>v.E*v.Ra/(v.Ra+v.Rb),tol:.01,hints:['U_S = E × R₂ / (R₁ + R₂).'],frame:(p,c,v)=>diviseur(1,v.Rb,v.Ra,v.E)},
  {title:'La résistance de la LED',kind:'num',html:v=>`<p>V<sub>CC</sub> = ${fr(v.V,1)} V ; V<sub>F</sub> = ${fr(v.Vf,1)} V ; on veut I = 10 mA.</p>`,q:'Résistance R (en Ω) ?',u:'Ω',a:v=>(v.V-v.Vf)/.01,tol:.01,hints:['Loi des mailles : V_CC = U_R + V_F.','R = (V_CC − V_F) / I, avec I en ampères.'],frame:(p,c,v)=>ledR(1,v.V,v.Vf)},
  {title:'La puissance dissipée',kind:'num',html:v=>`<p>Dans le montage précédent, I = 10 mA et R = ${fr((v.V-v.Vf)/.01,0)} Ω.</p>`,q:'Puissance dissipée par R (en mW) ?',u:'mW',a:v=>(v.V-v.Vf)/.01*1e-4*1000,tol:.01,hints:['P = R × I².','Convertis en mW.'],frame:joule},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer les lois des nœuds, des mailles et d’Ohm.</li><li>Calculer une résistance équivalente et un pont diviseur.</li><li>Dimensionner une résistance de protection et vérifier sa puissance.</li></ul></div><p>Dans <b>Manipuler</b>, branche une LED sur une carte.</p>`,frame:p=>ledR(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer les lois des nœuds, des mailles et d’Ohm.</li><li>Calculer une résistance équivalente et un pont diviseur.</li><li>Dimensionner une résistance de protection et vérifier sa puissance.</li></ul></div><p>Dans <b>Manipuler</b>, branche une LED sur une carte.</p>`,frame:p=>ledR(1)}]};
 
-/* paillasse : dimensionner la résistance d'une LED */
+/* paillasse : dimensionner la résistance d’une LED */
 const E12=[10,12,15,18,22,27,33,39,47,56,68,82].flatMap(x=>[x,x*10,x*100]).sort((a,b)=>a-b);
 const LEDS={rouge:1.8,verte:2.1,jaune:2.0,bleue:3.0};
-const DEF={title:'Brancher une LED sur une carte',kick:'Paillasse virtuelle · loi des mailles et loi d’Ohm',
+const DEF={title:'Brancher une LED sur une carte',kick:'Paillasse virtuelle : loi des mailles et loi d’Ohm',
 mission(){const V=PICK([3.3,5]);const col=PICK(V===3.3?['rouge','verte','jaune']:['rouge','verte','jaune','bleue']);return{V,col,Vf:LEDS[col],I:PICK([5,8,10,12])/1000}},
 objs(){return[]},
 init(){return{i:E12.indexOf(470),on:false,ans:{},meas:false}},
@@ -83,5 +83,5 @@ window.CHAP={num:1,level:'bts',drill:'bts-elec01',chip:'1',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'courant',label:'Voir le courant',type:'slides',kick:'Animation',slides:[{title:'Un courant faible',dur:8,html:'<p>Les charges avancent lentement : l’intensité est faible.</p>',frame:p=>flux(p,.5)},{title:'Un courant trois fois plus fort',dur:8,html:'<p>Trois fois plus de charges traversent une section chaque seconde : I triple.</p>',frame:p=>flux(p,1.5)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

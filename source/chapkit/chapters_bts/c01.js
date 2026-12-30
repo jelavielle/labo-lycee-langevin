@@ -32,10 +32,10 @@ window.CHAP={num:1,level:'bts',drill:'bts-c01',chip:'1',theme:'mouvement',themeN
  STL.tab(E7,'exercice'),
  STL.tab(E7,'paillasse')]};
 }
-{/* paillasse ajoutée : incertitude de type B d'un multimètre */
+{/* paillasse ajoutée : incertitude de type B d’un multimètre */
 //@include tpkit.js
 const CAL=[{n:'calibre 20 V DC',p:.5,d:2,r:.01},{n:'calibre 2 V DC',p:.5,d:2,r:.001},{n:'calibre 200 mA DC',p:1,d:3,r:.1}];
-ADD('typeb','Incertitude d’un multimètre',{title:'Évaluer l’incertitude-type d’une mesure au multimètre',kick:'Paillasse virtuelle · notice du constructeur',
+ADD('typeb','Incertitude d’un multimètre',{title:'Évaluer l’incertitude-type d’une mesure au multimètre',kick:'Paillasse virtuelle : notice du constructeur',
 mission(){const c=PICK([0,1,2]);const C=CAL[c];const v=C.r*Math.round(RND(.3,.9)*(c===2?2000:c===0?2000:2000));return{c,v}},init(){return{ans:{}}},
 missionHTML:M=>{const C=CAL[M.c];return`<p><b>Mission :</b> la notice indique pour le ${C.n} : précision ± (${fr(C.p,1)} % de la lecture + ${C.d} digits), résolution ${fr(C.r,3)}. Calcule l’incertitude Δ = p × lecture + d × résolution, puis l’incertitude-type u = Δ ÷ √3 et écris le résultat.</p>`},
 objs(){return[]},

@@ -6,7 +6,7 @@ const SUP=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),SUB=n=
 const EL=[null,['H','hydrogène',1],['He','hélium',4],['Li','lithium',7],['Be','béryllium',9],['B','bore',11],['C','carbone',12],['N','azote',14],['O','oxygène',16],['F','fluor',19],['Ne','néon',20],['Na','sodium',23],['Mg','magnésium',24],['Al','aluminium',27],['Si','silicium',28],['P','phosphore',31],['S','soufre',32],['Cl','chlore',35],['Ar','argon',40]];
 const nuc=(A,Z,X)=>SUP(A)+SUB(Z)+X;
 const conf=Z=>{const sh=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6]];let r=Z,o=[];for(const [n,m] of sh){if(r<=0)break;const k=Math.min(r,m);o.push(n+SUP(k));r-=k}return o.join(' ')};
-/* dessin d'un noyau + électrons */
+/* dessin d’un noyau + électrons */
 function atome(cx,cy,Zp,Nn,Ne,R=110,t=0,k=1){let s='';const nn=Zp+Nn;for(let i=0;i<nn;i++){const a=i*2.4,r=4*Math.sqrt(i);s+=`<circle cx="${cx+r*Math.cos(a)}" cy="${cy+r*Math.sin(a)}" r="6" style="fill:${i<Zp*(nn?1:0)&&i%2===0&&i/2<Zp||(i<Zp&&Nn===0)?'var(--mouvement)':'#999'};stroke:var(--ink);stroke-width:.8"/>`}
   for(let i=0;i<Ne;i++){const a=t*2+i*2*Math.PI/Ne,r=R*(i<2?.45:i<10?.75:1);s+=`<circle cx="${cx+r*Math.cos(a)*k}" cy="${cy+r*Math.sin(a)}" r="5" style="fill:var(--acc)"/>`}return s}
 function nucleus(cx,cy,Z,N,r0=5){let s='';const tot=Z+N;const list=[];for(let i=0;i<tot;i++)list.push(i%2===0&&list.filter(x=>x).length<Z||tot-i<=Z-list.filter(x=>x).length);
@@ -48,11 +48,11 @@ const EXO={kick:'Exercice',vars:()=>{const [A,Z]=PICK(NUCS);return{A,Z,X:EL[Z][0
  {title:'Masse de l’atome',kind:'num',html:v=>`<p>Noyau ${nuc(v.A,v.Z,v.X)} ; m<sub>nucléon</sub> = 1,67 × 10⁻²⁷ kg.</p>`,q:'Masse approchée de l’atome (écris par exemple 3,8×10^-26) ?',u:'kg',a:v=>v.A*1.67e-27,tol:.02,hints:['m ≈ A × m<sub>nucléon</sub> : la masse des électrons est négligeable.'],frame:(p,c,v)=>notation(1,v.A,v.Z,v.X)},
  {title:'Configuration électronique',kind:'choice',html:v=>`<p>Atome de ${EL[v.Z][1]} (Z = ${v.Z}).</p>`,q:'Sa configuration électronique est :',opts:v=>{const c=[conf(v.Z),conf(v.Z+1),conf(Math.max(1,v.Z-1))];return v.Z%3===0?c:v.Z%3===1?[c[1],c[0],c[2]]:[c[2],c[1],c[0]]},a:v=>v.Z%3===0?0:v.Z%3===1?1:2,hints:['Remplis 1s, 2s, 2p, 3s, 3p dans l’ordre avec Z électrons.'],frame:(p,c,v)=>p?config(1,v.Z):''},
  {title:'Électrons de valence',kind:'num',html:v=>`<p>${EL[v.Z][1]} : ${conf(v.Z)}.</p>`,q:'Combien d’électrons de valence ?',a:v=>v.Z<=2?v.Z:v.Z<=10?v.Z-2:v.Z-10,tol:.001,hints:['Compte les électrons de la couche de plus grand n.'],frame:(p,c,v)=>config(1,v.Z)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire un atome et son noyau.</li><li>Exploiter l’écriture conventionnelle.</li><li>Écrire une configuration électronique et situer un élément.</li></ul></div><p>Dans <b>Manipuler</b>, construis des atomes et des ions.</p>`,frame:p=>tableau(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire un atome et son noyau.</li><li>Exploiter l’écriture conventionnelle.</li><li>Écrire une configuration électronique et situer un élément.</li></ul></div><p>Dans <b>Manipuler</b>, construis des atomes et des ions.</p>`,frame:p=>tableau(1)}]};
 
 /* paillasse : construire un atome ou un ion */
 const TGT=[[23,11,0],[23,11,1],[35,17,0],[35,17,-1],[37,17,0],[24,12,2],[16,8,-2],[27,13,3],[12,6,0],[13,6,0],[19,9,-1],[40,18,0]];
-const DEF={title:'Construire un atome ou un ion',kick:'Paillasse virtuelle · atomistique',
+const DEF={title:'Construire un atome ou un ion',kick:'Paillasse virtuelle : atomistique',
 mission(){const L=[...TGT].sort(()=>Math.random()-.5).slice(0,3);return{L}},
 init(){return{i:0,p:0,n:0,e:0,done:0,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> construis successivement les trois entités demandées en ajoutant protons, neutrons et électrons. Valide chacune quand elle est complète.</p><p>${M.L.map((t,i)=>`<b>${i+1}.</b> ${nuc(t[0],t[1],EL[t[1]][0])}${t[2]?(Math.abs(t[2])>1?SUP(Math.abs(t[2])):'')+(t[2]>0?'⁺':'⁻'):''}`).join(' &nbsp; ')}</p>`,
@@ -73,5 +73,5 @@ demo:[...[0,1,2].map(k=>['f',(S,M,B)=>{const t=M.L[S.i];S.p=t[1];S.n=t[0]-t[1];S
 window.CHAP={num:5,level:'seconde',chip:'5',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Les atomes',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

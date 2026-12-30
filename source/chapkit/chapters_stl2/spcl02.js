@@ -15,10 +15,10 @@ const EXO={vars:()=>({c1:PICK([1e-3,1e-4,1e-5]),c2:PICK([1e-3,1e-4,1e-6]),Ks:1.8
  {title:'Solubilité',kind:'num',html:v=>`<p>${v.K2[1]} : K<sub>s</sub> = ${sci(v.K2[0],2)}.</p>`,q:'s dans l’eau pure (mol/L) ?',u:'mol/L',a:v=>Math.sqrt(v.K2[0]),tol:.02,hints:['K_s = s².'],frame:SL[2].frame},
  {title:'Quotient de réaction',kind:'num',html:v=>`<p>Après mélange : [Ag⁺] = ${sci(v.c1,1)} mol/L ; [Cl⁻] = ${sci(v.c2,1)} mol/L.</p>`,q:'Q ?',a:v=>v.c1*v.c2,tol:.02,hints:['Q = [Ag⁺] × [Cl⁻].'],frame:p=>bech(1,0)},
  {title:'Précipité ?',kind:'choice',html:v=>`<p>Q = ${sci(v.c1*v.c2,1)} ; K<sub>s</sub>(AgCl) = 1,8×10⁻¹⁰.</p>`,q:'Observe-t-on un précipité ?',opts:v=>v.c1*v.c2>=1.8e-10?['Oui, car Q ≥ K_s.','Non, car Q < K_s.']:['Non, car Q < K_s.','Oui, car Q ≥ K_s.'],a:0,why:[,'Compare Q et K_s.'],hints:['Q ≥ K_s ⇒ précipitation.'],frame:p=>bech(1,1)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier solubilité et produit de solubilité.</li><li>Prévoir une précipitation en comparant Q et K<sub>s</sub>.</li><li>Expliquer l’effet d’ion commun et le titrage de Mohr.</li></ul></div>',frame:p=>bech(1,1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier solubilité et produit de solubilité.</li><li>Prévoir une précipitation en comparant Q et K<sub>s</sub>.</li><li>Expliquer l’effet d’ion commun et le titrage de Mohr.</li></ul></div>',frame:p=>bech(1,1)}]};
 /* paillasse : obtenir ou éviter un précipité */
 const VS=[1,2,5,10,20,50];
-const DEF={title:'Précipiter ou pas ?',kick:'Paillasse virtuelle · quotient de réaction',
+const DEF={title:'Précipiter ou pas ?',kick:'Paillasse virtuelle : quotient de réaction',
 mission(){return{ca:PICK([1e-4,1e-3]),cb:PICK([1e-6,1e-5,1e-4]),want:PICK([0,1])}},
 objs(){return[]},init(){return{a:3,b:3,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> on mélange V₁ de nitrate d’argent à ${sci(M.ca,1)} mol/L et V₂ d’eau du robinet contenant des ions chlorure à ${sci(M.cb,1)} mol/L. On veut <b>${M.want?'obtenir':'éviter'}</b> un précipité de AgCl (K<sub>s</sub> = 1,8×10⁻¹⁰).</p><ol><li>Choisis les volumes.</li><li>Calcule Q après mélange et valide.</li></ol>`,
@@ -29,5 +29,5 @@ act(a,S,M,E){if(a[0]==='a'){S.a=+a.slice(1);return true}if(a[0]==='b'){S.b=+a.sl
 hint(S,M){return 'Le produit des concentrations après mélange est maximal quand V₁ = V₂.'},
 bilan(S,M){return{items:[[!!S.ans.ok,'Objectif atteint','Q comparé à K_s']],html:'<p class="small">C’est le test des ions chlorure au nitrate d’argent : un précipité blanc qui noircit à la lumière.</p>'}},
 demo:[['f',(S,M,B)=>{for(let i=0;i<VS.length;i++)for(let j=0;j<VS.length;j++){const Q=(M.ca*VS[i]/(VS[i]+VS[j]))*(M.cb*VS[j]/(VS[i]+VS[j]));if((Q>=1.8e-10)===!!M.want){B.act('a'+i);B.act('b'+j);B.input('q',Q.toExponential(4).replace('.',','));B.act('ok');return}}}]]};
-window.CHAP=ST2({n:2,f:'spcl',th:'matiere',t:'Solubilité et précipitation',cours:SL,tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]});
+window.CHAP=ST2({n:2,f:'spcl',th:'matiere',t:'Solubilité et précipitation',cours:SL,tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},{id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]});
 }

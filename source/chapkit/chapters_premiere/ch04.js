@@ -37,7 +37,7 @@ function filtre(p,f='RV'){let s=`<rect width="600" height="420" style="fill:#141
   ['R','V','B'].forEach((c,i)=>{const y=170+i*30;s+=`<line x1="40" y1="${y}" x2="${lerp(40,280,Math.min(1,k*1.2))}" y2="${y}" style="stroke:${RGB[c]};stroke-width:6"/>`;if(k>.8&&f.includes(c))s+=`<line x1="320" y1="${y}" x2="${lerp(320,560,ease(seg(p,.5,.85)))}" y2="${y}" style="stroke:${RGB[c]};stroke-width:6"/>`});
   s+=`<rect x="285" y="120" width="30" height="170" rx="4" style="fill:${HEX(f)};opacity:.85;stroke:#fff"/>`+T(300,110,'filtre '+NAME(f),{s:14,b:1,c:'#fff'});
   s+=T(110,140,'lumière blanche',{s:13,c:'#ddd'});if(p>.85)s+=T(450,140,'lumière '+NAME(f),{s:13,b:1,c:'#fff'})+T(300,330,'le filtre '+NAME(f)+' absorbe le '+NAME(['R','V','B'].filter(c=>!f.includes(c)).join('')),{s:16,b:1,c:'#fff'});return s}
-/* 7. couleur d'un objet */
+/* 7. couleur d’un objet */
 function objet(p,light='RB',obj='RV'){let s=`<rect width="600" height="420" style="fill:#14161c"/>`;const per=['R','V','B'].filter(c=>light.includes(c)&&obj.includes(c)).join('');const k=ease(seg(p,0,.4));
   ['R','V','B'].filter(c=>light.includes(c)).forEach((c,i)=>{s+=`<line x1="${60+i*14}" y1="40" x2="${lerp(60+i*14,280+i*14,k)}" y2="${lerp(40,250,k)}" style="stroke:${RGB[c]};stroke-width:5"/>`});
   s+=`<rect x="250" y="250" width="110" height="90" rx="10" style="fill:${p>.45?HEX(per):'#555'};stroke:#888;stroke-width:2"/>`;
@@ -63,10 +63,10 @@ const EXO={kick:'Exercice',vars:()=>{const o=PICK(OBJS),l=PICK(LIGHTS);const per
  {title:'Un filtre',kind:'choice',html:`<p>On éclaire un filtre cyan en lumière blanche.</p>`,q:'Quelles lumières traversent le filtre ?',opts:['rouge seulement','vert et bleu','rouge et vert'],a:1,why:['Le rouge est justement absorbé.','','Le filtre cyan absorbe le rouge.'],frame:p=>filtre(1,'VB')},
  {title:v=>'Un objet '+NAME(v.o),kind:'choice',html:v=>`<p>Un objet <b>${NAME(v.o)}</b> en lumière blanche est éclairé en lumière <b>${NAME(v.l)}</b>.</p>`,q:'Quelle couleur perçoit-on ?',opts:['rouge','vert','bleu','jaune','cyan','magenta','noir'],a:v=>['rouge','vert','bleu','jaune','cyan','magenta','noir'].indexOf(NAME(v.per)),hints:v=>['Décompose l’éclairage : '+v.l.split('').map(c=>NAME(c)).join(' + ')+'.','L’objet '+NAME(v.o)+' ne diffuse que : '+v.o.split('').map(c=>NAME(c)).join(' + ')+'.'],frame:(p,c,v)=>objet(p?1:.4,v.l,v.o)},
  {title:'Les écrans',kind:'choice',html:`<p>Un écran est formé de minuscules pixels rouges, verts et bleus.</p>`,q:'Quel pixel allumer avec le rouge pour afficher du magenta ?',opts:['le vert','le bleu','aucun'],a:1,why:['R + V donne du jaune.','','Seul, le rouge reste rouge.'],frame:p=>additive(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Situer le visible : 400 à 800 nm.</li><li>Utiliser les synthèses additive et soustractive.</li><li>Trouver une couleur complémentaire.</li><li>Prévoir la couleur perçue d’un objet sous un éclairage donné.</li></ul></div><p>Dans <b>Manipuler</b>, allume les projecteurs et teste toi-même.</p>`,frame:p=>cercle(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Situer le visible : 400 à 800 nm.</li><li>Utiliser les synthèses additive et soustractive.</li><li>Trouver une couleur complémentaire.</li><li>Prévoir la couleur perçue d’un objet sous un éclairage donné.</li></ul></div><p>Dans <b>Manipuler</b>, allume les projecteurs et teste toi-même.</p>`,frame:p=>cercle(1)}]};
 
 /* paillasse : projecteurs, filtres et objets */
-const DEF={title:'Projecteurs, filtres et objets colorés',kick:'Paillasse virtuelle · couleurs',
+const DEF={title:'Projecteurs, filtres et objets colorés',kick:'Paillasse virtuelle : couleurs',
 mission(){const o=PICK(OBJS.filter(x=>x[0]!=='RVB'));let t;do{t=PICK(['R','V','B','RV','RB','VB',''])}while(['R','V','B'].filter(c=>o[0].includes(c)).join('').indexOf(t)<0&&t!==''||t===o[0]);return{o:o[0],t}},
 init(){return{on:{R:true,V:true,B:true},filt:'',ans:{},tested:{}}},
 missionHTML:M=>`<p><b>Mission :</b> l’objet posé sur la table est <b>${NAME(M.o)}</b> en lumière blanche. Allume ou éteins les projecteurs (et ajoute un filtre si tu veux) pour qu’il paraisse <b>${NAME(M.t)}</b>.</p>`,
@@ -88,5 +88,5 @@ demo:[['f',(S,M)=>{S.on={R:M.t.includes('R'),V:M.t.includes('V'),B:M.t.includes(
 window.CHAP={num:4,level:'premiere',chip:'4',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Vision et couleurs',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

@@ -1,6 +1,6 @@
 {/* Paillasse ch07 : lance-balle, papier carbone, portée et v₀ */
 const {t:T,zoom}=G;const g=9.81,K=90,OX=60,OY=372,X=m=>OX+m*K;
-const DEF={title:'Mesurer la vitesse de lancement',kick:'Paillasse virtuelle · tir parabolique',help:'Règle le lanceur, place le papier carbone, tire, puis mesure la portée au mètre ruban.',
+const DEF={title:'Mesurer la vitesse de lancement',kick:'Paillasse virtuelle : tir parabolique',help:'Règle le lanceur, place le papier carbone, tire, puis mesure la portée au mètre ruban.',
 mission(){const base=3.2+Math.random()*.4;return{v:[base,base*1.22,base*1.44].map(v=>Math.round(v*100)/100),cr:PICK([1,2,3])}},
 init(){return{cran:1,al:30,mode:'none',carb:null,marks:[],fly:null,zoomM:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> déterminer la vitesse de lancement <b>v₀</b> du lanceur réglé sur le <b>cran ${M.cr}</b>. La balle part du point O, au niveau du sol. Repère : origine O, axe x horizontal, axe y vertical vers le haut. g = 9,81 m/s².</p>`,
@@ -28,7 +28,7 @@ act(a,S,M,E){if(/^c\d$/.test(a)){S.cran=+a[1];return E.say('Lanceur sur le cran 
   if(a==='check'){const D=E.inp('D'),v=E.inp('v');const Dm=S.marks.reduce((a,b)=>a+b,0)/S.marks.length;S.ans={D,v,Dm};const vt=Math.sqrt(Dm*g/Math.sin(2*S.alUsed*Math.PI/180));
     if(S.cranUsed!==M.cr)return E.err('Tes tirs n’ont pas été faits avec le cran demandé ('+M.cr+').','cran');
     if(!E.cmp(D,Dm,!(Math.abs(D-Dm)>.02)))return E.err('Relis la portée : position moyenne des traces au ruban (à 1 cm près).','D');
-    return E.cmp(v,vt,Math.abs(v-vt)/vt<.03)?E.ok('Bravo : v₀ = √(\\frac{g D}{sin 2α}) ≈ '+E.fr(vt,2)+' m/s.'):E.err('Utilise D = v₀² sin(2α) / g, donc v₀ = √(g D / sin 2α).','v')}},
+    return E.cmp(v,vt,Math.abs(v-vt)/vt<.03)?E.ok('Exact : v₀ = √(\\frac{g D}{sin 2α}) ≈ '+E.fr(vt,2)+' m/s.'):E.err('Utilise D = v₀² sin(2α) / g, donc v₀ = √(g D / sin 2α).','v')}},
 tick(dt,S){if(S.fly){S.fly.t=S.fly.T*Math.min(1,E_t(S));return true}return false},
 hint(S,M){if(S.cran!==M.cr)return 'Règle le lanceur sur le cran '+M.cr+'.';if(S.carb==null)return 'Prends le papier carbone et pose-le au sol, là où tu penses que la balle va tomber (fais un premier tir pour repérer).';
   if(S.marks.length<3)return 'Fais au moins trois tirs identiques pour vérifier la reproductibilité.';if(S.zoomM==null)return 'Prends le mètre ruban et clique sur une trace pour lire sa position.';return 'Calcule la portée moyenne D, puis v₀ = √(g D / sin 2α).'},
@@ -38,5 +38,5 @@ bilan(S,M,E){const Dm=S.marks.length?S.marks.reduce((a,b)=>a+b,0)/S.marks.length
 demo:[['f',(S,M,B)=>{B.act('c'+M.cr);while(S.al<45)B.act('a+')}],['f',(S,M,B)=>{const D=M.v[M.cr-1]**2/g;S.hand='carbone';S.mode='carb';B.svgClick(X(D),371)}],['a','tir'],['a','tir'],['a','tir'],['c','ruban'],['c','m0'],
   ['i','D',(S)=>(S.marks.reduce((a,b)=>a+b,0)/S.marks.length).toFixed(2).replace('.',',')],['i','v',(S)=>Math.sqrt((S.marks.reduce((a,b)=>a+b,0)/S.marks.length)*g/Math.sin(2*S.alUsed*Math.PI/180)).toFixed(2).replace('.',',')],['a','check']]};
 function E_t(S){return S.anim&&S.anim.k==='fly'?S.anim.t/S.anim.d:1}
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }

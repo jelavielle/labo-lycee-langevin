@@ -11,7 +11,7 @@ function melanges(p){let s='';const B=[[110,'corps pur','eau distillée'],[300,'
 /* 2. pourcentage massique */
 function pourcent(p){let s='';const k=ease(seg(p,0,.6));s+=`<rect x="80" y="300" width="440" height="20" rx="4" style="fill:#ddd"/>`;s+=`<rect x="80" y="${300-180*k}" width="${440*.12}" height="${180*k}" style="fill:var(--energie)"/><rect x="${80+440*.12}" y="${300-180*k}" width="${440*.88}" height="${180*k}" style="fill:#9cc7ec"/>`;
   if(p>.5)s+=T(80+440*.06,100,'sucre',{s:14,b:1})+T(80+440*.06,80,'12 g',{s:14,b:1,c:'var(--energie)'})+T(300,100,'eau : 88 g',{s:14,b:1});if(p>.75)s+=T(300,360,'w(sucre) = m(sucre) / m(totale) = 12 / 100 = 12 %',{s:17,b:1,c:'var(--acc-ink)'});return s}
-/* 3. palier de changement d'état */
+/* 3. palier de changement d’état */
 function palier(p,pure=true){const pts=[];const N=120;for(let i=0;i<=N*p;i++){const t=i/N*20;let th;if(t<5)th=-20+4*t;else if(t<12)th=pure?0:lerp(-2,-8,0)+(t-5)*(pure?0:.9)-2;else th=(pure?0:4.3)+(t-12)*3;pts.push([t,th])}
   const Pl=plot(80,40,460,300,[0,20],[-25,30],[{pts,c:pure?'var(--acc)':'var(--energie)',w:3}],'t (min)','θ (°C)',{tx:[0,5,10,15,20],ty:[-20,-10,0,10,20,30]});let s=Pl.svg;
   if(p>.6)s+=T(Pl.X(8.5),Pl.Y(pure?0:2)-14,pure?'palier : fusion à 0 °C':'pas de palier : mélange',{s:14,b:1,c:pure?'var(--acc-ink)':'var(--energie)'});return s}
@@ -45,10 +45,10 @@ const EXO={kick:'Exercice',vars:()=>{const L=PICK(LIQ.filter(x=>x[0]!=='acétone
  {title:'Masse volumique',kind:'num',html:v=>`<p>Un volume V = ${v.V} mL d’un liquide incolore a une masse m = ${fr(v.m,1)} g.</p>`,q:'Calcule sa masse volumique en g/mL.',u:'g/mL',a:v=>v.m/v.V,tol:.02,hints:['ρ = m / V.'],frame:masseVol},
  {title:'Identifier',kind:'choice',html:v=>`<p>ρ = ${fr(v.m/v.V,2)} g/mL.</p><table class="t">${LIQ.filter(x=>x[0]!=='acétone').map(x=>`<tr><td>${x[0]}</td><td>${fr(x[1],2)} g/mL</td></tr>`).join('')}</table>`,q:'De quel liquide s’agit-il ?',opts:LIQ.filter(x=>x[0]!=='acétone').map(x=>x[0]),a:v=>LIQ.filter(x=>x[0]!=='acétone').findIndex(x=>x[0]===v.L[0]),hints:['Compare à la table.'],frame:masseVol},
  {title:'Lire une CCM',kind:'choice',html:`<p>On a déposé un mélange M et deux espèces pures A et B.</p>`,q:'Que contient M ?',opts:['A et B','A seulement','B seulement','ni A ni B'],a:0,hints:['Compare les hauteurs des taches.'],frame:p=>ccm(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer corps pur et mélange.</li><li>Calculer un pourcentage massique et une masse volumique.</li><li>Identifier une espèce par ses propriétés, un test ou une CCM.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un liquide inconnu.</p>`,frame:tests}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer corps pur et mélange.</li><li>Calculer un pourcentage massique et une masse volumique.</li><li>Identifier une espèce par ses propriétés, un test ou une CCM.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un liquide inconnu.</p>`,frame:tests}]};
 
 /* paillasse : identifier un liquide par sa masse volumique */
-const DEF={title:'Identifier un liquide par sa masse volumique',kick:'Paillasse virtuelle · balance et éprouvette',
+const DEF={title:'Identifier un liquide par sa masse volumique',kick:'Paillasse virtuelle : balance et éprouvette',
 mission(){return{L:PICK(LIQ.filter(x=>x[0]!=='acétone')),m0:PICK([61.24,58.37,64.02])}},
 init(){return{V:0,onB:false,tare:0,readings:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un flacon contient un liquide inconnu : eau, éthanol, huile d’olive ou glycérol. Mesure sa <b>masse volumique</b> avec la balance et l’éprouvette graduée, puis identifie-le.</p><table class="t">${LIQ.filter(x=>x[0]!=='acétone').map(x=>`<tr><td>${x[0]}</td><td>${fr(x[1],2)} g/mL</td></tr>`).join('')}</table>`,
@@ -70,5 +70,5 @@ demo:[['a','pose'],['a','tare'],['a','v10'],['a','v10'],['a','v10'],['a','v10'],
 window.CHAP={num:1,level:'seconde',chip:'1',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Corps purs et mélanges',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

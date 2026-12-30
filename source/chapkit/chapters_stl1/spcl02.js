@@ -1,5 +1,5 @@
 {
-/* Première STL · SPCL · Chapitre 2 · Synthèse d'un composé organique */
+/* Première STL · SPCL · Chapitre 2 · Synthèse d’un composé organique */
 //@use A chapters_premiere/ch14.js
 //@use B chapters/ch12.js
 const {t:T,ease,seg,arrow}=G;
@@ -20,7 +20,7 @@ window.CHAP={num:2,level:'stl1',fam:'spcl',drill:'stl1-spcl2',chip:'2',theme:'ma
  STL.tab(B,'synthese',{kick:'Animation'}),
  STL.tab(A,'exercice'),
  STL.tab(B,'exercice',{id:'exercice2',label:'Exercice : optimiser'}),
- STL.tab(A,'paillasse',{label:'CCM 🖐'}),
- STL.tab(B,'paillasse',{id:'ester',label:'Reflux 🖐'}),
+ STL.tab(A,'paillasse',{label:'CCM'}),
+ STL.tab(B,'paillasse',{id:'ester',label:'Reflux'}),
  STL.tab(A,'labo')]};
 }

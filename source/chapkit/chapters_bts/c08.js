@@ -1,5 +1,5 @@
 {
-/* BTS Ciel · Chapitre 8 · Diagramme de Bode d'un système linéaire (plan C8 de Dje) */
+/* BTS Ciel · Chapitre 8 · Diagramme de Bode d’un système linéaire (plan C8 de Dje) */
 //@include btskit.js
 //@use G3 chapters_bts_src/sig03.js
 const D=MG.D,box=MG.box;const F=i=>STL.sl(G3,'cours',i)[0].frame;
@@ -31,11 +31,11 @@ const EXO={vars:()=>({T:PICK([.5,.1,2,10,.01]),G:PICK([-6,-12,14,20,26]),n:PICK(
  {title:'Pente',kind:'num',html:v=>`<p>Un passe-bas est d’ordre ${v.n}.</p>`,q:'Pente de l’asymptote HF (en dB par décade) ?',u:'dB/déc',a:v=>-20*v.n,tol:.001,hints:['−20n dB par décade.'],frame:octave},
  {title:'Ordre',kind:'num',html:v=>`<p>Sur une décade, le gain passe de −10 dB à ${-10+v.dG} dB.</p>`,q:'Ordre du système ?',a:v=>-v.dG/20,tol:.001,hints:['n = |pente| / 20.'],frame:octave},
  {title:'Octave',kind:'num',html:v=>`<p>Asymptote à −40 dB par décade.</p>`,q:'Pente en dB par octave ?',u:'dB/oct',a:-12,tol:.05,hints:['1 octave ≈ 0,3 décade : −40 × 0,3.'],frame:octave},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer de T à G en dB et inversement.</li><li>Lire bande passante, f<sub>C</sub>, pentes, ordre et T₀ sur un Bode.</li><li>Vérifier un gabarit.</li></ul></div>`,frame:p=>gab(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer de T à G en dB et inversement.</li><li>Lire bande passante, f<sub>C</sub>, pentes, ordre et T₀ sur un Bode.</li><li>Vérifier un gabarit.</li></ul></div>`,frame:p=>gab(1)}]};
 
-/* paillasse : respecter un gabarit avec un Butterworth d'ordre n */
+/* paillasse : respecter un gabarit avec un Butterworth d’ordre n */
 const FCS=[500,700,1000,1500,2000,3000];
-const DEF2={title:'Choisir un filtre pour respecter un gabarit',kick:'Paillasse virtuelle · diagramme de Bode et ordre',
+const DEF2={title:'Choisir un filtre pour respecter un gabarit',kick:'Paillasse virtuelle : diagramme de Bode et ordre',
 mission(){for(;;){const M={fp:PICK([500,800,1000]),fa:PICK([4000,6000,10000]),Ga:PICK([-30,-40,-50])};const ok=FCS.some(fc=>[1,2,3,4,5,6].some(n=>BW(fc,n)(M.fp)>=-3&&BW(fc,n)(M.fa)<=M.Ga));if(ok)return M}},
 objs(){return[]},
 init(){return{n:1,i:2,ans:{}}},
@@ -53,6 +53,6 @@ window.CHAP={num:8,level:'bts',drill:'bts-c08',chip:'8',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'ordre',label:'Ordre et gabarit',type:'slides',kick:'Animation',slides:[1,2,4].map(n=>({title:'Butterworth d’ordre '+n,dur:7,html:'<p>Même fréquence de coupure ; la pente augmente avec l’ordre.</p>',frame:p=>gab(p,1000,n)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(G3,'paillasse',{label:'Manipuler : relever un Bode 🖐'}),
- {id:'gabarit',label:'Manipuler : respecter un gabarit 🖐',type:'manip',def:DEF2}]};
+ STL.tab(G3,'paillasse',{label:'Manipuler : relever un Bode'}),
+ {id:'gabarit',label:'Manipuler : respecter un gabarit',type:'manip',def:DEF2}]};
 }

@@ -1,6 +1,6 @@
 /* paillasses partagées entre plusieurs niveaux (à inclure après tpkit.js) */
 const SYN=[{n:'acétate d’isoamyle (arôme de banane)',a:['alcool isoamylique',88.1,.81,10],b:['acide acétique',60.1,1.05,15],p:['acétate d’isoamyle',130.2],r:.7},{n:'acide acétylsalicylique (aspirine)',a:['acide salicylique',138.1,0,3],b:['anhydride acétique',102.1,1.08,8],p:['aspirine',180.2],r:.75},{n:'benzoate de méthyle',a:['acide benzoïque',122.1,0,6],b:['méthanol',32.0,.79,20],p:['benzoate de méthyle',136.1],r:.6}];
-const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle · pesées et tableau d’avancement',
+const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle : pesées et tableau d’avancement',
 mission(){return{s:PICK([0,1,2]),r:RND(.55,.85,2)}},init(){return{st:0,ans:{}}},
 missionHTML:M=>{const s=SYN[M.s],q=x=>x[2]?`V = ${x[3]} mL (ρ = ${fr(x[2],2)} g/mL)`:`m = ${x[3]} g`;return`<p><b>Mission :</b> synthèse de l’${s.n}. Réactifs : ${s.a[0]} (M = ${fr(s.a[1],1)} g/mol), ${q(s.a)} ; ${s.b[0]} (M = ${fr(s.b[1],1)} g/mol), ${q(s.b)}. Équation : réactif 1 + réactif 2 → produit + … (proportions 1 : 1).</p><p>Calcule les quantités de matière, trouve le réactif limitant, puis pèse le produit sec et calcule le rendement.</p>`},
 objs(){return[]},
@@ -16,8 +16,8 @@ hint(){return 'Trois étapes : quantités initiales, réactif limitant, masse ma
 bilan(S,M,E){return{items:[[!!S.ans.n,'Quantités de matière'],[!!S.ans.l,'Réactif limitant'],[S.ans.r!=null&&!E.has('r'),'Rendement calculé du premier coup']]}},
 demo:[['f',(S,M,B)=>{const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b);B.input('n1',fr(n1,4));B.input('n2',fr(n2,4));B.act('n');B.act(n1<n2?'l1':'l2');B.act('pes');const nmax=Math.min(n1,n2),mp=Math.round(nmax*M.r*s.p[1]*100)/100;B.input('r',fr(mp/(nmax*s.p[1])*100,2));B.act('r')}]]});
 const DR=D_RDT();
-const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle · capteur de pression dans une colonne de liquide',
-views:[{id:'graph',t:()=>'📈 p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
+const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle : capteur de pression dans une colonne de liquide',
+views:[{id:'graph',t:()=>'p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
 mission(){return{rho:PICK([1000,1030,1260]),p0:PICK([101300,101500])}},init(){return{h:0,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> descends la sonde d’un capteur de pression dans une éprouvette remplie d’un liquide inconnu. Relève p pour plusieurs profondeurs h, trace p = f(h) puis déduis la masse volumique ρ du liquide (g = 9,81 N/kg).</p><p class="small">p = p₀ + ρ × g × h</p>`,
 objs(){return[]},

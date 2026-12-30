@@ -1,7 +1,7 @@
 {/* Seconde ch05 : paillasse tirée du TP 11 du professeur */
 //@include tpkit.js
 const HAL=[['chlorure','Cl⁻','précipité blanc, qui noircit à la lumière','#f4f4f4'],['bromure','Br⁻','précipité blanc-crème','#efe6c8'],['iodure','I⁻','précipité jaune','#f3df6a']];
-ADD('familles','Les familles chimiques',{title:'Identifier des ions halogénure',kick:'Paillasse virtuelle · test au nitrate d’argent',
+ADD('familles','Les familles chimiques',{title:'Identifier des ions halogénure',kick:'Paillasse virtuelle : test au nitrate d’argent',
 mission(){return{ord:SHUF([0,1,2])}},init(){return{done:[],ans:{},cur:0,fam:null}},
 missionHTML:()=>`<p><b>Mission :</b> trois flacons 1, 2 et 3 contiennent une solution de chlorure, de bromure ou d’iodure de sodium. Ajoute quelques gouttes de nitrate d’argent dans un échantillon de chaque flacon, observe et identifie l’ion. Conclus sur la famille de ces éléments.</p><table class="t">${HAL.map(h=>`<tr><td>${h[1]}</td><td>${h[2]}</td></tr>`).join('')}</table>`,
 objs(){return[]},

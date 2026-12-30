@@ -247,7 +247,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -318,7 +318,7 @@ G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+see
   s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
 }
 
-/* Paillasse manipulable : l'élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
+/* Paillasse manipulable : l’élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
    Bench(P,cfg) → {enter,tick}. Toutes les grandeurs sont simulées (volumes, concentrations, pH). */
 window.Bench=(P,cfg)=>{
 const G=window.G,T=G.t,W=G.W,{beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,zoom,lerp,ease,seg}=G;
@@ -494,12 +494,12 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
     ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
-<div class="side"><p class="kick">Paillasse virtuelle · à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -554,7 +554,7 @@ return{enter(){S.dirty=true},tick}};
    def : mission() → M ; init(M) → S ; objs(S,M) → [{id,name,box:[x,y,w,h],pick}] ; draw(S,M,E) → svg ;
    use(h,o,S,M,E) ; click(o,S,M,E) (prioritaire, renvoie true si traité) ; act(a,S,M,E) ; tick(dt,S,M,E) → true si redessin ;
    controls(S,M) → [{label,items:[{t,a}|{t,h}|{inp,ph,u}]}] ; hint(S,M) ; bilan(S,M,E) → {items:[[ok,txt,det]],html} ;
-   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d'aide) */
+   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d’aide) */
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,9 +578,9 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
-  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
+  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
 function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect width="600" height="420" style="fill:var(--card)"/>`+(o||`<text x="300" y="205" text-anchor="middle" style="font:15px Arial,sans-serif;fill:var(--mut)">${V.empty||'Pas encore de mesure : retourne sur la paillasse.'}</text>`);S.dirty=false;return}let s=def.draw(S,M,E);const ob=def.objs(S,M)||[];
   if(S.hand){const b=ob.find(x=>x.id===S.hand);if(b&&b.box&&!b.nosel)s+=`<rect x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
@@ -605,8 +605,8 @@ function tick(dt){if(!S)return;let ch=false;
   if(ch||S.dirty)draw()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
-<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle · à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -620,7 +620,7 @@ const api={get S(){return S},get M(){return M},click,act,tick,setView,svgClick:(
 return{enter(){S&&(S.dirty=true)},tick}};
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -661,7 +661,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -895,7 +895,7 @@ window.Chap=function(CH){
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
     function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
-    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Oui, c’est juste.',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>{
 /* Seconde · Chapitre 4 · Modéliser une action mécanique */
@@ -1272,7 +1272,7 @@ function poids(p){let s='';[['Terre',9.81,'#7fb0de',130],['Lune',1.62,'#cfcfcf',
 /* 5. gravitation */
 function gravit(p){const d=lerp(360,160,ease(seg(p,0,.7)));const A=[300-d/2,210],B=[300+d/2,210];const F=Math.min(150,30*(360/d)**2/3);let s=`<circle cx="${A[0]}" cy="${A[1]}" r="34" style="fill:#7fb0de"/><circle cx="${B[0]}" cy="${B[1]}" r="20" style="fill:#cfcfcf"/>`;
   s+=arrow(A[0]+34,210,A[0]+34+F*.5,210,'var(--energie)')+arrow(B[0]-20,210,B[0]-20-F*.5,210,'var(--energie)');s+=T(300,80,'F = G m_{A} m_{B} ÷ d²',{s:22,b:1});s+=T(300,320,'d = '+fr(d/100,1)+' unités',{s:14,c:'var(--mut)'});if(p>.75)s+=T(300,360,'d divisée par 2 : F multipliée par 4',{s:15,b:1,c:'var(--acc-ink)'});return s}
-/* 6. principe d'inertie */
+/* 6. principe d’inertie */
 function inertie(p){let s=`<rect x="20" y="260" width="560" height="14" style="fill:#dbe9f4;stroke:var(--line)"/>`;for(let i=0;i<8;i++){if(i/8>p)continue;const x=50+i*68;s+=`<rect x="${x-18}" y="242" width="36" height="18" rx="5" style="fill:var(--ink);opacity:${i===Math.min(7,Math.floor(p*8))?1:.25}"/>`}
   if(p>.3)s+=arrow(300,242,300,190,'var(--matiere)')+T(312,198,'R⃗',{s:15,b:1,c:'var(--matiere)',a:'start'})+arrow(300,251,300,310,'var(--mouvement)')+T(312,308,'P⃗',{s:15,b:1,c:'var(--mouvement)',a:'start'});
   if(p>.6)s+=T(300,90,'les forces se compensent',{s:17,b:1});if(p>.8)s+=T(300,120,'→ mouvement rectiligne uniforme (ou immobilité)',{s:15,b:1,c:'var(--acc-ink)'});return s}
@@ -1292,12 +1292,12 @@ const EXO={kick:'Exercice',vars:()=>({m:PICK([.5,2,5,12,60,75]),astre:PICK([['la
  {title:'Terre et Lune',kind:'num',html:`<p>m<sub>Terre</sub> = 5,97 × 10²⁴ kg ; m<sub>Lune</sub> = 7,35 × 10²² kg ; d = 3,84 × 10⁸ m ; G = 6,67 × 10⁻¹¹ N·m²·kg⁻².</p>`,q:'Valeur de la force exercée par la Terre sur la Lune (écris par exemple 2,0×10^20) ?',u:'N',a:6.67e-11*5.97e24*7.35e22/3.84e8/3.84e8,tol:.02,hints:['F = G m<sub>A</sub> m<sub>B</sub> / d².'],frame:gravit},
  {title:'Actions réciproques',kind:'choice',html:`<p>La Terre attire la Lune avec la force calculée.</p>`,q:'La Lune attire-t-elle la Terre ?',opts:['oui, avec une force de même valeur','oui, mais avec une force beaucoup plus faible','non'],a:0,hints:['Principe des actions réciproques.'],frame:reciproque},
  {title:'Principe d’inertie',kind:'choice',html:`<p>Un parachutiste descend à vitesse constante, en ligne droite.</p>`,q:'Les forces qui s’exercent sur lui :',opts:['se compensent','ne se compensent pas'],a:0,frame:inertie},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Modéliser une action par une force.</li><li>Calculer un poids et une force gravitationnelle.</li><li>Utiliser le principe d’inertie.</li></ul></div><p>Dans <b>Manipuler</b>, mesure g au dynamomètre.</p>`,frame:poids}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Modéliser une action par une force.</li><li>Calculer un poids et une force gravitationnelle.</li><li>Utiliser le principe d’inertie.</li></ul></div><p>Dans <b>Manipuler</b>, mesure g au dynamomètre.</p>`,frame:poids}]};
 
 /* paillasse : dynamomètre et masses marquées */
 const MASSES=[50,100,200,500];
-const DEF={views:[{id:'graph',t:()=>'📈 P = f(m)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,12],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'m (kg)','P (N)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8,10,12]}).svg}],
-title:'Mesurer l’intensité de la pesanteur',kick:'Paillasse virtuelle · dynamomètre',
+const DEF={views:[{id:'graph',t:()=>'P = f(m)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,12],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'m (kg)','P (N)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8,10,12]}).svg}],
+title:'Mesurer l’intensité de la pesanteur',kick:'Paillasse virtuelle : dynamomètre',
 mission(){return{g:PICK([9.81,9.78,9.83])}},
 init(){return{hung:[],pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> accroche des masses marquées au dynamomètre, relève le poids P pour plusieurs masses, puis détermine l’<b>intensité de la pesanteur g</b> du laboratoire (P = m g).</p>`,
@@ -1311,7 +1311,7 @@ draw(S,M,E){const m=DEF.m(S);const P=m*M.g;let s=`<rect x="200" y="20" width="20
 controls(S,M){return[{label:'Accrocher',items:MASSES.map(g=>({t:'+ '+g+' g',a:'h'+g})).concat([{t:'Tout décrocher',a:'clr'}])},{label:'Mesures',items:[{t:'Noter (m ; P)',a:'note'}]},{label:'Résultat',items:[{inp:'g',ph:'g =',u:'N/kg'},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){if(a[0]==='h'){const g=+a.slice(1);if(DEF.m(S)+g/1000>1.01)return E.err('Attention : le dynamomètre est gradué jusqu’à 10 N. Ne le surcharge pas.','over');S.hung.push(g);return true}
   if(a==='clr'){S.hung=[];return true}if(a==='note'){const m=DEF.m(S);if(!m)return E.say('Accroche d’abord une masse.');if(S.pts.some(q=>Math.abs(q[0]-m)<1e-9))return E.say('Déjà noté.');S.pts.push([m,Math.round(m*M.g*100)/100]);return true}
-  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 mesures.');const g=E.inp('g');S.ans.g=g;S.ans.ok=E.cmp(g,M.g,Math.abs(g-M.g)<=.1);return S.ans.ok?E.ok('Bravo : g ≈ '+fr(M.g,2)+' N/kg (pente de la droite P = f(m)).'):E.err('g = P / m, avec m en kg : c’est la pente de la droite.','g')}},
+  if(a==='check'){if(S.pts.length<3)return E.say('Relève au moins 3 mesures.');const g=E.inp('g');S.ans.g=g;S.ans.ok=E.cmp(g,M.g,Math.abs(g-M.g)<=.1);return S.ans.ok?E.ok('Exact : g ≈ '+fr(M.g,2)+' N/kg (pente de la droite P = f(m)).'):E.err('g = P / m, avec m en kg : c’est la pente de la droite.','g')}},
 hint(S,M){if(S.pts.length<3)return 'Accroche différentes masses et note (m ; P) à chaque fois.';return 'g = P / m (m en kg).'},
 bilan(S,M,E){return{items:[[S.pts.length>=3,'Au moins 3 mesures'],[!E.has('over'),'Dynamomètre non surchargé'],[!!S.ans.ok,'Intensité de la pesanteur trouvée','g = '+fr(M.g,2)+' N/kg']],html:'<p class="small">P est proportionnel à m : la droite passe par l’origine.</p>'}},
 demo:[['a','h100'],['a','note'],['a','h200'],['a','note'],['a','h500'],['a','note'],['i','g',(S,M)=>fr(M.g,2)],['a','check']]};
@@ -1319,13 +1319,13 @@ demo:[['a','h100'],['a','note'],['a','h200'],['a','note'],['a','h500'],['a','not
 window.CHAP={num:4,level:'seconde',chip:'4',theme:'mouvement',themeName:'Seconde · Mouvement et interactions',title:'Modéliser une action mécanique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
 
 {/* Seconde ch04 : paillasses tirées des TP 8, 9 et 10 du professeur */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -1335,7 +1335,7 @@ const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* TP8 : le curling, forces et interactions */
 const FS=[['poids',1],['réaction normale de la glace',1],['frottements de la glace',1],['force de poussée du joueur',0],['force de la vitesse',0],['action de l’air (négligeable)',0]];
-ADD('curling','Forces sur une pierre de curling',{title:'Inventaire des forces : la pierre de curling',kick:'Paillasse virtuelle · diagramme objet-interactions',
+ADD('curling','Forces sur une pierre de curling',{title:'Inventaire des forces : la pierre de curling',kick:'Paillasse virtuelle : diagramme objet-interactions',
 mission(){return{}},init(){return{sel:[],ok:false,q:null}},
 missionHTML:()=>`<p><b>Mission :</b> la pierre vient d’être lâchée et glisse sur la glace. Fais l’inventaire des forces qui s’exercent sur elle (sélectionne-les), puis valide. Explique ensuite pourquoi elle ralentit.</p>`,
 objs(){return[]},
@@ -1352,10 +1352,10 @@ bilan(S,M,E){return{items:[[S.ok,'Inventaire des forces complet'],[!E.has('inv')
 demo:[['a','s0'],['a','s1'],['a','s2'],['a','val'],['a','q1']]});
 
 /* TP9 : actions réciproques */
-ADD('reciproque','Actions réciproques',{title:'Vérifier le principe des actions réciproques',kick:'Paillasse virtuelle · deux dynamomètres',
+ADD('reciproque','Actions réciproques',{title:'Vérifier le principe des actions réciproques',kick:'Paillasse virtuelle : deux dynamomètres',
 mission(){return{}},init(){return{F:0,pts:[]}},
 missionHTML:()=>`<p><b>Mission :</b> deux dynamomètres A et B sont accrochés l’un à l’autre. Tire de plus en plus fort et relève les deux valeurs à chaque fois. Que peux-tu dire de F<sub>A/B</sub> et F<sub>B/A</sub> ?</p>`,
-views:[{id:'graph',t:()=>'📈 F(B/A) = f(F(A/B))',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,10],[0,10],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'F A/B (N)','F B/A (N)',{tx:[0,2,4,6,8,10],ty:[0,2,4,6,8,10]}).svg}],
+views:[{id:'graph',t:()=>'F(B/A) = f(F(A/B))',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,10],[0,10],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'F A/B (N)','F B/A (N)',{tx:[0,2,4,6,8,10],ty:[0,2,4,6,8,10]}).svg}],
 objs(){return[]},
 draw(S){const e=S.F*9;const dyn=(x,lab)=>`<rect x="${x}" y="170" width="120" height="30" rx="6" style="fill:var(--card);stroke:var(--ink)"/>`+T(x+60,160,lab,{s:14,b:1})+T(x+60,190,fr(S.F,1)+' N',{s:14,b:1,c:'var(--acc)'});
  return `<rect x="20" y="140" width="20" height="90" style="fill:#888"/>`+`<line x1="40" y1="185" x2="${120-e/2}" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+dyn(120-e/2,'A')+`<line x1="${240-e/2}" y1="185" x2="${300+e/2}" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+dyn(300+e/2,'B')+`<line x1="${420+e/2}" y1="185" x2="560" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+T(560,215,'main',{s:13})+LOG(S.pts.map(p=>'A/B : '+fr(p[0],1)+' N ; B/A : '+fr(p[1],1)+' N'),300,270,4)},
@@ -1366,9 +1366,9 @@ hint(){return 'Fais plusieurs mesures pour des forces différentes.'},
 bilan(S,M,E){return{items:[[S.pts.length>=3,'Plusieurs mesures relevées'],[S.c==='eq','Conclusion juste','mêmes valeurs, sens opposés']]}},
 demo:[['a','up'],['a','note'],['a','up'],['a','note'],['a','up'],['a','note'],['a','eq']]});
 
-/* TP10 : principe d'inertie */
+/* TP10 : principe d’inertie */
 const MV=[{q:'Un palet sur une table à coussin d’air, lancé puis laissé libre.',d:'rectiligne uniforme',c:true},{q:'Une balle lâchée sans vitesse.',d:'rectiligne accéléré',c:false},{q:'Une valise posée dans un train qui roule à vitesse constante (référentiel terrestre).',d:'rectiligne uniforme',c:true},{q:'Une voiture qui freine en ligne droite.',d:'rectiligne ralenti',c:false}];
-ADD('inertie','Principe d’inertie',{title:'Appliquer le principe d’inertie',kick:'Paillasse virtuelle · chronophotographies',
+ADD('inertie','Principe d’inertie',{title:'Appliquer le principe d’inertie',kick:'Paillasse virtuelle : chronophotographies',
 mission(){return{ord:SHUF([0,1,2,3])}},init(){return{k:0,st:0}},
 missionHTML:()=>`<p><b>Mission :</b> pour chaque mouvement, décris le mouvement à partir de la chronophotographie, puis dis si les forces qui s’exercent sur l’objet se compensent.</p><p class="small">Principe d’inertie : si les forces se compensent, l’objet est immobile ou en mouvement rectiligne uniforme, et réciproquement.</p>`,
 objs(){return[]},
@@ -1376,7 +1376,7 @@ draw(S,M){if(S.k>3)return T(300,200,'Les quatre situations sont traitées.',{s:1
  const vert=m.d.includes('accéléré');steps.forEach(d=>s+=`<circle cx="${vert?300:80+d}" cy="${vert?100+d*.5:200}" r="8" style="fill:var(--mouvement)"/>`);return s},
 controls(){return[{label:'Le mouvement est…',items:['rectiligne uniforme','rectiligne accéléré','rectiligne ralenti'].map(d=>({t:d,a:'d_'+d}))},{label:'Les forces…',items:[{t:'se compensent',a:'c1'},{t:'ne se compensent pas',a:'c0'}]}]},
 act(a,S,M,E){if(S.k>3)return E.say('Terminé.');const m=MV[M.ord[S.k]];if(a.startsWith('d_')){if(a.slice(2)!==m.d)return E.err('Regarde l’écart entre deux positions successives.','d');S.st=1;return E.ok('Exact. Les forces se compensent-elles ?')}
- if(a==='c1'||a==='c0'){if(!S.st)return E.say('Décris d’abord le mouvement.');if((a==='c1')!==m.c)return E.err('Applique le principe d’inertie au mouvement que tu viens de décrire.','c');S.k++;S.st=0;return E.ok(S.k>3?'Bravo, les quatre situations sont justes.':'Exact. Situation suivante.')}},
+ if(a==='c1'||a==='c0'){if(!S.st)return E.say('Décris d’abord le mouvement.');if((a==='c1')!==m.c)return E.err('Applique le principe d’inertie au mouvement que tu viens de décrire.','c');S.k++;S.st=0;return E.ok(S.k>3?'Les quatre situations sont justes.':'Exact. Situation suivante.')}},
 hint(){return 'Mouvement rectiligne uniforme ou immobilité ⇔ forces qui se compensent.'},
 bilan(S,M,E){return{items:[[S.k>3,'Quatre situations traitées'],[!E.has('c'),'Principe d’inertie bien appliqué'],[!E.has('d'),'Mouvements bien décrits']]}},
 demo:[0,1,2,3].map(i=>[['f',(S,M,B)=>B.act('d_'+MV[M.ord[i]].d)],['f',(S,M,B)=>B.act(MV[M.ord[i]].c?'c1':'c0')]]).flat()});
@@ -1527,7 +1527,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -1645,7 +1645,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -1696,11 +1696,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

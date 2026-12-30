@@ -49,7 +49,7 @@ const SL_C=[
  {title:'Analyser par CCM',dur:12,html:`<p>On dépose les échantillons sur une plaque (phase fixe), placée dans un éluant (phase mobile). Les espèces migrent plus ou moins haut.</p><ul><li>Une espèce pure : une seule tache.</li><li>Même hauteur : même espèce.</li></ul><p class="f">R_{f} = \\frac{h}{H}</p><p class="small">P : produit synthétisé, B : produit brut, A : réactif.</p>`,frame:p=>ccm(p)},
  {title:'Le rendement',dur:9,html:`<p class="f">η = \\frac{n_{exp}}{n_{max}} = \\frac{m_{exp}}{m_{max}}</p><p>n<sub>max</sub> s’obtient avec un tableau d’avancement (réactif limitant). Le rendement est inférieur à 100 % : réaction non totale, pertes lors des étapes…</p>`,frame:p=>rendement(p)}];
 
-/* exercice guidé : acétate d'isoamyle */
+/* exercice guidé : acétate d’isoamyle */
 const EXO={kick:'Exercice',vars:()=>{const V=PICK([10,15,20]),mexp=0;const nal=V*.81/88;const mmax=nal*130;const eta=PICK([.55,.62,.7,.78]);return{V,nal,mmax,mexp:Math.round(mmax*eta*10)/10,h:PICK([2.4,3.1,3.6,4.2]),H:PICK([5.6,6.0,6.4])}},stages:[
  {title:'Le montage',kind:'choice',html:`<p>On synthétise l’acétate d’isoamyle (arôme de banane) au chauffage à reflux.</p>`,q:'Pourquoi ne faut-il jamais boucher le réfrigérant ?',opts:['pour éviter une surpression','pour laisser entrer l’air nécessaire','pour que l’eau circule mieux'],a:0,hints:['Le ballon est chauffé : les gaz se dilatent.'],frame:p=>reflux(.5)},
  {title:'Quantité d’alcool',kind:'num',html:v=>`<p>On introduit V = ${v.V} mL d’alcool isoamylique (masse volumique 0,81 g·mL⁻¹, M = 88 g·mol⁻¹), avec un excès d’acide acétique.</p>`,q:'Calcule la quantité d’alcool introduite.',u:'mol',a:v=>v.nal,tol:.02,hints:['m = ρ × V, puis n = m / M.'],frame:p=>reflux(.3)},
@@ -57,11 +57,11 @@ const EXO={kick:'Exercice',vars:()=>{const V=PICK([10,15,20]),mexp=0;const nal=V
  {title:'Rendement',kind:'num',html:v=>`<p>On obtient m<sub>exp</sub> = ${fr(v.mexp,1)} g d’ester pur ; m<sub>max</sub> = ${fr(v.mmax,1)} g.</p>`,q:'Calcule le rendement (en %).',u:'%',a:v=>v.mexp/v.mmax*100,tol:.02,hints:['η = m<sub>exp</sub> / m<sub>max</sub>.'],frame:(p,c,v)=>rendement(1,v.mexp/v.mmax)},
  {title:'Rapport frontal',kind:'num',html:v=>`<p>Sur la plaque de CCM, la tache de l’ester est à h = ${fr(v.h,1)} cm de la ligne de dépôt ; l’éluant a parcouru H = ${fr(v.H,1)} cm.</p>`,q:'Calcule le rapport frontal R<sub>f</sub>.',a:v=>v.h/v.H,tol:.02,hints:['R<sub>f</sub> = h / H, sans unité.'],frame:p=>ccm(1)},
  {title:'Pureté',kind:'choice',html:`<p>Le chromatogramme : P (produit purifié), B (produit brut), A (alcool isoamylique).</p>`,q:'Que conclure ?',opts:['P est pur ; B contient encore de l’alcool','P contient de l’alcool','B est pur'],a:0,hints:['Une seule tache : espèce pure ; même hauteur : même espèce.'],frame:p=>ccm(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Justifier un montage à reflux.</li><li>Calculer un rendement.</li><li>Exploiter une CCM.</li></ul></div><p>Dans <b>Manipuler</b>, réalise une CCM et identifie le contenu d’un produit.</p>`,frame:etapes}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Justifier un montage à reflux.</li><li>Calculer un rendement.</li><li>Exploiter une CCM.</li></ul></div><p>Dans <b>Manipuler</b>, réalise une CCM et identifie le contenu d’un produit.</p>`,frame:etapes}]};
 
 /* paillasse : CCM */
 const SAMP={ref1:{n:'R₁ (alcool)',rf:[.28]},ref2:{n:'R₂ (ester pur)',rf:[.66]},ref3:{n:'R₃ (acide)',rf:[.12]}};
-const DEF={title:'Analyser un produit par CCM',kick:'Paillasse virtuelle · chromatographie',
+const DEF={title:'Analyser un produit par CCM',kick:'Paillasse virtuelle : chromatographie',
 mission(){const c=PICK([['ref2'],['ref2','ref1'],['ref2','ref3']]);return{c}},
 init(){return{dep:[],elu:0,running:false,rev:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le produit P d’une synthèse d’ester est-il pur ? Dépose P et les références R₁ (alcool), R₂ (ester pur), R₃ (acide), élue la plaque, sors-la quand le front est proche du haut, révèle sous UV puis conclus.</p>`,
@@ -82,6 +82,6 @@ demo:[['a','d_P'],['a','d_ref1'],['a','d_ref2'],['a','d_ref3'],['a','go'],['f',(
 window.CHAP={num:14,level:'premiere',chip:'14',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Synthèses organiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Réalise la synthèse complète d’un ester.',items:[{t:'Synthèse d’un ester',d:'Chauffage à reflux, rendement.',href:'../labs/synthese-ester.html'}]}]};
 }

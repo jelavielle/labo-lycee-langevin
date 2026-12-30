@@ -359,7 +359,7 @@ pieges=['Conclure sur une courbe qui « descend » : il faut une droite.',
  'Oublier que $v_d = f([R])$ doit passer par l’origine.',
  'Prendre $\\log$ au lieu de $\\ln$ (la pente ne vaut plus $-k$).'])
 
-# numéros d'étapes des exemples (les aiguillages ne sont pas numérotés)
+# numéros d’étapes des exemples (les aiguillages ne sont pas numérotés)
 _R = {(1, 1): '1234245', (1, 2): '343235', (2, 3): '12345', (3, 2): '13445', (3, 4): '13334',
       (4, 4): '11345', (5, 2): '22345', (5, 3): '12345'}
 for _k, _r in _R.items():

@@ -33,11 +33,11 @@ const EXO={vars:()=>({c:PICK([20,25,30,37]),h:PICK([.5,1,1.5]),k:Math.floor(Math
  {title:'L’état du chauffage',kind:'choice',html:v=>`<p>Seuils : ${fr(v.c-v.h,1)} °C et ${fr(v.c+v.h,1)} °C. Le chauffage est en marche et la température vaut ${fr(v.c,1)} °C, en hausse.</p>`,q:'Que fait le chauffage ?',opts:['il reste en marche','il s’arrête','on ne peut pas savoir'],a:0,hints:['Il ne s’arrête qu’au-dessus du seuil haut.'],frame:hyst},
  {title:'Réduire les commutations',kind:'choice',html:'<p>Le relais commute trop souvent.</p>',q:'Que faut-il faire ?',opts:['écarter les deux seuils','rapprocher les deux seuils','augmenter la consigne'],a:0,hints:['Compare les deux diapositives de simulation.'],frame:p=>tor(p,.5)},
  {title:'Le rôle de chaque bloc',kind:'choice',html:v=>`<p>Dans un aquarium régulé, ${['la thermistance','la résistance chauffante','le microcontrôleur'][v.k]}…</p>`,q:'est…',opts:['le capteur','l’actionneur','le comparateur (traitement)'],a:v=>v.k,hints:['Le capteur mesure, l’actionneur agit, le microcontrôleur compare et décide.'],frame:boucle},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une boucle de régulation.</li><li>Expliquer le fonctionnement d’une commande tout ou rien avec hystérésis.</li><li>Prévoir l’effet des seuils et de la puissance.</li></ul></div><p>Dans <b>Manipuler</b>, règle le thermostat d’un aquarium.</p>`,frame:boucle}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Décrire une boucle de régulation.</li><li>Expliquer le fonctionnement d’une commande tout ou rien avec hystérésis.</li><li>Prévoir l’effet des seuils et de la puissance.</li></ul></div><p>Dans <b>Manipuler</b>, règle le thermostat d’un aquarium.</p>`,frame:boucle}]};
 
 /* paillasse : régler un thermostat */
 const PW=[100,200,400];
-const DEF={title:'Régler le thermostat d’un aquarium',kick:'Paillasse virtuelle · régulation',
+const DEF={title:'Régler le thermostat d’un aquarium',kick:'Paillasse virtuelle : régulation',
 mission(){return{c:PICK([26,28])}},
 init(){return{P:200,r:null,lo:null,hi:null,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> l’eau de l’aquarium (18 °C au départ) doit rester à <b>${M.c} ± 1 °C</b> pendant la deuxième heure, avec <b>au plus 12 commutations par heure</b> pour ménager le relais. Choisis les seuils bas et haut et la puissance de la résistance chauffante, puis lance une simulation de 2 h.</p>`,
@@ -60,13 +60,13 @@ demo:[['a','P200'],['i','lo',(S,M)=>fr(M.c-.6,1)],['i','hi',(S,M)=>fr(M.c+.6,1)]
 window.CHAP={num:11,level:'stl1',fam:'spcl',drill:'stl1-spcl11',chip:'11',theme:'energie',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Régulation tout ou rien',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
-{/* paillasse ajoutée : identifier les éléments d'une boucle de régulation */
+{/* paillasse ajoutée : identifier les éléments d’une boucle de régulation */
 //@include tpkit.js
 const SYS=[{n:'chauffage d’une salle de classe',e:{capteur:'sonde de température',comparateur:'thermostat (consigne 19 °C)',actionneur:'vanne du radiateur',grandeur:'température de la salle'}},{n:'niveau d’eau d’un château d’eau',e:{capteur:'flotteur',comparateur:'automate',actionneur:'pompe',grandeur:'niveau d’eau'}},{n:'pH d’un aquarium',e:{capteur:'électrode de pH',comparateur:'régulateur',actionneur:'électrovanne de CO₂',grandeur:'pH de l’eau'}}];
 const RO=['capteur','comparateur','actionneur','grandeur'],LB={capteur:'Capteur',comparateur:'Comparateur / régulateur',actionneur:'Actionneur',grandeur:'Grandeur réglée'};
-ADD('boucle','Une boucle de régulation',{title:'Identifier les éléments d’une boucle de régulation',kick:'Paillasse virtuelle · schéma-bloc',
+ADD('boucle','Une boucle de régulation',{title:'Identifier les éléments d’une boucle de régulation',kick:'Paillasse virtuelle : schéma-bloc',
 mission(){return{s:PICK([0,1,2])}},init(){return{r:0,map:{}}},
 missionHTML:M=>`<p><b>Mission :</b> système étudié : <b>${SYS[M.s].n}</b>. Pour chaque case du schéma-bloc, choisis l’élément qui convient.</p>`,
 objs(){return[]},

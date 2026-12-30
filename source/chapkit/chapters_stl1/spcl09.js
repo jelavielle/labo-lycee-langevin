@@ -36,13 +36,13 @@ const EXO={vars:()=>({f:PICK([35,50,85,100]),D:PICK([12.5,17.9,25,35.7]),Lp:PICK
  {title:'Taille d’un pixel',kind:'num',html:v=>`<p>Capteur de largeur ${fr(v.Lc,1)} mm, ${v.Lp} pixels sur la largeur.</p>`,q:'Largeur d’un pixel (en µm) ?',u:'µm',a:v=>v.Lc/v.Lp*1000,tol:.02,hints:['Largeur du capteur / nombre de pixels ; 1 mm = 1 000 µm.'],frame:ccd},
  {title:'Taille du fichier',kind:'num',html:v=>`<p>Image non compressée de ${v.Lp} × ${Math.round(v.Lp*2/3)} pixels, codée en RVB (3 octets par pixel).</p>`,q:'Taille en mégaoctets (1 Mo = 10⁶ octets) ?',u:'Mo',a:v=>v.Lp*Math.round(v.Lp*2/3)*3/1e6,tol:.02,hints:['Nombre de pixels × 3 octets.'],frame:codage},
  {title:'Durée de transmission',kind:'num',html:v=>`<p>Fichier de ${fr(v.Lp*Math.round(v.Lp*2/3)*3/1e6,1)} Mo envoyé avec un débit de ${v.deb} Mbit/s.</p>`,q:'Durée de transmission (en s) ?',u:'s',a:v=>v.Lp*Math.round(v.Lp*2/3)*3*8/(v.deb*1e6),tol:.03,hints:['Convertis en bits (× 8), puis divise par le débit.'],frame:codage},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier ouverture, temps de pose et exposition.</li><li>Prévoir la profondeur de champ et l’angle de champ.</li><li>Calculer la taille d’une image et sa durée de transmission.</li></ul></div><p>Dans <b>Manipuler</b>, règle l’appareil pour réussir trois photos.</p>`,frame:codage}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier ouverture, temps de pose et exposition.</li><li>Prévoir la profondeur de champ et l’angle de champ.</li><li>Calculer la taille d’une image et sa durée de transmission.</li></ul></div><p>Dans <b>Manipuler</b>, règle l’appareil pour réussir trois photos.</p>`,frame:codage}]};
 
-/* paillasse : régler l'exposition */
+/* paillasse : régler l’exposition */
 const NS=[2,2.8,4,5.6,8,11,16],TS=[1000,500,250,125,60,30,15],ISO=[100,200,400,800,1600];
 const SC=[{n:'Portrait par temps couvert',ev:12,c:'fond flou : N ≤ 2,8',ok:S=>S.N<=2.8},{n:'Cycliste en plein soleil',ev:15,c:'figer le mouvement : t ≤ 1/500 s',ok:S=>S.t>=500},{n:'Paysage au soleil',ev:15,c:'tout net : N ≥ 11',ok:S=>S.N>=11},{n:'Match en salle',ev:9,c:'figer le mouvement : t ≤ 1/250 s',ok:S=>S.t>=250}];
 const EVof=S=>Math.log2(S.N*S.N*S.t)-Math.log2(S.iso/100);
-const DEF={title:'Régler l’appareil photo',kick:'Paillasse virtuelle · appareil photo',
+const DEF={title:'Régler l’appareil photo',kick:'Paillasse virtuelle : appareil photo',
 mission(){return{sc:PICK(SC)}},
 init(){return{N:5.6,t:125,iso:100,shot:false,ans:null}},
 missionHTML:M=>`<p><b>Mission : ${M.sc.n}.</b> Contrainte : ${M.sc.c}. Règle l’ouverture N, le temps de pose t et la sensibilité ISO pour une photo bien exposée, avec le moins de bruit possible (ISO le plus bas qui convient), puis déclenche.</p>`,
@@ -63,11 +63,11 @@ demo:[['f',(S,M,B)=>{let c=null;ISO.forEach(i=>{if(c)return;NS.forEach(n=>TS.for
 window.CHAP={num:9,level:'stl1',fam:'spcl',drill:'stl1-spcl9',chip:'9',theme:'ondes',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'L’appareil photographique numérique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
-{/* paillasse ajoutée : mise au point d'un appareil photo */
+{/* paillasse ajoutée : mise au point d’un appareil photo */
 //@include tpkit.js
-ADD('miseaupoint','Faire la mise au point',{title:'Faire la mise au point d’un appareil photo',kick:'Paillasse virtuelle · objectif et capteur',
+ADD('miseaupoint','Faire la mise au point',{title:'Faire la mise au point d’un appareil photo',kick:'Paillasse virtuelle : objectif et capteur',
 mission(){return{f:PICK([35,50,85]),ord:SHUF([.5,1,3,10]).slice(0,3)}},init(){return{k:0,e:0,ans:[]}},
 missionHTML:M=>`<p><b>Mission :</b> l’objectif (lentille convergente de focale f′ = ${M.f} mm) doit former une image nette sur le capteur. Pour chaque sujet, règle la distance objectif-capteur OA′, puis note sa valeur.</p><p class="small">1/OA′ − 1/OA = 1/f′ ; pour un sujet très éloigné, OA′ = f′.</p>`,
 objs(){return[]},

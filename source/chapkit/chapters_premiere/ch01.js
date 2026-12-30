@@ -32,7 +32,7 @@ function molaire(p){let s='';const k=ease(seg(p,0,.3));
   if(p>.68)s+=T(290,240,'= 2 × 1,0 + 16,0',{a:'start',s:19});
   if(p>.82)s+=T(290,285,'= 18,0 g·mol⁻¹',{a:'start',s:22,b:1,c:'var(--acc-ink)'});
   if(p>.9)s+=bubble(40,330,520,'on additionne les masses molaires de tous les atomes');return s}
-/* 4. à partir d'une masse */
+/* 4. à partir d’une masse */
 function balance(m,on=true){let s=`<rect x="90" y="300" width="220" height="84" rx="10" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/><rect x="110" y="318" width="110" height="40" rx="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>`+T(212,345,on?fr(m,2)+' g':'',{s:20,b:1,a:'end'})+`<rect x="235" y="328" width="56" height="20" rx="6" style="fill:var(--card);stroke:var(--ink)"/>`+T(263,343,'TARE',{s:11,b:1})+`<rect x="130" y="286" width="140" height="10" rx="3" style="fill:var(--line);stroke:var(--ink)"/>`;return s}
 function masse(p,m=15.4,M=24.3,el='Mg'){let s=bench;const k=ease(seg(p,.05,.45)),mm=m*k;s+=balance(mm);
   s+=`<path d="M150 284q50 14 100 0" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>`;if(k>0)s+=`<path d="M${200-30*k} 282q${30*k} ${-22*k} ${60*k} 0z" style="fill:#c9ced6;stroke:var(--ink)"/>`;
@@ -41,7 +41,7 @@ function masse(p,m=15.4,M=24.3,el='Mg'){let s=bench;const k=ease(seg(p,.05,.45))
   if(p>.65)s+=T(450,190,'n = '+fr(m,1)+' / '+fr(M,1),{s:20});
   if(p>.8)s+=T(450,245,'n = '+fr(m/M,3)+' mol',{s:22,b:1});
   if(p>.9)s+=T(450,300,'m en g · M en g·mol⁻¹',{s:13,c:'var(--mut)'});return s}
-/* 5. à partir d'un volume de liquide */
+/* 5. à partir d’un volume de liquide */
 function eprouvette(x,by,V,Vmax,col){const h=230,lv=h*V/Vmax;let s=`<rect x="${x-22}" y="${by-h-20}" width="44" height="${h+20}" rx="4" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;if(V>0)s+=`<rect x="${x-20}" y="${by-lv}" width="40" height="${lv-2}" style="fill:${col}"/>`;for(let i=1;i<=4;i++){const y=by-h*i/4;s+=`<line x1="${x+8}" x2="${x+22}" y1="${y}" y2="${y}" style="stroke:var(--ink)"/>`+T(x+28,y+4,String(Vmax*i/4),{a:'start',s:11})}
   return s+`<rect x="${x-40}" y="${by}" width="80" height="8" rx="3" style="fill:var(--ink)"/>`}
 function liquide(p){let s=bench;const k=ease(seg(p,0,.35));s+=eprouvette(130,376,200*k,200,'rgba(240,200,80,.45)')+T(130,108,'éthanol C₂H₆O',{b:1,s:14});
@@ -49,7 +49,7 @@ function liquide(p){let s=bench;const k=ease(seg(p,0,.35));s+=eprouvette(130,376
   if(p>.5)s+=T(410,200,'m = ρ × V = 156 g',{s:20,b:1});
   if(p>.65)s+=T(410,265,'n = \\frac{ρ × V}{M}',{s:28,b:1,c:'var(--acc-ink)'});
   if(p>.82)s+=T(410,340,'n = 156 / 46,0 = 3,4 mol',{s:20,b:1});return s}
-/* 6. à partir d'un volume de gaz */
+/* 6. à partir d’un volume de gaz */
 function gaz(p){let s='';const gs=[['H₂','#f2f2f2'],['O₂','#e4572e'],['CO₂','#3a3f47']];
   gs.forEach(([n,c],i)=>{const k=ease(seg(p,i*.15,i*.15+.3));if(k<=0)return;const x=60+i*180,sz=120*k;s+=`<rect x="${x+60-sz/2}" y="${170-sz/2}" width="${sz}" height="${sz}" rx="8" style="fill:${G.WATER};stroke:var(--acc);stroke-width:2"/>`;for(let j=0;j<10*k;j++)s+=`<circle cx="${x+15+rnd(j,i+1)*90}" cy="${125+rnd(j,i+7)*90}" r="5" style="fill:${c};stroke:var(--ink)"/>`;
     s+=T(x+60,260,'1 mol de '+n,{b:1})+T(x+60,282,'24,0 L',{s:14,c:'var(--mut)'})});
@@ -109,11 +109,11 @@ const EXO={kick:'Exercice',vars:()=>{const m=PICK([20,25,30,34.2]),F=PICK([2,4,5
  {title:'Le facteur de dilution',kind:'num',html:v=>`<p>On veut préparer V₁ = ${v.V1},0 mL d’une solution S₁ de concentration C₁ = ${sci(v.C1,2)} mol·L⁻¹ à partir de S₀ (C₀ = ${sci(v.C0,2)} mol·L⁻¹).</p>`,q:'Calcule le facteur de dilution F.',a:v=>v.F,tol:.02,hints:['F = C₀ / C₁.'],frame:p=>dilution(1)},
  {title:'Le volume à prélever',kind:'num',html:v=>`<p>F = ${v.F} et V₁ = ${v.V1},0 mL.</p>`,q:'Quel volume V₀ de sirop S₀ faut-il prélever ?',u:'mL',a:v=>v.V0,tol:.01,hints:['F = V₁ / V₀, donc V₀ = V₁ / F.'],frame:p=>dilution(.5)},
  {title:'La verrerie',kind:'choice',html:v=>`<p>Il faut prélever V₀ = ${fr(v.V0,1)} mL de S₀ et obtenir V₁ = ${v.V1},0 mL de S₁.</p>`,q:'Quelle verrerie choisir ?',opts:v=>['une éprouvette graduée et un bécher',`une pipette jaugée de ${fr(v.V0,0)} mL et une fiole jaugée de ${v.V1} mL`,'une burette graduée et un erlenmeyer'],a:1,why:['L’éprouvette et le bécher ne sont pas assez précis.','','La burette sert aux titrages et l’erlenmeyer n’a pas de trait de jauge.'],ok:'La verrerie jaugée est la plus précise.',frame:p=>dilution(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une masse molaire moléculaire.</li><li>Passer d’une masse à une quantité de matière : n = m / M.</li><li>Calculer C = n / V et C<sub>m</sub> = m / V.</li><li>Préparer une dilution : facteur F, volume à prélever, verrerie jaugée.</li></ul></div><p>Dans <b>Manipuler</b>, réalise toi-même une dilution, comme en TP.</p>`,frame:p=>dilution(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une masse molaire moléculaire.</li><li>Passer d’une masse à une quantité de matière : n = m / M.</li><li>Calculer C = n / V et C<sub>m</sub> = m / V.</li><li>Préparer une dilution : facteur F, volume à prélever, verrerie jaugée.</li></ul></div><p>Dans <b>Manipuler</b>, réalise toi-même une dilution, comme en TP.</p>`,frame:p=>dilution(1)}]};
 
 window.CHAP={num:1,level:'premiere',chip:'1',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'La mole',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'dissolution',label:'Préparer une solution',type:'slides',kick:'Animation',slides:SL_D},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'bench',noPH:true,sol:'de sulfate de cuivre (II)',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
+ {id:'paillasse',label:'Manipuler',type:'bench',noPH:true,sol:'de sulfate de cuivre (II)',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
 }

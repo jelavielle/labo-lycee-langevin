@@ -1,10 +1,10 @@
 {/* Seconde ch01 : paillasses tirées des TP 1 à 3 du professeur */
 //@include tpkit.js
-/* TP1 : tests d'identification des gaz */
+/* TP1 : tests d’identification des gaz */
 const GZ=[['dihydrogène','H₂'],['dioxygène','O₂'],['dioxyde de carbone','CO₂']];
 const TST={feu:'Approcher une allumette enflammée',buche:'Approcher une bûchette incandescente',chaux:'Faire buller dans l’eau de chaux'};
 const RES=(g,t)=>({0:{feu:'une petite détonation (« pop ») !',buche:'rien de particulier.',chaux:'l’eau de chaux reste limpide.'},1:{feu:'la flamme est un peu plus vive.',buche:'la bûchette se rallume !',chaux:'l’eau de chaux reste limpide.'},2:{feu:'la flamme s’éteint.',buche:'la bûchette s’éteint.',chaux:'l’eau de chaux se trouble !'}})[g][t];
-ADD('gaz','Identifier des gaz',{title:'Identifier trois gaz par des tests',kick:'Paillasse virtuelle · tests caractéristiques',
+ADD('gaz','Identifier des gaz',{title:'Identifier trois gaz par des tests',kick:'Paillasse virtuelle : tests caractéristiques',
 mission(){return{ord:SHUF([0,1,2])}},init(){return{cur:0,seen:[],ans:{},n:0}},
 missionHTML:M=>`<p><b>Mission :</b> trois tubes A, B et C contiennent chacun un gaz : <b>dihydrogène</b>, <b>dioxygène</b> ou <b>dioxyde de carbone</b>. Réalise les tests utiles, puis identifie le gaz de chaque tube.</p><p class="small">Chaque test consomme du gaz : fais les tests avec méthode.</p>`,
 objs(){return[]},
@@ -21,8 +21,8 @@ demo:[0,1,2].map(i=>[['a','c'+i],['f',(S,M,B)=>B.act('t_'+['feu','buche','chaux'
 
 /* TP2.1 : solidification du cyclohexane */
 const CYC=(pur,t)=>{if(pur){if(t<150)return 6.5+13.5*Math.exp(-t/55);if(t<570)return 6.5;return 6.5-8*(1-Math.exp(-(t-570)/200))}return 5.0+15*Math.exp(-t/60)-1.6*(t/600)*(t>120?1:t/120)};
-ADD('solidif','Solidification du cyclohexane',{title:'Tracer une courbe de solidification',kick:'Paillasse virtuelle · bain de glace et thermomètre',
-views:[{id:'graph',t:()=>'📈 θ = f(t)',empty:'Note au moins 3 relevés.',draw:(S)=>S.pts.length<3?'':plot(80,40,470,300,[0,900],[-4,22],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'t (s)','θ (°C)',{tx:[0,150,300,450,600,750,900],ty:[-4,0,4,8,12,16,20]}).svg}],
+ADD('solidif','Solidification du cyclohexane',{title:'Tracer une courbe de solidification',kick:'Paillasse virtuelle : bain de glace et thermomètre',
+views:[{id:'graph',t:()=>'θ = f(t)',empty:'Note au moins 3 relevés.',draw:(S)=>S.pts.length<3?'':plot(80,40,470,300,[0,900],[-4,22],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'t (s)','θ (°C)',{tx:[0,150,300,450,600,750,900],ty:[-4,0,4,8,12,16,20]}).svg}],
 mission(){return{pur:Math.random()<.6}},init(){return{t:0,pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un tube contient du cyclohexane, peut-être mélangé à une autre espèce. Plonge-le dans un bain eau-glace et relève sa température toutes les 30 s pendant au moins 12 min.</p><p>Trace la courbe θ = f(t) puis réponds : l’échantillon est-il un <b>corps pur</b> ? Si oui, donne sa température de solidification.</p><p class="small">Donnée : le cyclohexane pur se solidifie à 6,5 °C.</p>`,
 objs(){return[]},
@@ -38,7 +38,7 @@ demo:[...Array(6).fill(['a','w4']),['i','tf','6,5'],['f',(S,M,B)=>B.act(M.pur?'p
 
 /* TP2.2 : chromatographie sur couche mince */
 const SP=[['A',.72],['B',.45],['C',.2]];
-ADD('ccm','Réaliser une CCM',{title:'Réaliser une chromatographie sur couche mince',kick:'Paillasse virtuelle · plaque, cuve et éluant',
+ADD('ccm','Réaliser une CCM',{title:'Réaliser une chromatographie sur couche mince',kick:'Paillasse virtuelle : plaque, cuve et éluant',
 mission(){const m=PICK([[0,1],[0,2],[1,2],[0,1,2],[1]]);return{m}},init(){return{step:0,front:0,ans:null,rf:null}},
 missionHTML:M=>`<p><b>Mission :</b> un colorant M est-il un mélange ? Réalise la CCM de M et des espèces pures A, B et C, puis conclus.</p><p>Étapes : trace la ligne de dépôt, dépose les échantillons, place la plaque dans la cuve, sors-la au bon moment, puis révèle et lis le chromatogramme.</p>`,
 objs(){return[]},
@@ -61,7 +61,7 @@ demo:[['a','ligne'],['a','dep'],['a','cuve'],['a','att'],['a','att'],['a','att']
 
 /* TP3 : distillation du vin */
 const DIS=(m,f)=>m<4?20+m*14:m<12?78.5+(m-4)*.25:Math.min(100,80+(m-12)*6.5);
-ADD('distill','Distiller le vin',{title:'Extraire l’éthanol du vin par distillation',kick:'Paillasse virtuelle · montage de distillation',
+ADD('distill','Distiller le vin',{title:'Extraire l’éthanol du vin par distillation',kick:'Paillasse virtuelle : montage de distillation',
 mission(){return{}},init(){return{set:{},m:0,fr:[0,0,0],eth:[0,0,0],cur:0,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> monte la distillation, chauffe le vin et récupère l’éthanol dans un bécher séparé. Relève la température en tête de colonne pour savoir quand changer de bécher.</p><p class="small">Données : θ<sub>éb</sub>(éthanol) = 78 °C ; θ<sub>éb</sub>(eau) = 100 °C.</p>`,
 objs(){return[]},

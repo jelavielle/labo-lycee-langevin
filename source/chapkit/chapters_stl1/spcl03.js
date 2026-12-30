@@ -41,10 +41,10 @@ const EXO={vars:()=>({a:Math.floor(Math.random()*ALC.length),t:Math.floor(Math.r
  {title:'La classe de l’alcool',kind:'choice',html:v=>`<p>Alcool : <b>${ALC[v.a][0]}</b>, ${ALC[v.a][1]}.</p>`,q:'Quelle est sa classe ?',opts:['primaire','secondaire','tertiaire'],a:v=>ALC[v.a][2],hints:['Compte les atomes de carbone liés au carbone qui porte OH.'],frame:alcools},
  {title:'Son oxydation ménagée',kind:'choice',html:v=>`<p>On oxyde le ${ALC[v.a][0]} par un défaut de permanganate en milieu acide.</p>`,q:'Quel produit obtient-on ?',opts:['un aldéhyde','une cétone','pas de réaction'],a:v=>ALC[v.a][2],hints:['Primaire → aldéhyde ; secondaire → cétone ; tertiaire → rien.'],frame:alcools},
  {title:'Le catalyseur',kind:'choice',html:'<p>L’hydrogénation se fait en présence de nickel.</p>',q:'Le nickel…',opts:['accélère la réaction sans être consommé','est un réactif consommé','déplace l’équilibre'],a:0,hints:['Définition d’un catalyseur.'],frame:hydro},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître substitution, addition, élimination.</li><li>Prévoir l’oxydation ménagée d’un alcool.</li></ul></div><p>Dans <b>Manipuler</b>, identifie la classe d’un alcool inconnu.</p>`,frame:alcools}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître substitution, addition, élimination.</li><li>Prévoir l’oxydation ménagée d’un alcool.</li></ul></div><p>Dans <b>Manipuler</b>, identifie la classe d’un alcool inconnu.</p>`,frame:alcools}]};
 
-/* paillasse : identifier la classe d'un alcool */
-const DEF={title:'Identifier la classe d’un alcool',kick:'Paillasse virtuelle · tests',
+/* paillasse : identifier la classe d’un alcool */
+const DEF={title:'Identifier la classe d’un alcool',kick:'Paillasse virtuelle : tests',
 mission(){return{a:PICK(ALC)}},
 init(){return{t:{k:0,d:0,f:0},ans:null,warm:0}},
 missionHTML:M=>`<p><b>Mission :</b> le flacon X contient un alcool inconnu. Réalise les tests, puis donne sa classe.</p><ul><li>Tube 1 : permanganate de potassium acidifié (violet).</li><li>Tube 2 : test à la 2,4-DNPH sur le produit d’oxydation (précipité jaune-orangé si aldéhyde ou cétone).</li><li>Tube 3 : liqueur de Fehling, chauffée (précipité rouge brique si aldéhyde).</li></ul>`,
@@ -67,9 +67,9 @@ demo:[['a','k'],['a','d'],['a','f'],['t',2.2],['f',(S,M,B)=>B.act('c'+M.a[2])]]}
 window.CHAP={num:3,level:'stl1',fam:'spcl',drill:'stl1-spcl3',chip:'3',theme:'matiere',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Réactions de synthèse',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
-{/* paillasse ajoutée : rendement d'une synthèse */
+{/* paillasse ajoutée : rendement d’une synthèse */
 //@include tpkit.js
 //@include tpshared.js
 ADD('rendement','Rendement d’une synthèse',DR);

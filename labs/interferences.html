@@ -3,9 +3,9 @@
 <title>Interférences, fentes d’Young</title><link href="../assets/fonts.css" rel="stylesheet"><style>/*
 VOICE: cahier de TP sobre, précis, lisible par un élève de terminale
 IDEA: une paillasse de labo — montage + oscilloscope + multimètre, comme en TP 18
-PICTURE: le circuit vivant (électrons, charges sur les armatures) et l'écran d'oscilloscope
+PICTURE: le circuit vivant (électrons, charges sur les armatures) et l’écran d’oscilloscope
 COLOUR and TYPE: noir et blanc strict, gris pour les repères ; Atkinson Hyperlegible
-LAYOUT: poste de labo en premier écran, puis l'idée, les défis, le compte rendu
+LAYOUT: poste de labo en premier écran, puis l’idée, les défis, le compte rendu
 */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#ececec);--mut:light-dark(#555,#a8a8a8);--line:light-dark(#c8c8c8,#3a3a3a);--soft:light-dark(#f2f2f2,#1d1d1d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -345,7 +345,7 @@ ${[['crObj','Objectif',C.cr.obj],['crProt','Protocole',C.cr.prot],['crExp','Expl
   for(const b of document.querySelectorAll('[data-chk]'))b.onclick=()=>{const i=+b.dataset.chk,d=D[i],fb=$('#fb'+i);let ok=false,msg='';
     if(d.ch){const r=document.querySelector(`input[name=r${i}]:checked`);if(!r){fb.textContent='Choisis une réponse.';return}ok=+r.value===d.a;msg=ok?(d.ok||'Exact !'):(d.ko||'Non, relis le coup de pouce.')}
     else{const v=num($('#in'+i).value);if(!isFinite(v)){fb.textContent='Écris un nombre (virgule acceptée).';return}const e=(v-d.a)/d.a;ok=Math.abs(e)<=d.tol;
-      msg=ok?'Bravo ! Valeur attendue : '+sig(d.a,3)+' '+d.u+'.'+(d.ok?' '+d.ok:''):'Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+' ('+fr(Math.abs(e)*100,0)+' % d’écart).'}
+      msg=ok?'C’est bon. Valeur attendue : '+sig(d.a,3)+' '+d.u+'.'+(d.ok?' '+d.ok:''):'Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+' ('+fr(Math.abs(e)*100,0)+' % d’écart).'}
     fb.textContent=msg;$('#df'+i).classList.toggle('ok',ok);if(ok){solved[i]=1;st.set('defis',solved)}score()};score();
 
   /* compte rendu */
@@ -370,7 +370,7 @@ Object.assign(window.Lab,{fr,sig,sci,esc,linfit,num});
 </script>
 <script>{
 const Chem={};
-/* pH d'un mélange acide HA (Ca, Va, pKa) + soude (Cb, Vb) + eau Vw — volumes en mL */
+/* pH d’un mélange acide HA (Ca, Va, pKa) + soude (Cb, Vb) + eau Vw — volumes en mL */
 Chem.pH=function({Ca,Va,pKa,Cb,Vb,Vw=0}){const V=Va+Vb+Vw,ca=Ca*Va/V,cb=Cb*Vb/V,Ka=10**-pKa,Kw=1e-14;
   const f=h=>cb+h-Kw/h-ca*Ka/(Ka+h);let lo=-14,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2;f(10**m)>0?hi=m:lo=m}return-(lo+hi)/2};
 Chem.noise=(s)=>s*(Math.random()+Math.random()+Math.random()-1.5)*1.15;
@@ -423,7 +423,7 @@ ${probe?`<path d="M268 330V130" class="w" style="stroke-width:7;stroke-linecap:b
       if(els.mtr)els.mtr.textContent=S.meter||'—'}};
 };
 
-/* pH d'une solution d'acide (type 'a') ou de base (type 'b') de concentration c, couple de pKa donné ; fort si pKa null */
+/* pH d’une solution d’acide (type 'a') ou de base (type 'b') de concentration c, couple de pKa donné ; fort si pKa null */
 Chem.pHsol=function(c,type,pKa){const Kw=1e-14,Ka=pKa==null?(type==='a'?1e4:1e-18):10**-pKa;
   const f=type==='a'?h=>h-Kw/h-c*Ka/(Ka+h):h=>h+c*h/(h+Ka)-Kw/h;let lo=-15,hi=1;for(let i=0;i<70;i++){const m=(lo+hi)/2;f(10**m)>0?hi=m:lo=m}return-(lo+hi)/2};
 Chem.F=96500;
@@ -719,7 +719,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -837,7 +837,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -888,11 +888,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

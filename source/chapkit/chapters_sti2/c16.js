@@ -1,5 +1,5 @@
 {
-/* Terminale STI2D · Chapitre 16 · Transport d'électricité */
+/* Terminale STI2D · Chapitre 16 · Transport d’électricité */
 //@include sti2kit.js
 //@use A chapters_premiere/ch16.js
 function ligne(p){let s=BK.box(30,150,120,70,'centrale','production',C3)+BK.box(450,150,120,70,'ville','consommation',C2);

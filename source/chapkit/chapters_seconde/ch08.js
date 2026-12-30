@@ -2,7 +2,7 @@
 /* Seconde · Chapitre 8 · Le son */
 const {t:T,arrow,bubble,ease,seg,lerp,plot}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
-/* 1. production : haut-parleur et tranches d'air */
+/* 1. production : haut-parleur et tranches d’air */
 function production(p){let s='';const t=p*8;const mem=8*Math.sin(t*8);s+=`<path d="M60 160 L100 160 L140 120 L140 300 L100 260 L60 260 Z" style="fill:#555"/><path d="M140 ${120} Q${150+mem} 210 140 300" style="fill:none;stroke:var(--ink);stroke-width:4"/>`;
   for(let i=0;i<34;i++)for(let j=0;j<7;j++){const x0=160+i*12;const dx=9*Math.sin(t*8-i*.6);s+=`<circle cx="${x0+dx}" cy="${135+j*25}" r="2.6" style="fill:var(--acc)"/>`}
   if(p>.4)s+=T(350,60,'la membrane vibre : compressions et dilatations de l’air',{s:15,b:1,c:'var(--acc-ink)'});if(p>.75)s+=T(350,350,'une onde sonore transporte de l’énergie, pas de matière',{s:14,b:1});return s}
@@ -41,11 +41,11 @@ const EXO={kick:'Exercice',vars:()=>({div:PICK([2,2.5,4,5]),sens:PICK([.5,1,.2])
  {title:'Fréquence',kind:'num',html:v=>`<p>T = ${fr(v.div*v.sens,2)} ms.</p>`,q:'Calcule la fréquence.',u:'Hz',a:v=>1000/(v.div*v.sens),tol:.01,hints:['f = 1 / T, avec T en secondes.'],frame:(p,c,v)=>oscillo(1,1/(v.div*v.sens*1e-3),v.sens)},
  {title:'Audible ?',kind:'choice',html:v=>`<p>Fréquence trouvée : ${fr(1000/(v.div*v.sens),0)} Hz.</p>`,q:'Ce son est-il audible par l’être humain ?',opts:['oui','non : infrason','non : ultrason'],a:0,hints:['Domaine audible : 20 Hz à 20 kHz.'],frame:timbre},
  {title:'Risque auditif',kind:'choice',html:v=>`<p>Un sonomètre indique ${v.L} dB.</p>`,q:'Une exposition prolongée est-elle dangereuse ?',opts:['oui','non'],a:v=>v.L>=85?0:1,hints:['Seuil de danger : 85 dB.'],frame:niveau},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Expliquer la production et la propagation d’un son.</li><li>Mesurer une période et calculer une fréquence.</li><li>Relier hauteur, timbre, niveau sonore.</li></ul></div><p>Dans <b>Manipuler</b>, identifie la note jouée par un diapason.</p>`,frame:niveau}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Expliquer la production et la propagation d’un son.</li><li>Mesurer une période et calculer une fréquence.</li><li>Relier hauteur, timbre, niveau sonore.</li></ul></div><p>Dans <b>Manipuler</b>, identifie la note jouée par un diapason.</p>`,frame:niveau}]};
 
 /* paillasse : oscilloscope et note */
 const NOTES=[['do₄',262],['mi₄',330],['sol₄',392],['la₃',220],['la₄',440],['do₅',523]];
-const DEF={title:'Identifier une note à l’oscilloscope',kick:'Paillasse virtuelle · oscilloscope',
+const DEF={title:'Identifier une note à l’oscilloscope',kick:'Paillasse virtuelle : oscilloscope',
 mission(){return{N:PICK(NOTES)}},
 init(){return{sens:2,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un micro capte la note jouée par un instrument. Règle le <b>balayage</b> de l’oscilloscope pour bien voir plusieurs motifs, mesure la période T, calcule la fréquence f et identifie la note.</p><table class="t">${NOTES.map(n=>`<tr><td>${n[0]}</td><td>${n[1]} Hz</td></tr>`).join('')}</table>`,
@@ -62,5 +62,5 @@ demo:[['a','s1'],['i','T',(S,M)=>fr(1000/M.N[1],3)],['i','f',(S,M)=>String(M.N[1
 window.CHAP={num:8,level:'seconde',chip:'8',theme:'ondes',themeName:'Seconde · Ondes et signaux',title:'Le son',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

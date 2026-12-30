@@ -19,7 +19,7 @@ const SL_C=[
  {title:'Le temps caractéristique τ = RC',dur:7,html:`<p class="f">τ = R × C</p><p>À t = τ, u<sub>C</sub> atteint 63 % de E. Au-delà de 5τ, le condensateur est chargé. La tangente à l’origine coupe l’asymptote en t = τ.</p>`,frame:tau},
  {title:'La décharge',dur:7,html:`<p>Sans générateur, le condensateur se décharge dans R : u<sub>C</sub>(t) = E e<sup>−t/τ</sup>. Le courant change de sens.</p>`,frame:p=>circuit(p,'decharge')}];
 function acq(t){const ph=Math.min(2,Math.floor(t)),f=Math.min(1,t-ph);let s=circuit(ph===0?0:ph===1?f:1,'charge');
-  s+=`<rect x="460" y="40" width="120" height="70" rx="10" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/>`+T(520,70,'carte',{b:1,s:13})+T(520,90,"d'acquisition",{b:1,s:13})+`<path d="M440 200C500 200 520 150 520 110" style="fill:none;stroke:var(--mut);stroke-width:2"/>`;
+  s+=`<rect x="460" y="40" width="120" height="70" rx="10" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/>`+T(520,70,'carte',{b:1,s:13})+T(520,90,"d’acquisition",{b:1,s:13})+`<path d="M440 200C500 200 520 150 520 110" style="fill:none;stroke:var(--mut);stroke-width:2"/>`;
   if(ph===0)s+=bubble(110,350,300,'voie de mesure sur u_C, durée adaptée à τ');if(ph===1)s+=bubble(110,350,300,'fermer l’interrupteur : t = 0');if(ph===2)s+=bubble(110,350,300,'lire τ à 63 % ou par la tangente');return s}
 const SL_A=[
  {title:'Brancher l’acquisition',dur:4,html:`<p>On mesure u<sub>C</sub> avec une carte d’acquisition (ou un oscilloscope). La durée d’enregistrement doit couvrir environ 5τ.</p>`,frame:p=>acq(p)},
@@ -32,7 +32,7 @@ const EXO={kick:'Exercice guidé',vars:()=>({R:PICK([1,2.2,4.7,10,22,47]),C:PICK
  {title:'L’intensité initiale',kind:'num',html:`<p>À t = 0, u<sub>C</sub> = 0 : toute la tension E est aux bornes de R.</p>`,q:v=>`Calcule i(0) (en mA) avec E = ${fr(v.E,1)} V et R = ${fr(v.R,1)} kΩ.`,u:'mA',a:v=>v.E/v.R,tol:.01,hints:['i(0) = E / R.'],frame:p=>circuit(.05,'charge')},
  {title:'Un condensateur inconnu',kind:'num',html:v=>`<p>Avec R = ${fr(v.R2,1)} kΩ, on mesure τ = ${fr(v.t2,2)} s.</p>`,q:'Quelle est la capacité C (en µF) ?',u:'µF',a:v=>v.t2/(v.R2*1e3)*1e6,tol:.02,hints:['C = τ / R.'],frame:(p,c,v)=>tau(p,v.E,!!p)},
  {title:'La décharge',kind:'choice',html:`<p>On décharge le condensateur dans la résistance.</p>`,q:'Pendant la décharge, le courant…',opts:['circule dans le même sens que pendant la charge','circule en sens inverse et décroît exponentiellement','est constant'],a:1,frame:p=>circuit(.3,'decharge')},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier q, C, u<sub>C</sub> et i.</li><li>Établir et résoudre l’équation de charge.</li><li>Calculer et mesurer τ = RC.</li><li>Décrire la décharge.</li></ul></div>`,frame:(p,c,v)=>tau(p,v.E,!!p)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier q, C, u<sub>C</sub> et i.</li><li>Établir et résoudre l’équation de charge.</li><li>Calculer et mesurer τ = RC.</li><li>Décrire la décharge.</li></ul></div>`,frame:(p,c,v)=>tau(p,v.E,!!p)}]};
 window.CHAP={num:14,theme:'ondes',themeName:'Ondes et signaux',title:'Dynamique d’un système électrique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'acq',label:'Enregistrer une charge',type:'slides',kick:'Animation',slides:SL_A},

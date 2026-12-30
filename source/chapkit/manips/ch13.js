@@ -1,6 +1,6 @@
-{/* Paillasse ch13 : capacité thermique massique de l'eau par chauffage électrique */
+{/* Paillasse ch13 : capacité thermique massique de l’eau par chauffage électrique */
 const {t:T,beaker,meter}=G;const CAL=150,CE=4180;
-const DEF={views:[{id:'graph',t:S=>'📈 θ = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Allume le chauffage et relève la température pour tracer θ(t).',draw:(S,M)=>{if(S.pts.length<2)return '';const y0=Math.floor(M.th0)-1,ymx=Math.max(Math.floor(M.th0)+12,Math.ceil(Math.max(...S.pts.map(p=>p[1])))+2),ty=[];for(let v=Math.ceil(y0/2)*2;v<=ymx;v+=2)ty.push(v);return G.plot(80,40,470,310,[0,10],[y0,ymx],[{pts:S.pts,dots:1}],'t (min)','θ (°C)',{tx:[0,2,4,6,8,10],ty}).svg.replace(/r="6"/g,'r="4.5"')}}],title:'Mesurer la capacité thermique de l’eau',kick:'Paillasse virtuelle · calorimétrie',
+const DEF={views:[{id:'graph',t:S=>'θ = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Allume le chauffage et relève la température pour tracer θ(t).',draw:(S,M)=>{if(S.pts.length<2)return '';const y0=Math.floor(M.th0)-1,ymx=Math.max(Math.floor(M.th0)+12,Math.ceil(Math.max(...S.pts.map(p=>p[1])))+2),ty=[];for(let v=Math.ceil(y0/2)*2;v<=ymx;v+=2)ty.push(v);return G.plot(80,40,470,310,[0,10],[y0,ymx],[{pts:S.pts,dots:1}],'t (min)','θ (°C)',{tx:[0,2,4,6,8,10],ty}).svg.replace(/r="6"/g,'r="4.5"')}}],title:'Mesurer la capacité thermique de l’eau',kick:'Paillasse virtuelle : calorimétrie',
 mission(){return{U:12.0,I:+(3.6+Math.random()*1.2).toFixed(2),th0:+(17+Math.random()*4).toFixed(1)}},
 init(M){return{calo:'bench',onBal:false,tare:false,m:0,lid:false,therm:false,res:false,gen:false,t:0,th:M.th0,stir:0,pts:[],ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> mesure la <b>capacité thermique massique c de l’eau</b>. Pèse environ 300 g d’eau dans le vase du calorimètre (C<sub>cal</sub> = ${CAL} J/K), chauffe-la avec la résistance (U = ${E_(M.U)} V, I = ${E_(M.I)} A) et relève θ toutes les minutes.</p>`,
@@ -33,7 +33,7 @@ act(a,S,M,E){if(a==='endPour'){S.pour=false;return E.say('Masse d’eau : '+E.fr
   if(a==='stir'){S.stir=S.t;return E.say('Eau agitée : la température est homogène.')}
   if(a==='note'){if(!S.gen&&!S.pts.length)return E.say('Lance d’abord le chauffage.');if(S.t-S.stir>1.2&&!E.has('agit'))E.err('Agite avant chaque lecture : sinon l’eau chaude reste en haut.','agit');const t=Math.round(S.t*2)/2;if(S.pts.some(p=>p[0]===t))return E.say('Attends la minute suivante.');S.pts.push([t,+S.th.toFixed(1)]);return E.say('t = '+E.fr(t,1)+' min : θ = '+E.fr(S.th,1)+' °C.')}
   if(a==='check'){const v=E.inp('c');S.ans=v;const n=S.pts.length,mx=S.pts.reduce((a,p)=>a+p[0],0)/n,my=S.pts.reduce((a,p)=>a+p[1],0)/n;const sl=S.pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/S.pts.reduce((a,p)=>a+(p[0]-mx)**2,0)/60;S.cm=(M.U*M.I/sl-CAL)/(S.m/1000);
-    return E.cmp(v,S.cm,Math.abs(v-S.cm)/S.cm<.05)&&E.cmp(v,CE,Math.abs(v-CE)/CE<.12)?E.ok('Bravo : P = (m c + C_cal) × dθ/dt donne c ≈ '+E.fr(S.cm,0)+' J·kg⁻¹·K⁻¹.'):E.err('Bilan : U I = (m c + C_cal) × (pente de θ(t) en K/s). Attention : m en kg, pente en °C par seconde.','c')}},
+    return E.cmp(v,S.cm,Math.abs(v-S.cm)/S.cm<.05)&&E.cmp(v,CE,Math.abs(v-CE)/CE<.12)?E.ok('Exact : P = (m c + C_cal) × dθ/dt donne c ≈ '+E.fr(S.cm,0)+' J·kg⁻¹·K⁻¹.'):E.err('Bilan : U I = (m c + C_cal) × (pente de θ(t) en K/s). Attention : m en kg, pente en °C par seconde.','c')}},
 tick(dt,S,M,E){let ch=false;if(S.hold==='pour'){S.m+=dt*60;ch=true;if(S.m>420){S.hold=null;E.say('Le vase est presque plein : arrête.')}}
   if(S.gen&&S.calo==='env'){const P=M.U*M.I,mc=S.m/1000*CE+CAL;S.t+=dt*.8;const dT=P*60*dt*.8/mc;const loss=S.lid?0:.0016*(S.th-20)*60*dt*.8;S.thTrue=(S.thTrue||S.th)+dT-loss;const strat=Math.min(1.2,(S.t-S.stir))*.6;S.th=S.thTrue+(S.t-S.stir>1?strat:0);ch=true}
   else if(S.thTrue&&!S.gen){S.th=S.thTrue}return ch},
@@ -44,5 +44,5 @@ bilan(S,M,E){return{items:[[S.tare&&!E.has('tare'),'Balance tarée avec le vase 
 demo:[['c','calo'],['c','bala'],['c','bala'],['c','eau'],['c','calo'],['h','pour',8,(S)=>S.m>=300],['a','endPour'],['c','calo'],['c','env'],['c','lid'],['c','env'],['c','thm'],['c','env'],['c','res'],['c','env'],['a','gen'],
   ['f',(S,M,B)=>{for(let k=1;k<=8;k++){while(S.t<k){B.tick(.05)}B.act('stir');B.act('note')}B.act('gen')}],['i','c',(S,M)=>{const n=S.pts.length,mx=S.pts.reduce((a,p)=>a+p[0],0)/n,my=S.pts.reduce((a,p)=>a+p[1],0)/n;const sl=S.pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/S.pts.reduce((a,p)=>a+(p[0]-mx)**2,0)/60;return String(Math.round((M.U*M.I/sl-CAL)/(S.m/1000)))}],['a','check']]};
 function E_(x){return String(x).replace('.',',')}
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }

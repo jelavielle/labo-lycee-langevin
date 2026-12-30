@@ -1,7 +1,7 @@
-{/* Première ch07 : polarité, déviation d'un filet de liquide (TP 9) */
+{/* Première ch07 : polarité, déviation d’un filet de liquide (TP 9) */
 //@include tpkit.js
 const LQ=[['eau',1],['éthanol',1],['cyclohexane',0],['propanone',1],['heptane',0]];
-ADD('filet','Polarité d’un liquide',{title:'Un filet de liquide est-il dévié par une règle chargée ?',kick:'Paillasse virtuelle · burette et règle électrisée',
+ADD('filet','Polarité d’un liquide',{title:'Un filet de liquide est-il dévié par une règle chargée ?',kick:'Paillasse virtuelle : burette et règle électrisée',
 mission(){return{ord:SHUF([0,1,2,3,4]).slice(0,4)}},init(){return{k:0,ch:false,seen:false,ans:[]}},
 missionHTML:()=>`<p><b>Mission :</b> électrise une règle en la frottant, approche-la d’un mince filet de liquide qui coule d’une burette. Si le filet est dévié, les molécules sont polaires. Teste quatre liquides et conclus.</p>`,
 objs(){return[]},

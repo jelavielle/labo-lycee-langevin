@@ -1,5 +1,5 @@
 {
-/* BTS Ciel · Chapitre 7 · Transmittance isochrone (fonction de transfert) d'un système linéaire (plan C7 de Dje) */
+/* BTS Ciel · Chapitre 7 · Transmittance isochrone (fonction de transfert) d’un système linéaire (plan C7 de Dje) */
 //@include btskit.js
 //@use G3 chapters_bts_src/sig03.js
 const D=MG.D,box=MG.box;const rcF=STL.sl(G3,'cours',2)[0].frame;
@@ -29,11 +29,11 @@ const EXO={vars:()=>({R:PICK([1,2.2,4.7,10]),C:PICK([10,22,47,100]),T0:PICK([.5,
  {title:'Valeur à la coupure',kind:'num',html:v=>`<p>Un passe-bas a T₀ = ${fr(v.T0,1)}.</p>`,q:'T à la fréquence de coupure ?',a:v=>v.T0/Math.SQRT2,tol:.01,hints:['T(f_C) = T₀ / √2.'],frame:p=>courbe(1,'pb1',.707,{cut:[1]})},
  {title:'Facteur de qualité',kind:'num',html:v=>`<p>Un passe-bande a f₀ = ${v.f0} kHz et une bande passante Δf = ${fr(v.df,1)} kHz.</p>`,q:'Q ?',a:v=>v.f0/v.df,tol:.01,hints:['Q = f₀ / Δf.'],frame:p=>bande(1)},
  {title:'Ordre et nature',kind:'choice',html:`<p>T(jω) = jRCω ÷ (1 + jRCω).</p>`,q:'Ce système est :',opts:['un passe-haut d’ordre 1','un passe-bas d’ordre 1','un passe-bande d’ordre 2','un passe-haut d’ordre 2'],a:0,why:[,'En BF, T → 0.','Le dénominateur est de degré 1.','Le dénominateur est de degré 1.'],hints:['Limites en ω → 0 et ω → ∞ ; degré du dénominateur.'],frame:p=>courbe(1,'ph1')},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Établir T(jω) par un pont diviseur et l’écrire sous forme canonique.</li><li>Trouver la nature et l’ordre d’un filtre.</li><li>Lire T₀, f<sub>C</sub>, f₀ et Q sur une courbe T(f).</li></ul></div>`,frame:reso}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Établir T(jω) par un pont diviseur et l’écrire sous forme canonique.</li><li>Trouver la nature et l’ordre d’un filtre.</li><li>Lire T₀, f<sub>C</sub>, f₀ et Q sur une courbe T(f).</li></ul></div>`,frame:reso}]};
 
 /* paillasse : RLC passe-bande, relevé de T(f) */
 const FQ=[.2,.4,.6,.7,.8,.85,.9,.95,1,1.05,1.1,1.15,1.2,1.3,1.5,2,3,5];
-const DEF2={title:'Caractériser un filtre passe-bande RLC',kick:'Paillasse virtuelle · GBF, oscilloscope, courbe T(f)',
+const DEF2={title:'Caractériser un filtre passe-bande RLC',kick:'Paillasse virtuelle : GBF, oscilloscope, courbe T(f)',
 mission(){for(;;){const C=PICK([10,22,47,100])*1e-9,L=PICK([10,22,47])*1e-3,R=PICK([100,220,330,470,680]),Q=Math.sqrt(L/C)/R;if(Q>=1&&Q<=5)return{C,L,R,f0:1/(2*Math.PI*Math.sqrt(L*C)),Q}}},
 objs(){return[]},
 init(){return{k:8,pts:[],ans:{}}},
@@ -53,5 +53,5 @@ window.CHAP={num:7,level:'bts',drill:'bts-c07',chip:'7',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'q',label:'Le facteur de qualité',type:'slides',kick:'Animation',slides:[1,3,8].map(Q=>({title:'Passe-bande, Q = '+Q,dur:7,html:'<p>Plus Q est grand, plus la bande passante est étroite.</p>',frame:p=>bande(p,Q)})).concat([{title:'Résonance d’un passe-bas d’ordre 2',dur:9,html:'<p>Courbes pour plusieurs valeurs de Q.</p>',frame:reso}])},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler : passe-bande RLC 🖐',type:'manip',def:DEF2}]};
+ {id:'paillasse',label:'Manipuler : passe-bande RLC',type:'manip',def:DEF2}]};
 }

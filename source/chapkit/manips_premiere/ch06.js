@@ -1,7 +1,7 @@
 {/* Première ch06 : TP 8 du professeur, relation de conjugaison */
 //@include tpkit.js
-ADD('conjugaison','Relation de conjugaison',{title:'Vérifier la relation de conjugaison',kick:'Paillasse virtuelle · banc d’optique',
-views:[{id:'graph',t:()=>'📈 1/OA′ = f(1/OA)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[-6,0],[0,12],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'1/OA (m⁻¹)','1/OA′ (m⁻¹)',{tx:[-6,-5,-4,-3,-2,-1,0],ty:[0,2,4,6,8,10,12]}).svg}],
+ADD('conjugaison','Relation de conjugaison',{title:'Vérifier la relation de conjugaison',kick:'Paillasse virtuelle : banc d’optique',
+views:[{id:'graph',t:()=>'1/OA′ = f(1/OA)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[-6,0],[0,12],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'1/OA (m⁻¹)','1/OA′ (m⁻¹)',{tx:[-6,-5,-4,-3,-2,-1,0],ty:[0,2,4,6,8,10,12]}).svg}],
 mission(){return{f:PICK([.1,.125,.15])}},init(){return{OA:-.3,E:.3,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> place l’objet à différentes distances OA de la lentille, cherche l’image nette sur l’écran et relève OA′. Trace 1/OA′ = f(1/OA) : la relation de conjugaison prévoit une droite de pente 1. Déduis-en la vergence C = 1/f′ de la lentille.</p>`,
 objs(){return[]},

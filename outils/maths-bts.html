@@ -310,7 +310,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -518,7 +518,7 @@ window.GESTES={diss,bur,bench,balance,coupelle,funnel};
 }
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -559,7 +559,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -681,7 +681,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -700,7 +700,7 @@ window.Chap=function(CH){
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
     function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
-    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Oui, c’est juste.',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
@@ -808,7 +808,7 @@ const MES=[
  {title:'Écrire un résultat',dur:10,html:`<p>Un résultat s’écrit avec une unité et un nombre raisonnable de chiffres significatifs : autant que la donnée la moins précise.</p><p>On le compare à une valeur de référence avec l’<b>écart relatif</b>.</p>`,frame:D([{p:['g_{mesuré} = 9,82 N/kg ; g_{réf} = 9,81 N/kg']},{p:['écart relatif = ',{f:['|9,82 − 9,81|','9,81']}]},{p:[box('= 0,1 %',A)],n:'très faible : mesure en accord'}],{fs:22,x:40})}];
 
 /* exercices */
-const EXO={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',vars:()=>({m:rnd(5,40,0),V:pick([10,20,25,40,50]),V2:pick([15,30,60,80]),kmh:pick([36,54,72,90,108]),mL:pick([25,50,125,250,750]),T:pick([2,2.5,4,5,8]),R:pick([47,100,220]),U:rnd(1,12,1),i1:pick([20,30,40,50]),pref:pick([['5,0 km','m',5000],['250 mg','g',.25],['40 ms','s',.04],['3,2 µm','m',3.2e-6]])}),stages:[
+const EXO={id:'exercice',label:'Exercices',type:'exo',kick:'Entraînement',vars:()=>({m:rnd(5,40,0),V:pick([10,20,25,40,50]),V2:pick([15,30,60,80]),kmh:pick([36,54,72,90,108]),mL:pick([25,50,125,250,750]),T:pick([2,2.5,4,5,8]),R:pick([47,100,220]),U:rnd(1,12,1),i1:pick([20,30,40,50]),pref:pick([['5,0 km','m',5000],['250 mg','g',.25],['40 ms','s',.04],['3,2 µm','m',3.2e-6]])}),stages:[
  {title:'Produit en croix',kind:'num',html:v=>`<p>${v.V} mL d’un liquide ont une masse de ${v.m} g.</p>`,q:v=>`Masse de ${v.V2} mL du même liquide ?`,u:'g',a:v=>v.m*v.V2/v.V,tol:.02,hints:['m est proportionnelle à V.','m = '+'(masse connue × nouveau volume) ÷ volume connu.'],frame:gCroix},
  {title:'Convertir une vitesse',kind:'num',html:v=>`<p>v = ${v.kmh} km/h.</p>`,q:'Convertis en m/s.',u:'m/s',a:v=>v.kmh/3.6,tol:.01,hints:['÷ 3,6.'],frame:CONV[2].frame},
  {title:'Convertir un volume',kind:'num',html:v=>`<p>V = ${v.mL} mL.</p>`,q:'En litres ?',u:'L',a:v=>v.mL/1000,tol:.01,hints:['1 L = 1 000 mL.'],frame:CONV[1].frame},
@@ -816,7 +816,7 @@ const EXO={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',
  {title:'Fréquence',kind:'num',html:v=>`<p>T = ${fr(v.T,1)} ms.</p>`,q:'f en Hz ?',u:'Hz',a:v=>1000/v.T,tol:.01,hints:['T en secondes d’abord : T = '+'… × 10⁻³ s.','f = 1 / T.'],frame:CONV[2].frame},
  {title:'Isoler I',kind:'num',html:v=>`<p>U = ${fr(v.U,1)} V ; R = ${v.R} Ω. On sait que U = R × I.</p>`,q:'Calcule I en mA.',u:'mA',a:v=>v.U/v.R*1000,tol:.02,hints:['I = U ÷ R, en A, puis × 1 000 pour les mA.'],frame:ISO[1].frame},
  {title:'Arcsinus',kind:'num',html:v=>`<p>1,00 × sin ${v.i1}° = 1,33 × sin i₂.</p>`,q:'Calcule i₂.',u:'°',a:v=>Math.asin(Math.sin(v.i1*Math.PI/180)/1.33)*180/Math.PI,tol:.02,hints:['sin i₂ = sin i₁ ÷ 1,33, puis arcsin (mode degrés).'],frame:SIN[1].frame},
- {title:'Bilan',kind:'end',html:`<p>Bravo ! Clique sur « Nouvelles valeurs » pour recommencer.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser la proportionnalité.</li><li>Convertir des unités et manipuler les puissances de 10.</li><li>Isoler une grandeur et utiliser sin et arcsin.</li></ul></div>`,frame:carte}]};
+ {title:'Bilan',kind:'end',html:`<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser la proportionnalité.</li><li>Convertir des unités et manipuler les puissances de 10.</li><li>Isoler une grandeur et utiliser sin et arcsin.</li></ul></div>`,frame:carte}]};
 
 window.CHAP={num:'M',chip:'∫',theme:'maths',level:'seconde',sub:'Seconde · Boîte à outils',title:'Les maths du physicien',tabs:[
  {id:'carte',label:'Quel outil, quel chapitre ?',type:'slides',kick:'Fiche',slides:[{title:'Les outils dont tu as besoin',dur:10,html:`<p>Chaque chapitre de physique-chimie utilise quelques outils mathématiques. Repère ceux de ton chapitre, puis ouvre la fiche correspondante dans les onglets.</p>`,frame:carte}]},
@@ -952,7 +952,7 @@ const MES=[
  {title:'Moyenne, écart-type, incertitude-type',dur:12,html:`<p>Pour n mesures répétées d’une même grandeur :</p><ul><li>meilleure estimation : la <b>moyenne</b> ;</li><li>dispersion : l’<b>écart-type</b> s (calculatrice, tableur) ;</li><li>incertitude-type sur la moyenne : <b>u = s / √n</b>.</li></ul>`,frame:gHist},
  {title:'Écrire et comparer un résultat',dur:11,html:`<p>On écrit : g = 9,82 N/kg avec u(g) = 0,03 N/kg (u avec 1 ou 2 chiffres significatifs).</p><p>Comparaison à une référence : on calcule |x − x<sub>réf</sub>| / u(x). Si ce quotient est inférieur ou égal à 2, le résultat est compatible avec la référence.</p>`,frame:D([{p:['g = 9,82 N/kg ; u(g) = 0,03 N/kg']},{p:[{f:['|9,82 − 9,81|','0,03']},' = 0,33']},{p:[box('0,33 ≤ 2 : compatible',A)]}],{fs:22,x:40})}];
 /* ---------- Exercices ---------- */
-const EXO={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',vars:()=>({F:rnd(20,90,0),al:pick([20,30,40,50,60]),x1:rnd(.5,2,1),x2:rnd(6,9,1),a:rnd(.3,1.5,2),b:rnd(.5,3,1),V:pick([25,50,125,250,500]),S:pick([4,12,25,60]),Ec:rnd(50,900,0),m:pick([.5,1,2,5]),lam:pick([0.5,0.85,1.7,3.4]),fq:pick([100,200,400,680]),nH:pick([1,2,3,5,6]),nO:pick([1,1.5,2,3]),Fc:rnd(1,20,1),k:pick([2,3,4]),n:pick([4,9,10,16,25]),s:rnd(.02,.3,2)}),stages:[
+const EXO={id:'exercice',label:'Exercices',type:'exo',kick:'Entraînement',vars:()=>({F:rnd(20,90,0),al:pick([20,30,40,50,60]),x1:rnd(.5,2,1),x2:rnd(6,9,1),a:rnd(.3,1.5,2),b:rnd(.5,3,1),V:pick([25,50,125,250,500]),S:pick([4,12,25,60]),Ec:rnd(50,900,0),m:pick([.5,1,2,5]),lam:pick([0.5,0.85,1.7,3.4]),fq:pick([100,200,400,680]),nH:pick([1,2,3,5,6]),nO:pick([1,1.5,2,3]),Fc:rnd(1,20,1),k:pick([2,3,4]),n:pick([4,9,10,16,25]),s:rnd(.02,.3,2)}),stages:[
  {title:'Composante horizontale',kind:'num',html:v=>`<p>Une force F = ${v.F} N fait un angle α = ${v.al}° avec l’horizontale.</p>`,q:'Calcule sa composante horizontale F<sub>x</sub>.',u:'N',a:v=>v.F*Math.cos(v.al*Math.PI/180),tol:.02,hints:['F<sub>x</sub> = F cos α (calculatrice en degrés).'],frame:(p,c,v)=>gProj(p?1:.45,60,v.al)},
  {title:'Composante verticale',kind:'num',html:v=>`<p>Même force : F = ${v.F} N, α = ${v.al}°.</p>`,q:'Calcule F<sub>y</sub>.',u:'N',a:v=>v.F*Math.sin(v.al*Math.PI/180),tol:.02,hints:['F<sub>y</sub> = F sin α.'],frame:(p,c,v)=>gProj(p?1:.6,60,v.al)},
  {title:'Coefficient directeur',kind:'num',html:v=>`<p>Une droite passe par les points (${f(v.x1,1)} ; ${f(v.a*v.x1+v.b,2)}) et (${f(v.x2,1)} ; ${f(v.a*v.x2+v.b,2)}).</p>`,q:'Calcule son coefficient directeur.',a:v=>v.a,tol:.02,hints:['a = (y₂ − y₁) / (x₂ − x₁).'],frame:(p,c,v)=>gAff(p?1:.6,Math.min(.9,v.a),v.b)},
@@ -964,7 +964,7 @@ const EXO={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',
  {title:'Réactif limitant',kind:'num',html:v=>`<p>2 H₂ + O₂ → 2 H₂O, avec n(H₂) = ${f(v.nH,1)} mol et n(O₂) = ${f(v.nO,1)} mol.</p>`,q:'Avancement maximal x<sub>max</sub> ?',u:'mol',a:v=>Math.min(v.nH/2,v.nO),tol:.01,hints:['x<sub>max</sub> = le plus petit de n(H₂)/2 et n(O₂)/1.'],frame:p=>PROPO[0].frame(p?1:.4)},
  {title:'Loi en 1/d²',kind:'num',html:v=>`<p>Deux charges s’attirent avec une force F = ${f(v.Fc,1)} N. On multiplie leur distance par ${v.k}.</p>`,q:'Nouvelle valeur de la force ?',u:'N',a:v=>v.Fc/(v.k*v.k),tol:.02,hints:['F est divisée par k².'],frame:gInv},
  {title:'Incertitude-type',kind:'num',html:v=>`<p>n = ${v.n} mesures, écart-type s = ${f(v.s,2)}.</p>`,q:'Incertitude-type u = s / √n ?',a:v=>v.s/Math.sqrt(v.n),tol:.02,hints:['u = s / √n.'],frame:gHist},
- {title:'Bilan',kind:'end',html:`<p>Bravo ! Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Construire somme et différence de vecteurs.</li><li>Projeter un vecteur avec cos et sin.</li><li>Exploiter une droite : pente et ordonnée à l’origine.</li><li>Convertir et isoler une grandeur.</li></ul></div>`,frame:gSomme}]};
+ {title:'Bilan',kind:'end',html:`<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Construire somme et différence de vecteurs.</li><li>Projeter un vecteur avec cos et sin.</li><li>Exploiter une droite : pente et ordonnée à l’origine.</li><li>Convertir et isoler une grandeur.</li></ul></div>`,frame:gSomme}]};
 
 window.CHAP={num:'M',chip:'∫',theme:'maths',level:'premiere',sub:'Première spé · Boîte à outils',title:'Les maths du physicien',tabs:[
  {id:'carte',label:'Quel outil, quel chapitre ?',type:'slides',kick:'Fiche',slides:[{title:'Les outils dont tu as besoin',dur:10,html:`<p>Chaque chapitre de Première utilise quelques outils mathématiques. Repère ceux de ton chapitre, puis ouvre la fiche correspondante.</p>`,frame:carte1}]},
@@ -984,7 +984,7 @@ const PT1=(()=>{const SAVE=window.CHAP;
 {
 const {R,deriv,axes,curve,vec,txt}=MK,{plot}=G;
 const {D,box,fr,A,B,O,gExpLn,gDecay,gCharge,mini,rnd,pick,f,sci}=MG;
-/* tangente mobile : lecture graphique d'une dérivée */
+/* tangente mobile : lecture graphique d’une dérivée */
 function gTan(p){const x=300,y=60,w=270,h=250;let s=axes(x,y,w,h,'t','f(t)');const F=u=>4*Math.exp(-.5*u),X=u=>x+u/6*w,Y=v=>y+h-v/4.4*h;
  s+=curve(x,y,w,h,F,1,A,[0,6],[0,4.4]);const t0=.4+4*p,f0=F(t0),d=-.5*f0;s+=`<line x1="${X(t0-1.5)}" y1="${Y(f0-1.5*d)}" x2="${X(t0+1.5)}" y2="${Y(f0+1.5*d)}" style="stroke:${O};stroke-width:2.5"/><circle cx="${X(t0)}" cy="${Y(f0)}" r="6" style="fill:${O}"/>`;
  return s+R(x+20,y+h+46,`f′(${fr(t0,1)}) = pente = ${fr(d,2)}`,16,O)}
@@ -1024,7 +1024,7 @@ const LIN=[
  {title:'Contre-exemple',dur:7,html:`<p>Pour une loi N = 800 / t (qui décroît aussi), les points ln N ne sont <b>pas alignés</b> : ce n’est pas une exponentielle.</p>`,frame:p=>D([{p:['ln N en fonction de t'],n:''},{p:['courbe ⇒ loi non exponentielle']}],{fs:20,x:24,avoid:[300,0,600,420]})(p)+gNotLin(p)},
  {title:'Autre exemple : la charge RC',dur:13,html:`<p>Pour u = E(1 − e<sup>−t/τ</sup>), on linéarise ln(1 − u/E).</p>`,frame:D([{p:['1 − ',{f:['u','E']},' = e^{−t/τ}'],n:'on isole l’exponentielle'},{p:['ln(1 − ',{f:['u','E']},') = −',{f:['t','τ']}],n:'ln des deux membres'},{p:[box('pente = −1/τ',A)],n:'droite passant par l’origine'}],{fs:22,x:30})},
  {title:'En pratique au tableur ou en Python',dur:8,html:`<p>1. Créer une colonne ln N.<br>2. Tracer ln N en fonction de t.<br>3. Modélisation <b>affine</b> : noter la pente et R².<br>4. Conclure : R² proche de 1 et points alignés ⇒ loi validée.</p>`,frame:p=>gLin(1,2)}];
-const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoires',
+const EXO={id:'exo',label:'Entraîne-toi',type:'exo',kick:'Valeurs aléatoires',
  vars:()=>({tau:rnd(2,9,1),r:pick([.1,.2,.25,.3,.4,.5,.6,.75,.8]),pH:rnd(1.5,11.5,1),A:rnd(2,9,1),k:rnd(.2,1.5,1),t0:rnd(.5,3,1),a:rnd(-6,-1,1),b:rnd(2,9,1),c:rnd(.5,3,1),t1:rnd(.2,1.5,1),va:rnd(1,4,1),vb:rnd(.5,3,1),x0:rnd(1,5,1),t2:rnd(1,4,1),lam:pick([.05,.08,.1,.12,.15,.2,.25,.3]),N0:pick([500,800,1000,2000])}),
  stages:[
  {title:'Isoler t',kind:'num',html:v=>`<p>Résous e<sup>−t/${f(v.tau,1)}</sup> = ${f(v.r,2)} (t en s).</p>`,q:'t = ?',u:'s',a:v=>-v.tau*Math.log(v.r),tol:.02,hints:v=>['Applique ln aux deux membres : −t/'+f(v.tau,1)+' = ln '+f(v.r,2)+'.','t = −'+f(v.tau,1)+' × ln '+f(v.r,2)+'.'],frame:(p,c,v)=>MK.deriv(p?[{p:[`e^{−t/${f(v.tau,1)}} = ${f(v.r,2)}`]},{p:[`−t/${f(v.tau,1)} = ln ${f(v.r,2)}`],n:'ln'},{p:[box(`t = −${f(v.tau,1)} ln ${f(v.r,2)} ≈ ${f(-v.tau*Math.log(v.r),2)} s`,A)]}]:[{p:[`e^{−t/${f(v.tau,1)}} = ${f(v.r,2)}`]},{p:[`−t/${f(v.tau,1)} = ln ${f(v.r,2)}`],n:'ln'},{p:[box(`t = −${f(v.tau,1)} ln ${f(v.r,2)} ≈ ${f(-v.tau*Math.log(v.r),2)} s`,A)]}].slice(0,1),1,{fs:24,x:40})},
@@ -1034,7 +1034,7 @@ const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoi
  {title:'Position par primitive',kind:'num',html:v=>`<p>v(t) = ${f(v.va,1)} t + ${f(v.vb,1)} (m/s) et x(0) = ${f(v.x0,1)} m.</p>`,q:v=>`Que vaut x à t = ${f(v.t2,1)} s ?`,u:'m',a:v=>v.va*v.t2*v.t2/2+v.vb*v.t2+v.x0,tol:.02,hints:v=>['x(t) = '+f(v.va,1)+' t²/2 + '+f(v.vb,1)+' t + C.','C = x(0) = '+f(v.x0,1)+' m.'],frame:(p,c,v)=>MK.deriv(p?[{p:[`x(t) = ${f(v.va/2,2)} t² + ${f(v.vb,1)} t + C`]},{p:[`x(0) = C = ${f(v.x0,1)}`]},{p:[box(`x(t) = ${f(v.va/2,2)} t² + ${f(v.vb,1)} t + ${f(v.x0,1)}`,A)]}]:[{p:[`x(t) = ${f(v.va/2,2)} t² + ${f(v.vb,1)} t + C`]},{p:[`x(0) = C = ${f(v.x0,1)}`]},{p:[box(`x(t) = ${f(v.va/2,2)} t² + ${f(v.vb,1)} t + ${f(v.x0,1)}`,A)]}].slice(0,1),1,{fs:22,x:30})},
  {title:'Linéariser pour trouver λ',kind:'num',html:v=>{const T=[0,2,4,6,8,10];return`<p>Mesures d’activité :</p><table class="mt"><tr><th>t (min)</th>${T.map(t=>`<td>${t}</td>`).join('')}</tr><tr><th>N</th>${T.map(t=>`<td>${Math.round(v.N0*Math.exp(-v.lam*t))}</td>`).join('')}</tr></table><p class="small">Calcule ln N pour deux points éloignés, puis la pente.</p>`},q:'Quelle est la constante λ ?',u:'min⁻¹',a:v=>v.lam,tol:.03,hints:v=>['ln N = −λ t + ln N₀ : la pente de ln N(t) vaut −λ.','λ = (ln N(0) − ln N(10)) / 10.'],frame:(p,c,v)=>{const pts=[0,2,4,6,8,10].map(t=>[t,Math.log(v.N0*Math.exp(-v.lam*t))]);const y0=Math.floor(pts[5][1])-1,y1=Math.ceil(pts[0][1]);return plot(90,40,450,300,[0,10],[y0,y1],[{pts,dots:1,c:B},...(p?[{pts:[pts[0],pts[5]],w:2,c:O}]:[])],'t (min)','ln N',{tx:[0,2,4,6,8,10],ty:Array.from({length:y1-y0+1},(_,i)=>y0+i)}).svg}},
  {title:'Quel graphique tracer ?',kind:'choice',html:`<p>On veut prouver que la tension u<sub>C</sub>(t) lors d’une décharge suit une loi exponentielle.</p>`,q:'Quel tracé permet de le vérifier ?',opts:['u<sub>C</sub> en fonction de t : on regarde si ça descend.','ln u<sub>C</sub> en fonction de t : les points doivent être alignés.','u<sub>C</sub> en fonction de 1/t.','e<sup>u<sub>C</sub></sup> en fonction de t.'],a:1,why:['Beaucoup de courbes descendent : ce n’est pas une preuve.',,'Cela testerait une loi en 1/t.','Ce n’est pas la bonne transformation.'],hints:['u<sub>C</sub> = E e<sup>−t/τ</sup> ⇒ ln u<sub>C</sub> = ln E − t/τ.'],frame:p=>gLin(p?1:.4,p?2:1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo ! Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Isoler une variable avec ln, exp et log.</li><li>Dériver et trouver une primitive.</li><li>Prouver une loi exponentielle en traçant ln.</li></ul></div>`,frame:p=>gLin(1,2)}]};
+ {title:'Bilan',kind:'end',html:`<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Isoler une variable avec ln, exp et log.</li><li>Dériver et trouver une primitive.</li><li>Prouver une loi exponentielle en traçant ln.</li></ul></div>`,frame:p=>gLin(1,2)}]};
 const MAPT=[[1, "Acide-base", "ln, exp, log, Puissances de 10 et unités"], [2, "Analyse physique", "Fonctions affines et droites, Puissances de 10 et unités, Mesures et incertitudes"], [3, "Analyse chimique", "Dérivées, Fonctions affines et droites, Isoler une grandeur"], [4, "Radioactivité", "ln, exp, log, Prouver une loi exponentielle, Résoudre y′ = a y + b"], [5, "Cinétique", "Dérivées, ln, exp, log, Prouver une loi exponentielle, Résoudre y′ = a y + b"], [6, "Cinématique", "Dérivées, Primitives, Vecteurs"], [7, "Champ uniforme", "Primitives, Mécanique sans frottement, Projections, triangle rectangle"], [8, "Kepler", "1/d², racines, inverses, Puissances de 10 et unités, Vecteurs"], [9, "Évolution spontanée", "Puissances de 10 et unités, Isoler une grandeur"], [10, "Force des acides", "ln, exp, log, Puissances de 10 et unités"], [11, "Ondes", "ln, exp, log, Projections, triangle rectangle, 1/d², racines, inverses"], [12, "Chimie organique", "Mesures et incertitudes, Isoler une grandeur"], [13, "Thermodynamique", "Résoudre y′ = a y + b, Vérifier une solution d’équation différentielle, ln, exp, log"], [14, "Circuit RC", "Résoudre y′ = a y + b, Vérifier une solution d’équation différentielle, Dérivées"], [15, "Lunette", "Projections, triangle rectangle, 1/d², racines, inverses"], [16, "Photons", "Puissances de 10 et unités, Isoler une grandeur, Fonctions affines et droites"], [17, "Fluides", "Isoler une grandeur, 1/d², racines, inverses, Puissances de 10 et unités"]];
 function carteT(p,a=0,b=9){let s='';MAPT.slice(a,b).forEach(([n,c,o],i)=>{if(p<i*.07)return;const y=18+i*42;s+=`<rect x="10" y="${y}" width="580" height="36" rx="6" style="fill:${i%2?'#fff':'var(--soft)'};stroke:var(--line)"/>`+G.t(22,y+23,n+' · '+c,{s:13,b:1,a:'start',c:B})+G.t(220,y+23,o,{s:12,a:'start'})});return s}
 window.CHAP={num:'M1',chip:'∫',theme:'maths',sub:'Boîte à outils · Fiches',title:'Maths : les outils',tabs:[
@@ -1088,7 +1088,7 @@ const ENER=[
  {title:'Sans frottement, pas à pas',dur:13,html:`<p>Chute libre d’une hauteur h, départ au repos.</p>`,frame:p=>fall(p,false)+deriv([{p:['E_{c,B} − 0 = W(P⃗)'],n:'théorème, v_A = 0'},{p:['½ m v_{B}² = m g h'],n:'z_A − z_B = h'},{p:['v_{B}² = 2 g h'],n:'÷ m, × 2'},{p:[box('v_{B} = √(2 g h)',A)]}],p,{x:220,y:80,fs:20})},
  {title:'Avec frottement : perte d’énergie',dur:10,html:`<p>Le travail des frottements est négatif : l’énergie mécanique diminue, elle est convertie en énergie thermique.</p>`,frame:p=>slope(p,true)+deriv([{p:['ΔE_{m} = W(f⃗) = −f × AB < 0']},{p:['½ m v_{B}² = m g h − f × AB'],n:'départ au repos'}],p,{x:24,y:50,fs:19})}];
 const g=9.81;
-const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoires',
+const EXO={id:'exo',label:'Entraîne-toi',type:'exo',kick:'Valeurs aléatoires',
  vars:()=>({te:pick([18,20,22]),t0:pick([60,70,80,90]),k:pick([.02,.03,.04,.05]),tx:0,E:pick([5,6,9,12]),tau:rnd(.5,4,1),v0:rnd(6,20,1),al:pick([30,35,40,45,50,55,60]),m:pick([.02,.05,.1,.2]),kf:pick([.01,.02,.04,.05]),ms:pick([.2,.5,1,2]),as:pick([15,20,25,30,35]),fs:pick([.5,1,1.5,2]),h:rnd(1,15,1)}),
  stages:[
  {title:'Refroidissement',kind:'num',html:v=>`<p>θ(t) = ${v.te} + ${v.t0-v.te} e<sup>−${f(v.k,2)} t</sup> (θ en °C, t en s).</p>`,q:v=>`À quelle date θ = ${Math.round((v.t0+v.te)/2)} °C ?`,u:'s',a:v=>-Math.log((Math.round((v.t0+v.te)/2)-v.te)/(v.t0-v.te))/v.k,tol:.02,hints:v=>[`${v.t0-v.te} e<sup>−${f(v.k,2)} t</sup> = ${Math.round((v.t0+v.te)/2)-v.te}`,'Isole l’exponentielle, applique ln, puis divise par −'+f(v.k,2)+'.'],frame:(p,c,v)=>gCool(1)},
@@ -1098,7 +1098,7 @@ const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoi
  {title:'Vitesse limite',kind:'num',html:v=>`<p>Une bille de masse m = ${f(v.m*1000,0)} g tombe dans l’air ; f = k v avec k = ${f(v.kf,2)} kg/s ; g = 9,81 m/s².</p>`,q:'Quelle est sa vitesse limite ?',u:'m/s',a:v=>v.m*g/v.kf,tol:.02,hints:['v<sub>lim</sub> = m g / k, avec m en kg.'],frame:p=>fall(1,true)},
  {title:'Plan incliné',kind:'num',html:v=>`<p>m = ${f(v.ms,1)} kg ; α = ${v.as}° ; f = ${f(v.fs,1)} N ; g = 9,81 m/s².</p>`,q:'Accélération du solide ?',u:'m/s²',a:v=>g*Math.sin(v.as*Math.PI/180)-v.fs/v.ms,tol:.02,hints:['a = g sin α − f / m.'],frame:p=>slope(.5,true)},
  {title:'Énergie : chute libre',kind:'num',html:v=>`<p>Un objet est lâché sans vitesse d’une hauteur h = ${f(v.h,1)} m ; on néglige les frottements.</p>`,q:'Vitesse en arrivant au sol ?',u:'m/s',a:v=>Math.sqrt(2*g*v.h),tol:.02,hints:['½ m v² = m g h ⇒ v = √(2gh).'],frame:p=>fall(1,false)},
- {title:'Bilan',kind:'end',html:`<p>Bravo ! Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Vérifier et résoudre une équation y′ = ay + b.</li><li>Établir les équations horaires, avec et sans frottement.</li><li>Utiliser l’énergie pour trouver une vitesse.</li></ul></div>`,frame:p=>gCharge(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour t’entraîner encore.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Vérifier et résoudre une équation y′ = ay + b.</li><li>Établir les équations horaires, avec et sans frottement.</li><li>Utiliser l’énergie pour trouver une vitesse.</li></ul></div>`,frame:p=>gCharge(1)}]};
 window.CHAP={num:'M2',chip:'∫',theme:'maths',sub:'Boîte à outils · Fiches',title:'Maths : équations et mécanique',tabs:[
  {id:'verifier',label:'Vérifier une solution',type:'slides',kick:'Fiche',slides:VERIF},
  {id:'resoudre',label:'Résoudre y′ = ay + b',type:'slides',kick:'Fiche',slides:RESOL},
@@ -1172,7 +1172,7 @@ const MAPB=[['Chap. 0','Unités, applications numériques','puissances de 10, is
 function carte(p,a,b){let s='';MAPB.slice(a,b).forEach(([n,c,o],i)=>{if(p<i*.07)return;const y=14+i*50;s+=`<rect x="10" y="${y}" width="580" height="42" rx="6" style="fill:${i%2?'var(--card)':'var(--soft)'};stroke:var(--line)"/>`+G.t(22,y+26,n+' · '+c,{s:14,b:1,a:'start',c:B})+G.t(250,y+26,o,{s:13,a:'start'})});return s}
 /* ---------- exercices ---------- */
 const DRF=L=>(p,c,v)=>{const l=L(v);return MK.deriv(p?l:l.slice(0,1),1,{fs:21,x:30,y:80})};
-const EXB={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',vars:()=>({u0:pick([100,200,500]),q:pick([.5,.8,.9]),n:pick([3,5,10]),a:pick([1,3,4]),b:pick([1,2,4]),E:pick([3.3,5,12]),al:pick([.2,.4,.75]),Um:pick([5,10,325]),G:pick([-6,-20,20,40]),x:pick([.5,1,2,10]),tau:pick([2,5,10])}),stages:[
+const EXB={id:'exercice',label:'Exercices',type:'exo',kick:'Entraînement',vars:()=>({u0:pick([100,200,500]),q:pick([.5,.8,.9]),n:pick([3,5,10]),a:pick([1,3,4]),b:pick([1,2,4]),E:pick([3.3,5,12]),al:pick([.2,.4,.75]),Um:pick([5,10,325]),G:pick([-6,-20,20,40]),x:pick([.5,1,2,10]),tau:pick([2,5,10])}),stages:[
  {title:'Suite géométrique',kind:'num',html:v=>`<p>u₀ = ${v.u0}, raison q = ${f(v.q,1)}.</p>`,q:v=>`u<sub>${v.n}</sub> ?`,a:v=>v.u0*v.q**v.n,tol:.01,hints:['u_n = u₀ qⁿ.'],frame:DRF(v=>[{p:['u_{n} = u_{0} × q^{n}']},{p:[box(`u_{${v.n}} = ${f(v.u0*v.q**v.n,2)}`,A)]}])},
  {title:'Seuil',kind:'num',html:v=>`<p>u<sub>n</sub> = ${v.u0} × ${f(v.q,1)}ⁿ. Plus petit n tel que u<sub>n</sub> < 1 ?</p>`,q:'n ?',a:v=>Math.floor(Math.log(1/v.u0)/Math.log(v.q))+1,tol:.001,hints:['n ln q < ln(1/u₀), puis on divise par ln q < 0 : le sens change.'],frame:DRF(v=>[{p:['n > ln(1/u_{0}) ÷ ln q']},{p:[box(`n = ${Math.floor(Math.log(1/v.u0)/Math.log(v.q))+1}`,A)]}])},
  {title:'Valeur moyenne',kind:'num',html:v=>`<p>Signal rectangulaire 0 V – ${f(v.E,1)} V, rapport cyclique ${f(v.al*100,0)} %.</p>`,q:'⟨u⟩ (en V) ?',u:'V',a:v=>v.al*v.E,tol:.01,hints:['⟨u⟩ = (1/T) × aire = αE.'],frame:DRF(v=>[{p:['⟨u⟩ = αE']},{p:[box(`⟨u⟩ = ${f(v.al*v.E,2)} V`,A)]}])},
@@ -1182,7 +1182,7 @@ const EXB={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',
  {title:'Transmittance complexe',kind:'num',html:v=>`<p>H = 1 ÷ (1 + jx) avec x = ${f(v.x,1)}.</p>`,q:'|H| ?',a:v=>1/Math.sqrt(1+v.x*v.x),tol:.01,hints:['|H| = 1 / √(1 + x²).'],frame:DRF(v=>[{p:['|H| = 1 ÷ √(1 + x²)']},{p:[box(`|H| = ${f(1/Math.sqrt(1+v.x*v.x),3)}`,A)]}])},
  {title:'Décibels',kind:'num',html:v=>`<p>Un gain vaut ${v.G} dB.</p>`,q:'Transmittance H = U<sub>s</sub> ÷ U<sub>e</sub> ?',a:v=>10**(v.G/20),tol:.02,hints:['H = 10^(G/20).'],frame:DRF(v=>[{p:['H = 10^{G ÷ 20}']},{p:[box(`H = ${f(10**(v.G/20),3)}`,A)]}])},
  {title:'Résoudre avec ln',kind:'num',html:v=>`<p>u = 5(1 − e<sup>−t/τ</sup>) avec τ = ${v.tau} ms. Date où u = 4,0 V ?</p>`,q:'t (en ms) ?',u:'ms',a:v=>-v.tau*Math.log(1-4/5),tol:.01,hints:['Isole l’exponentielle : e^{−t/τ} = 1 − u/E.','t = −τ ln(1 − u/E).'],frame:DRF(v=>[{p:['e^{−t/τ} = 1 − 4/5 = 0,2']},{p:['t = −τ ln 0,2']},{p:[box(`t = ${f(-v.tau*Math.log(.2),1)} ms`,A)]}])},
- {title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « Nouvelles valeurs » pour recommencer.</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Manipuler suites, intégrales, complexes et décibels.</li><li>Isoler une variable avec ln.</li></ul></div>',frame:p=>''}]};
+ {title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer.</p>',end:'<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Manipuler suites, intégrales, complexes et décibels.</li><li>Isoler une variable avec ln.</li></ul></div>',frame:p=>''}]};
 /* ---------- pages sources ---------- */
 window.CHAP={num:'M',chip:'∫',theme:'maths',level:'bts',sub:'BTS Ciel · Boîte à outils',title:'Les maths du technicien',tabs:[
  {id:'carte',label:'Quel outil, quel chapitre ?',type:'slides',kick:'Fiche',slides:[{title:'Chapitres 0 à 5',dur:10,html:'<p>Les outils de maths utilisés dans chaque chapitre. Les rappels de Seconde et de Première sont repris en premier, puis viennent les outils de Terminale et de BTS.</p>',frame:p=>carte(p,0,6)},{title:'Chapitres 6 à 10',dur:10,html:'<p>Suite de la carte des outils.</p>',frame:p=>carte(p,6,11)}]},
@@ -1344,7 +1344,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -1462,7 +1462,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -1513,11 +1513,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

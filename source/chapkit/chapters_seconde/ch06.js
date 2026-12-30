@@ -16,7 +16,7 @@ function familles(p){let s='';const F=[['alcalins','1 électron de valence',[3,1
   if(p>.85)s+=T(300,380,'même colonne : même nombre d’électrons de valence, propriétés voisines',{s:14,b:1,c:'var(--acc-ink)'});return s}
 /* 2. gaz nobles stables */
 function nobles(p){let s=shells(150,210,2,[45])+T(150,330,'He : duet',{s:15,b:1})+shells(430,210,10)+T(430,350,'Ne : octet',{s:15,b:1});if(p>.5)s+=T(300,40,'gaz nobles : couche externe saturée, très stables',{s:17,b:1,c:'var(--acc-ink)'});return s}
-/* 3. formation d'un ion */
+/* 3. formation d’un ion */
 function ion(p,Z=11){const q=ionCharge(Z);const ne0=Z,ne1=Z-q;const k=ease(seg(p,.3,.7));const ne=Math.round(lerp(ne0,ne1,k));let s=shells(220,210,ne);
   if(q>0&&k>0&&k<1)s+=`<circle cx="${220+110+40*k}" cy="${210-60*k}" r="6" style="fill:var(--acc)"/>`;s+=T(480,110,EL[Z][0]+' : '+conf(Z),{s:15,b:1});if(p>.7)s+=T(480,160,EL[Z][0]+chg(q)+' : '+conf(Z-q),{s:15,b:1,c:'var(--acc-ink)'})+T(480,200,q>0?'perd '+q+' électron'+(q>1?'s':''):'gagne '+(-q)+' électron'+(q<-1?'s':''),{s:14});
   if(p>.85)s+=T(480,250,'même configuration que '+EL[[2,10,18].find(n=>n===Z-q)||2][0],{s:14,b:1,c:'var(--matiere)'});return s}
@@ -51,10 +51,10 @@ const EXO={kick:'Exercice',vars:()=>({Z:PICK(ZS),mol:PICK(['H2O','NH3','CH4','HC
  {title:'Électrons de valence',kind:'num',html:v=>`<p>${EL[v.Z][0]} : ${conf(v.Z)}.</p>`,q:'Nombre d’électrons de valence ?',a:v=>val(v.Z),tol:.001,hints:['Électrons de la couche de plus grand numéro.'],frame:(p,c,v)=>shells(300,210,v.Z)},
  {title:'L’ion formé',kind:'choice',html:v=>`<p>L’atome de ${EL[v.Z][1]} tend à acquérir la configuration du gaz noble le plus proche.</p>`,q:'Quel ion forme-t-il ?',opts:v=>{const q=ionCharge(v.Z);const X=EL[v.Z][0];return [X+chg(q),X+chg(-q),X+chg(q>0?q+1:q-1)]},a:0,hints:['Peu d’électrons de valence : il les perd. Beaucoup : il en gagne pour atteindre 8.'],frame:(p,c,v)=>p?ion(1,v.Z):shells(300,210,v.Z)},
  {title:'Doublets d’une molécule',kind:'num',html:v=>`<p>Molécule ${({H2O:'H₂O',NH3:'NH₃',CH4:'CH₄',HCl:'HCl'})[v.mol]}.</p>`,q:'Combien de doublets non liants porte l’atome central (ou l’atome autre que H) ?',a:v=>({H2O:2,NH3:1,CH4:0,HCl:3})[v.mol],tol:.001,hints:['Octet : 4 doublets au total autour de O, N, C, Cl.','Doublets non liants = 4 − nombre de liaisons.'],frame:(p,c,v)=>p?lewis(1,v.mol):lewis(.5,v.mol)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier électrons de valence, colonne et famille.</li><li>Prévoir l’ion formé par un atome.</li><li>Établir un schéma de Lewis simple.</li></ul></div><p>Dans <b>Manipuler</b>, forme des ions stables.</p>`,frame:ions}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier électrons de valence, colonne et famille.</li><li>Prévoir l’ion formé par un atome.</li><li>Établir un schéma de Lewis simple.</li></ul></div><p>Dans <b>Manipuler</b>, forme des ions stables.</p>`,frame:ions}]};
 
 /* paillasse : former des ions stables */
-const DEF={title:'Former des ions stables',kick:'Paillasse virtuelle · électrons de valence',
+const DEF={title:'Former des ions stables',kick:'Paillasse virtuelle : électrons de valence',
 mission(){const L=[...ZS].sort(()=>Math.random()-.5).slice(0,3);return{L}},
 init(){return{i:0,ne:null,done:0}},
 missionHTML:M=>`<p><b>Mission :</b> pour chacun des trois atomes, retire ou ajoute des électrons jusqu’à obtenir la configuration du <b>gaz noble le plus proche</b>, puis valide l’ion obtenu.</p><p>${M.L.map((Z,i)=>`<b>${i+1}.</b> ${EL[Z][1]} (Z = ${Z})`).join(' ; ')}</p>`,
@@ -71,5 +71,5 @@ demo:[0,1,2].map(()=>['f',(S,M,B)=>{const Z=M.L[S.i];S.ne=Z-ionCharge(Z);B.act('
 window.CHAP={num:6,level:'seconde',chip:'6',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Structure électronique et stabilité',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

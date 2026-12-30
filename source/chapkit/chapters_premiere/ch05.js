@@ -61,10 +61,10 @@ const EXO={kick:'Exercice',vars:()=>{const t=PICK([[3,2],[4,2],[5,2]]);const lam
  {title:'En électronvolts',kind:'num',html:v=>`<p>E = ${fr(h*c/(Math.round(v.lam)*1e-9)/1e-19,2)} × 10⁻¹⁹ J ; 1 eV = 1,60 × 10⁻¹⁹ J.</p>`,q:'Énergie du photon en eV ?',u:'eV',a:v=>h*c/(Math.round(v.lam)*1e-9)/eV,tol:.01,hints:['On divise par 1,60 × 10⁻¹⁹.'],frame:photons.bind(null,1)},
  {title:'La transition',kind:'choice',html:v=>`<p>Le photon a une énergie de ${fr(h*c/(Math.round(v.lam)*1e-9)/eV,2)} eV. Niveaux de l’hydrogène : E₁ = −13,6 eV ; E₂ = −3,40 eV ; E₃ = −1,51 eV ; E₄ = −0,85 eV ; E₅ = −0,54 eV.</p>`,q:'Quelle transition a produit ce photon ?',opts:['E₂ → E₁','E₃ → E₂','E₄ → E₂','E₅ → E₂'],a:v=>v.a-2,hints:['Calcule les écarts entre les niveaux proposés.','Les raies visibles de l’hydrogène correspondent à un retour sur E₂.'],frame:(p,c,v)=>niveaux(p?1:.7,'em',v.b-1,v.a-1)},
  {title:'Absorption ou émission ?',kind:'choice',html:`<p>Un atome d’hydrogène dans l’état fondamental reçoit un photon de 5,00 eV.</p>`,q:'Que se passe-t-il ?',opts:['il l’absorbe et passe au niveau E₂','rien : 5,00 eV ne correspond à aucun écart entre niveaux','il émet un photon de 5,00 eV'],a:1,why:['E₂ − E₁ = 10,2 eV, pas 5,00 eV.','','Il faudrait qu’il soit déjà excité.'],ok:'L’absorption exige l’énergie exacte d’une transition.',frame:p=>niveaux(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser λ = c / ν.</li><li>Calculer l’énergie d’un photon, en J et en eV.</li><li>Lire un diagramme de niveaux d’énergie.</li><li>Relier une raie à une transition.</li></ul></div>`,frame:spectres.bind(null,1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser λ = c / ν.</li><li>Calculer l’énergie d’un photon, en J et en eV.</li><li>Lire un diagramme de niveaux d’énergie.</li><li>Relier une raie à une transition.</li></ul></div>`,frame:spectres.bind(null,1)}]};
 
 /* paillasse : lampe spectrale et transitions */
-const DEF={title:'Lampe à hydrogène et transitions',kick:'Paillasse virtuelle · spectres',
+const DEF={title:'Lampe à hydrogène et transitions',kick:'Paillasse virtuelle : spectres',
 mission(){const t=PICK([[3,2],[4,2],[5,2]]);return{a:t[0],b:t[1],lam:lamOf(t[0]-1,t[1]-1)}},
 init(){return{hi:4,lo:0,lines:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le spectre d’une lampe à hydrogène présente une raie à <b>λ = ${Math.round(M.lam)} nm</b>. Fais descendre l’électron d’un niveau à un autre pour retrouver la transition qui la produit, puis calcule l’énergie du photon en eV.</p>`,
@@ -84,5 +84,5 @@ demo:[['c','n0'],['f',(S,M)=>{S.hi=M.a-1}],['c','n1'],['i','E',(S,M)=>(h*c/(M.la
 window.CHAP={num:5,level:'premiere',chip:'5',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Modèle ondulatoire et particulaire de la lumière',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

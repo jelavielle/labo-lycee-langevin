@@ -34,11 +34,11 @@ const EXO={vars:()=>({R:PICK([1,2.2,4.7,10]),C:PICK([10,22,47,100]),E:PICK([3.3,
  {title:'Durée de la charge',kind:'num',html:v=>`<p>R = ${fr(v.R,1)} kΩ ; C = ${v.C} µF.</p>`,q:'Au bout de combien de temps le condensateur est-il pratiquement chargé (en ms) ?',u:'ms',a:v=>5*v.R*v.C,tol:.02,hints:['On considère la charge terminée à 5τ.'],frame:p=>charge(1)},
  {title:'Énergie stockée',kind:'num',html:v=>`<p>Un supercondensateur de ${fr(v.Cs,1)} F est chargé sous ${fr(v.Us,1)} V.</p>`,q:'Énergie stockée (en J) ?',u:'J',a:v=>.5*v.Cs*v.Us**2,tol:.01,hints:['W = ½ C u².'],frame:decharge},
  {title:'Protéger le transistor',kind:'choice',html:`<p>Un transistor commande la bobine d’un relais.</p>`,q:'Pourquoi place-t-on une diode en parallèle sur la bobine ?',opts:['Pour limiter la surtension quand le transistor coupe le courant.','Pour augmenter le courant dans la bobine.','Pour redresser la tension d’alimentation.','Pour allumer un voyant.'],a:0,why:[,'Elle ne conduit pas en fonctionnement normal.','L’alimentation est déjà continue.','Ce n’est pas une LED.'],hints:['u = L di / dt : que vaut di / dt si le courant est coupé net ?'],frame:p=>bob(1)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer et mesurer une constante de temps.</li><li>Calculer l’énergie d’un condensateur.</li><li>Expliquer la diode de roue libre.</li></ul></div><p>Dans <b>Manipuler</b>, règle un anti-rebond.</p>`,frame:p=>rebond(1,.8)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer et mesurer une constante de temps.</li><li>Calculer l’énergie d’un condensateur.</li><li>Expliquer la diode de roue libre.</li></ul></div><p>Dans <b>Manipuler</b>, règle un anti-rebond.</p>`,frame:p=>rebond(1,.8)}]};
 
 /* paillasse : oscilloscope, mesure de τ et anti-rebond */
 const RV=[1,2.2,4.7,10,22,47,100],CV=[.1,.22,.47,1,2.2,4.7,10];
-const DEF={title:'Régler un filtre anti-rebond',kick:'Paillasse virtuelle · oscilloscope et circuit RC',
+const DEF={title:'Régler un filtre anti-rebond',kick:'Paillasse virtuelle : oscilloscope et circuit RC',
 mission(){return{tmin:PICK([2,3,5]),f:PICK([20,25])}},
 objs(){return[]},
 init(){return{r:3,c:3,td:2e-3,ans:{}}},
@@ -60,5 +60,5 @@ window.CHAP={num:3,level:'bts',drill:'bts-elec03',chip:'3',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'rebonds',label:'Les rebonds d’un bouton',type:'slides',kick:'Animation',slides:[{title:'Sans filtre',dur:8,html:'<p>Chaque rebond du contact produit un front : le programme croit à plusieurs appuis.</p>',frame:p=>rebond(p,0)},{title:'Avec un filtre RC',dur:8,html:'<p>Le condensateur ne peut pas changer de tension brutalement : les rebonds sont lissés.</p>',frame:p=>rebond(p,.8)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

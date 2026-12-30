@@ -2,7 +2,7 @@
 //@include tpkit.js
 const MOL=[['éthanal','aldéhyde',{dnph:1,fehl:1,bbt:0}],['propanone','cétone',{dnph:1,fehl:0,bbt:0}],['acide éthanoïque','acide carboxylique',{dnph:0,fehl:0,bbt:1}],['éthanol','alcool',{dnph:0,fehl:0,bbt:0}]];
 const TS={dnph:['2,4-DNPH','précipité jaune-orangé','rien'],fehl:['liqueur de Fehling à chaud','précipité rouge brique','la solution reste bleue'],bbt:['bleu de bromothymol','jaune (milieu acide)','vert']};
-ADD('groupes','Identifier un groupe caractéristique',{title:'Identifier des composés organiques par des tests',kick:'Paillasse virtuelle · tests caractéristiques',
+ADD('groupes','Identifier un groupe caractéristique',{title:'Identifier des composés organiques par des tests',kick:'Paillasse virtuelle : tests caractéristiques',
 mission(){return{ord:SHUF([0,1,2,3])}},init(){return{cur:0,res:{},ans:{}}},
 missionHTML:()=>`<p><b>Mission :</b> quatre flacons 1 à 4 contiennent un alcool, un aldéhyde, une cétone et un acide carboxylique. Réalise les tests et identifie la famille de chaque composé.</p><table class="t">${Object.values(TS).map(t=>`<tr><td>${t[0]}</td><td>test positif : ${t[1]}</td></tr>`).join('')}</table>`,
 objs(){return[]},

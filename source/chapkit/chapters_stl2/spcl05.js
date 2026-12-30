@@ -14,10 +14,10 @@ const NEW=[
  SF('Instruments de musique','<p>Corde (guitare, piano) ou colonne d’air (flûte) : la fréquence du <b>fondamental</b> fixe la hauteur de la note, les <b>harmoniques</b> (multiples) donnent le timbre.</p>',['raccourcir la corde : f₁ augmente (note plus aiguë)','tendre la corde : v augmente, f₁ augmente'])];
 window.CHAP=ST2({n:5,f:'spcl',th:'ondes',t:'Oscillateurs et ondes',cours:[...NEW,...CRS(A)],tabs:[{id:'corde',label:'Modes d’une corde',type:'slides',kick:'Animation',slides:[1,2,3,4].map(n=>({title:'Mode n = '+n,dur:6,html:'<p>Corde fixée à ses extrémités.</p>',frame:p=>corde(p,n)}))},...A.tabs.filter(t=>t.id!=='cours'&&t.id!=='labo')]});
 }
-{/* paillasse ajoutée : résonance d'un système masse-ressort */
+{/* paillasse ajoutée : résonance d’un système masse-ressort */
 //@include tpkit.js
-ADD('resonance','Résonance d’un oscillateur',{title:'Tracer la courbe de résonance d’un oscillateur',kick:'Paillasse virtuelle · ressort excité par un moteur',
-views:[{id:'graph',t:()=>'📈 A = f(f)',empty:'Note au moins 4 mesures.',draw:S=>S.pts.length<4?'':plot(80,40,440,290,[0,3],[0,10],[{pts:S.pts,dots:0,c:'var(--ondes)'},{pts:S.pts,dots:1,c:'var(--ondes)'}],'f (Hz)','A (cm)',{tx:[0,.5,1,1.5,2,2.5,3],ty:[0,2,4,6,8,10]}).svg}],
+ADD('resonance','Résonance d’un oscillateur',{title:'Tracer la courbe de résonance d’un oscillateur',kick:'Paillasse virtuelle : ressort excité par un moteur',
+views:[{id:'graph',t:()=>'A = f(f)',empty:'Note au moins 4 mesures.',draw:S=>S.pts.length<4?'':plot(80,40,440,290,[0,3],[0,10],[{pts:S.pts,dots:0,c:'var(--ondes)'},{pts:S.pts,dots:1,c:'var(--ondes)'}],'f (Hz)','A (cm)',{tx:[0,.5,1,1.5,2,2.5,3],ty:[0,2,4,6,8,10]}).svg}],
 mission(){return{k:PICK([10,15,20]),m:PICK([.1,.15,.2])}},init(){return{f:.5,pts:[],ans:null}},
 f0(M){return Math.sqrt(M.k/M.m)/(2*Math.PI)},
 amp(M,f){const f0=DR2.f0(M),Q=6;return Math.min(9.6,1/Math.sqrt((1-(f/f0)**2)**2+(f/f0/Q)**2))},

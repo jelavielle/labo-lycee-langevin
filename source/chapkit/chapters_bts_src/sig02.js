@@ -25,10 +25,10 @@ const EXO={vars:()=>({f0:PICK([50,100,440,1000,2000]),A:PICK([1,2,5]),n:PICK([3,
  {title:'Amplitude d’un harmonique',kind:'num',html:v=>`<p>Signal carré symétrique d’amplitude A = ${v.A} V.</p>`,q:v=>`Amplitude de l’harmonique de rang ${v.n} (en V) ?`,u:'V',a:v=>4*v.A/(Math.PI*v.n),tol:.02,hints:['A_n = 4A / (nπ) pour n impair.'],frame:p=>synth(1,7)},
  {title:'Harmoniques présents',kind:'choice',html:`<p>On observe le spectre d’un signal carré symétrique de fréquence 1 kHz.</p>`,q:'Quelles raies observe-t-on ?',opts:['1 kHz, 3 kHz, 5 kHz, 7 kHz…','1 kHz, 2 kHz, 3 kHz, 4 kHz…','1 kHz seulement.','0 Hz, 2 kHz, 4 kHz…'],a:0,why:[,'Les harmoniques pairs sont nuls pour un carré symétrique.','Ce serait une sinusoïde.','Pas de composante continue ici.'],hints:['Un carré symétrique ne contient que des harmoniques impairs.'],frame:p=>synth(1,7)},
  {title:'Distorsion',kind:'num',html:v=>`<p>Un amplificateur alimenté par une sinusoïde de 1,0 V produit en sortie A₁ = 1,0 V, A₂ = ${fr(v.a2,2)} V, A₃ = ${fr(v.a3,2)} V.</p>`,q:'THD (en %) ?',u:'%',a:v=>Math.hypot(v.a2,v.a3)*100,tol:.02,hints:['THD = √(A₂² + A₃²) / A₁.'],frame:dcspec},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire un spectre : composante continue, fondamental, harmoniques.</li><li>Calculer les fréquences et amplitudes des harmoniques d’un carré.</li><li>Relier bande passante et forme du signal.</li></ul></div><p>Dans <b>Manipuler</b>, synthétise un signal.</p>`,frame:bw}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire un spectre : composante continue, fondamental, harmoniques.</li><li>Calculer les fréquences et amplitudes des harmoniques d’un carré.</li><li>Relier bande passante et forme du signal.</li></ul></div><p>Dans <b>Manipuler</b>, synthétise un signal.</p>`,frame:bw}]};
 
-/* paillasse : synthèse de Fourier d'un carré */
-const DEF={title:'Synthétiser un signal carré',kick:'Paillasse virtuelle · somme d’harmoniques',
+/* paillasse : synthèse de Fourier d’un carré */
+const DEF={title:'Synthétiser un signal carré',kick:'Paillasse virtuelle : somme d’harmoniques',
 mission(){return{A:PICK([1,2,3]),nmax:PICK([5,7,9])}},
 objs(){return[]},
 init(){return{a:[0,0,0,0,0],sel:0,ans:{}}},
@@ -47,5 +47,5 @@ window.CHAP={num:9,level:'bts',drill:'bts-sig02',chip:'9',theme:'ondes',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'fourier',label:'Construire un carré',type:'slides',kick:'Animation',slides:[1,3,5,9,21].map(n=>({title:'Jusqu’au rang '+n,dur:6,html:`<p>Somme des harmoniques impairs jusqu’au rang ${n}.</p>`,frame:p=>synth(p,n)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

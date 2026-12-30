@@ -247,7 +247,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -318,7 +318,7 @@ G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+see
   s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
 }
 
-/* Paillasse manipulable : l'élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
+/* Paillasse manipulable : l’élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
    Bench(P,cfg) → {enter,tick}. Toutes les grandeurs sont simulées (volumes, concentrations, pH). */
 window.Bench=(P,cfg)=>{
 const G=window.G,T=G.t,W=G.W,{beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,zoom,lerp,ease,seg}=G;
@@ -494,12 +494,12 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
     ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
-<div class="side"><p class="kick">Paillasse virtuelle · à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -554,7 +554,7 @@ return{enter(){S.dirty=true},tick}};
    def : mission() → M ; init(M) → S ; objs(S,M) → [{id,name,box:[x,y,w,h],pick}] ; draw(S,M,E) → svg ;
    use(h,o,S,M,E) ; click(o,S,M,E) (prioritaire, renvoie true si traité) ; act(a,S,M,E) ; tick(dt,S,M,E) → true si redessin ;
    controls(S,M) → [{label,items:[{t,a}|{t,h}|{inp,ph,u}]}] ; hint(S,M) ; bilan(S,M,E) → {items:[[ok,txt,det]],html} ;
-   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d'aide) */
+   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d’aide) */
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,9 +578,9 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
-  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
+  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
 function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect width="600" height="420" style="fill:var(--card)"/>`+(o||`<text x="300" y="205" text-anchor="middle" style="font:15px Arial,sans-serif;fill:var(--mut)">${V.empty||'Pas encore de mesure : retourne sur la paillasse.'}</text>`);S.dirty=false;return}let s=def.draw(S,M,E);const ob=def.objs(S,M)||[];
   if(S.hand){const b=ob.find(x=>x.id===S.hand);if(b&&b.box&&!b.nosel)s+=`<rect x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
@@ -605,8 +605,8 @@ function tick(dt){if(!S)return;let ch=false;
   if(ch||S.dirty)draw()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
-<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle · à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -620,7 +620,7 @@ const api={get S(){return S},get M(){return M},click,act,tick,setView,svgClick:(
 return{enter(){S&&(S.dirty=true)},tick}};
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -661,7 +661,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -895,7 +895,7 @@ window.Chap=function(CH){
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
     function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
-    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Oui, c’est juste.',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>{
 const {t:T,beaker,arrow,bubble,ease,seg,lerp,plot}=G;
@@ -1282,7 +1282,7 @@ const EXO={kick:'Exercice guidé',vars:()=>{const n=PICK([.1,.15,.2,.25,.3]);ret
  {title:'Le rôle du catalyseur',kind:'choice',html:`<p>On ajoute quelques gouttes d’acide sulfurique.</p>`,q:'Cela permet…',opts:['d’augmenter le rendement','d’atteindre plus vite l’état final, sans le modifier','d’éliminer l’eau'],a:1,frame:p=>yieldPlot(1,1)},
  {title:'Améliorer le rendement',kind:'choice',html:v=>`<p>On veut dépasser ${v.eta} %.</p>`,q:'Quelle stratégie fonctionne ?',opts:['Chauffer plus longtemps','Mettre un des réactifs en excès ou éliminer l’eau formée','Ajouter plus de catalyseur'],a:1,why:['L’équilibre est déjà atteint.','','Le catalyseur ne modifie pas l’état final.'],frame:p=>yieldPlot(1,p?3:1)},
  {title:'Le montage',kind:'choice',html:`<p>Pendant la synthèse, on chauffe le mélange.</p>`,q:'Pourquoi utiliser un chauffage à reflux ?',opts:['Pour chauffer sans perdre de réactifs ni de produits par évaporation','Pour refroidir le mélange','Pour séparer l’ester de l’eau'],a:0,frame:p=>reflux(.9)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître les groupes caractéristiques.</li><li>Calculer un rendement.</li><li>Distinguer leviers de vitesse et leviers de rendement.</li><li>Justifier un chauffage à reflux.</li></ul></div>`,frame:p=>yieldPlot(1,3)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître les groupes caractéristiques.</li><li>Calculer un rendement.</li><li>Distinguer leviers de vitesse et leviers de rendement.</li><li>Justifier un chauffage à reflux.</li></ul></div>`,frame:p=>yieldPlot(1,3)}]};
 /* ===== Nomenclature (structure ↔ nom), squelettes, polymères, catégories de réactions ===== */
 const OG=window.ORGA;
 const SHUF=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -1333,7 +1333,7 @@ const EXN={vars:()=>({q1:mkQ(['OH','CO','CHO','COOH','NH2','ES','CONH2','X'],1),
  {title:'Avec un groupe caractéristique',kind:'choice',html:'<p>Nomme cette molécule.</p>',q:'Son nom est…',opts:v=>v.q3.o,a:v=>v.q3.a,hints:['Le groupe caractéristique doit avoir le plus petit numéro possible.'],frame:(p,c,v)=>OG.at(v.q3.m,300,190,{s:1.4})},
  {title:'Groupe en bout de chaîne',kind:'choice',html:'<p>Nomme cette molécule.</p>',q:'Son nom est…',opts:v=>v.q4.o,a:v=>v.q4.a,hints:['Pour un aldéhyde, un acide ou un amide, le carbone du groupe porte le numéro 1 : on ne l’écrit pas.'],frame:(p,c,v)=>OG.at(v.q4.m,300,190,{s:1.4})},
  {title:'Un ester',kind:'choice',html:'<p>Nomme cet ester.</p>',q:'Son nom est…',opts:v=>v.q5.o,a:v=>v.q5.a,hints:['La partie avec C=O vient de l’acide (« …oate ») ; la partie liée à l’autre O vient de l’alcool (« de …yle »).'],frame:(p,c,v)=>OG.at(v.q5.m,300,190,{s:1.4})},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître la famille d’une molécule.</li><li>Trouver la chaîne principale et la numéroter.</li><li>Écrire le nom complet, ester compris.</li></ul></div><p>Dans <b>Du nom à la formule</b>, fais l’exercice inverse.</p>`,frame:nommer}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître la famille d’une molécule.</li><li>Trouver la chaîne principale et la numéroter.</li><li>Écrire le nom complet, ester compris.</li></ul></div><p>Dans <b>Du nom à la formule</b>, fais l’exercice inverse.</p>`,frame:nommer}]};
 /* exercice : du nom à la formule */
 const mkS=(fams,maxBr)=>{for(let t=0;t<80;t++){const m=OG.gen({fam:fams,maxBr});const w=SHUF(OG.wrongMols(m)).filter((x,i,a)=>a.findIndex(y=>OG.name(y)===OG.name(x))===i);if(w.length>=2){const L=SHUF([m,w[0],w[1]]);return{nm:OG.name(m),L,a:L.indexOf(m)}}}};
 const trio=(q)=>{let s='';q.L.forEach((m,i)=>{const y=80+i*128;s+=`<rect x="40" y="${y-62}" width="520" height="124" rx="12" style="fill:var(--soft)"/>`+T(70,y+8,'ABC'[i],{s:24,b:1,c:'var(--acc-ink)'})+OG.at(m,330,y,{s:.78})});return s};
@@ -1342,7 +1342,7 @@ const EXF={vars:()=>({s1:mkS(['OH','CO','NH2'],1),s2:mkS(['H','X'],2),s3:mkS(['C
  {title:'Ramifications et halogènes',kind:'choice',html:v=>`<p>Molécule : <b>${v.s2.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s2.a,hints:['Numérote chaque chaîne dans les deux sens et vérifie les positions.'],frame:(p,c,v)=>trio(v.s2)},
  {title:'Groupe en bout de chaîne',kind:'choice',html:v=>`<p>Molécule : <b>${v.s3.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s3.a,hints:['Le carbone du groupe compte dans la chaîne et porte le numéro 1.'],frame:(p,c,v)=>trio(v.s3)},
  {title:'Un ester',kind:'choice',html:v=>`<p>Molécule : <b>${v.s4.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s4.a,hints:['« …oate » : chaîne côté C=O (carbone du groupe compris) ; « de …yle » : chaîne liée à l’autre O.'],frame:(p,c,v)=>trio(v.s4)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer du nom à la formule topologique.</li><li>Placer groupe et ramifications au bon carbone.</li></ul></div>`,frame:versFormule}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer du nom à la formule topologique.</li><li>Placer groupe et ramifications au bon carbone.</li></ul></div>`,frame:versFormule}]};
 window.CHAP={num:12,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Structure et optimisation en chimie organique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:[SL_C[0],...SL_N,...SL_C.slice(1)]},
  {id:'nommer',label:'Exercice : nommer',type:'exo',...EXN},
@@ -1352,9 +1352,9 @@ window.CHAP={num:12,theme:'matiere',themeName:'Constitution et transformations d
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Optimise toi-même la synthèse de l’arôme de banane.',items:[{t:'Optimiser une synthèse',d:'Excès, catalyseur, reflux, Dean-Stark.',href:'../labs/synthese-ester.html'}]}]};
 }
 
-{/* Paillasse ch12 : synthèse d'un ester par chauffage à reflux, décantation, rendement */
+{/* Paillasse ch12 : synthèse d’un ester par chauffage à reflux, décantation, rendement */
 const {t:T,bottle,beaker}=G;const BX=330;
-const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle · synthèse organique',
+const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle : synthèse organique',
 mission(){return{eta0:.6+Math.random()*.08}},
 init(){return{epi:{lun:false,gan:false},bal:{ac:false,al:false,h2:false,pp:false},pos:'bench',refr:false,inlet:null,water:false,heat:false,low:false,tr:0,T:20,stage:'prep',amp:{bal:false,sal:false,bouch:false,ag:0,deg:false,dec:0,lev:0},lost:0,flask:false,mass:null,tare:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> synthétiser l’éthanoate d’isoamyle (odeur de banane) à partir de <b>0,20 mol</b> d’acide éthanoïque et <b>0,10 mol</b> d’alcool isoamylique, avec quelques gouttes d’acide sulfurique (catalyseur). Réalise le montage à reflux, isole l’ester par décantation et calcule le <b>rendement</b> (M<sub>ester</sub> = 130 g/mol).</p>`,
@@ -1413,7 +1413,7 @@ act(a,S,M,E){if(a==='water'){S.water=!S.water;if(!S.water&&S.T>40)E.err('Ne coup
   if(a==='bouch'){S.amp.bouch=!S.amp.bouch;return E.redraw()}
   if(a==='ag'){if(!S.amp.bouch)return E.err('Bouche l’ampoule avant d’agiter !','bouchon');if(S.amp.ag>0&&!S.amp.deg)E.err('Dégaze après chaque agitation (ampoule retournée, robinet ouvert) : la pression monte !','degaz');S.amp.deg=false;S.amp.dec=0;E.anim('ag',1.2,{done:()=>{S.amp.ag++;E.say('Agitation faite. Dégaze, puis laisse décanter (pose l’ampoule, bouchon retiré).')}});return}
   if(a==='deg'){if(!S.amp.ag)return E.say('Agite d’abord.');S.amp.deg=true;return E.ok('Ampoule dégazée.')}
-  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Bravo : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
+  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Exact : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
 tick(dt,S,M,E){let ch=false;if(S.heat){S.tr=Math.min(1,S.tr+dt/8);S.T+=(120-S.T)*Math.min(1,dt);ch=true}else if(S.T>20){S.T+=(20-S.T)*Math.min(1,dt*(S.low?.6:.15));ch=true}
   const A=S.amp;if(A.bal&&A.sal&&A.ag&&!A.bouch&&A.dec<1){A.dec=Math.min(1,A.dec+dt/2.5);ch=true}
   if(S.hold==='rob'){if(A.bouch){S.hold=null;E.err('Retire le bouchon avant d’ouvrir le robinet (sinon rien ne s’écoule).','bouchRob');return true}if(A.dec<1){S.hold=null;E.say('Attends que les deux phases soient bien séparées.');return true}
@@ -1427,12 +1427,12 @@ hint(S){if(!S.epi.lun||!S.epi.gan)return 'Commence par mettre lunettes et gants 
 bilan(S,M,E){return{items:[[!E.has('epi'),'Lunettes et gants portés avant de manipuler les acides'],[S.bal.pp&&!E.has('pp'),'Pierre ponce ajoutée'],[!E.has('sens'),'Eau entrant par le bas du réfrigérant'],[!E.has('eauApres')&&!E.has('eauCoupee'),'Eau ouverte avant de chauffer, coupée après refroidissement'],[S.tr>=1&&!E.has('court'),'Reflux de 30 min'],[!E.has('chaud'),'Refroidissement avant le transvasement'],[S.amp.ag&&!E.has('degaz')&&!E.has('bouchon'),'Agitation et dégazage de l’ampoule'],[!E.has('perte'),'Phase aqueuse éliminée sans perdre l’ester'],[S.tare&&!E.has('tare'),'Balance tarée avec le flacon vide'],[S.ans!=null&&Math.abs(S.ans-S.m/13*100)<=1.5,'Rendement calculé',S.m?'η ≈ '+E.fr(S.m/13*100,0)+' %':'']],
   html:'<p class="small">Le chauffage accélère la transformation, le reflux évite les pertes de matière. L’ester, moins dense que l’eau salée, forme la phase supérieure.</p>'}},
 demo:[['c','lun'],['c','gan'],['c','ac'],['c','bal'],['c','al'],['c','bal'],['c','h2'],['c','bal'],['c','pp'],['c','bal'],['c','bal'],['c','ce'],['c','refr'],['c','ce'],['c','tuy'],['c','pb'],['a','water'],['a','heat'],['t',9],['a','heat'],['a','low'],['t',8],['a','water'],['c','bal'],['c','amp'],['c','sal'],['c','amp'],['a','bouch'],['a','ag'],['a','deg'],['a','bouch'],['t',3],['h','rob',10,(S)=>S.amp.lev>=.5],['c','fl'],['c','bala'],['c','fl'],['c','amp'],['c','bala'],['i','eta',(S)=>(S.m/13*100).toFixed(1).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
-{/* Terminale ch12 : rendement d'une synthèse */
+{/* Terminale ch12 : rendement d’une synthèse */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -1442,7 +1442,7 @@ const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* paillasses partagées entre plusieurs niveaux (à inclure après tpkit.js) */
 const SYN=[{n:'acétate d’isoamyle (arôme de banane)',a:['alcool isoamylique',88.1,.81,10],b:['acide acétique',60.1,1.05,15],p:['acétate d’isoamyle',130.2],r:.7},{n:'acide acétylsalicylique (aspirine)',a:['acide salicylique',138.1,0,3],b:['anhydride acétique',102.1,1.08,8],p:['aspirine',180.2],r:.75},{n:'benzoate de méthyle',a:['acide benzoïque',122.1,0,6],b:['méthanol',32.0,.79,20],p:['benzoate de méthyle',136.1],r:.6}];
-const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle · pesées et tableau d’avancement',
+const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle : pesées et tableau d’avancement',
 mission(){return{s:PICK([0,1,2]),r:RND(.55,.85,2)}},init(){return{st:0,ans:{}}},
 missionHTML:M=>{const s=SYN[M.s],q=x=>x[2]?`V = ${x[3]} mL (ρ = ${fr(x[2],2)} g/mL)`:`m = ${x[3]} g`;return`<p><b>Mission :</b> synthèse de l’${s.n}. Réactifs : ${s.a[0]} (M = ${fr(s.a[1],1)} g/mol), ${q(s.a)} ; ${s.b[0]} (M = ${fr(s.b[1],1)} g/mol), ${q(s.b)}. Équation : réactif 1 + réactif 2 → produit + … (proportions 1 : 1).</p><p>Calcule les quantités de matière, trouve le réactif limitant, puis pèse le produit sec et calcule le rendement.</p>`},
 objs(){return[]},
@@ -1458,8 +1458,8 @@ hint(){return 'Trois étapes : quantités initiales, réactif limitant, masse ma
 bilan(S,M,E){return{items:[[!!S.ans.n,'Quantités de matière'],[!!S.ans.l,'Réactif limitant'],[S.ans.r!=null&&!E.has('r'),'Rendement calculé du premier coup']]}},
 demo:[['f',(S,M,B)=>{const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b);B.input('n1',fr(n1,4));B.input('n2',fr(n2,4));B.act('n');B.act(n1<n2?'l1':'l2');B.act('pes');const nmax=Math.min(n1,n2),mp=Math.round(nmax*M.r*s.p[1]*100)/100;B.input('r',fr(mp/(nmax*s.p[1])*100,2));B.act('r')}]]});
 const DR=D_RDT();
-const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle · capteur de pression dans une colonne de liquide',
-views:[{id:'graph',t:()=>'📈 p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
+const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle : capteur de pression dans une colonne de liquide',
+views:[{id:'graph',t:()=>'p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
 mission(){return{rho:PICK([1000,1030,1260]),p0:PICK([101300,101500])}},init(){return{h:0,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> descends la sonde d’un capteur de pression dans une éprouvette remplie d’un liquide inconnu. Relève p pour plusieurs profondeurs h, trace p = f(h) puis déduis la masse volumique ρ du liquide (g = 9,81 N/kg).</p><p class="small">p = p₀ + ρ × g × h</p>`,
 objs(){return[]},
@@ -1620,7 +1620,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -1738,7 +1738,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -1789,11 +1789,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

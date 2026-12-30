@@ -1,9 +1,9 @@
-{/* Paillasse ch16 : caractéristique d'un panneau photovoltaïque et rendement */
+{/* Paillasse ch16 : caractéristique d’un panneau photovoltaïque et rendement */
 const {t:T,meter}=G;const VOC=6.0,AA=.42,SA=.0100;
 const TM={pp:{x:120,y:110,n:'la borne + du panneau'},pm:{x:120,y:230,n:'la borne − du panneau'},aa:{x:270,y:300,n:'la borne A de l’ampèremètre'},ac:{x:320,y:300,n:'la borne COM de l’ampèremètre'},
   vv:{x:420,y:300,n:'la borne V du voltmètre'},vc:{x:470,y:300,n:'la borne COM du voltmètre'},r1:{x:300,y:110,n:'une borne de la boîte de résistances'},r2:{x:400,y:110,n:'l’autre borne de la boîte de résistances'}};
 const RV=[1,2,5,10,15,18,20,22,25,27,30,35,40,50,60,80,100,150,200,500,1000];
-const DEF={views:[{id:'graph',t:S=>'📈 Graphique'+(S.pts.length?' ('+S.pts.length+')':''),draw:(S,M,E)=>DEF.graph(S,M,E)}],title:'Tracer la caractéristique d’un panneau solaire',kick:'Paillasse virtuelle · conversion photovoltaïque',help:'Prends un fil, puis clique sur deux bornes. Pour retirer un fil, clique sur sa croix ✕ (ou utilise « Retirer le dernier fil » / « Débrancher tout »).',
+const DEF={views:[{id:'graph',t:S=>'Graphique'+(S.pts.length?' ('+S.pts.length+')':''),draw:(S,M,E)=>DEF.graph(S,M,E)}],title:'Tracer la caractéristique d’un panneau solaire',kick:'Paillasse virtuelle : conversion photovoltaïque',help:'Prends un fil, puis clique sur deux bornes. Pour retirer un fil, clique sur sa croix ✕ (ou utilise « Retirer le dernier fil » / « Débrancher tout »).',
 mission(){const E=Math.round(600+Math.random()*300);return{E,Isc:.30*E/1000}},
 init(){return{wires:[],wp:null,ri:8,lamp:false,sens:null,pts:[],ans:{},view:'bench',pu:false}},
 missionHTML:M=>`<p><b>Mission :</b> trace la caractéristique I(U) d’un panneau photovoltaïque de surface <b>S = 100 cm²</b> éclairé par une lampe, en faisant varier la résistance de charge. Déduis la <b>puissance maximale</b> et le <b>rendement</b> η = P<sub>max</sub> / (E × S).</p>`,
@@ -24,7 +24,7 @@ op(S,M){const uf=(extra)=>{const p={};Object.keys(TM).forEach(k=>p[k]=k);const f
   const gp=ns.find(g=>g.includes('pp')),gm=ns.find(g=>g.includes('pm')),gmid=ns.find(g=>g!==gp&&g!==gm);
   const ampFirst=gp.includes('aa')||gp.includes('ac');
   const P={[n(gp[0])]:U,[n(gm[0])]:0,[n(gmid[0])]:ampFirst?U:0};
-  // sens du courant dans l'ampèremètre : il entre par la borne reliée au côté +
+  // sens du courant dans l’ampèremètre : il entre par la borne reliée au côté +
   const aIn=ampFirst?(gp.includes('aa')?'aa':'ac'):(gmid.includes('aa')?'aa':'ac');const Ia=aIn==='aa'?I:-I;
   const V=vm(k=>k in P?P[k]:null);
   return{ok:true,U,I,Ia,V,voltPar:Math.abs(V-U)<1e-9,voltNeg:Math.abs(V+U)<1e-9}},
@@ -61,12 +61,12 @@ act(a,S,M,E){if(a==='pu'){S.pu=!S.pu;return E.redraw()}if(a==='undo'){S.wires.po
     if(S.pts.some(p=>p[2]===S.ri))return E.say('Ce point est déjà noté : change R.');S.pts.push([+o.U.toFixed(2),+o.I.toFixed(4),S.ri]);S.pts.sort((a,b)=>a[0]-b[0]);return E.say('U = '+E.fr(o.U,2)+' V ; I = '+E.fr(o.I*1000,1)+' mA ; P = '+E.fr(o.U*o.I,3)+' W.')}
   if(a==='check'){const pm=E.inp('pm'),eta=E.inp('eta');S.ans={pm,eta};let best=0;for(let u=0;u<VOC;u+=.01)best=Math.max(best,u*this.I(u,M,{lamp:true}));const ref=best;const Ei=S.sens==='pan'?M.E:null;
     if(!Ei)return E.err('Il faut mesurer l’éclairement E avec le solarimètre, posé contre le panneau.','sens');const okP=E.cmp(pm,ref,Math.abs(pm-ref)/ref<.08),okE=Math.abs(eta-pm/(Ei*SA)*100)<1.2&&okP;S.ref=ref;
-    return okP&&okE?E.ok('Bravo : P_max ≈ '+E.fr(ref,2)+' W et η = P_max / (E S) ≈ '+E.fr(ref/(Ei*SA)*100,1)+' %.'):E.err(!okP?'P_max : la plus grande valeur de U × I parmi tes points.':'η = P_max / (E × S), avec S = 1,00×10⁻² m².','res')}},
+    return okP&&okE?E.ok('Exact : P_max ≈ '+E.fr(ref,2)+' W et η = P_max / (E S) ≈ '+E.fr(ref/(Ei*SA)*100,1)+' %.'):E.err(!okP?'P_max : la plus grande valeur de U × I parmi tes points.':'η = P_max / (E × S), avec S = 1,00×10⁻² m².','res')}},
 hint(S,M){const o=this.op(S,M);if(!o.ok)return 'Une seule boucle : + du panneau → ampèremètre (entrée A, sortie COM) → résistance → − du panneau. L’ampèremètre peut aussi être placé après la résistance.';if(o.Ia<0)return 'Le courant doit entrer dans l’ampèremètre par la borne A.';if(!o.voltPar)return 'Voltmètre en dérivation, V côté +, COM côté − : aux bornes du panneau ou aux bornes de la résistance (c’est la même tension).';
   if(!S.lamp)return 'Allume la lampe.';if(S.sens!=='pan')return 'Pose le solarimètre contre le panneau pour connaître l’éclairement E.';if(S.pts.length<8)return 'Fais varier R (de petites à grandes valeurs) et note (U ; I) à chaque fois.';return 'Calcule P = U × I pour chaque point : P_max est le maximum. Puis η = P_max / (E × S).'},
 bilan(S,M,E){let best=0;for(let u=0;u<VOC;u+=.01)best=Math.max(best,u*this.I(u,M,{lamp:true}));return{items:[[!E.has('ampPar')&&!E.has('court')&&!E.has('ampInv'),'Ampèremètre branché en série'],[this.op(S,M).voltPar,'Voltmètre branché en dérivation (panneau ou résistance)'],[S.sens==='pan','Éclairement mesuré au niveau du panneau','E = '+M.E+' W/m²'],[S.pts.length>=8,'Caractéristique I(U) tracée',S.pts.length+' points'],[S.ans.pm!=null&&Math.abs(S.ans.pm-best)/best<.08,'Puissance maximale','P_max ≈ '+E.fr(best,2)+' W'],[S.ans.eta!=null&&Math.abs(S.ans.eta-S.ans.pm/(M.E*SA)*100)<1.2,'Rendement','η ≈ '+E.fr(best/(M.E*SA)*100,1)+' %']],
   html:'<p class="small">Le panneau convertit l’énergie lumineuse en énergie électrique ; le reste est dissipé sous forme thermique.</p>'}},
 demo:[...[['pp','aa'],['ac','r1'],['r2','pm'],['vv','pp'],['vc','pm']].map(([a,b])=>[['c','fil'],['c',a],['c',b]]).flat(),['a','lamp'],['c','sens'],['c','pan'],['f',S=>{S.ri=0}],...Array.from({length:14},()=>[['a','note'],['a','r+']]).flat(),
   ['f',(S,M,B)=>{let best=0;for(let u=0;u<VOC;u+=.01)best=Math.max(best,u*DEF.I(u,M,{lamp:true}));B.input('pm',best.toFixed(3).replace('.',','));B.input('eta',(best/(M.E*SA)*100).toFixed(1).replace('.',','))}],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }

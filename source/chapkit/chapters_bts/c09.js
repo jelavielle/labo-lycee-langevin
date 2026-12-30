@@ -30,11 +30,11 @@ const EXO={vars:()=>({R1:PICK([1,2.2,4.7,10]),R2:PICK([10,22,47,100]),e:PICK([.1
  {title:'Sommateur',kind:'num',html:v=>`<p>Sommateur : R = 10 kΩ, R₁ = 10 kΩ, R₂ = 5 kΩ ; e₁ = ${v.e1} V ; e₂ = ${v.e2} V (continues).</p>`,q:'s (en V) ?',u:'V',a:v=>-10*(v.e1/10+v.e2/5),tol:.01,hints:['s = −R(e₁/R₁ + e₂/R₂).'],frame:p=>somm(1,10,5,10)},
  {title:'Non-inverseur',kind:'num',html:v=>`<p>Non-inverseur : R₁ = ${fr(v.R1,1)} kΩ, R₂ = ${v.R2} kΩ ; e = ${fr(v.e,1)} V.</p>`,q:'s (en V) ?',u:'V',a:v=>(1+v.R2/v.R1)*v.e,tol:.01,hints:['s = (1 + R₂/R₁) e.'],frame:F(3)},
  {title:'Bande passante',kind:'num',html:v=>`<p>Facteur de mérite de l’ALI : ${v.B} MHz ; gain |T₀| = ${v.G}.</p>`,q:'f<sub>C</sub> (en kHz) ?',u:'kHz',a:v=>v.B*1000/v.G,tol:.01,hints:['f_C = facteur de mérite / |T₀|.'],frame:gbw},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser le modèle de l’ALI idéal et savoir s’il est en régime linéaire.</li><li>Établir la sortie d’un sommateur et la transmittance d’un système à ALI.</li><li>Utiliser le produit gain-bande passante.</li></ul></div>`,frame:p=>somm(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser le modèle de l’ALI idéal et savoir s’il est en régime linéaire.</li><li>Établir la sortie d’un sommateur et la transmittance d’un système à ALI.</li><li>Utiliser le produit gain-bande passante.</li></ul></div>`,frame:p=>somm(1)}]};
 
 /* paillasse : réaliser un sommateur */
 const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2,10,12,15,18,22,27,33,39,47,56,68,82,100];
-const DEF2={title:'Réaliser un sommateur',kick:'Paillasse virtuelle · ALI en régime linéaire',
+const DEF2={title:'Réaliser un sommateur',kick:'Paillasse virtuelle : ALI en régime linéaire',
 mission(){return{a:PICK([.5,1,2,4.7,10]),b:PICK([.5,1,2,10]),A:PICK([.2,.5]),U:PICK([.1,.2,.3])}},
 objs(){return[]},
 init(){return{i:12,j:12,ans:{}}},
@@ -54,6 +54,6 @@ window.CHAP={num:9,level:'bts',drill:'bts-c09',chip:'9',theme:'energie',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  STL.tab(G5,'ali'),
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'sommateur',label:'Manipuler : sommateur 🖐',type:'manip',def:DEF2},
- STL.tab(G5,'paillasse',{label:'Manipuler : adapter un capteur 🖐'})]};
+ {id:'sommateur',label:'Manipuler : sommateur',type:'manip',def:DEF2},
+ STL.tab(G5,'paillasse',{label:'Manipuler : adapter un capteur'})]};
 }

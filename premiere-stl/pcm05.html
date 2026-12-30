@@ -247,7 +247,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -318,7 +318,7 @@ G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+see
   s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
 }
 
-/* Paillasse manipulable : l'élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
+/* Paillasse manipulable : l’élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
    Bench(P,cfg) → {enter,tick}. Toutes les grandeurs sont simulées (volumes, concentrations, pH). */
 window.Bench=(P,cfg)=>{
 const G=window.G,T=G.t,W=G.W,{beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,zoom,lerp,ease,seg}=G;
@@ -494,12 +494,12 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
     ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
-<div class="side"><p class="kick">Paillasse virtuelle · à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -554,7 +554,7 @@ return{enter(){S.dirty=true},tick}};
    def : mission() → M ; init(M) → S ; objs(S,M) → [{id,name,box:[x,y,w,h],pick}] ; draw(S,M,E) → svg ;
    use(h,o,S,M,E) ; click(o,S,M,E) (prioritaire, renvoie true si traité) ; act(a,S,M,E) ; tick(dt,S,M,E) → true si redessin ;
    controls(S,M) → [{label,items:[{t,a}|{t,h}|{inp,ph,u}]}] ; hint(S,M) ; bilan(S,M,E) → {items:[[ok,txt,det]],html} ;
-   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d'aide) */
+   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d’aide) */
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,9 +578,9 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
-  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
+  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
 function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect width="600" height="420" style="fill:var(--card)"/>`+(o||`<text x="300" y="205" text-anchor="middle" style="font:15px Arial,sans-serif;fill:var(--mut)">${V.empty||'Pas encore de mesure : retourne sur la paillasse.'}</text>`);S.dirty=false;return}let s=def.draw(S,M,E);const ob=def.objs(S,M)||[];
   if(S.hand){const b=ob.find(x=>x.id===S.hand);if(b&&b.box&&!b.nosel)s+=`<rect x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
@@ -605,8 +605,8 @@ function tick(dt){if(!S)return;let ch=false;
   if(ch||S.dirty)draw()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
-<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle · à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -620,7 +620,7 @@ const api={get S(){return S},get M(){return M},click,act,tick,setView,svgClick:(
 return{enter(){S&&(S.dirty=true)},tick}};
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -661,7 +661,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -895,7 +895,7 @@ window.Chap=function(CH){
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
     function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
-    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Oui, c’est juste.',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>/* STL : réutiliser des onglets et des diapos des chapitres de spé */
 window.STL={
@@ -1411,14 +1411,14 @@ const EXO={kick:'Exercice de laboratoire',vars:()=>{const sc=PICK(SC),C0=PICK([.
  {title:'Conclure',kind:'choice',html:v=>`<p>pH mesuré : <b>${fr(v.pHm,2)}</b>. pH prévu pour un acide fort : <b>${fr(-Math.log10(v.C1),2)}</b>.</p>`,q:'Que peux-tu conclure ?',opts:['L’acide chlorhydrique est un acide fort','L’acide chlorhydrique est un acide faible','On ne peut rien conclure'],a:0,why:['','Pour un acide faible, le pH serait nettement supérieur à la prévision.','La mesure est en accord avec la prévision, à l’incertitude près.'],ok:'Oui : [H₃O⁺] = C₁, la réaction avec l’eau est totale.',frame:(p,c,v)=>doPH(1,v)},
  {title:'Et l’acide éthanoïque ?',kind:'num',html:v=>`<p>Ton voisin a préparé de la même façon une solution d’<b>acide éthanoïque</b> à C = ${SCI(v.Cw)} mol/L. Il mesure <b>pH = ${fr(v.pHw,2)}</b>.</p>`,q:'Calcule le taux d’avancement final τ de la réaction de l’acide éthanoïque avec l’eau (en %).',u:'%',a:v=>10**-v.pHw/v.Cw*100,tol:.05,hints:v=>['[H₃O⁺]<sub>f</sub> = 10<sup>−pH</sup> = 10<sup>−'+fr(v.pHw,2)+'</sup> mol/L.','τ = [H₃O⁺]<sub>f</sub> / C, puis multiplie par 100.'],ok:v=>'τ ≈ '+fr(10**-v.pHw/v.Cw*100,1)+' % : la réaction avec l’eau est très limitée.',frame:(p,c,v)=>doPH(1,v)},
  {title:'Fort ou faible ?',kind:'choice',html:v=>`<p>τ ≈ ${fr(10**-v.pHw/v.Cw*100,1)} %.</p>`,q:'L’acide éthanoïque est donc un acide…',opts:['fort, car son pH est inférieur à 7','faible, car sa réaction avec l’eau est limitée (τ &lt; 100 %)'],a:1,why:['Un pH inférieur à 7 indique seulement une solution acide.',''],ok:'Exact.',frame:(p,c,v)=>doPH(1,v)},
- {title:'Bilan',kind:'end',html:`<p>Bravo, tu as terminé l’exercice de laboratoire du chapitre 1. Clique sur « 🎲 Nouvelles valeurs » pour le refaire avec une autre dilution.</p>`,end:`<div class="q"><p class="lab">Ce que tu sais faire maintenant</p><ul><li>Calculer un facteur de dilution et le volume à prélever.</li><li>Choisir la verrerie jaugée adaptée.</li><li>Réaliser une dilution dans le bon ordre.</li><li>Étalonner un pH-mètre et mesurer un pH.</li><li>Distinguer un acide fort d’un acide faible.</li></ul></div><p>Pour aller plus loin, va dans l’onglet <b>Labo libre</b> : tu pourras diluer et mesurer toi-même acides et bases.</p>`,frame:(p,c,v)=>doDil(1,v)}]};
+ {title:'Bilan',kind:'end',html:`<p>Tu as terminé l’exercice de laboratoire du chapitre 1. Clique sur « Nouvelles valeurs » pour le refaire avec une autre dilution.</p>`,end:`<div class="q"><p class="lab">Ce que tu sais faire maintenant</p><ul><li>Calculer un facteur de dilution et le volume à prélever.</li><li>Choisir la verrerie jaugée adaptée.</li><li>Réaliser une dilution dans le bon ordre.</li><li>Étalonner un pH-mètre et mesurer un pH.</li><li>Distinguer un acide fort d’un acide faible.</li></ul></div><p>Pour aller plus loin, va dans l’onglet <b>Labo libre</b> : tu pourras diluer et mesurer toi-même acides et bases.</p>`,frame:(p,c,v)=>doDil(1,v)}]};
 
 window.CHAP={num:1,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Réactions acide-base',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_COURS},
  {id:'dilution',label:'Réaliser une dilution',type:'slides',kick:'Animation',slides:SL_DIL},
  {id:'ph',label:'Mesurer un pH',type:'slides',kick:'Animation',slides:SL_PH},
  {id:'exercice',label:'Exercice de labo',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'bench'},
+ {id:'paillasse',label:'Manipuler',type:'bench'},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labos libres',title:'Expérimente librement',html:'Dans le labo libre, tu choisis toi-même les solutions, les dilutions et les mesures, puis tu relèves des défis.',items:[{t:'Mesurer un pH, diluer une solution',d:'Acides et bases forts ou faibles, dilutions successives, taux d’avancement.',href:'../labs/ph-dilution.html'},{t:'Titrage pH-métrique',d:'Pour aller plus loin (chapitre 3) : suivre le pH pendant un titrage.',href:'../labs/titrage-ph.html'}]}]};
 }
 
@@ -1454,7 +1454,7 @@ const EXO={kick:'Exercice guidé',vars:()=>({ph0:PICK([2.6,2.9,3.4,3.9,5.6,6.3,7
  {title:'En pourcentage',kind:'num',html:v=>`<p>[A⁻] = ${fr(10**v.dp,2)} × [AH].</p>`,q:'Quel pourcentage de l’acide est sous forme CH₃COO⁻ ?',u:'%',a:v=>10**v.dp/(1+10**v.dp)*100,tol:.02,hints:v=>['% = r / (r + 1) × 100 avec r = '+fr(10**v.dp,2)+'.'],frame:p=>distri(1)},
  {title:'Le pKi du BBT',kind:'num',html:`<p>Voici l’absorbance à 620 nm de solutions de BBT de pH différents. A<sub>max</sub> = 1,22.</p>`,q:'Détermine pK<sub>i</sub>.',a:7.1,tol:.025,hints:['Cherche le pH pour lequel A = A<sub>max</sub>/2 ≈ 0,61.'],frame:p=>pki(p?2.99:1.99)},
  {title:'Comparer deux acides',kind:'choice',html:`<p>Acide méthanoïque : pK<sub>A</sub> = 3,8. Acide éthanoïque : pK<sub>A</sub> = 4,8.</p>`,q:'Lequel est le plus fort ?',opts:['L’acide méthanoïque','L’acide éthanoïque'],a:0,why:['','Plus le pK<sub>A</sub> est petit, plus l’acide est fort.'],frame:strength},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser K<sub>A</sub> et pK<sub>A</sub>.</li><li>Prévoir l’espèce prédominante.</li><li>Lire un diagramme de distribution.</li><li>Déterminer le pK<sub>i</sub> d’un indicateur.</li></ul></div>`,frame:p=>distri(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser K<sub>A</sub> et pK<sub>A</sub>.</li><li>Prévoir l’espèce prédominante.</li><li>Lire un diagramme de distribution.</li><li>Déterminer le pK<sub>i</sub> d’un indicateur.</li></ul></div>`,frame:p=>distri(1)}]};
 window.CHAP={num:10,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Force des acides et des bases',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'pki',label:'Déterminer un pKi',type:'slides',kick:'Animation',slides:SL_A},
@@ -1465,7 +1465,7 @@ window.CHAP={num:10,theme:'matiere',themeName:'Constitution et transformations d
 {/* Paillasse ch10 : pKi du bleu de bromothymol (pH-mètre + spectrophotomètre) */
 const {t:T,tube,pissette,spectro,meter,electrode}=G;const PKI=7.1,N=6,TX=i=>40+i*46;
 const colAt=(ph,d)=>{if(!d)return'rgba(230,235,240,.5)';const f=1/(1+10**(PKI-ph));const r=Math.round(230*(1-f)+40*f),g=Math.round(200*(1-f)+110*f),b=Math.round(40*(1-f)+200*f);return`rgba(${r},${g},${b},.7)`};
-const DEF={views:[{id:'graph',t:S=>{const n=Object.keys(S.A).filter(k=>S.phm[k]!=null).length;return '📈 A = f(pH)'+(n?' ('+n+')':'')},empty:'Mesure le pH et l’absorbance de plusieurs tubes pour tracer A = f(pH).',draw:S=>{const pts=Object.keys(S.A).filter(k=>S.phm[k]!=null).map(k=>[S.phm[k],S.A[k]]);return pts.length?G.plot(80,40,470,310,[5,9],[0,1],[{pts,dots:1}],'pH','A',{tx:[5,5.5,6,6.5,7,7.5,8,8.5,9],ty:[0,.2,.4,.6,.8,1]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Déterminer le pK_i du BBT',kick:'Paillasse virtuelle · indicateur coloré',
+const DEF={views:[{id:'graph',t:S=>{const n=Object.keys(S.A).filter(k=>S.phm[k]!=null).length;return 'A = f(pH)'+(n?' ('+n+')':'')},empty:'Mesure le pH et l’absorbance de plusieurs tubes pour tracer A = f(pH).',draw:S=>{const pts=Object.keys(S.A).filter(k=>S.phm[k]!=null).map(k=>[S.phm[k],S.A[k]]);return pts.length?G.plot(80,40,470,310,[5,9],[0,1],[{pts,dots:1}],'pH','A',{tx:[5,5.5,6,6.5,7,7.5,8,8.5,9],ty:[0,.2,.4,.6,.8,1]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Déterminer le pK_i du BBT',kick:'Paillasse virtuelle : indicateur coloré',
 mission(){const ph=[];for(let i=0;i<N;i++)ph.push(+(5.6+i*.6+(Math.random()-.5)*.3).toFixed(2));return{ph,Am:.85+Math.random()*.1}},
 init(){return{dr:Array(N).fill(0),e:'sup',eRinsed:true,last:null,phm:{},cuve:{c:null,w:false,inn:false},A:{},ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> les ${N} tubes contiennent des solutions tampons de pH différents. Ajoute <b>5 gouttes de BBT</b> dans chaque tube, mesure le <b>pH</b> et l’<b>absorbance à 620 nm</b> (forme basique bleue), puis détermine <b>pK<sub>i</sub></b>.</p>`,
@@ -1496,14 +1496,14 @@ controls(S){const C=[];if(S.e!=='sup')C.push({label:'pH-mètre',items:[{t:'Noter
   if(Object.keys(S.A).length>=5)C.push({label:'Exploitation',items:[{inp:'pk',ph:'pK_i =',u:''},{t:'Vérifier',a:'check'}]});return C},
 act(a,S,M,E){if(a==='nph'){const i=+S.e;if(!S.dr[i])E.err('Ajoute d’abord le BBT dans ce tube.','bbt');S.phm[i]=+S.phr.toFixed(2);return E.say('Tube n°'+(i+1)+' : pH = '+E.fr(S.phr,2)+'.')}
   if(a==='na'){const i=S.cuve.c;if(!S.dr[i])E.err('Ce tube ne contient pas de BBT.','bbt');S.A[i]=+S.read.toFixed(3);return E.say('Tube n°'+(i+1)+' : A = '+E.fr(S.read,3)+'.')}
-  if(a==='check'){const v=E.inp('pk');S.ans=v;return E.cmp(v,PKI,Math.abs(v-PKI)<=.2)?E.ok('Bravo : à pH = pK_i, les deux formes sont en quantités égales : A = A_max / 2.'):E.err('pK_i est l’abscisse du point où A vaut la moitié de A_max.','pk')}},
+  if(a==='check'){const v=E.inp('pk');S.ans=v;return E.cmp(v,PKI,Math.abs(v-PKI)<=.2)?E.ok('Exact : à pH = pK_i, les deux formes sont en quantités égales : A = A_max / 2.'):E.err('pK_i est l’abscisse du point où A vaut la moitié de A_max.','pk')}},
 hint(S){if(S.dr.some(d=>!d))return 'Ajoute 5 gouttes de BBT dans chaque tube (flacon, puis tube).';if(Object.keys(S.phm).length<N)return 'Mesure le pH de chaque tube (électrode, puis tube, « Noter le pH ») en rinçant l’électrode entre deux tubes.';
   if(Object.keys(S.A).length<N)return 'Mesure l’absorbance de chaque tube : tube → cuve, papier → cuve, cuve → spectrophotomètre, « Noter A ». Rince la cuve entre deux tubes.';return 'Lis l’abscisse du point d’ordonnée A_max/2 sur la courbe A(pH).'},
 bilan(S,M,E){return{items:[[S.dr.every(d=>d===5),'Même quantité d’indicateur dans chaque tube'],[Object.keys(S.phm).length>=N,'pH de chaque tube mesuré'],[!E.has('rince'),'Électrode rincée entre deux mesures'],[Object.keys(S.A).length>=N,'Absorbance de chaque tube mesurée'],[!E.has('trace')&&!E.has('rinceCuve'),'Cuve rincée et essuyée'],[S.ans!=null&&Math.abs(S.ans-PKI)<=.2,'pK_i du BBT','pK_i ≈ 7,1']],
   html:'<p class="small">La zone de virage du BBT s’étend environ de pK_i − 1 à pK_i + 1 : du jaune (forme acide) au bleu (forme basique).</p>'}},
 demo:[...Array.from({length:N},(_,i)=>[['c','cg'],['c','t'+i]]).flat(),...Array.from({length:N},(_,i)=>[['c','elec'],['c','t'+i],['a','nph'],['c','elec'],['c','pis'],['c','elec']]).flat(),
   ...Array.from({length:N},(_,i)=>[['c','t'+i],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','na'],['c','cuve'],['f',S=>{S.hand=null}],['c','pis'],['c','cuve']]).flat(),['i','pk','7,1'],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();
@@ -1518,7 +1518,7 @@ window.CHAP={num:5,level:'stl1',fam:'pcm',drill:'stl1-pcm5',chip:'5',theme:'mati
  STL.tab(A,'exercice'),
  STL.tab(B,'exercice',{id:'exercice2',label:'Exercice : prédominance'}),
  STL.tab(A,'paillasse'),
- STL.tab(B,'paillasse',{id:'pki',label:'Indicateur coloré 🖐'}),
+ STL.tab(B,'paillasse',{id:'pki',label:'Indicateur coloré'}),
  STL.tab(A,'labo')]};
 }
 
@@ -1667,7 +1667,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -1785,7 +1785,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -1836,11 +1836,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

@@ -1,7 +1,7 @@
 {/* Seconde ch10 : paillasses tirées des TP 21 et 22 du professeur */
 //@include tpkit.js
 /* TP21 : lois en électricité */
-ADD('lois','Loi des nœuds et loi des mailles',{title:'Vérifier la loi des nœuds et la loi des mailles',kick:'Paillasse virtuelle · ampèremètre et voltmètre',
+ADD('lois','Loi des nœuds et loi des mailles',{title:'Vérifier la loi des nœuds et la loi des mailles',kick:'Paillasse virtuelle : ampèremètre et voltmètre',
 mission(){const E0=PICK([6,9,12]),R1=PICK([100,150,220]),R2=PICK([330,470]),R3=PICK([220,330]);const Rp=R2*R3/(R2+R3),I=E0/(R1+Rp),U2=I*Rp;return{E0,R1,R2,R3,I,U1:I*R1,U2,I2:U2/R2,I3:U2/R3}},init(){return{m:{},ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le générateur (E = ${M.E0} V) alimente R₁ en série avec R₂ et R₃ en dérivation. Mesure les intensités I, I₂, I₃ et les tensions U<sub>G</sub>, U₁, U₂, puis vérifie les deux lois.</p>`,
 objs(){return[]},
@@ -18,8 +18,8 @@ demo:[['a','I'],['a','I2'],['a','I3'],['a','UG'],['a','U1'],['a','U2'],['i','n',
 
 /* TP22 : la thermistance */
 const RT=t=>10000*Math.exp(3900*(1/(t+273.15)-1/298.15));
-ADD('thermistance','Étalonner une thermistance',{title:'Étalonner une thermistance pour mesurer une température',kick:'Paillasse virtuelle · bain thermostaté et ohmmètre',
-views:[{id:'graph',t:()=>'📈 R = f(θ)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,80],[0,35],[{pts:S.pts.map(p=>[p[0],p[1]/1000]),dots:0,c:'var(--energie)'},{pts:S.pts.map(p=>[p[0],p[1]/1000]),dots:1,c:'var(--energie)'}],'θ (°C)','R (kΩ)',{tx:[0,20,40,60,80],ty:[0,5,10,15,20,25,30,35]}).svg}],
+ADD('thermistance','Étalonner une thermistance',{title:'Étalonner une thermistance pour mesurer une température',kick:'Paillasse virtuelle : bain thermostaté et ohmmètre',
+views:[{id:'graph',t:()=>'R = f(θ)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,80],[0,35],[{pts:S.pts.map(p=>[p[0],p[1]/1000]),dots:0,c:'var(--energie)'},{pts:S.pts.map(p=>[p[0],p[1]/1000]),dots:1,c:'var(--energie)'}],'θ (°C)','R (kΩ)',{tx:[0,20,40,60,80],ty:[0,5,10,15,20,25,30,35]}).svg}],
 mission(){return{tx:PICK([32,37,45,55])}},init(){return{th:10,pts:[],ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> plonge la thermistance dans un bain dont tu règles la température, relève sa résistance et trace la courbe d’étalonnage R = f(θ). Plonge-la ensuite dans le liquide inconnu et déduis sa température.</p>`,
 objs(){return[]},

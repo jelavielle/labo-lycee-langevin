@@ -1,5 +1,5 @@
 {
-/* Première STL · PCM · Chapitre 7 · Décrire un mouvement, méthode d'Euler */
+/* Première STL · PCM · Chapitre 7 · Décrire un mouvement, méthode d’Euler */
 //@use A chapters_premiere/ch10.js
 //@use B chapters/ch06.js
 const {t:T,ease,seg}=G;const plot=(...a)=>G.plot(...a).svg;
@@ -15,7 +15,7 @@ const EXE={vars:()=>({a:PICK([2,2.5,4,-3]),v0:PICK([0,1,2,5]),dt:PICK([.1,.2,.5]
  {title:'Deuxième pas',kind:'num',html:v=>`<p>v(Δt) = ${fr(v.v0+v.a*v.dt,2)} m/s.</p>`,q:'Vitesse estimée à t = 2Δt ?',u:'m/s',a:v=>v.v0+2*v.a*v.dt,tol:.01,hints:['On recommence à partir de la valeur trouvée.'],frame:p=>euler(p)},
  {title:'La position',kind:'num',html:v=>`<p>x(0) = 0 ; v(0) = ${fr(v.v0,1)} m/s ; Δt = ${fr(v.dt,1)} s.</p>`,q:'Position estimée x(Δt) ?',u:'m',a:v=>v.v0*v.dt,tol:.01,hints:['x(Δt) = x(0) + v(0) × Δt.'],frame:p=>euler(p)},
  {title:'Précision',kind:'choice',html:'<p>On divise le pas par 10.</p>',q:'La solution approchée devient…',opts:['plus proche de la solution exacte','moins précise','identique'],a:0,hints:['Compare les deux diapositives sur le pas Δt.'],frame:p=>euler(p,.08)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer la méthode d’Euler à la main.</li><li>Expliquer le rôle du pas Δt.</li></ul></div>`,frame:p=>euler(1,.08)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer la méthode d’Euler à la main.</li><li>Expliquer le rôle du pas Δt.</li></ul></div>`,frame:p=>euler(1,.08)}]};
 window.CHAP={num:7,level:'stl1',fam:'pcm',drill:'stl1-pcm7',chip:'7',theme:'mouvement',themeName:'Première STL · Physique-chimie et mathématiques',title:'Décrire un mouvement',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:[...STL.sl(A,'cours'),...EUL]},
  STL.tab(B,'video',{kick:'Animation'}),

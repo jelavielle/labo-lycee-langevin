@@ -1,6 +1,6 @@
-{/* Paillasse ch12 : synthèse d'un ester par chauffage à reflux, décantation, rendement */
+{/* Paillasse ch12 : synthèse d’un ester par chauffage à reflux, décantation, rendement */
 const {t:T,bottle,beaker}=G;const BX=330;
-const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle · synthèse organique',
+const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle : synthèse organique',
 mission(){return{eta0:.6+Math.random()*.08}},
 init(){return{epi:{lun:false,gan:false},bal:{ac:false,al:false,h2:false,pp:false},pos:'bench',refr:false,inlet:null,water:false,heat:false,low:false,tr:0,T:20,stage:'prep',amp:{bal:false,sal:false,bouch:false,ag:0,deg:false,dec:0,lev:0},lost:0,flask:false,mass:null,tare:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> synthétiser l’éthanoate d’isoamyle (odeur de banane) à partir de <b>0,20 mol</b> d’acide éthanoïque et <b>0,10 mol</b> d’alcool isoamylique, avec quelques gouttes d’acide sulfurique (catalyseur). Réalise le montage à reflux, isole l’ester par décantation et calcule le <b>rendement</b> (M<sub>ester</sub> = 130 g/mol).</p>`,
@@ -59,7 +59,7 @@ act(a,S,M,E){if(a==='water'){S.water=!S.water;if(!S.water&&S.T>40)E.err('Ne coup
   if(a==='bouch'){S.amp.bouch=!S.amp.bouch;return E.redraw()}
   if(a==='ag'){if(!S.amp.bouch)return E.err('Bouche l’ampoule avant d’agiter !','bouchon');if(S.amp.ag>0&&!S.amp.deg)E.err('Dégaze après chaque agitation (ampoule retournée, robinet ouvert) : la pression monte !','degaz');S.amp.deg=false;S.amp.dec=0;E.anim('ag',1.2,{done:()=>{S.amp.ag++;E.say('Agitation faite. Dégaze, puis laisse décanter (pose l’ampoule, bouchon retiré).')}});return}
   if(a==='deg'){if(!S.amp.ag)return E.say('Agite d’abord.');S.amp.deg=true;return E.ok('Ampoule dégazée.')}
-  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Bravo : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
+  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Exact : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
 tick(dt,S,M,E){let ch=false;if(S.heat){S.tr=Math.min(1,S.tr+dt/8);S.T+=(120-S.T)*Math.min(1,dt);ch=true}else if(S.T>20){S.T+=(20-S.T)*Math.min(1,dt*(S.low?.6:.15));ch=true}
   const A=S.amp;if(A.bal&&A.sal&&A.ag&&!A.bouch&&A.dec<1){A.dec=Math.min(1,A.dec+dt/2.5);ch=true}
   if(S.hold==='rob'){if(A.bouch){S.hold=null;E.err('Retire le bouchon avant d’ouvrir le robinet (sinon rien ne s’écoule).','bouchRob');return true}if(A.dec<1){S.hold=null;E.say('Attends que les deux phases soient bien séparées.');return true}
@@ -73,9 +73,9 @@ hint(S){if(!S.epi.lun||!S.epi.gan)return 'Commence par mettre lunettes et gants 
 bilan(S,M,E){return{items:[[!E.has('epi'),'Lunettes et gants portés avant de manipuler les acides'],[S.bal.pp&&!E.has('pp'),'Pierre ponce ajoutée'],[!E.has('sens'),'Eau entrant par le bas du réfrigérant'],[!E.has('eauApres')&&!E.has('eauCoupee'),'Eau ouverte avant de chauffer, coupée après refroidissement'],[S.tr>=1&&!E.has('court'),'Reflux de 30 min'],[!E.has('chaud'),'Refroidissement avant le transvasement'],[S.amp.ag&&!E.has('degaz')&&!E.has('bouchon'),'Agitation et dégazage de l’ampoule'],[!E.has('perte'),'Phase aqueuse éliminée sans perdre l’ester'],[S.tare&&!E.has('tare'),'Balance tarée avec le flacon vide'],[S.ans!=null&&Math.abs(S.ans-S.m/13*100)<=1.5,'Rendement calculé',S.m?'η ≈ '+E.fr(S.m/13*100,0)+' %':'']],
   html:'<p class="small">Le chauffage accélère la transformation, le reflux évite les pertes de matière. L’ester, moins dense que l’eau salée, forme la phase supérieure.</p>'}},
 demo:[['c','lun'],['c','gan'],['c','ac'],['c','bal'],['c','al'],['c','bal'],['c','h2'],['c','bal'],['c','pp'],['c','bal'],['c','bal'],['c','ce'],['c','refr'],['c','ce'],['c','tuy'],['c','pb'],['a','water'],['a','heat'],['t',9],['a','heat'],['a','low'],['t',8],['a','water'],['c','bal'],['c','amp'],['c','sal'],['c','amp'],['a','bouch'],['a','ag'],['a','deg'],['a','bouch'],['t',3],['h','rob',10,(S)=>S.amp.lev>=.5],['c','fl'],['c','bala'],['c','fl'],['c','amp'],['c','bala'],['i','eta',(S)=>(S.m/13*100).toFixed(1).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
-{/* Terminale ch12 : rendement d'une synthèse */
+{/* Terminale ch12 : rendement d’une synthèse */
 //@include tpkit.js
 //@include tpshared.js
 ADD('rendement','Rendement d’une synthèse',DR);

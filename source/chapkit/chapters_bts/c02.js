@@ -29,6 +29,6 @@ window.CHAP={num:2,level:'bts',drill:'bts-c02',chip:'2',theme:'energie',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  STL.tab(E1,'courant'),
  STL.tab(E1,'exercice'),
- STL.tab(E1,'paillasse',{id:'led',label:'Manipuler : la LED 🖐'}),
- STL.tab(E2,'paillasse',{id:'pile',label:'Manipuler : la pile 🖐'})]};
+ STL.tab(E1,'paillasse',{id:'led',label:'Manipuler : la LED'}),
+ STL.tab(E2,'paillasse',{id:'pile',label:'Manipuler : la pile'})]};
 }

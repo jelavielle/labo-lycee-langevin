@@ -1,7 +1,7 @@
 {/* Paillasse Première ch01 n°2 : prélever une quantité de matière (solide pesé, liquide mesuré) */
 const {t:T,arrow,bubble,ease,seg,lerp}=G;const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const SPEC=[{n:'chlorure de sodium',f:'NaCl',M:58.5,st:'s'},{n:'sulfate de cuivre pentahydraté',f:'CuSO₄,5H₂O',M:249.7,st:'s',c:'#3a7bd5'},{n:'glucose',f:'C₆H₁₂O₆',M:180,st:'s'},{n:'éthanol',f:'C₂H₆O',M:46,st:'l',rho:.789},{n:'acide éthanoïque',f:'C₂H₄O₂',M:60,st:'l',rho:1.05},{n:'cyclohexane',f:'C₆H₁₂',M:84,st:'l',rho:.78}];
-const DEF2={title:'Prélever une quantité de matière',kick:'Paillasse virtuelle · la mole en pratique',
+const DEF2={title:'Prélever une quantité de matière',kick:'Paillasse virtuelle : la mole en pratique',
 mission(){const S=[...SPEC].sort(()=>Math.random()-.5);const a=S.find(x=>x.st==='s'),b=S.find(x=>x.st==='l');return{L:[[a,PICK([.02,.05,.1])],[b,PICK([.05,.1,.2])]]}},
 init(){return{i:0,m:0,V:0,tare:false,cup:false,done:0,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> prélève exactement les quantités de matière demandées.</p><ol>${M.L.map(([s,n])=>`<li><b>${fr(n,2)} mol</b> de ${s.n} (${s.f}, M = ${fr(s.M,1)} g/mol${s.rho?', ρ = '+fr(s.rho,3)+' g/mL':''}) ${s.st==='s'?': à peser':': liquide, à mesurer à l’éprouvette ou à la burette'}</li>`).join('')}</ol><p class="small">Solide : m = n × M. Liquide : V = m / ρ = n × M / ρ. Tolérance : 2 %.</p>`,
@@ -20,9 +20,9 @@ act(a,S,M,E){if(S.i>=2)return E.say('Mission terminée.');const [sp,n]=DEF2.cur(
   if(a==='rm'){S.m=Math.max(0,Math.round((S.m-.05-Math.random()*.1)*100)/100);return true}
   const v={v5:5,v1:1,v01:.1}[a];if(v){S.V=Math.min(50,Math.round((S.V+v)*10)/10);return true}if(a==='vid'){S.V=0;return true}
   if(a==='ok'){if(sp.st==='s'){if(!S.tare)return E.err('Il faut tarer la balance avec la coupelle vide.','tare');const m0=n*sp.M;if(Math.abs(S.m-m0)/m0>.02)return E.err('Masse attendue : m = n × M. Ta pesée n’est pas encore à 2 % près.','m')}else{const V0=n*sp.M/sp.rho;if(Math.abs(S.V-V0)/V0>.02)return E.err('Volume attendu : V = n × M / ρ. Pas encore à 2 % près.','V')}
-   S.i++;S.done++;Object.assign(S,{m:0,V:0,cup:false,tare:false});return E.ok(S.i>=2?'Bravo : les deux prélèvements sont corrects !':'Correct ! Passe au liquide.')}},
+   S.i++;S.done++;Object.assign(S,{m:0,V:0,cup:false,tare:false});return E.ok(S.i>=2?'Les deux prélèvements sont corrects.':'Correct ! Passe au liquide.')}},
 hint(S,M){const [sp,n]=DEF2.cur(S,M);return sp.st==='s'?'m = n × M = '+fr(n,2)+' × '+fr(sp.M,1)+' : pose la coupelle, tare, puis ajoute le solide.':'m = n × M, puis V = m / ρ.'},
 bilan(S,M,E){return{items:[[S.done>=1,'Solide pesé à 2 % près',fr(M.L[0][1]*M.L[0][0].M,2)+' g'],[S.done>=2,'Liquide mesuré à 2 % près',fr(M.L[1][1]*M.L[1][0].M/M.L[1][0].rho,1)+' mL'],[!E.has('tare')&&!E.has('cup'),'Balance bien utilisée (coupelle, tare)']],html:'<p class="small">Pour un liquide, on mesure plus facilement un volume qu’une masse : V = n M / ρ.</p>'}},
 demo:[['a','cup'],['a','tare'],['f',(S,M,B)=>{S.m=Math.round(M.L[0][1]*M.L[0][0].M*100)/100;B.act('ok')}],['f',(S,M,B)=>{S.V=Math.round(M.L[1][1]*M.L[1][0].M/M.L[1][0].rho*10)/10;B.act('ok')}]]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(i+1,0,{id:'prelever',label:'Prélever n mol 🖐',type:'manip',def:DEF2});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(i+1,0,{id:'prelever',label:'Prélever n mol',type:'manip',def:DEF2});
 }

@@ -9,7 +9,7 @@ function ecin(p){const v=6*ease(p),x=40+250*ease(p)*ease(p);let s=`<line x1="20"
   if(v>.3)s+=arrow(x+90,225,x+90+v*12,225,'var(--acc)')+T(x+100+v*12,220,'v = '+fr(v,1)+' m·s⁻¹',{s:13,b:1,a:'start',c:'var(--acc-ink)'});
   const Ec=.5*20*v*v;s+=bars(470,360,[Ec],360,['E_{c}'],['var(--energie)'],80)+T(490,270,fr(Ec,0)+' J',{s:14,b:1})+T(150,90,'E_{c} = ½ m v²',{s:22,b:1})+T(150,330,'m = 20 kg',{s:14,c:'var(--mut)'});
   if(p>.85)s+=bubble(60,30,320,'v double → E_c quadruple');return s}
-/* 2. travail d'une force constante selon l'angle */
+/* 2. travail d’une force constante selon l’angle */
 function travail(p,aDeg=null){const a=aDeg!=null?aDeg:lerp(0,180,ease(p));const r=a*Math.PI/180;let s=`<line x1="40" x2="560" y1="270" y2="270" style="stroke:var(--ink);stroke-width:3"/>`;const x=200;
   s+=`<rect x="${x-40}" y="230" width="80" height="40" rx="6" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/>`+arrow(x+60,300,x+220,300,'var(--mut)')+T(x+140,322,'déplacement AB',{s:13,c:'var(--mut)'});
   s+=arrow(x,250,x+110*Math.cos(r),250-110*Math.sin(r),'var(--energie)')+T(x+130*Math.cos(r),250-130*Math.sin(r),'F',{s:16,b:1,c:'var(--energie)'});
@@ -46,10 +46,10 @@ const EXO={kick:'Exercice',vars:()=>{const m=PICK([.5,.8,1.2,2]),h=PICK([1.5,2,2
  {title:'Travail du poids',kind:'num',html:v=>`<p>La bille arrive au sol (z = 0).</p>`,q:'Calcule le travail du poids pendant la chute.',u:'J',a:v=>v.m*g*v.h,tol:.02,hints:['W<sub>AB</sub>(P⃗) = m g (z<sub>A</sub> − z<sub>B</sub>).','Le travail est moteur : il est positif.'],frame:p=>poids(1)},
  {title:'Vitesse au sol',kind:'num',html:v=>`<p>On néglige les frottements. La bille part sans vitesse.</p>`,q:'Avec le théorème de l’énergie cinétique, calcule sa vitesse en arrivant au sol.',u:'m·s⁻¹',a:v=>v.v,tol:.02,hints:['½ m v² − 0 = m g h.','v = √(2 g h).'],frame:p=>skate(.25,0)},
  {title:'Un frottement',kind:'num',html:v=>`<p>Un palet de masse ${fr(v.m,1)} kg glisse sur ${v.L} m ; la force de frottement vaut f = ${fr(v.f,1)} N.</p>`,q:'Calcule le travail de la force de frottement.',u:'J',a:v=>-v.f*v.L,tol:.02,hints:['W(f) = −f × ℓ : il est négatif (résistant).'],frame:p=>travail(0,180)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer E<sub>c</sub>, E<sub>pp</sub>, E<sub>m</sub>.</li><li>Calculer le travail d’une force constante.</li><li>Appliquer le théorème de l’énergie cinétique.</li></ul></div><p>Dans <b>Manipuler</b>, lâche une bille sur une rampe et vérifie la conservation de l’énergie.</p>`,frame:p=>skate(.6,0)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer E<sub>c</sub>, E<sub>pp</sub>, E<sub>m</sub>.</li><li>Calculer le travail d’une force constante.</li><li>Appliquer le théorème de l’énergie cinétique.</li></ul></div><p>Dans <b>Manipuler</b>, lâche une bille sur une rampe et vérifie la conservation de l’énergie.</p>`,frame:p=>skate(.6,0)}]};
 
 /* paillasse : rampe et cellule photoélectrique */
-const DEF={title:'Rampe et conservation de l’énergie',kick:'Paillasse virtuelle · énergie mécanique',
+const DEF={title:'Rampe et conservation de l’énergie',kick:'Paillasse virtuelle : énergie mécanique',
 mission(){return{m:PICK([.05,.08,.1]),vt:PICK([2.4,2.8,3.1,3.4]),fr:PICK([.04,.06,.08])}},
 init(){return{h:.2,run:0,last:null,mes:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> une bille de masse <b>m = ${fr(M.m*1000,0)} g</b> roule sur une rampe. Une cellule en bas mesure sa vitesse. Trouve la hauteur de lâcher pour qu’elle arrive à <b>v = ${fr(M.vt,1)} m·s⁻¹</b>, puis calcule l’énergie perdue par frottement pour ce lâcher.</p><p class="small">g = 9,81 N·kg⁻¹. Aide : sans frottement, v = √(2 g h).</p>`,
@@ -72,5 +72,5 @@ demo:[['f',(S,M)=>{let best=.05,bd=9;for(let h=.05;h<=.8;h+=.01){const v=Math.sq
 window.CHAP={num:11,level:'premiere',chip:'11',theme:'energie',themeName:'Première spé · L’énergie : conversions et transferts',title:'Énergie mécanique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

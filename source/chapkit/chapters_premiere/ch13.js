@@ -5,7 +5,7 @@ const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const sub=s=>s.replace(/(\d+)/g,m=>m.replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]));
 const ion=(x,y,r,c,t)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--ink);stroke-width:1.2"/>`+T(x,y+5,t,{s:r>14?14:11,b:1,c:'#fff'});
 const Na=(x,y)=>ion(x,y,11,'var(--acc)','+'),Cl=(x,y)=>ion(x,y,17,'var(--matiere)','−');
-/* molécule d'eau orientée : angle a (rad) = direction des H */
+/* molécule d’eau orientée : angle a (rad) = direction des H */
 const eau=(x,y,a,k=1)=>{const h1=[x+13*k*Math.cos(a-.9),y+13*k*Math.sin(a-.9)],h2=[x+13*k*Math.cos(a+.9),y+13*k*Math.sin(a+.9)];return `<circle cx="${h1[0]}" cy="${h1[1]}" r="${5*k}" style="fill:#fff;stroke:var(--ink)"/><circle cx="${h2[0]}" cy="${h2[1]}" r="${5*k}" style="fill:#fff;stroke:var(--ink)"/><circle cx="${x}" cy="${y}" r="${8*k}" style="fill:var(--mouvement);stroke:var(--ink)"/>`};
 /* 1. cristal ionique */
 function cristal(p){let s='';const k=ease(seg(p,0,.6));for(let i=0;i<6;i++)for(let j=0;j<5;j++){if((i*5+j)/30>k)continue;const x=70+i*44,y=80+j*44;s+=(i+j)%2?Na(x,y):Cl(x,y)}
@@ -27,7 +27,7 @@ function dissolution(p){let s=`<rect x="40" y="40" width="520" height="340" rx="
 function equation(p,sp=['FeI2','Fe²⁺','I⁻',1,2]){const [f,c,a,nc,na]=sp;let s=T(300,90,sub(f)+' (s) → '+(nc>1?nc+' ':'')+c+' (aq) + '+(na>1?na+' ':'')+a+' (aq)',{s:24,b:1});
   if(p>.35)s+=T(300,160,'conservation des éléments et des charges',{s:15,c:'var(--mut)'});if(p>.55)s+=T(300,230,'['+c+'] = '+(nc>1?nc+' ':'')+'c',{s:22,b:1,c:'var(--acc-ink)'});if(p>.7)s+=T(300,280,'['+a+'] = '+(na>1?na+' ':'')+'c',{s:22,b:1,c:'var(--matiere)'});
   if(p>.85)s+=bubble(160,330,280,'c : concentration apportée en soluté');return s}
-/* 5. qui se ressemble s'assemble */
+/* 5. qui se ressemble s’assemble */
 function semblable(p){let s='';const tubes=[['eau + sel',0,'var(--acc)'],['eau + huile',1,'var(--energie)'],['cyclohexane + diiode',0,'#a14fb0']];tubes.forEach(([n,two,c],i)=>{const x=130+i*170;s+=`<path d="M${x-30} 80 L${x-30} 300 Q${x-30} 330 ${x} 330 Q${x+30} 330 ${x+30} 300 L${x+30} 80" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
   const k=ease(seg(p,i*.2,i*.2+.4));if(two)s+=`<path d="M${x-28} 160 L${x+28} 160 L${x+28} 230 L${x-28} 230Z" style="fill:${c};opacity:${.5*k}"/><path d="M${x-28} 230 L${x+28} 230 L${x+28} 300 Q${x+28} 328 ${x} 328 Q${x-28} 328 ${x-28} 300Z" style="fill:#9cc7ec;opacity:.6"/>`;else s+=`<path d="M${x-28} 160 L${x+28} 160 L${x+28} 300 Q${x+28} 328 ${x} 328 Q${x-28} 328 ${x-28} 300Z" style="fill:${c};opacity:${.15+.35*k}"/>`;
   s+=T(x,360,n,{s:13,b:1})+T(x,380,two?'non miscibles':'une seule phase',{s:12,c:'var(--mut)'})});if(p>.75)s+=bubble(110,20,380,'polaire dans polaire, apolaire dans apolaire');return s}
@@ -65,11 +65,11 @@ const EXO={kick:'Exercice',vars:()=>{const S=PICK(SOLIDS),c=PICK([.02,.05,.1,.2]
  {title:'Liaison hydrogène',kind:'choice',html:`<p>On compare l’eau H₂O et le sulfure d’hydrogène H₂S, de structures voisines.</p>`,q:'Pourquoi l’eau bout-elle à bien plus haute température ?',opts:['ses molécules forment des liaisons hydrogène','ses liaisons covalentes sont plus solides','elle est plus lourde'],a:0,why:['','Une ébullition ne casse pas les liaisons covalentes.','H₂S est plus lourde que H₂O.'],hints:['O est très électronégatif, S beaucoup moins.'],frame:p=>liaisonsH(1)},
  {title:'Choisir un solvant extracteur',kind:'choice',html:`<p>On veut extraire le diiode d’une eau iodée.</p><table class="t"><tr><th>solvant</th><th>densité</th><th>miscible à l’eau</th><th>solubilité du diiode</th><th>danger</th></tr>${SOLV.map(r=>`<tr><td>${r[0]}</td><td>${fr(r[1],2)}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>`,q:'Quel solvant choisir ?',opts:['cyclohexane','éthanol'],a:0,why:['','L’éthanol est miscible à l’eau : pas deux phases.'],hints:['Il faut deux phases distinctes.'],frame:p=>semblable(1)},
  {title:'Position des phases',kind:'choice',html:`<p>Après décantation, l’ampoule contient de l’eau (d = 1,00) et du cyclohexane (d = 0,78).</p>`,q:'Où se trouve le cyclohexane ?',opts:['en haut','en bas'],a:0,hints:['La phase la moins dense surnage.'],frame:p=>ampoule(300,80,{split:.45,iodeUp:1,iodeLo:.1})},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Expliquer la cohésion d’un solide.</li><li>Écrire une équation de dissolution et calculer les concentrations des ions.</li><li>Choisir un solvant extracteur.</li></ul></div><p>Dans <b>Manipuler</b>, réalise toi-même l’extraction.</p>`,frame:p=>savon(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Expliquer la cohésion d’un solide.</li><li>Écrire une équation de dissolution et calculer les concentrations des ions.</li><li>Choisir un solvant extracteur.</li></ul></div><p>Dans <b>Manipuler</b>, réalise toi-même l’extraction.</p>`,frame:p=>savon(1)}]};
 
 /* paillasse : extraction du diiode */
 const SV={cyclo:{n:'cyclohexane',d:.78,mis:false,sol:1,dang:0},dcm:{n:'dichlorométhane',d:1.33,mis:false,sol:1,dang:1},etoh:{n:'éthanol',d:.79,mis:true,sol:.8,dang:0}};
-const DEF={title:'Extraire le diiode d’une eau iodée',kick:'Paillasse virtuelle · ampoule à décanter',
+const DEF={title:'Extraire le diiode d’une eau iodée',kick:'Paillasse virtuelle : ampoule à décanter',
 mission(){return{}},
 init(){return{solv:null,stage:0,shake:0,gas:0,deg:0,cap:false,dec:0,collect:null,ans:{}}},
 missionHTML:()=>`<p><b>Mission :</b> extraire le diiode d’une solution aqueuse. Choisis le solvant extracteur le plus adapté (non miscible, bonne solubilité, peu dangereux), réalise l’extraction en dégazant, puis recueille la <b>phase organique</b> qui contient le diiode.</p><table class="t"><tr><th>solvant</th><th>d</th><th>miscible à l’eau</th><th>danger</th></tr><tr><td>cyclohexane</td><td>0,78</td><td>non</td><td>nocif, inflammable</td></tr><tr><td>dichlorométhane</td><td>1,33</td><td>non</td><td>cancérogène suspecté</td></tr><tr><td>éthanol</td><td>0,79</td><td>oui</td><td>inflammable</td></tr></table>`,
@@ -86,7 +86,7 @@ act(a,S,M,E){if(a.startsWith('s_')){if(S.stage>0)return E.say('Le solvant est d�
   if(a==='shake'){if(!S.cap)return E.err('Bouche l’ampoule avant d’agiter !','cap');if(S.gas>=2)return E.err('La pression monte : dégaze avant d’agiter encore.','gas');S.shake++;S.gas++;S.stage=2;E.anim('sh',.9);return E.say('Tu agites l’ampoule…')}
   if(a==='deg'){if(!S.cap)return E.say('Il n’y a rien à dégazer : l’ampoule est ouverte.');S.gas=0;S.deg++;E.anim('dg',.9);return E.say('Robinet ouvert vers le haut : le gaz s’échappe.')}
   if(a==='dec'){if(S.shake<3)return E.say('Agite encore (au moins 3 fois, en dégazant).');S.cap=false;S.dec=1;S.stage=3;return E.ok('Les deux phases se séparent.')}
-  if(a==='c_up'||a==='c_lo'){if(!S.dec)return E.say('Laisse d’abord décanter.');const sv=SV[S.solv];const orgUp=sv.d<1;const isOrg=(a==='c_up')===orgUp;S.collect=isOrg?'org':'aq';S.ans.ok=isOrg;return isOrg?E.ok('Bravo : la phase organique, violette, contient le diiode.'):E.err('Ce n’est pas la phase organique : compare les densités.','phase')}},
+  if(a==='c_up'||a==='c_lo'){if(!S.dec)return E.say('Laisse d’abord décanter.');const sv=SV[S.solv];const orgUp=sv.d<1;const isOrg=(a==='c_up')===orgUp;S.collect=isOrg?'org':'aq';S.ans.ok=isOrg;return isOrg?E.ok('Exact : la phase organique, violette, contient le diiode.'):E.err('Ce n’est pas la phase organique : compare les densités.','phase')}},
 hint(S,M){if(!S.solv)return 'Il faut un solvant non miscible à l’eau, qui dissout bien le diiode et peu dangereux.';if(!S.cap)return 'Bouche l’ampoule.';if(S.shake<3)return 'Agite, en dégazant régulièrement.';if(!S.dec)return 'Ôte le bouchon et laisse décanter.';return 'La phase la moins dense est au-dessus.'},
 bilan(S,M,E){return{items:[[S.solv==='cyclo','Solvant adapté choisi','cyclohexane'],[S.deg>=1&&!E.has('gas'),'Dégazage régulier'],[!E.has('cap'),'Ampoule bouchée pour agiter'],[!!S.ans.ok,'Phase organique recueillie']],html:'<p class="small">Le diiode, apolaire, est bien plus soluble dans le cyclohexane que dans l’eau.</p>'}},
 demo:[['a','s_cyclo'],['a','cap'],['a','shake'],['a','deg'],['a','shake'],['a','deg'],['a','shake'],['a','deg'],['a','dec'],['a','c_up']]};
@@ -94,5 +94,5 @@ demo:[['a','s_cyclo'],['a','cap'],['a','shake'],['a','deg'],['a','shake'],['a','
 window.CHAP={num:13,level:'premiere',chip:'13',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Cohésion et solubilité',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

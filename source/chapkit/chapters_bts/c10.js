@@ -1,5 +1,5 @@
 {
-/* BTS Ciel · Chapitre 10 · Numérisation d'une tension (plan C10 de Dje) */
+/* BTS Ciel · Chapitre 10 · Numérisation d’une tension (plan C10 de Dje) */
 //@include btskit.js
 //@use G4 chapters_bts_src/sig04.js
 const D=MG.D,box=MG.box;const F=i=>STL.sl(G4,'cours',i)[0].frame;
@@ -33,10 +33,10 @@ const EXO={vars:()=>({fe:PICK([8,10,44.1,48]),f:PICK([1,2,4]),n:PICK([8,10,12]),
  {title:'Quantum',kind:'num',html:v=>`<p>CAN ${v.n} bits ; ΔU = ${fr(v.dU,1)} V.</p>`,q:'q (en mV) ?',u:'mV',a:v=>v.dU/2**v.n*1000,tol:.01,hints:['q = ΔU / 2ⁿ.'],frame:p=>can(1)},
  {title:'Nombre en sortie',kind:'num',html:v=>`<p>Même CAN (U<sub>CAN,min</sub> = 0 V) ; s<sub>e</sub> = ${fr(v.se,2)} V.</p>`,q:'M<sub>(10)</sub> ?',a:v=>Math.floor(v.se/(v.dU/2**v.n)),tol:.0001,hints:['M = partie entière de s_e / q.'],frame:p=>can(1)},
  {title:'SNR',kind:'num',html:v=>`<p>CAN ${v.n} bits.</p>`,q:'SNR<sub>dB</sub> approximatif ?',u:'dB',a:v=>6*v.n,tol:.02,hints:['SNR_dB ≈ 6n.'],frame:snr},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer signaux analogique, échantillonné, quantifié, numérique.</li><li>Appliquer Shannon et dimensionner un filtre anti-repliement.</li><li>Calculer q, le nombre en sortie d’un CAN, la tension d’un CNA et le SNR.</li></ul></div>`,frame:types}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer signaux analogique, échantillonné, quantifié, numérique.</li><li>Appliquer Shannon et dimensionner un filtre anti-repliement.</li><li>Calculer q, le nombre en sortie d’un CAN, la tension d’un CNA et le SNR.</li></ul></div>`,frame:types}]};
 
 /* paillasse : conversion CAN puis CNA */
-const DEF2={title:'Convertir une tension avec un CAN, puis la restituer',kick:'Paillasse virtuelle · CAN et CNA',
+const DEF2={title:'Convertir une tension avec un CAN, puis la restituer',kick:'Paillasse virtuelle : CAN et CNA',
 mission(){return{n:PICK([3,4,8]),dU:PICK([3.3,5]),se:RND(.4,3.2,3)}},
 objs(){return[]},
 init(){return{ans:{}}},
@@ -56,6 +56,6 @@ window.CHAP={num:10,level:'bts',drill:'bts-c10',chip:'10',theme:'ondes',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  STL.tab(G4,'shannon'),
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'can',label:'Manipuler : CAN et CNA 🖐',type:'manip',def:DEF2},
- STL.tab(G4,'paillasse',{label:'Manipuler : choisir fe et n 🖐'})]};
+ {id:'can',label:'Manipuler : CAN et CNA',type:'manip',def:DEF2},
+ STL.tab(G4,'paillasse',{label:'Manipuler : choisir fe et n'})]};
 }

@@ -247,7 +247,7 @@ G.t=(x,y,s,o={})=>{let fs=(o.s||15);const col=o.c||'var(--ink)',a=o.a||'middle';
     const avail=a==='middle'?2*Math.min(x-6,594-x):a==='end'?x-6:594-x;if(avail>20&&w>avail)fs*=avail/w;
     if(rich){const w2=MK.wSeg(n,fs,o.b),x0=a==='middle'?x-w2/2:a==='end'?x-w2:x;return MK.R(x0,y,[{t:n,c:col,b:o.b}],fs,col)}}
   return `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${col};font:${o.b?'700 ':''}${fs.toFixed(1)}px Arial,'Helvetica Neue',Helvetica,sans-serif">${s}</text>`};
-/* repère d'origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
+/* repère d’origine O : axes Ox (vers la droite) et Oy (vers le haut, ou le bas si ydown), vecteurs unitaires i⃗ et j⃗ */
 G.rep=(ox,oy,o={})=>{const lx=o.lx==null?90:o.lx,ly=o.ly==null?90:o.ly,yd=o.ydown?1:-1,c=o.c||'var(--ink)',u=o.u||34,cu=o.cu||'var(--acc)';let s='';
   const ax=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.4)).toFixed(1)} ${(y2-h*Math.sin(a-.4)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.4)).toFixed(1)} ${(y2-h*Math.sin(a+.4)).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>`};
   const nx=o.nx||0,ny=o.ny||0;
@@ -318,7 +318,7 @@ G.ions=(x,y,w,h,n,t,seed=1)=>{let s='';for(let i=0;i<n;i++){const a=(i*137.5+see
   s+=`<circle cx="${px.toFixed(1)}" cy="${(y+((py-y)%h)).toFixed(1)}" r="9" style="fill:${i%2?'var(--mouvement)':'var(--matiere)'}"/>`+T(px,y+((py-y)%h)+4,i%2?'−':'+',{s:13,b:1,c:'#fff'})}return s};
 }
 
-/* Paillasse manipulable : l'élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
+/* Paillasse manipulable : l’élève prend le matériel et réalise lui-même la dilution puis la mesure de pH.
    Bench(P,cfg) → {enter,tick}. Toutes les grandeurs sont simulées (volumes, concentrations, pH). */
 window.Bench=(P,cfg)=>{
 const G=window.G,T=G.t,W=G.W,{beaker,fiole,pipette,bottle,pissette,meter,electrode,drop,zoom,lerp,ease,seg}=G;
@@ -494,12 +494,12 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
     ok(Math.abs(V-M.V0)<=tolP()*1.5,'Volume prélevé exact',`versé dans la fiole : ${fr(V,2)} mL`),ok(!codes.has('pasMelange'),'Premier mélange avant de compléter'),ok(!codes.has('depasse')&&!codes.has('pasTrait'),'Ménisque sur le trait de la fiole'),ok(!codes.has('pasHomog')&&S.homog,'Solution homogénéisée')].concat(cfg.noPH?[]:[ok(S.read!=null&&S.elec==='B','pH de S₁ mesuré',S.read!=null?'pH = '+fr(S.read,2):'')]);
   const Cth=M.C1,Cobt=S.B.c||fc();
   S.done=true;S.hand=null;
-  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints||0} coup(s) de pouce.</p>`;
+  q('.bscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${items.join('')}</ul><p>Concentration visée : <b>C₁ = ${SCI(Cth)} ${cfg.unit||'mol/L'}</b>${cfg.noPH?'':', soit pH = '+fr(pHof(Cth),2)+' pour un acide fort'}.</p>${Cobt?`<p>Concentration réellement obtenue : <b>${SCI(Cobt)} ${cfg.unit||'mol/L'}</b>${Math.abs(Cobt/Cth-1)<.01?' : bravo, c’est exact !':' : l’écart vient des gestes signalés ci-dessus.'}</p>`:''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints||0} coup(s) de pouce.</p>`;
   renderCtrl()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
-<div class="side"><p class="kick">Paillasse virtuelle · à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -554,7 +554,7 @@ return{enter(){S.dirty=true},tick}};
    def : mission() → M ; init(M) → S ; objs(S,M) → [{id,name,box:[x,y,w,h],pick}] ; draw(S,M,E) → svg ;
    use(h,o,S,M,E) ; click(o,S,M,E) (prioritaire, renvoie true si traité) ; act(a,S,M,E) ; tick(dt,S,M,E) → true si redessin ;
    controls(S,M) → [{label,items:[{t,a}|{t,h}|{inp,ph,u}]}] ; hint(S,M) ; bilan(S,M,E) → {items:[[ok,txt,det]],html} ;
-   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d'aide) */
+   svgClick(x,y,S,M,E) ; missionHTML(M) ; help (texte d’aide) */
 window.Manip=(P,def)=>{
 const G=window.G;let M,S;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');
 const E={fr,SCI:window.SCI,G,
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,9 +578,9 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
-  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation · ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
+  q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
 function draw(){const V=curV();if(V){const o=V.draw(S,M,E);svg.innerHTML=`<rect width="600" height="420" style="fill:var(--card)"/>`+(o||`<text x="300" y="205" text-anchor="middle" style="font:15px Arial,sans-serif;fill:var(--mut)">${V.empty||'Pas encore de mesure : retourne sur la paillasse.'}</text>`);S.dirty=false;return}let s=def.draw(S,M,E);const ob=def.objs(S,M)||[];
   if(S.hand){const b=ob.find(x=>x.id===S.hand);if(b&&b.box&&!b.nosel)s+=`<rect x="${b.box[0]}" y="${b.box[1]}" width="${b.box[2]}" height="${b.box[3]}" rx="10" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4"/>`}
@@ -605,8 +605,8 @@ function tick(dt){if(!S)return;let ch=false;
   if(ch||S.dirty)draw()}
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
-<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle · à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -620,7 +620,7 @@ const api={get S(){return S},get M(){return M},click,act,tick,setView,svgClick:(
 return{enter(){S&&(S.dirty=true)},tick}};
 
 {
-/* Écriture d'équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
+/* Écriture d’équations en SVG : ^{...} exposant, _{...} indice, {f:[num,den]} fraction, {t:'..',c:'couleur',box:1} morceau coloré */
 const CW=.55;
 const tok=s=>{const o=[];String(s).replace(/([\^_])\{([^}]*)\}|[^\^_]+|[\^_]/g,(m,k,v)=>{o.push(k?{k,v}:{v:m});return m});return o};
 const est=(s,fs)=>tok(s).reduce((w,x)=>w+[...x.v].length*fs*CW*(x.k?.72:1),0);
@@ -661,7 +661,7 @@ function R(x,y,parts,fs=24,col='var(--ink)',b){let s='',cx=x;for(const p of(Arra
     s+=`<path d="M${x0.toFixed(1)} ${(bt-h*.42).toFixed(1)}L${(x0+fs*.13).toFixed(1)} ${(bt-h*.5).toFixed(1)}L${(x0+fs*.3).toFixed(1)} ${bt.toFixed(1)}L${xs.toFixed(1)} ${t.toFixed(1)}H${(xs+wi+fs*.18).toFixed(1)}" style="fill:none;stroke:${c};stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`+R(xs+fs*.1,y,p.q,fs,c,b);cx+=wi+fs*.86}
   else{const w=wSeg(p.t,fs,p.b||b);if(p.box)s+=`<rect x="${cx-4}" y="${y-fs*.95}" width="${w+8}" height="${fs*1.3}" rx="6" style="fill:color-mix(in srgb,${p.c||'var(--acc)'} 18%,transparent);stroke:${p.c||'var(--acc)'};stroke-width:1.5"/>`;s+=seg(cx,y,p.t,fs,p.box?'var(--ink)':(p.c||col),p.box?1:(p.b||b)).s;cx+=w}}
   return s}
-/* Dérivation animée : lignes qui apparaissent l'une après l'autre ; L=[{p:parts,n:'note',h:hauteur}] */
+/* Dérivation animée : lignes qui apparaissent l’une après l’autre ; L=[{p:parts,n:'note',h:hauteur}] */
 const LH=(p,fs)=>{const j=JSON.stringify(typeof p==='string'?(FP(p)||p):p);return j.includes('"q"')&&j.includes('"f"')?fs*3.1:j.includes('"f"')?fs*2.75:fs*2.15};
 function deriv(L,p,o={}){const x=o.x||40,y0=o.y||70,n=L.length;let fs=o.fs||24;let s='',y=y0;const k=p*n;
   {const av=o.avoid;for(let it=0;it<3;it++){let yy=y0,worst=1;L.forEach(l=>{const hh=l.h||LH(l.p,fs);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -895,7 +895,7 @@ window.Chap=function(CH){
       if(S.kind==='order')P.querySelectorAll('.order button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===picked.length){picked.push(j);b.classList.add('done');b.disabled=true;fb('Bien !',true);if(picked.length===val(S.steps).length)win()}else fb(S.wrong?S.wrong(picked.length,j,V):'Pas encore cette étape : réfléchis à ce qui doit être fait avant.',false)});
       if(S.kind==='end'){win(true)}}
     function fb(t,ok){const e=q('.fb');if(/<\/?(b|sub|sup)>/.test(t)&&!/<(?!\/?(b|sub|sup)>)/.test(t))e.innerHTML=t;else e.textContent=t;e.className='fb '+(ok?'ok':'ko')}
-    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Bravo, c’est juste !',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
+    function win(silent){solved=true;const S=T.stages[k];if(!silent)fb(val(S.ok)||'Oui, c’est juste.',true);st.set('exo'+ti,Math.max(st.get('exo'+ti,0),k+1));q('.b-go').disabled=false;q('.b-go').textContent=k<T.stages.length-1?'Continuer ▶':'Recommencer l’exercice';P.querySelectorAll('.steps li')[k].className='done'}
     q('.b-hint').onclick=()=>{const hs=P.querySelectorAll('.hint');if(hints<hs.length)hs[hints++].classList.add('on')};
     q('.b-restart').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};if(q('.b-new'))q('.b-new').onclick=()=>{k=0;st.set('exo'+ti,0);newV();render()};
     q('.b-go').onclick=()=>{const S=T.stages[k];if(solved){if(k<T.stages.length-1){k++;render()}else{k=0;render()}return}
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Bravo ! Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>/* STL : réutiliser des onglets et des diapos des chapitres de spé */
 window.STL={
@@ -1282,7 +1282,7 @@ const BK={
  I(x,y,dir,lab,c=C3){const a={r:0,l:Math.PI,u:-Math.PI/2,d:Math.PI/2}[dir];const h=9;return`<path d="M${x+h*Math.cos(a)} ${y+h*Math.sin(a)}L${x-h*Math.cos(a-.6)} ${y-h*Math.sin(a-.6)}L${x-h*Math.cos(a+.6)} ${y-h*Math.sin(a+.6)}z" style="fill:${c}"/>`+T(x+(dir==='u'||dir==='d'?14:0),y+(dir==='u'||dir==='d'?5:-12),lab,{s:15,b:1,c,a:dir==='u'||dir==='d'?'start':'middle'})},
  box(x,y,w,h,t1,t2,c=ACC,fill='var(--acc-soft)'){return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:${fill};stroke:${c};stroke-width:2"/>`+T(x+w/2,y+h/2+(t2?-4:5),t1,{s:14,b:1})+(t2?T(x+w/2,y+h/2+16,t2,{s:12,c:MUT}):'')},
  chain(B,y,p,w=100,gap=18,x0){const n=B.length,W=n*w+(n-1)*gap,X=x0!==undefined?x0:(600-W)/2;let s='';B.forEach((b,i)=>{if(p<i/(n+1))return;const x=X+i*(w+gap);s+=BK.box(x,y,w,64,b[0],b[1],b[2]||ACC,b[3]);if(i)s+=arrow(x-gap,y+32,x-2,y+32,INK)});return s},
- /* écran d'oscilloscope : tr=[{f:t=>V, vd:V par div, c, off:div}] ; td : s par div */
+ /* écran d’oscilloscope : tr=[{f:t=>V, vd:V par div, c, off:div}] ; td : s par div */
  osc(x,y,w,h,tr,td,p=1,o={}){const nx=10,ny=8,dx=w/nx,dy=h/ny;let s=`<rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="10" style="fill:#1b2430"/><rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:#0f1a14"/>`;
   for(let i=1;i<nx;i++)s+=`<line x1="${x+i*dx}" y1="${y}" x2="${x+i*dx}" y2="${y+h}" style="stroke:#2f4a3a;stroke-width:${i===5?1.6:1}"/>`;for(let j=1;j<ny;j++)s+=`<line x1="${x}" y1="${y+j*dy}" x2="${x+w}" y2="${y+j*dy}" style="stroke:#2f4a3a;stroke-width:${j===4?1.6:1}"/>`;
   const id='cl'+Math.random().toString(36).slice(2,8);s+=`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`;
@@ -1299,11 +1299,11 @@ const BK={
   if(o.pts)o.pts.forEach(([f,g])=>{s+=`<circle cx="${X(f)}" cy="${Y(g)}" r="5" style="fill:${C3}"/>`});
   return s+'</g>'},
  bx(x,w,f0,f1,f){return x+(Math.log10(f)-Math.log10(f0))/(Math.log10(f1)-Math.log10(f0))*w},
- /* spectre d'amplitude : lines=[[f,A]] */
+ /* spectre d’amplitude : lines=[[f,A]] */
  spec(x,y,w,h,lines,fmax,amax,p=1,o={}){const X=f=>x+f/fmax*w,Y=a=>y+h-a/amax*h;let s=`<line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" style="stroke:${INK};stroke-width:1.6"/><line x1="${x}" y1="${y+h}" x2="${x}" y2="${y}" style="stroke:${INK};stroke-width:1.6"/>`+T(x+w,y+h+34,o.xl||'f',{s:13,b:1,a:'end'})+T(x,y-8,o.yl||'amplitude',{s:13,b:1,a:'start'});
   (o.tx||[]).forEach(f=>{s+=T(X(f),y+h+16,o.txl?o.txl(f):String(f),{s:12,c:MUT})});
   lines.forEach(([f,a],i)=>{if(p<i/lines.length)return;s+=`<line x1="${X(f)}" y1="${y+h}" x2="${X(f)}" y2="${Y(a)}" style="stroke:${o.c||ACC};stroke-width:6;stroke-linecap:round"/>`});return s},
- /* plaque d'essai stylisée */
+ /* plaque d’essai stylisée */
  board(x,y,w,h){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:#f4efe4;stroke:#c9bfa8;stroke-width:2"/>`;for(let i=0;i<w/14-1;i++)for(let j=0;j<h/14-1;j++)if(j%6)s+=`<rect x="${x+10+i*14}" y="${y+10+j*14}" width="4" height="4" style="fill:#cfc5ae"/>`;return s},
  /* multimètre compact */
  dmm(x,y,val,unit,mode='V',c='#f2c94c'){return`<rect x="${x}" y="${y}" width="120" height="150" rx="14" style="fill:${c};stroke:${INK};stroke-width:2"/><rect x="${x+12}" y="${y+14}" width="96" height="44" rx="4" style="fill:#cfe3c8;stroke:${INK}"/>`+T(x+100,y+46,val,{s:22,b:1,c:'#222',a:'end'})+T(x+60,y+80,unit,{s:14,b:1,c:'#222'})+`<circle cx="${x+60}" cy="${y+112}" r="20" style="fill:#333"/>`+T(x+60,y+117,mode,{s:13,b:1,c:'#fff'})}
@@ -1319,7 +1319,7 @@ const has=(C,id)=>C.tabs.some(t=>t.id===id);
 /* diapo « formules » rapide */
 const SF=(title,html,lines,o={})=>({title,dur:o.dur||12,html,frame:D(lines.map(l=>typeof l==='string'?{p:[l]}:l),{fs:o.fs||20,x:o.x||30})});
 
-/* Mécanismes réactionnels animés : atomes, doublets non liants, charges, flèches courbes, passage d'un état au suivant */
+/* Mécanismes réactionnels animés : atomes, doublets non liants, charges, flèches courbes, passage d’un état au suivant */
 const MECA=window.MECA=window.MECA||(()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),sg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t<.5?2*t*t:1-2*(1-t)*(1-t),lp_=(a,b,k)=>a+(b-a)*k;
 const ARC='light-dark(#b0391b,#ff8f70)',INK='var(--ink)';
@@ -1376,7 +1376,7 @@ function scene(o,p){let s=title(o.title,o.sub);const N=(o.arrows||[]).length,k=e
 /* plusieurs étapes à la suite dans une seule diapo */
 function play(list,p,o={}){const n=list.length,i=Math.min(n-1,Math.floor(p*n)),q=p*n-i;const st=list[i];
   return scene({...st,title:(o.prefix||'')+st.title,tag:st.tag},Math.min(1,q*1.05))}
-/* chaîne d'actes élémentaires : cases en serpentin */
+/* chaîne d’actes élémentaires : cases en serpentin */
 function chain(o,p){let s=title(o.title,o.sub);const pos=[[82,145],[300,145],[518,145],[518,295],[300,295],[82,295]],W=140,H=70;const it=o.items;
   const ap=i=>o.static?1:sg(p,i*.12,i*.12+.09);
   for(let i=0;i<it.length-1;i++){const op=ap(i+1);if(op<=0)continue;const[a,b]=[pos[i],pos[i+1]];let x1,y1,x2,y2;
@@ -1419,12 +1419,12 @@ const S4=MECA.S(A4,B4);
 const A5=up(A4,{C:{ch:null,lac:null},O2:{lp:[0,90]},H2:{x:345,y:345,ch:'+',chA:-60,lac:180}});
 const S5=MECA.S(A5,[...B4.filter(b=>!(b[0]==='O2'&&b[1]==='H2')).map(b=>b[0]==='C'&&b[1]==='O2'?['C','O2',2]:b)]);
 const steps=[
- {title:'Étape 1 · protonation',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:0},t:{at:'Hp'},c:-30}],tag:'l’acide est protoné'},
- {title:'Étape 1 bis · forme carbocation',sub:'écriture mésomère de la même entité',A:S1,B:S1m,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'le carbone porte une lacune : site accepteur'},
- {title:'Étape 2 · addition de l’alcool',sub:'le doublet de O (alcool) comble la lacune du carbone',A:S1a,B:S2,arrows:[{f:{lp:'O3',a:90},t:{at:'C'},c:-60}],tag:'intermédiaire réactionnel tétraédrique'},
- {title:'Étape 3 · prototropie',sub:'un ion H⁺ passe d’un oxygène à l’autre',A:S2,B:S3,arrows:[{f:{lp:'O1',a:0},t:{at:'H3'},c:-40},{f:{b:['O3','H3']},t:{at:'O3'},c:18}],tag:'un bon groupe partant se forme : H₂O'},
- {title:'Étape 4 · départ d’une molécule d’eau',sub:'le doublet de la liaison C−O part avec l’oxygène',A:S3,B:S4,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-26}],tag:'carbocation + eau'},
- {title:'Étape 5 · déprotonation',sub:'C=O se reforme, H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{lp:'O2',a:180},t:{at:'C'},c:-30},{f:{b:['O2','H2']},t:{at:'O2'},c:24}],tag:'ester + H⁺ (régénéré)'}];
+ {title:'Étape 1 : protonation',sub:'un doublet non liant de O se lie à H⁺',A:S0,B:S1,arrows:[{f:{lp:'O1',a:0},t:{at:'Hp'},c:-30}],tag:'l’acide est protoné'},
+ {title:'Étape 1 bis : forme carbocation',sub:'écriture mésomère de la même entité',A:S1,B:S1m,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-20}],tag:'le carbone porte une lacune : site accepteur'},
+ {title:'Étape 2 : addition de l’alcool',sub:'le doublet de O (alcool) comble la lacune du carbone',A:S1a,B:S2,arrows:[{f:{lp:'O3',a:90},t:{at:'C'},c:-60}],tag:'intermédiaire réactionnel tétraédrique'},
+ {title:'Étape 3 : prototropie',sub:'un ion H⁺ passe d’un oxygène à l’autre',A:S2,B:S3,arrows:[{f:{lp:'O1',a:0},t:{at:'H3'},c:-40},{f:{b:['O3','H3']},t:{at:'O3'},c:18}],tag:'un bon groupe partant se forme : H₂O'},
+ {title:'Étape 4 : départ d’une molécule d’eau',sub:'le doublet de la liaison C−O part avec l’oxygène',A:S3,B:S4,arrows:[{f:{b:['C','O1']},t:{at:'O1'},c:-26}],tag:'carbocation + eau'},
+ {title:'Étape 5 : déprotonation',sub:'C=O se reforme, H⁺ est libéré : le catalyseur est régénéré',A:S4,B:S5,arrows:[{f:{lp:'O2',a:180},t:{at:'C'},c:-30},{f:{b:['O2','H2']},t:{at:'O2'},c:24}],tag:'ester + H⁺ (régénéré)'}];
 const chainO={title:'Le mécanisme de l’estérification',sub:'5 actes élémentaires',items:['acide\ncarboxylique','acide protoné\n(carbocation)','intermédiaire\ntétraédrique','après\nprototropie','carbocation\n+ eau','ester\n+ eau'],
   steps:[{t:'+ H⁺'},{t:'+ R′−OH'},{t:'prototropie'},{t:'− H₂O'},{t:'− H⁺'}],inter:[1,2,3,4]};
 return{S0,S1,S1m,S1a,S2,S3,S4,S5,steps,chain:chainO}})();
@@ -1449,7 +1449,7 @@ const sn1b={title:'Deux étapes · 2 : HO⁻ attaque le carbocation',sub:'(CH₃
 return{sn2,sn1a,sn1b}})();
 window.SUBST=SUBST;
 
-/* ===== Diapos prêtes à l'emploi ===== */
+/* ===== Diapos prêtes à l’emploi ===== */
 const MECASL=window.MECASL||(()=>{const sc=o=>p=>MECA.scene(o,p),E=ESTER,X=SUBST;
 const stepHTML=[
  `<p>L’acide sulfurique est modélisé par H⁺. Un doublet non liant de l’oxygène du groupe C=O (<b>site donneur</b>) se lie à l’ion H⁺, qui porte une lacune (<b>site accepteur</b>).</p><p>L’oxygène porte alors une charge ⊕.</p>`,
@@ -1476,8 +1476,8 @@ const qEster=[
  Q('Le sens de la flèche','À l’étape 2, la flèche courbe qui forme la liaison C−O part…',['du doublet non liant de l’oxygène de l’alcool vers le carbone','du carbone vers l’oxygène de l’alcool','de l’hydrogène de l’alcool vers le carbone'],0,[,'Une flèche courbe part d’un doublet (site donneur), jamais d’un atome pauvre en électrons.','L’hydrogène n’a pas de doublet non liant.'],['Une flèche part toujours d’un site donneur : un doublet.'],stat(E.steps[2]),'<p>La flèche de l’étape 2 est tracée.</p>'),
  Q('Un intermédiaire ?','Laquelle de ces espèces n’est PAS un intermédiaire réactionnel ?',['L’acide protoné (étape 1)','L’intermédiaire tétraédrique (étape 2)','L’ester (étape 5)'],2,['Il est formé à l’étape 1 puis consommé à l’étape 2 : c’est un intermédiaire.','Il est formé puis consommé : c’est un intermédiaire.'],['Un intermédiaire est formé puis consommé : il n’apparaît pas dans le bilan.'],chainFrame({static:1})),
  Q('D’où vient l’oxygène ?','L’oxygène qui relie les deux chaînes carbonées dans l’ester vient…',['de l’alcool','du groupe OH de l’acide','de l’eau'],0,[,'Le groupe OH de l’acide part avec l’eau à l’étape 4.','L’eau est un produit, elle ne fournit pas d’atome à l’ester.'],['Suis l’oxygène en bleu au fil des étapes.'],()=>MECA.scene(E.steps[5],1),'<p>Dans l’animation, l’oxygène de l’alcool est en bleu.</p>')];
-const endE={title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs.</li><li>Tracer et lire une flèche courbe.</li><li>Reconnaître actes élémentaires, intermédiaires et catalyseur.</li><li>Décrire le mécanisme de l’estérification.</li></ul></div>`,frame:chainFrame({static:1})};
-/* onglet complet de l'estérification (Terminale spé ch. 12, STL synthèses) */
+const endE={title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Repérer sites donneurs et accepteurs.</li><li>Tracer et lire une flèche courbe.</li><li>Reconnaître actes élémentaires, intermédiaires et catalyseur.</li><li>Décrire le mécanisme de l’estérification.</li></ul></div>`,frame:chainFrame({static:1})};
+/* onglet complet de l’estérification (Terminale spé ch. 12, STL synthèses) */
 const esterTab={id:'mecanisme',label:'Mécanisme de l’estérification',type:'slides',kick:'Mécanisme',slides:[
  {title:'Une équation, plusieurs étapes',dur:9,html:`<p>L’équation R−COOH + R′−OH ⇄ R−COO−R′ + H₂O ne dit pas <b>comment</b> les liaisons se font et se défont.</p><p>Le <b>mécanisme réactionnel</b> décrit la suite des <b>actes élémentaires</b> réellement subis par les entités. En catalyse acide, il en compte cinq.</p>`,frame:chainFrame()},
  {title:'Les sites donneurs et accepteurs',dur:9,html:`<p>Un <b>site donneur</b> de doublet est riche en électrons : doublet non liant, liaison multiple, charge −.</p><p>Un <b>site accepteur</b> est pauvre en électrons : atome δ+ (C lié à O, plus électronégatif), charge +.</p>`,frame:siteFrame},
@@ -1498,7 +1498,7 @@ const notionsTab={id:'mecanisme',label:'Mécanisme réactionnel',type:'slides',k
  Q('Le sens de la flèche','Dans l’attaque de HO⁻ sur le carbone, la flèche part…',['du doublet non liant de l’oxygène vers le carbone','du carbone vers l’oxygène','du chlore vers l’oxygène'],0,[,'Le carbone δ+ est accepteur : la flèche y arrive, elle n’en part pas.','Le chlore n’intervient pas dans cette liaison.'],['La flèche va du donneur vers l’accepteur.'],stat(X.sn2,.3)),
  Q('Intermédiaire ou catalyseur ?','Le carbocation (CH₃)₃C⁺ est…',['un intermédiaire réactionnel : formé puis consommé','un catalyseur : consommé puis régénéré','un réactif'],0,[,'Un catalyseur est d’abord consommé puis régénéré ; le carbocation est d’abord formé puis consommé.','Il n’est pas présent au départ.'],['Est-il présent au début ? à la fin ?'],stat(X.sn1a,1)),
  Q('Le catalyseur','Dans le mécanisme de l’estérification, l’ion H⁺ est…',['un intermédiaire réactionnel','un catalyseur','un produit'],1,['Un intermédiaire est formé puis consommé : H⁺ est consommé puis régénéré.',,'Il est libéré à la fin, mais il avait été consommé au début.'],['Où H⁺ intervient-il, où est-il libéré ?'],catFrame),
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer équation de réaction et mécanisme.</li><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître un acte élémentaire, un intermédiaire réactionnel, un catalyseur.</li></ul></div>`,frame:chainFrame({static:1})}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer équation de réaction et mécanisme.</li><li>Repérer sites donneurs et accepteurs, tracer une flèche courbe.</li><li>Reconnaître un acte élémentaire, un intermédiaire réactionnel, un catalyseur.</li></ul></div>`,frame:chainFrame({static:1})}]};
 /* onglet STL SPCL : substitutions (SN2, SN1) + estérification */
 const stlTab={id:'mecanim',label:'Mécanismes animés',type:'slides',kick:'Mécanisme',slides:[
  {title:'La flèche courbe',dur:9,html:`<p>Une flèche courbe représente le déplacement d’un doublet d’électrons, d’un <b>site donneur</b> (doublet non liant, liaison, charge −) vers un <b>site accepteur</b> (δ+, charge +).</p>`,frame:siteFrame},
@@ -1545,7 +1545,7 @@ const EXO={kick:'Exercice guidé',vars:()=>{const n=PICK([.1,.15,.2,.25,.3]);ret
  {title:'Le rôle du catalyseur',kind:'choice',html:`<p>On ajoute quelques gouttes d’acide sulfurique.</p>`,q:'Cela permet…',opts:['d’augmenter le rendement','d’atteindre plus vite l’état final, sans le modifier','d’éliminer l’eau'],a:1,frame:p=>yieldPlot(1,1)},
  {title:'Améliorer le rendement',kind:'choice',html:v=>`<p>On veut dépasser ${v.eta} %.</p>`,q:'Quelle stratégie fonctionne ?',opts:['Chauffer plus longtemps','Mettre un des réactifs en excès ou éliminer l’eau formée','Ajouter plus de catalyseur'],a:1,why:['L’équilibre est déjà atteint.','','Le catalyseur ne modifie pas l’état final.'],frame:p=>yieldPlot(1,p?3:1)},
  {title:'Le montage',kind:'choice',html:`<p>Pendant la synthèse, on chauffe le mélange.</p>`,q:'Pourquoi utiliser un chauffage à reflux ?',opts:['Pour chauffer sans perdre de réactifs ni de produits par évaporation','Pour refroidir le mélange','Pour séparer l’ester de l’eau'],a:0,frame:p=>reflux(.9)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître les groupes caractéristiques.</li><li>Calculer un rendement.</li><li>Distinguer leviers de vitesse et leviers de rendement.</li><li>Justifier un chauffage à reflux.</li></ul></div>`,frame:p=>yieldPlot(1,3)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître les groupes caractéristiques.</li><li>Calculer un rendement.</li><li>Distinguer leviers de vitesse et leviers de rendement.</li><li>Justifier un chauffage à reflux.</li></ul></div>`,frame:p=>yieldPlot(1,3)}]};
 /* ===== Nomenclature (structure ↔ nom), squelettes, polymères, catégories de réactions ===== */
 const OG=window.ORGA;
 const SHUF=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -1596,7 +1596,7 @@ const EXN={vars:()=>({q1:mkQ(['OH','CO','CHO','COOH','NH2','ES','CONH2','X'],1),
  {title:'Avec un groupe caractéristique',kind:'choice',html:'<p>Nomme cette molécule.</p>',q:'Son nom est…',opts:v=>v.q3.o,a:v=>v.q3.a,hints:['Le groupe caractéristique doit avoir le plus petit numéro possible.'],frame:(p,c,v)=>OG.at(v.q3.m,300,190,{s:1.4})},
  {title:'Groupe en bout de chaîne',kind:'choice',html:'<p>Nomme cette molécule.</p>',q:'Son nom est…',opts:v=>v.q4.o,a:v=>v.q4.a,hints:['Pour un aldéhyde, un acide ou un amide, le carbone du groupe porte le numéro 1 : on ne l’écrit pas.'],frame:(p,c,v)=>OG.at(v.q4.m,300,190,{s:1.4})},
  {title:'Un ester',kind:'choice',html:'<p>Nomme cet ester.</p>',q:'Son nom est…',opts:v=>v.q5.o,a:v=>v.q5.a,hints:['La partie avec C=O vient de l’acide (« …oate ») ; la partie liée à l’autre O vient de l’alcool (« de …yle »).'],frame:(p,c,v)=>OG.at(v.q5.m,300,190,{s:1.4})},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître la famille d’une molécule.</li><li>Trouver la chaîne principale et la numéroter.</li><li>Écrire le nom complet, ester compris.</li></ul></div><p>Dans <b>Du nom à la formule</b>, fais l’exercice inverse.</p>`,frame:nommer}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître la famille d’une molécule.</li><li>Trouver la chaîne principale et la numéroter.</li><li>Écrire le nom complet, ester compris.</li></ul></div><p>Dans <b>Du nom à la formule</b>, fais l’exercice inverse.</p>`,frame:nommer}]};
 /* exercice : du nom à la formule */
 const mkS=(fams,maxBr)=>{for(let t=0;t<80;t++){const m=OG.gen({fam:fams,maxBr});const w=SHUF(OG.wrongMols(m)).filter((x,i,a)=>a.findIndex(y=>OG.name(y)===OG.name(x))===i);if(w.length>=2){const L=SHUF([m,w[0],w[1]]);return{nm:OG.name(m),L,a:L.indexOf(m)}}}};
 const trio=(q)=>{let s='';q.L.forEach((m,i)=>{const y=80+i*128;s+=`<rect x="40" y="${y-62}" width="520" height="124" rx="12" style="fill:var(--soft)"/>`+T(70,y+8,'ABC'[i],{s:24,b:1,c:'var(--acc-ink)'})+OG.at(m,330,y,{s:.78})});return s};
@@ -1605,7 +1605,7 @@ const EXF={vars:()=>({s1:mkS(['OH','CO','NH2'],1),s2:mkS(['H','X'],2),s3:mkS(['C
  {title:'Ramifications et halogènes',kind:'choice',html:v=>`<p>Molécule : <b>${v.s2.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s2.a,hints:['Numérote chaque chaîne dans les deux sens et vérifie les positions.'],frame:(p,c,v)=>trio(v.s2)},
  {title:'Groupe en bout de chaîne',kind:'choice',html:v=>`<p>Molécule : <b>${v.s3.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s3.a,hints:['Le carbone du groupe compte dans la chaîne et porte le numéro 1.'],frame:(p,c,v)=>trio(v.s3)},
  {title:'Un ester',kind:'choice',html:v=>`<p>Molécule : <b>${v.s4.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s4.a,hints:['« …oate » : chaîne côté C=O (carbone du groupe compris) ; « de …yle » : chaîne liée à l’autre O.'],frame:(p,c,v)=>trio(v.s4)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer du nom à la formule topologique.</li><li>Placer groupe et ramifications au bon carbone.</li></ul></div>`,frame:versFormule}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer du nom à la formule topologique.</li><li>Placer groupe et ramifications au bon carbone.</li></ul></div>`,frame:versFormule}]};
 window.CHAP={num:12,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Structure et optimisation en chimie organique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:[SL_C[0],...SL_N,...SL_C.slice(1)]},
  {id:'nommer',label:'Exercice : nommer',type:'exo',...EXN},
@@ -1615,9 +1615,9 @@ window.CHAP={num:12,theme:'matiere',themeName:'Constitution et transformations d
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Optimise toi-même la synthèse de l’arôme de banane.',items:[{t:'Optimiser une synthèse',d:'Excès, catalyseur, reflux, Dean-Stark.',href:'../labs/synthese-ester.html'}]}]};
 }
 
-{/* Paillasse ch12 : synthèse d'un ester par chauffage à reflux, décantation, rendement */
+{/* Paillasse ch12 : synthèse d’un ester par chauffage à reflux, décantation, rendement */
 const {t:T,bottle,beaker}=G;const BX=330;
-const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle · synthèse organique',
+const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle : synthèse organique',
 mission(){return{eta0:.6+Math.random()*.08}},
 init(){return{epi:{lun:false,gan:false},bal:{ac:false,al:false,h2:false,pp:false},pos:'bench',refr:false,inlet:null,water:false,heat:false,low:false,tr:0,T:20,stage:'prep',amp:{bal:false,sal:false,bouch:false,ag:0,deg:false,dec:0,lev:0},lost:0,flask:false,mass:null,tare:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> synthétiser l’éthanoate d’isoamyle (odeur de banane) à partir de <b>0,20 mol</b> d’acide éthanoïque et <b>0,10 mol</b> d’alcool isoamylique, avec quelques gouttes d’acide sulfurique (catalyseur). Réalise le montage à reflux, isole l’ester par décantation et calcule le <b>rendement</b> (M<sub>ester</sub> = 130 g/mol).</p>`,
@@ -1676,7 +1676,7 @@ act(a,S,M,E){if(a==='water'){S.water=!S.water;if(!S.water&&S.T>40)E.err('Ne coup
   if(a==='bouch'){S.amp.bouch=!S.amp.bouch;return E.redraw()}
   if(a==='ag'){if(!S.amp.bouch)return E.err('Bouche l’ampoule avant d’agiter !','bouchon');if(S.amp.ag>0&&!S.amp.deg)E.err('Dégaze après chaque agitation (ampoule retournée, robinet ouvert) : la pression monte !','degaz');S.amp.deg=false;S.amp.dec=0;E.anim('ag',1.2,{done:()=>{S.amp.ag++;E.say('Agitation faite. Dégaze, puis laisse décanter (pose l’ampoule, bouchon retiré).')}});return}
   if(a==='deg'){if(!S.amp.ag)return E.say('Agite d’abord.');S.amp.deg=true;return E.ok('Ampoule dégazée.')}
-  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Bravo : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
+  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Exact : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
 tick(dt,S,M,E){let ch=false;if(S.heat){S.tr=Math.min(1,S.tr+dt/8);S.T+=(120-S.T)*Math.min(1,dt);ch=true}else if(S.T>20){S.T+=(20-S.T)*Math.min(1,dt*(S.low?.6:.15));ch=true}
   const A=S.amp;if(A.bal&&A.sal&&A.ag&&!A.bouch&&A.dec<1){A.dec=Math.min(1,A.dec+dt/2.5);ch=true}
   if(S.hold==='rob'){if(A.bouch){S.hold=null;E.err('Retire le bouchon avant d’ouvrir le robinet (sinon rien ne s’écoule).','bouchRob');return true}if(A.dec<1){S.hold=null;E.say('Attends que les deux phases soient bien séparées.');return true}
@@ -1690,12 +1690,12 @@ hint(S){if(!S.epi.lun||!S.epi.gan)return 'Commence par mettre lunettes et gants 
 bilan(S,M,E){return{items:[[!E.has('epi'),'Lunettes et gants portés avant de manipuler les acides'],[S.bal.pp&&!E.has('pp'),'Pierre ponce ajoutée'],[!E.has('sens'),'Eau entrant par le bas du réfrigérant'],[!E.has('eauApres')&&!E.has('eauCoupee'),'Eau ouverte avant de chauffer, coupée après refroidissement'],[S.tr>=1&&!E.has('court'),'Reflux de 30 min'],[!E.has('chaud'),'Refroidissement avant le transvasement'],[S.amp.ag&&!E.has('degaz')&&!E.has('bouchon'),'Agitation et dégazage de l’ampoule'],[!E.has('perte'),'Phase aqueuse éliminée sans perdre l’ester'],[S.tare&&!E.has('tare'),'Balance tarée avec le flacon vide'],[S.ans!=null&&Math.abs(S.ans-S.m/13*100)<=1.5,'Rendement calculé',S.m?'η ≈ '+E.fr(S.m/13*100,0)+' %':'']],
   html:'<p class="small">Le chauffage accélère la transformation, le reflux évite les pertes de matière. L’ester, moins dense que l’eau salée, forme la phase supérieure.</p>'}},
 demo:[['c','lun'],['c','gan'],['c','ac'],['c','bal'],['c','al'],['c','bal'],['c','h2'],['c','bal'],['c','pp'],['c','bal'],['c','bal'],['c','ce'],['c','refr'],['c','ce'],['c','tuy'],['c','pb'],['a','water'],['a','heat'],['t',9],['a','heat'],['a','low'],['t',8],['a','water'],['c','bal'],['c','amp'],['c','sal'],['c','amp'],['a','bouch'],['a','ag'],['a','deg'],['a','bouch'],['t',3],['h','rob',10,(S)=>S.amp.lev>=.5],['c','fl'],['c','bala'],['c','fl'],['c','amp'],['c','bala'],['i','eta',(S)=>(S.m/13*100).toFixed(1).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
-{/* Terminale ch12 : rendement d'une synthèse */
+{/* Terminale ch12 : rendement d’une synthèse */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -1705,7 +1705,7 @@ const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* paillasses partagées entre plusieurs niveaux (à inclure après tpkit.js) */
 const SYN=[{n:'acétate d’isoamyle (arôme de banane)',a:['alcool isoamylique',88.1,.81,10],b:['acide acétique',60.1,1.05,15],p:['acétate d’isoamyle',130.2],r:.7},{n:'acide acétylsalicylique (aspirine)',a:['acide salicylique',138.1,0,3],b:['anhydride acétique',102.1,1.08,8],p:['aspirine',180.2],r:.75},{n:'benzoate de méthyle',a:['acide benzoïque',122.1,0,6],b:['méthanol',32.0,.79,20],p:['benzoate de méthyle',136.1],r:.6}];
-const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle · pesées et tableau d’avancement',
+const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle : pesées et tableau d’avancement',
 mission(){return{s:PICK([0,1,2]),r:RND(.55,.85,2)}},init(){return{st:0,ans:{}}},
 missionHTML:M=>{const s=SYN[M.s],q=x=>x[2]?`V = ${x[3]} mL (ρ = ${fr(x[2],2)} g/mL)`:`m = ${x[3]} g`;return`<p><b>Mission :</b> synthèse de l’${s.n}. Réactifs : ${s.a[0]} (M = ${fr(s.a[1],1)} g/mol), ${q(s.a)} ; ${s.b[0]} (M = ${fr(s.b[1],1)} g/mol), ${q(s.b)}. Équation : réactif 1 + réactif 2 → produit + … (proportions 1 : 1).</p><p>Calcule les quantités de matière, trouve le réactif limitant, puis pèse le produit sec et calcule le rendement.</p>`},
 objs(){return[]},
@@ -1721,8 +1721,8 @@ hint(){return 'Trois étapes : quantités initiales, réactif limitant, masse ma
 bilan(S,M,E){return{items:[[!!S.ans.n,'Quantités de matière'],[!!S.ans.l,'Réactif limitant'],[S.ans.r!=null&&!E.has('r'),'Rendement calculé du premier coup']]}},
 demo:[['f',(S,M,B)=>{const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b);B.input('n1',fr(n1,4));B.input('n2',fr(n2,4));B.act('n');B.act(n1<n2?'l1':'l2');B.act('pes');const nmax=Math.min(n1,n2),mp=Math.round(nmax*M.r*s.p[1]*100)/100;B.input('r',fr(mp/(nmax*s.p[1])*100,2));B.act('r')}]]});
 const DR=D_RDT();
-const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle · capteur de pression dans une colonne de liquide',
-views:[{id:'graph',t:()=>'📈 p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
+const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle : capteur de pression dans une colonne de liquide',
+views:[{id:'graph',t:()=>'p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
 mission(){return{rho:PICK([1000,1030,1260]),p0:PICK([101300,101500])}},init(){return{h:0,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> descends la sonde d’un capteur de pression dans une éprouvette remplie d’un liquide inconnu. Relève p pour plusieurs profondeurs h, trace p = f(h) puis déduis la masse volumique ρ du liquide (g = 9,81 N/kg).</p><p class="small">p = p₀ + ρ × g × h</p>`,
 objs(){return[]},
@@ -1841,7 +1841,7 @@ const EXO={kick:'Exercice de laboratoire',vars:()=>{const k=RND(.1,.12,3),Ce=PIC
  {title:'La solution X',kind:'num',html:v=>`<p>La solution X (sirop dilué ${v.D} fois) a une absorbance A<sub>X</sub> = ${fr(v.Ax,3)}.</p>`,q:'Quelle est la concentration de X ?',u:'µmol/L',a:v=>v.Ax/v.k,tol:.03,hints:v=>['C<sub>X</sub> = A<sub>X</sub> / k.',fr(v.Ax,3)+' / k = ?'],frame:calFrame(true)},
  {title:'Le sirop',kind:'num',html:v=>`<p>X est le sirop dilué ${v.D} fois.</p>`,q:'Quelle est la concentration en E131 du sirop ?',u:'µmol/L',a:v=>v.D*v.Ax/v.k,tol:.03,hints:v=>['C<sub>sirop</sub> = '+v.D+' × C<sub>X</sub>.'],frame:syrup},
  {title:'Pourquoi diluer ?',kind:'choice',html:`<p>On aurait pu mesurer directement le sirop pur.</p>`,q:'Pourquoi l’a-t-on dilué ?',opts:v=>['Pour qu’il coûte moins cher','Son absorbance serait trop grande (≈ '+fr(v.D*v.Ax,0)+') : hors de la gamme et hors du domaine de validité de la loi de Beer-Lambert','Pour changer sa couleur'],a:1,why:['',' ',''],hints:v=>['Calcule A = k × '+fr(v.D*v.Ax/v.k,0)+'.'],ok:'Exact : on dilue pour revenir dans la gamme des étalons.',frame:syrup},
- {title:'Bilan',kind:'end',html:`<p>Bravo, tu as réalisé un dosage spectrophotométrique complet.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir λ<sub>max</sub> grâce au spectre.</li><li>Préparer une gamme étalon par dilution.</li><li>Faire le blanc et mesurer une absorbance.</li><li>Exploiter une droite d’étalonnage.</li><li>Tenir compte d’une dilution dans le résultat.</li></ul></div><p>Va dans <b>Labos libres</b> pour refaire ce dosage toi-même, ou t’entraîner au dosage conductimétrique du sérum physiologique.</p>`,frame:calFrame(true)}]};
+ {title:'Bilan',kind:'end',html:`<p>Tu as réalisé un dosage spectrophotométrique complet.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir λ<sub>max</sub> grâce au spectre.</li><li>Préparer une gamme étalon par dilution.</li><li>Faire le blanc et mesurer une absorbance.</li><li>Exploiter une droite d’étalonnage.</li><li>Tenir compte d’une dilution dans le résultat.</li></ul></div><p>Va dans <b>Labos libres</b> pour refaire ce dosage toi-même, ou t’entraîner au dosage conductimétrique du sérum physiologique.</p>`,frame:calFrame(true)}]};
 
 window.CHAP={num:2,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Méthodes d’analyse physique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
@@ -1858,7 +1858,7 @@ const CI=[1,2,3,4,5];/* ×10⁻⁵ mol/L */
 const A=(S,M,c)=>c*M.k*Math.exp(-(((S.lam-M.sp.l)/42)**2));
 const col=(M,c)=>`rgba(${M.sp.c.join(',')},${Math.min(.85,.08+c/5*.6).toFixed(3)})`;
 const TX=i=>40+i*44;
-const DEF={views:[{id:'graph',t:S=>'📈 Droite d’étalonnage ('+Object.keys(S.meas).filter(k=>k!=='X').length+')',draw:S=>DEF.calib(S),empty:'Mesure d’abord l’absorbance des solutions étalons.'}],title:'Doser une solution par étalonnage',kick:'Paillasse virtuelle · spectrophotométrie',
+const DEF={views:[{id:'graph',t:S=>'Droite d’étalonnage ('+Object.keys(S.meas).filter(k=>k!=='X').length+')',draw:S=>DEF.calib(S),empty:'Mesure d’abord l’absorbance des solutions étalons.'}],title:'Doser une solution par étalonnage',kick:'Paillasse virtuelle : spectrophotométrie',
 mission(){const sp=PICK(SP);return{sp,k:.2+Math.random()*.03,cx:Math.round((1.4+Math.random()*3.2)*100)/100}},
 init(M){return{lam:500,blank:null,cuve:{c:null,w:false,inn:false},meas:{},lamUsed:[],trace:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> la solution S contient du <b>${M.sp.n}</b> à une concentration inconnue C<sub>S</sub>. Avec les 5 solutions étalons (1,0 à 5,0 ×10⁻⁵ mol/L), trace la droite d’étalonnage A = f(C) et détermine C<sub>S</sub>.</p>`,
@@ -1874,7 +1874,7 @@ draw(S,M,E){let s=`<rect x="0" y="384" width="600" height="36" style="fill:var(-
   s+=pissette(380,384)+T(380,404,'eau',{s:10,c:'var(--mut)'});
   s+=`<rect x="428" y="364" width="52" height="20" rx="4" style="fill:#fff;stroke:var(--line)"/><path d="M434 370h40M434 376h40" style="stroke:var(--line)"/>`+T(454,404,'papier',{s:10,c:'var(--mut)'});
   s+=beaker(504,310,56,74,.2,'rgba(150,150,150,.25)','')+T(532,404,'poubelle',{s:10,c:'var(--mut)'});
-  /* graphe d'étalonnage */
+  /* graphe d’étalonnage */
   const pts=Object.entries(S.meas).filter(([k])=>k!=='X').map(([k,v])=>[CI[+k],v]);
   if(pts.length>=3)S.slope=pts.reduce((a,p)=>a+p[0]*p[1],0)/pts.reduce((a,p)=>a+p[0]*p[0],0);
   return s},
@@ -1902,7 +1902,7 @@ act(a,S,M,E){if(a[0]==='l'){S.lam=Math.max(380,Math.min(780,S.lam+ +a.slice(1)))
   if(a==='blank'){if(S.cuve.c!=='eau')return E.err('Le blanc se fait avec une cuve remplie d’eau distillée (le solvant).','blancFaux');S.blank=S.lam;return E.ok('Blanc fait à '+S.lam+' nm : l’appareil affiche maintenant A = 0 pour le solvant.')}
   if(a==='meas'){const c=S.cuve.c;if(c===null||c==='eau')return E.say('Mets une solution colorée dans la cuve pour mesurer.');if(S.blank===null)E.err('Tu n’as pas fait le blanc : l’absorbance du solvant et de la cuve s’ajoute.','pasBlanc');else if(S.blank!==S.lam)E.err('Le blanc a été fait à une autre longueur d’onde : refais-le à '+S.lam+' nm.','blancLam');
     if(!S.cuve.w)S.trace=true;S.meas[c]=+Math.max(0,S.read).toFixed(3);S.lamUsed.push(S.lam);return E.ok((c==='X'?'Solution S':'Étalon n°'+(c+1))+' : A = '+E.fr(S.meas[c],3)+' (noté sur le graphique).')}
-  if(a==='check'){const v=E.inp('cs');if(isNaN(v))return E.say('Écris ta valeur de C_S.');S.ans=v;const ok=E.cmp(v,M.cx,Math.abs(v-M.cx)/M.cx<.06);return ok?E.ok('Bravo : C_S ≈ '+E.fr(M.cx,2)+'×10⁻⁵ mol/L.'):E.err('Ce n’est pas cohérent avec ta droite : lis l’abscisse du point d’ordonnée A_S.','resultat')}},
+  if(a==='check'){const v=E.inp('cs');if(isNaN(v))return E.say('Écris ta valeur de C_S.');S.ans=v;const ok=E.cmp(v,M.cx,Math.abs(v-M.cx)/M.cx<.06);return ok?E.ok('Exact : C_S ≈ '+E.fr(M.cx,2)+'×10⁻⁵ mol/L.'):E.err('Ce n’est pas cohérent avec ta droite : lis l’abscisse du point d’ordonnée A_S.','resultat')}},
 hint(S,M){if(S.blank===null)return 'Règle λ au maximum d’absorption : mets un étalon concentré dans la cuve et fais varier λ jusqu’à ce que A soit maximale. Puis fais le blanc avec de l’eau.';
   if(Object.keys(S.meas).filter(k=>k!=='X').length<4)return 'Mesure les étalons un par un : vider la cuve (poubelle), la remplir, l’essuyer, l’introduire, puis « Noter la mesure ».';
   if(S.meas.X==null)return 'Mesure maintenant l’absorbance A_S de la solution S, avec les mêmes réglages.';return 'Lis sur la droite l’abscisse correspondant à A_S, puis écris C_S.'},
@@ -1912,7 +1912,7 @@ bilan(S,M,E){const n=Object.keys(S.meas).filter(k=>k!=='X').length,lamOk=S.lamUs
 demo:[['f',(S,M)=>{S.lam=M.sp.l}],['c','pis'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','blank'],['a','out'],['c','cuve'],['c','pou'],
   ...[0,1,2,3,4].flatMap(i=>[['c','t'+i],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','meas'],['a','out'],['c','cuve'],['c','pou']]),
   ['c','tX'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','meas'],['i','cs',(S,M)=>(S.meas.X/S.slope).toFixed(2).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();
@@ -1979,10 +1979,10 @@ const EXO={kick:'Exercice',vars:()=>({nm:PICK(NAMES),fam:Math.floor(Math.random(
  {title:'La formule brute',kind:'num',html:v=>`<p>${v.nm[2]} est un alcane à ${v.nm[0]+v.nm[1].length} atomes de carbone.</p>`,q:'Combien d’atomes d’hydrogène contient-il ?',a:v=>2*(v.nm[0]+v.nm[1].length)+2,tol:.001,hints:['Alcane : C<sub>n</sub>H<sub>2n+2</sub>.'],frame:(p,c,v)=>topo(160,200,v.nm[0],v.nm[1])},
  {title:'Une famille',kind:'choice',html:v=>`<p>Voici une molécule.</p>`,q:'À quelle famille appartient-elle ?',opts:['alcool','aldéhyde','cétone','acide carboxylique'],a:v=>v.fam,hints:['Repère le groupe caractéristique, en rouge.','Un C=O en bout de chaîne : aldéhyde ; dans la chaîne : cétone.'],frame:(p,c,v)=>familles(1,v.fam)},
  {title:'Un spectre IR',kind:'choice',html:`<p>On analyse un liquide inconnu par spectroscopie infrarouge.</p>`,q:'Quelle liaison est révélée par la bande la plus marquée ?',opts:v=>['O–H (alcool)','C=O','O–H (acide), très large, avec C=O'],a:v=>({ethanol:0,propanone:1,acide:2})[v.ir],hints:['O–H : large vers 3 300 cm⁻¹ ; C=O : fine vers 1 700 cm⁻¹.'],frame:(p,c,v)=>spectreIR(1,v.ir,false)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire une formule topologique.</li><li>Nommer un alcane ramifié.</li><li>Reconnaître une famille par son groupe caractéristique.</li><li>Exploiter un spectre infrarouge.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un flacon inconnu au spectromètre IR.</p>`,frame:p=>familles(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire une formule topologique.</li><li>Nommer un alcane ramifié.</li><li>Reconnaître une famille par son groupe caractéristique.</li><li>Exploiter un spectre infrarouge.</li></ul></div><p>Dans <b>Manipuler</b>, identifie un flacon inconnu au spectromètre IR.</p>`,frame:p=>familles(1)}]};
 
 /* paillasse : identifier un flacon au spectromètre IR */
-const DEF={title:'Identifier un liquide par spectroscopie IR',kick:'Paillasse virtuelle · spectroscopie IR',
+const DEF={title:'Identifier un liquide par spectroscopie IR',kick:'Paillasse virtuelle : spectroscopie IR',
 mission(){return{k:PICK(Object.keys(COMP))}},
 init(){return{run:0,done:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un flacon a perdu son étiquette. Il contient de l’éthanol, de l’éthanal, de la propanone ou de l’acide éthanoïque. Enregistre son spectre IR, puis identifie sa <b>famille</b>.</p><p class="small">Indice : éthanal et propanone ont tous deux une liaison C=O. Tu peux aussi faire le test à la 2,4-DNPH (positif pour aldéhyde et cétone) et à la liqueur de Fehling (positif pour l’aldéhyde seulement).</p>`,
@@ -2001,13 +2001,13 @@ demo:[['a','run'],['f',(S,M)=>{S.run=1;S.done=true;S.ans.f=COMP[M.k].fam}]]};
 window.CHAP={num:8,level:'premiere',chip:'8',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Composés organiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
 
 {/* Première ch08 : tests caractéristiques des groupes caractéristiques */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -2017,7 +2017,7 @@ const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 const MOL=[['éthanal','aldéhyde',{dnph:1,fehl:1,bbt:0}],['propanone','cétone',{dnph:1,fehl:0,bbt:0}],['acide éthanoïque','acide carboxylique',{dnph:0,fehl:0,bbt:1}],['éthanol','alcool',{dnph:0,fehl:0,bbt:0}]];
 const TS={dnph:['2,4-DNPH','précipité jaune-orangé','rien'],fehl:['liqueur de Fehling à chaud','précipité rouge brique','la solution reste bleue'],bbt:['bleu de bromothymol','jaune (milieu acide)','vert']};
-ADD('groupes','Identifier un groupe caractéristique',{title:'Identifier des composés organiques par des tests',kick:'Paillasse virtuelle · tests caractéristiques',
+ADD('groupes','Identifier un groupe caractéristique',{title:'Identifier des composés organiques par des tests',kick:'Paillasse virtuelle : tests caractéristiques',
 mission(){return{ord:SHUF([0,1,2,3])}},init(){return{cur:0,res:{},ans:{}}},
 missionHTML:()=>`<p><b>Mission :</b> quatre flacons 1 à 4 contiennent un alcool, un aldéhyde, une cétone et un acide carboxylique. Réalise les tests et identifie la famille de chaque composé.</p><table class="t">${Object.values(TS).map(t=>`<tr><td>${t[0]}</td><td>test positif : ${t[1]}</td></tr>`).join('')}</table>`,
 objs(){return[]},
@@ -2059,12 +2059,12 @@ const EXO={vars:()=>({m:RND(15,17,2),V:PICK([20,25]),k:Math.floor(Math.random()*
  {title:'Le rôle du témoin',kind:'choice',html:'<p>On teste en parallèle une solution qui contient l’ion recherché.</p>',q:'Cette solution est…',opts:['un témoin','un blanc','un étalon de pH'],a:0,hints:['Le blanc ne contient pas l’espèce ; le témoin la contient.'],frame:temoin},
  {title:'La masse volumique',kind:'num',html:v=>`<p>${v.V} mL d’un liquide ont une masse de ${fr(v.m,2)} g.</p>`,q:'Masse volumique (en g/mL) ?',u:'g/mL',a:v=>v.m/v.V,tol:.005,hints:['ρ = m / V.'],frame:rho},
  {title:'Identifier le liquide',kind:'choice',html:v=>`<p>ρ = ${fr(v.m/v.V,3)} g/mL. Valeurs tabulées : cyclohexane 0,779 ; éthanol 0,789 ; acétone 0,784 ; eau 0,998 ; glycérol 1,26.</p>`,q:'La masse volumique seule permet-elle d’identifier le liquide à coup sûr ?',opts:['oui','non : plusieurs liquides ont des valeurs proches'],a:v=>v.m/v.V>.74&&v.m/v.V<.83?1:0,hints:['Compare avec l’incertitude de ta mesure.'],frame:rho},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Identifier des ions par des tests, avec un témoin.</li><li>Utiliser une température de fusion ou une masse volumique.</li><li>Exploiter des spectres UV-visible et IR.</li></ul></div><p>Dans <b>Manipuler</b>, identifie les ions d’une solution inconnue.</p>`,frame:tests}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Identifier des ions par des tests, avec un témoin.</li><li>Utiliser une température de fusion ou une masse volumique.</li><li>Exploiter des spectres UV-visible et IR.</li></ul></div><p>Dans <b>Manipuler</b>, identifie les ions d’une solution inconnue.</p>`,frame:tests}]};
 
-/* paillasse : tests d'ions */
+/* paillasse : tests d’ions */
 const SALTS=[['Cu²⁺','SO₄²⁻','sulfate de cuivre(II)'],['Fe³⁺','Cl⁻','chlorure de fer(III)'],['Fe²⁺','SO₄²⁻','sulfate de fer(II)'],['Zn²⁺','Cl⁻','chlorure de zinc'],['Cu²⁺','Cl⁻','chlorure de cuivre(II)'],['Zn²⁺','SO₄²⁻','sulfate de zinc']];
 const R3=['soude','nitrate d’argent','chlorure de baryum'];
-const DEF={title:'Identifier les ions d’une solution',kick:'Paillasse virtuelle · tests d’ions',
+const DEF={title:'Identifier les ions d’une solution',kick:'Paillasse virtuelle : tests d’ions',
 mission(){return{s:PICK(SALTS)}},
 init(){return{tubes:[],ca:null,an:null}},
 missionHTML:M=>`<p><b>Mission :</b> une solution S contient un sel dissous (un cation et un anion). Verse quelques gouttes de chaque réactif dans un nouveau tube de S, observe, puis identifie le cation et l’anion.</p>`,
@@ -2084,8 +2084,8 @@ demo:[['a','r0'],['a','r1'],['a','r2'],['f',(S,M,B)=>{B.act('C'+M.s[0]);B.act('A
 window.CHAP={num:4,level:'stl1',fam:'spcl',drill:'stl1-spcl4',chip:'4',theme:'matiere',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Analyses physico-chimiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:[...SLX,...STL.sl(A,'cours',0,1),...STL.sl(B,'cours',6)]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Tests d’ions 🖐',type:'manip',def:DEF},
- STL.tab(B,'paillasse',{id:'ir',label:'Spectre IR 🖐'})]};
+ {id:'paillasse',label:'Tests d’ions',type:'manip',def:DEF},
+ STL.tab(B,'paillasse',{id:'ir',label:'Spectre IR'})]};
 
 /* paillasses ajoutées dans les pages sources */
 {const C=window.CHAP;{const t=STL.tab(B,'groupes');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='groupes'))C.tabs.splice(k+1,0,t)}}
@@ -2094,7 +2094,7 @@ window.CHAP={num:4,level:'stl1',fam:'spcl',drill:'stl1-spcl4',chip:'4',theme:'ma
 const R=window.CHAP;window.CHAP=SAVE;return R})();
 const C=(()=>{const SAVE=window.CHAP;
 {
-/* Première STL · SPCL · Chapitre 2 · Synthèse d'un composé organique */
+/* Première STL · SPCL · Chapitre 2 · Synthèse d’un composé organique */
 const A=(()=>{const SAVE=window.CHAP;
 {
 /* Première spécialité · Chapitre 14 · Synthèses de molécules organiques */
@@ -2147,7 +2147,7 @@ const SL_C=[
  {title:'Analyser par CCM',dur:12,html:`<p>On dépose les échantillons sur une plaque (phase fixe), placée dans un éluant (phase mobile). Les espèces migrent plus ou moins haut.</p><ul><li>Une espèce pure : une seule tache.</li><li>Même hauteur : même espèce.</li></ul><p class="f">R_{f} = \\frac{h}{H}</p><p class="small">P : produit synthétisé, B : produit brut, A : réactif.</p>`,frame:p=>ccm(p)},
  {title:'Le rendement',dur:9,html:`<p class="f">η = \\frac{n_{exp}}{n_{max}} = \\frac{m_{exp}}{m_{max}}</p><p>n<sub>max</sub> s’obtient avec un tableau d’avancement (réactif limitant). Le rendement est inférieur à 100 % : réaction non totale, pertes lors des étapes…</p>`,frame:p=>rendement(p)}];
 
-/* exercice guidé : acétate d'isoamyle */
+/* exercice guidé : acétate d’isoamyle */
 const EXO={kick:'Exercice',vars:()=>{const V=PICK([10,15,20]),mexp=0;const nal=V*.81/88;const mmax=nal*130;const eta=PICK([.55,.62,.7,.78]);return{V,nal,mmax,mexp:Math.round(mmax*eta*10)/10,h:PICK([2.4,3.1,3.6,4.2]),H:PICK([5.6,6.0,6.4])}},stages:[
  {title:'Le montage',kind:'choice',html:`<p>On synthétise l’acétate d’isoamyle (arôme de banane) au chauffage à reflux.</p>`,q:'Pourquoi ne faut-il jamais boucher le réfrigérant ?',opts:['pour éviter une surpression','pour laisser entrer l’air nécessaire','pour que l’eau circule mieux'],a:0,hints:['Le ballon est chauffé : les gaz se dilatent.'],frame:p=>reflux(.5)},
  {title:'Quantité d’alcool',kind:'num',html:v=>`<p>On introduit V = ${v.V} mL d’alcool isoamylique (masse volumique 0,81 g·mL⁻¹, M = 88 g·mol⁻¹), avec un excès d’acide acétique.</p>`,q:'Calcule la quantité d’alcool introduite.',u:'mol',a:v=>v.nal,tol:.02,hints:['m = ρ × V, puis n = m / M.'],frame:p=>reflux(.3)},
@@ -2155,11 +2155,11 @@ const EXO={kick:'Exercice',vars:()=>{const V=PICK([10,15,20]),mexp=0;const nal=V
  {title:'Rendement',kind:'num',html:v=>`<p>On obtient m<sub>exp</sub> = ${fr(v.mexp,1)} g d’ester pur ; m<sub>max</sub> = ${fr(v.mmax,1)} g.</p>`,q:'Calcule le rendement (en %).',u:'%',a:v=>v.mexp/v.mmax*100,tol:.02,hints:['η = m<sub>exp</sub> / m<sub>max</sub>.'],frame:(p,c,v)=>rendement(1,v.mexp/v.mmax)},
  {title:'Rapport frontal',kind:'num',html:v=>`<p>Sur la plaque de CCM, la tache de l’ester est à h = ${fr(v.h,1)} cm de la ligne de dépôt ; l’éluant a parcouru H = ${fr(v.H,1)} cm.</p>`,q:'Calcule le rapport frontal R<sub>f</sub>.',a:v=>v.h/v.H,tol:.02,hints:['R<sub>f</sub> = h / H, sans unité.'],frame:p=>ccm(1)},
  {title:'Pureté',kind:'choice',html:`<p>Le chromatogramme : P (produit purifié), B (produit brut), A (alcool isoamylique).</p>`,q:'Que conclure ?',opts:['P est pur ; B contient encore de l’alcool','P contient de l’alcool','B est pur'],a:0,hints:['Une seule tache : espèce pure ; même hauteur : même espèce.'],frame:p=>ccm(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Justifier un montage à reflux.</li><li>Calculer un rendement.</li><li>Exploiter une CCM.</li></ul></div><p>Dans <b>Manipuler</b>, réalise une CCM et identifie le contenu d’un produit.</p>`,frame:etapes}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Justifier un montage à reflux.</li><li>Calculer un rendement.</li><li>Exploiter une CCM.</li></ul></div><p>Dans <b>Manipuler</b>, réalise une CCM et identifie le contenu d’un produit.</p>`,frame:etapes}]};
 
 /* paillasse : CCM */
 const SAMP={ref1:{n:'R₁ (alcool)',rf:[.28]},ref2:{n:'R₂ (ester pur)',rf:[.66]},ref3:{n:'R₃ (acide)',rf:[.12]}};
-const DEF={title:'Analyser un produit par CCM',kick:'Paillasse virtuelle · chromatographie',
+const DEF={title:'Analyser un produit par CCM',kick:'Paillasse virtuelle : chromatographie',
 mission(){const c=PICK([['ref2'],['ref2','ref1'],['ref2','ref3']]);return{c}},
 init(){return{dep:[],elu:0,running:false,rev:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le produit P d’une synthèse d’ester est-il pur ? Dépose P et les références R₁ (alcool), R₂ (ester pur), R₃ (acide), élue la plaque, sors-la quand le front est proche du haut, révèle sous UV puis conclus.</p>`,
@@ -2180,14 +2180,14 @@ demo:[['a','d_P'],['a','d_ref1'],['a','d_ref2'],['a','d_ref3'],['a','go'],['f',(
 window.CHAP={num:14,level:'premiere',chip:'14',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Synthèses organiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Réalise la synthèse complète d’un ester.',items:[{t:'Synthèse d’un ester',d:'Chauffage à reflux, rendement.',href:'../labs/synthese-ester.html'}]}]};
 }
 
-{/* Première ch14 : rendement d'une synthèse */
+{/* Première ch14 : rendement d’une synthèse */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -2197,7 +2197,7 @@ const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* paillasses partagées entre plusieurs niveaux (à inclure après tpkit.js) */
 const SYN=[{n:'acétate d’isoamyle (arôme de banane)',a:['alcool isoamylique',88.1,.81,10],b:['acide acétique',60.1,1.05,15],p:['acétate d’isoamyle',130.2],r:.7},{n:'acide acétylsalicylique (aspirine)',a:['acide salicylique',138.1,0,3],b:['anhydride acétique',102.1,1.08,8],p:['aspirine',180.2],r:.75},{n:'benzoate de méthyle',a:['acide benzoïque',122.1,0,6],b:['méthanol',32.0,.79,20],p:['benzoate de méthyle',136.1],r:.6}];
-const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle · pesées et tableau d’avancement',
+const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle : pesées et tableau d’avancement',
 mission(){return{s:PICK([0,1,2]),r:RND(.55,.85,2)}},init(){return{st:0,ans:{}}},
 missionHTML:M=>{const s=SYN[M.s],q=x=>x[2]?`V = ${x[3]} mL (ρ = ${fr(x[2],2)} g/mL)`:`m = ${x[3]} g`;return`<p><b>Mission :</b> synthèse de l’${s.n}. Réactifs : ${s.a[0]} (M = ${fr(s.a[1],1)} g/mol), ${q(s.a)} ; ${s.b[0]} (M = ${fr(s.b[1],1)} g/mol), ${q(s.b)}. Équation : réactif 1 + réactif 2 → produit + … (proportions 1 : 1).</p><p>Calcule les quantités de matière, trouve le réactif limitant, puis pèse le produit sec et calcule le rendement.</p>`},
 objs(){return[]},
@@ -2213,8 +2213,8 @@ hint(){return 'Trois étapes : quantités initiales, réactif limitant, masse ma
 bilan(S,M,E){return{items:[[!!S.ans.n,'Quantités de matière'],[!!S.ans.l,'Réactif limitant'],[S.ans.r!=null&&!E.has('r'),'Rendement calculé du premier coup']]}},
 demo:[['f',(S,M,B)=>{const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b);B.input('n1',fr(n1,4));B.input('n2',fr(n2,4));B.act('n');B.act(n1<n2?'l1':'l2');B.act('pes');const nmax=Math.min(n1,n2),mp=Math.round(nmax*M.r*s.p[1]*100)/100;B.input('r',fr(mp/(nmax*s.p[1])*100,2));B.act('r')}]]});
 const DR=D_RDT();
-const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle · capteur de pression dans une colonne de liquide',
-views:[{id:'graph',t:()=>'📈 p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
+const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle : capteur de pression dans une colonne de liquide',
+views:[{id:'graph',t:()=>'p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
 mission(){return{rho:PICK([1000,1030,1260]),p0:PICK([101300,101500])}},init(){return{h:0,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> descends la sonde d’un capteur de pression dans une éprouvette remplie d’un liquide inconnu. Relève p pour plusieurs profondeurs h, trace p = f(h) puis déduis la masse volumique ρ du liquide (g = 9,81 N/kg).</p><p class="small">p = p₀ + ρ × g × h</p>`,
 objs(){return[]},
@@ -2264,7 +2264,7 @@ const EXO={kick:'Exercice guidé',vars:()=>{const n=PICK([.1,.15,.2,.25,.3]);ret
  {title:'Le rôle du catalyseur',kind:'choice',html:`<p>On ajoute quelques gouttes d’acide sulfurique.</p>`,q:'Cela permet…',opts:['d’augmenter le rendement','d’atteindre plus vite l’état final, sans le modifier','d’éliminer l’eau'],a:1,frame:p=>yieldPlot(1,1)},
  {title:'Améliorer le rendement',kind:'choice',html:v=>`<p>On veut dépasser ${v.eta} %.</p>`,q:'Quelle stratégie fonctionne ?',opts:['Chauffer plus longtemps','Mettre un des réactifs en excès ou éliminer l’eau formée','Ajouter plus de catalyseur'],a:1,why:['L’équilibre est déjà atteint.','','Le catalyseur ne modifie pas l’état final.'],frame:p=>yieldPlot(1,p?3:1)},
  {title:'Le montage',kind:'choice',html:`<p>Pendant la synthèse, on chauffe le mélange.</p>`,q:'Pourquoi utiliser un chauffage à reflux ?',opts:['Pour chauffer sans perdre de réactifs ni de produits par évaporation','Pour refroidir le mélange','Pour séparer l’ester de l’eau'],a:0,frame:p=>reflux(.9)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître les groupes caractéristiques.</li><li>Calculer un rendement.</li><li>Distinguer leviers de vitesse et leviers de rendement.</li><li>Justifier un chauffage à reflux.</li></ul></div>`,frame:p=>yieldPlot(1,3)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître les groupes caractéristiques.</li><li>Calculer un rendement.</li><li>Distinguer leviers de vitesse et leviers de rendement.</li><li>Justifier un chauffage à reflux.</li></ul></div>`,frame:p=>yieldPlot(1,3)}]};
 /* ===== Nomenclature (structure ↔ nom), squelettes, polymères, catégories de réactions ===== */
 const OG=window.ORGA;
 const SHUF=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -2315,7 +2315,7 @@ const EXN={vars:()=>({q1:mkQ(['OH','CO','CHO','COOH','NH2','ES','CONH2','X'],1),
  {title:'Avec un groupe caractéristique',kind:'choice',html:'<p>Nomme cette molécule.</p>',q:'Son nom est…',opts:v=>v.q3.o,a:v=>v.q3.a,hints:['Le groupe caractéristique doit avoir le plus petit numéro possible.'],frame:(p,c,v)=>OG.at(v.q3.m,300,190,{s:1.4})},
  {title:'Groupe en bout de chaîne',kind:'choice',html:'<p>Nomme cette molécule.</p>',q:'Son nom est…',opts:v=>v.q4.o,a:v=>v.q4.a,hints:['Pour un aldéhyde, un acide ou un amide, le carbone du groupe porte le numéro 1 : on ne l’écrit pas.'],frame:(p,c,v)=>OG.at(v.q4.m,300,190,{s:1.4})},
  {title:'Un ester',kind:'choice',html:'<p>Nomme cet ester.</p>',q:'Son nom est…',opts:v=>v.q5.o,a:v=>v.q5.a,hints:['La partie avec C=O vient de l’acide (« …oate ») ; la partie liée à l’autre O vient de l’alcool (« de …yle »).'],frame:(p,c,v)=>OG.at(v.q5.m,300,190,{s:1.4})},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître la famille d’une molécule.</li><li>Trouver la chaîne principale et la numéroter.</li><li>Écrire le nom complet, ester compris.</li></ul></div><p>Dans <b>Du nom à la formule</b>, fais l’exercice inverse.</p>`,frame:nommer}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître la famille d’une molécule.</li><li>Trouver la chaîne principale et la numéroter.</li><li>Écrire le nom complet, ester compris.</li></ul></div><p>Dans <b>Du nom à la formule</b>, fais l’exercice inverse.</p>`,frame:nommer}]};
 /* exercice : du nom à la formule */
 const mkS=(fams,maxBr)=>{for(let t=0;t<80;t++){const m=OG.gen({fam:fams,maxBr});const w=SHUF(OG.wrongMols(m)).filter((x,i,a)=>a.findIndex(y=>OG.name(y)===OG.name(x))===i);if(w.length>=2){const L=SHUF([m,w[0],w[1]]);return{nm:OG.name(m),L,a:L.indexOf(m)}}}};
 const trio=(q)=>{let s='';q.L.forEach((m,i)=>{const y=80+i*128;s+=`<rect x="40" y="${y-62}" width="520" height="124" rx="12" style="fill:var(--soft)"/>`+T(70,y+8,'ABC'[i],{s:24,b:1,c:'var(--acc-ink)'})+OG.at(m,330,y,{s:.78})});return s};
@@ -2324,7 +2324,7 @@ const EXF={vars:()=>({s1:mkS(['OH','CO','NH2'],1),s2:mkS(['H','X'],2),s3:mkS(['C
  {title:'Ramifications et halogènes',kind:'choice',html:v=>`<p>Molécule : <b>${v.s2.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s2.a,hints:['Numérote chaque chaîne dans les deux sens et vérifie les positions.'],frame:(p,c,v)=>trio(v.s2)},
  {title:'Groupe en bout de chaîne',kind:'choice',html:v=>`<p>Molécule : <b>${v.s3.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s3.a,hints:['Le carbone du groupe compte dans la chaîne et porte le numéro 1.'],frame:(p,c,v)=>trio(v.s3)},
  {title:'Un ester',kind:'choice',html:v=>`<p>Molécule : <b>${v.s4.nm}</b>.</p>`,q:'Quelle formule topologique lui correspond ?',opts:['A','B','C'],a:v=>v.s4.a,hints:['« …oate » : chaîne côté C=O (carbone du groupe compris) ; « de …yle » : chaîne liée à l’autre O.'],frame:(p,c,v)=>trio(v.s4)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer du nom à la formule topologique.</li><li>Placer groupe et ramifications au bon carbone.</li></ul></div>`,frame:versFormule}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Passer du nom à la formule topologique.</li><li>Placer groupe et ramifications au bon carbone.</li></ul></div>`,frame:versFormule}]};
 window.CHAP={num:12,theme:'matiere',themeName:'Constitution et transformations de la matière',title:'Structure et optimisation en chimie organique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:[SL_C[0],...SL_N,...SL_C.slice(1)]},
  {id:'nommer',label:'Exercice : nommer',type:'exo',...EXN},
@@ -2334,9 +2334,9 @@ window.CHAP={num:12,theme:'matiere',themeName:'Constitution et transformations d
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Optimise toi-même la synthèse de l’arôme de banane.',items:[{t:'Optimiser une synthèse',d:'Excès, catalyseur, reflux, Dean-Stark.',href:'../labs/synthese-ester.html'}]}]};
 }
 
-{/* Paillasse ch12 : synthèse d'un ester par chauffage à reflux, décantation, rendement */
+{/* Paillasse ch12 : synthèse d’un ester par chauffage à reflux, décantation, rendement */
 const {t:T,bottle,beaker}=G;const BX=330;
-const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle · synthèse organique',
+const DEF={title:'Synthétiser un ester au chauffage à reflux',kick:'Paillasse virtuelle : synthèse organique',
 mission(){return{eta0:.6+Math.random()*.08}},
 init(){return{epi:{lun:false,gan:false},bal:{ac:false,al:false,h2:false,pp:false},pos:'bench',refr:false,inlet:null,water:false,heat:false,low:false,tr:0,T:20,stage:'prep',amp:{bal:false,sal:false,bouch:false,ag:0,deg:false,dec:0,lev:0},lost:0,flask:false,mass:null,tare:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> synthétiser l’éthanoate d’isoamyle (odeur de banane) à partir de <b>0,20 mol</b> d’acide éthanoïque et <b>0,10 mol</b> d’alcool isoamylique, avec quelques gouttes d’acide sulfurique (catalyseur). Réalise le montage à reflux, isole l’ester par décantation et calcule le <b>rendement</b> (M<sub>ester</sub> = 130 g/mol).</p>`,
@@ -2395,7 +2395,7 @@ act(a,S,M,E){if(a==='water'){S.water=!S.water;if(!S.water&&S.T>40)E.err('Ne coup
   if(a==='bouch'){S.amp.bouch=!S.amp.bouch;return E.redraw()}
   if(a==='ag'){if(!S.amp.bouch)return E.err('Bouche l’ampoule avant d’agiter !','bouchon');if(S.amp.ag>0&&!S.amp.deg)E.err('Dégaze après chaque agitation (ampoule retournée, robinet ouvert) : la pression monte !','degaz');S.amp.deg=false;S.amp.dec=0;E.anim('ag',1.2,{done:()=>{S.amp.ag++;E.say('Agitation faite. Dégaze, puis laisse décanter (pose l’ampoule, bouchon retiré).')}});return}
   if(a==='deg'){if(!S.amp.ag)return E.say('Agite d’abord.');S.amp.deg=true;return E.ok('Ampoule dégazée.')}
-  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Bravo : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
+  if(a==='check'){const v=E.inp('eta'),ref=S.mass!=null?S.m/13*100:0;S.ans=v;return E.cmp(v,ref,Math.abs(v-ref)<=1.5)?E.ok('Exact : η = m / m_max = '+E.fr(S.m,2)+' / 13,0 ≈ '+E.fr(ref,0)+' %.'):E.err('m_max = n_alcool × M = 0,10 × 130 = 13,0 g (l’alcool est le réactif limitant). η = m / m_max.','eta')}},
 tick(dt,S,M,E){let ch=false;if(S.heat){S.tr=Math.min(1,S.tr+dt/8);S.T+=(120-S.T)*Math.min(1,dt);ch=true}else if(S.T>20){S.T+=(20-S.T)*Math.min(1,dt*(S.low?.6:.15));ch=true}
   const A=S.amp;if(A.bal&&A.sal&&A.ag&&!A.bouch&&A.dec<1){A.dec=Math.min(1,A.dec+dt/2.5);ch=true}
   if(S.hold==='rob'){if(A.bouch){S.hold=null;E.err('Retire le bouchon avant d’ouvrir le robinet (sinon rien ne s’écoule).','bouchRob');return true}if(A.dec<1){S.hold=null;E.say('Attends que les deux phases soient bien séparées.');return true}
@@ -2409,12 +2409,12 @@ hint(S){if(!S.epi.lun||!S.epi.gan)return 'Commence par mettre lunettes et gants 
 bilan(S,M,E){return{items:[[!E.has('epi'),'Lunettes et gants portés avant de manipuler les acides'],[S.bal.pp&&!E.has('pp'),'Pierre ponce ajoutée'],[!E.has('sens'),'Eau entrant par le bas du réfrigérant'],[!E.has('eauApres')&&!E.has('eauCoupee'),'Eau ouverte avant de chauffer, coupée après refroidissement'],[S.tr>=1&&!E.has('court'),'Reflux de 30 min'],[!E.has('chaud'),'Refroidissement avant le transvasement'],[S.amp.ag&&!E.has('degaz')&&!E.has('bouchon'),'Agitation et dégazage de l’ampoule'],[!E.has('perte'),'Phase aqueuse éliminée sans perdre l’ester'],[S.tare&&!E.has('tare'),'Balance tarée avec le flacon vide'],[S.ans!=null&&Math.abs(S.ans-S.m/13*100)<=1.5,'Rendement calculé',S.m?'η ≈ '+E.fr(S.m/13*100,0)+' %':'']],
   html:'<p class="small">Le chauffage accélère la transformation, le reflux évite les pertes de matière. L’ester, moins dense que l’eau salée, forme la phase supérieure.</p>'}},
 demo:[['c','lun'],['c','gan'],['c','ac'],['c','bal'],['c','al'],['c','bal'],['c','h2'],['c','bal'],['c','pp'],['c','bal'],['c','bal'],['c','ce'],['c','refr'],['c','ce'],['c','tuy'],['c','pb'],['a','water'],['a','heat'],['t',9],['a','heat'],['a','low'],['t',8],['a','water'],['c','bal'],['c','amp'],['c','sal'],['c','amp'],['a','bouch'],['a','ag'],['a','deg'],['a','bouch'],['t',3],['h','rob',10,(S)=>S.amp.lev>=.5],['c','fl'],['c','bala'],['c','fl'],['c','amp'],['c','bala'],['i','eta',(S)=>(S.m/13*100).toFixed(1).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }
-{/* Terminale ch12 : rendement d'une synthèse */
+{/* Terminale ch12 : rendement d’une synthèse */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -2424,7 +2424,7 @@ const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* paillasses partagées entre plusieurs niveaux (à inclure après tpkit.js) */
 const SYN=[{n:'acétate d’isoamyle (arôme de banane)',a:['alcool isoamylique',88.1,.81,10],b:['acide acétique',60.1,1.05,15],p:['acétate d’isoamyle',130.2],r:.7},{n:'acide acétylsalicylique (aspirine)',a:['acide salicylique',138.1,0,3],b:['anhydride acétique',102.1,1.08,8],p:['aspirine',180.2],r:.75},{n:'benzoate de méthyle',a:['acide benzoïque',122.1,0,6],b:['méthanol',32.0,.79,20],p:['benzoate de méthyle',136.1],r:.6}];
-const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle · pesées et tableau d’avancement',
+const D_RDT=()=>({title:'Calculer le rendement d’une synthèse',kick:'Paillasse virtuelle : pesées et tableau d’avancement',
 mission(){return{s:PICK([0,1,2]),r:RND(.55,.85,2)}},init(){return{st:0,ans:{}}},
 missionHTML:M=>{const s=SYN[M.s],q=x=>x[2]?`V = ${x[3]} mL (ρ = ${fr(x[2],2)} g/mL)`:`m = ${x[3]} g`;return`<p><b>Mission :</b> synthèse de l’${s.n}. Réactifs : ${s.a[0]} (M = ${fr(s.a[1],1)} g/mol), ${q(s.a)} ; ${s.b[0]} (M = ${fr(s.b[1],1)} g/mol), ${q(s.b)}. Équation : réactif 1 + réactif 2 → produit + … (proportions 1 : 1).</p><p>Calcule les quantités de matière, trouve le réactif limitant, puis pèse le produit sec et calcule le rendement.</p>`},
 objs(){return[]},
@@ -2440,8 +2440,8 @@ hint(){return 'Trois étapes : quantités initiales, réactif limitant, masse ma
 bilan(S,M,E){return{items:[[!!S.ans.n,'Quantités de matière'],[!!S.ans.l,'Réactif limitant'],[S.ans.r!=null&&!E.has('r'),'Rendement calculé du premier coup']]}},
 demo:[['f',(S,M,B)=>{const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b);B.input('n1',fr(n1,4));B.input('n2',fr(n2,4));B.act('n');B.act(n1<n2?'l1':'l2');B.act('pes');const nmax=Math.min(n1,n2),mp=Math.round(nmax*M.r*s.p[1]*100)/100;B.input('r',fr(mp/(nmax*s.p[1])*100,2));B.act('r')}]]});
 const DR=D_RDT();
-const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle · capteur de pression dans une colonne de liquide',
-views:[{id:'graph',t:()=>'📈 p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
+const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle : capteur de pression dans une colonne de liquide',
+views:[{id:'graph',t:()=>'p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
 mission(){return{rho:PICK([1000,1030,1260]),p0:PICK([101300,101500])}},init(){return{h:0,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> descends la sonde d’un capteur de pression dans une éprouvette remplie d’un liquide inconnu. Relève p pour plusieurs profondeurs h, trace p = f(h) puis déduis la masse volumique ρ du liquide (g = 9,81 N/kg).</p><p class="small">p = p₀ + ρ × g × h</p>`,
 objs(){return[]},
@@ -2476,8 +2476,8 @@ window.CHAP={num:2,level:'stl1',fam:'spcl',drill:'stl1-spcl2',chip:'2',theme:'ma
  STL.tab(B,'synthese',{kick:'Animation'}),
  STL.tab(A,'exercice'),
  STL.tab(B,'exercice',{id:'exercice2',label:'Exercice : optimiser'}),
- STL.tab(A,'paillasse',{label:'CCM 🖐'}),
- STL.tab(B,'paillasse',{id:'ester',label:'Reflux 🖐'}),
+ STL.tab(A,'paillasse',{label:'CCM'}),
+ STL.tab(B,'paillasse',{id:'ester',label:'Reflux'}),
  STL.tab(A,'labo')]};
 }
 
@@ -2637,7 +2637,7 @@ const ratio=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)
 const over=(top,a,bot)=>[0,1,2].map(i=>top[i]*a+bot[i]*(1-a));
 const BLACK=[17,17,17],WHITE=[255,255,255],MIN=3;
 function svgAlpha(e,svg){let a=1;for(let n=e;n&&n!==svg;n=n.parentNode){if(n.nodeType!==1)break;const o=parseFloat(getComputedStyle(n).opacity);if(!isNaN(o))a*=o}return a}
-/* couleur de fond composée au point (x,y), sous l'élément el (null si inconnue : dégradé, image…) */
+/* couleur de fond composée au point (x,y), sous l’élément el (null si inconnue : dégradé, image…) */
 function bgAt(x,y,el){const svg=el.ownerSVGElement||el.closest&&el.closest('svg');if(!document.elementsFromPoint)return null;const list=document.elementsFromPoint(x,y);if(!list.length)return null;
   const layers=[];let below=!svg;
   for(const e of list){
@@ -2755,7 +2755,7 @@ function init(){document.body.appendChild(btn);check();new MutationObserver(()=>
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 
-/* Palettes de couleurs au choix, mémorisées sur l'appareil (aucune donnée envoyée). */
+/* Palettes de couleurs au choix, mémorisées sur l’appareil (aucune donnée envoyée). */
 (function(){
 if(window.__PAL)return;window.__PAL=1;
 const P=[['auto','Automatique','clair ou sombre selon l’appareil',['#fbfaf7','#e4572e','#2e6fdb','#141416']],
@@ -2806,11 +2806,11 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  const b=document.createElement('button');b.type='button';b.className='fbbtn';b.title='Signaler une erreur ou proposer une idée';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg><span>Signaler · Idée</span>';
  const w=document.createElement('div');w.className='fbwrap';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Signaler une erreur ou faire une suggestion');
- w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n'as rien d'autre à indiquer.</p>
+ w.innerHTML=`<div class="fbbox"><h2>Une erreur ? Une idée ?</h2><p class="fbi">Écris ton message : il est envoyé directement au professeur. La page où tu te trouves est ajoutée automatiquement, tu n’as rien d’autre à indiquer.</p>
  <div class="fbtabs"><button type="button" data-m="Erreur" aria-pressed="true">Signaler une erreur</button><button type="button" data-m="Suggestion" aria-pressed="false">Suggestion, idée, info</button></div>
  <form><textarea id="fb-tx" required placeholder="Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…"></textarea>
  <div class="fbact"><button type="submit" class="go">Envoyer</button><button type="button" data-c="close">Fermer</button></div>
- <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n'écris pas d'informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
+ <p class="fbmsg" aria-live="polite"></p><p class="fbnote">Message anonyme : n’écris pas d’informations personnelles (nom complet, adresse, téléphone).</p></form></div>`;
  const $=s=>w.querySelector(s);let mode='Erreur';
  const PH={Erreur:'Ce qui ne va pas : quelle fiche, quelle étape, ce que tu as vu…',Suggestion:'Une animation à ajouter, un exercice, un lien utile, une remarque…'};
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});

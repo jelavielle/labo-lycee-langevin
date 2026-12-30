@@ -1,7 +1,7 @@
 //@include manips/ch06.js
 {/* Première ch10 : TP 13 du professeur, variation de vitesse et forces */
 //@include tpkit.js
-ADD('deltav','Variation de vitesse et forces',{title:'Relier la variation de vitesse à la somme des forces',kick:'Paillasse virtuelle · chronophotographie d’une chute',
+ADD('deltav','Variation de vitesse et forces',{title:'Relier la variation de vitesse à la somme des forces',kick:'Paillasse virtuelle : chronophotographie d’une chute',
 mission(){return{m:PICK([.05,.1,.2]),tau:.04,i:PICK([3,4,5])}},init(){return{ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> une balle de masse m = ${fr(M.m*1000,0)} g tombe en chute libre ; les positions sont relevées toutes les τ = 40 ms. Calcule v<sub>${M.i-1}</sub> et v<sub>${M.i+1}</sub>, puis Δv = v<sub>${M.i+1}</sub> − v<sub>${M.i-1}</sub>. Compare m × Δv ÷ Δt à la valeur du poids P = m × g.</p>`,
 objs(){return[]},

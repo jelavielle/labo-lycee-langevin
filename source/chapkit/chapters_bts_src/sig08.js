@@ -31,11 +31,11 @@ const EXO={vars:()=>({K:PICK([1,3,4,9,19]),e:PICK([5,10,20]),y0:PICK([20,22,24])
  {title:'Erreur statique',kind:'num',html:v=>`<p>Correcteur proportionnel de gain K = ${v.K}, processus de gain statique 1.</p>`,q:'Erreur statique (en % de la consigne) ?',u:'%',a:v=>100/(1+v.K),tol:.01,hints:['ε = 1 / (1 + K).'],frame:p=>rep(1,[4])},
  {title:'Gain nécessaire',kind:'num',html:v=>`<p>On veut une erreur statique de ${v.e} %.</p>`,q:'Gain K minimal ?',a:v=>100/v.e-1,tol:.01,hints:['1 / (1 + K) = e ⇒ K = 1 / e − 1.'],frame:p=>rep(1,[1,4])},
  {title:'Dépassement',kind:'num',html:v=>`<p>Consigne 25 °C. La température monte jusqu’à ${v.y0+v.dy} °C, puis se stabilise à ${v.y0} °C.</p>`,q:'Dépassement (en %) ?',u:'%',a:v=>v.dy/v.y0*100,tol:.01,hints:['D = (y_max − y_final) / y_final.'],frame:perf},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer boucle ouverte et boucle fermée.</li><li>Évaluer précision, rapidité, stabilité.</li><li>Expliquer le rôle du gain K et de l’action intégrale.</li></ul></div><p>Dans <b>Manipuler</b>, règle le correcteur d’une salle serveur.</p>`,frame:perf}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Distinguer boucle ouverte et boucle fermée.</li><li>Évaluer précision, rapidité, stabilité.</li><li>Expliquer le rôle du gain K et de l’action intégrale.</li></ul></div><p>Dans <b>Manipuler</b>, règle le correcteur d’une salle serveur.</p>`,frame:perf}]};
 
 /* paillasse : régler K */
 const KS=[1,2,3,4,6,9,12];
-const DEF={title:'Régler la régulation d’une salle serveur',kick:'Paillasse virtuelle · correcteur proportionnel',
+const DEF={title:'Régler la régulation d’une salle serveur',kick:'Paillasse virtuelle : correcteur proportionnel',
 mission(){const th=PICK([1,1.5]);return{th,e:th===1?PICK([15,20,25]):PICK([20,25]),ov:20}},
 objs(){return[]},
 init(){return{k:0,run:false,ans:{}}},
@@ -55,5 +55,5 @@ window.CHAP={num:15,level:'bts',drill:'bts-sig08',chip:'15',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'gain',label:'Influence du gain',type:'slides',kick:'Animation',slides:[1,4,9,13].map(K=>({title:'K = '+K,dur:7,html:`<p>Réponse à un échelon de consigne, gain K = ${K}.</p>`,frame:p=>rep(p,[K],1)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

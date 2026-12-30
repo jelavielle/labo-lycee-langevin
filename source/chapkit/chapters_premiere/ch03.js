@@ -7,7 +7,7 @@ const rnd=(i,k)=>((Math.sin(i*12.9898+k*78.233)*43758.5453)%1+1)%1;
 const ZN='#a9b4c6',CUc='#c8743a';
 const elec=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" style="fill:#f5c542;stroke:var(--ink);stroke-width:1"/>`+T(x,y+4,'e⁻',{s:8,b:1});
 
-/* 1. transfert d'électrons : zinc dans Cu²⁺ */
+/* 1. transfert d’électrons : zinc dans Cu²⁺ */
 function zinc(p){let s=bench;const k=ease(seg(p,.2,.9));
   s+=beaker(170,170,260,214,.8,`rgba(40,110,220,${(.45*(1-k)+.05).toFixed(2)})`,'');
   s+=`<rect x="285" y="120" width="30" height="240" rx="4" style="fill:${ZN};stroke:var(--ink);stroke-width:1.5"/>`+T(300,110,'zinc Zn',{b:1,s:14});
@@ -27,7 +27,7 @@ function couple(p){let s='';const k=ease(seg(p,.2,.7));
   if(p>.75)s+=bubble(110,320,380,'un Oxydant Gagne des e⁻, un Réducteur Perd des e⁻');return s}
 /* 3. demi-équation MnO₄⁻/Mn²⁺ */
 function demi(p){return MK.deriv([{p:'MnO₄⁻ = Mn²⁺',n:'① écrire Ox = Red'},{p:'MnO₄⁻ = Mn²⁺ + 4 H₂O',n:'② équilibrer O avec H₂O'},{p:'MnO₄⁻ + 8 H⁺ = Mn²⁺ + 4 H₂O',n:'③ équilibrer H avec H⁺'},{p:'MnO₄⁻ + 8 H⁺ + 5 e⁻ = Mn²⁺ + 4 H₂O',n:'④ équilibrer les charges avec e⁻'}],p,{fs:22,x:24,y:80})}
-/* 4. équation d'oxydoréduction */
+/* 4. équation d’oxydoréduction */
 function redox(p){return MK.deriv([{p:'MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O',n:'× 1'},{p:'Fe²⁺ → Fe³⁺ + e⁻',n:'× 5'},{p:'MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺',n:'on additionne : 5 e⁻ échangés'}],p,{fs:20,x:20,y:90})}
 /* 5-8. titrage */
 const VIO='rgba(150,40,160,';
@@ -76,7 +76,7 @@ const EXO={kick:'Exercice',vars:()=>{const Cb=PICK([.05,.1]),VE=PICK([9.6,10.4,1
  {title:'La relation à l’équivalence',kind:'choice',html:`<p>I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻.</p>`,q:'Quelle relation est vraie à l’équivalence ?',opts:['n₀(I₂) = n(S₂O₃²⁻)<sub>E</sub>','n₀(I₂) = n(S₂O₃²⁻)<sub>E</sub> / 2','n₀(I₂) = 2 n(S₂O₃²⁻)<sub>E</sub>'],a:1,why:['Il faut tenir compte des nombres stœchiométriques.','','C’est l’inverse : il faut 2 ions thiosulfate pour 1 I₂.'],frame:relation.bind(null,1)},
  {title:'La concentration en diiode',kind:'num',html:v=>`<p>V<sub>A</sub> = ${v.Va},0 mL de solution diluée ; C<sub>B</sub> = ${fr(v.Cb,3)} mol·L⁻¹ ; V<sub>E</sub> = ${fr(v.VE,1)} mL.</p>`,q:'Calcule la concentration C<sub>A</sub> en diiode.',u:'mol·L⁻¹',a:v=>v.Ca,tol:.02,hints:['n₀(I₂) = C<sub>B</sub> × V<sub>E</sub> / 2.','C<sub>A</sub> = C<sub>B</sub> × V<sub>E</sub> / (2 V<sub>A</sub>).'],frame:p=>equiv(1,12.4)},
  {title:'En concentration en masse',kind:'num',html:v=>`<p>C<sub>A</sub> = ${fr(v.Ca,4)} mol·L⁻¹ ; M(I₂) = 253,8 g·mol⁻¹.</p>`,q:'Concentration en masse en diiode ?',u:'g·L⁻¹',a:v=>v.Ca*253.8,tol:.02,hints:['C<sub>m</sub> = C × M.'],frame:p=>equiv(1,12.4)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître oxydant et réducteur d’un couple.</li><li>Écrire une demi-équation et une équation d’oxydoréduction.</li><li>Repérer l’équivalence d’un titrage colorimétrique.</li><li>Exploiter la relation à l’équivalence.</li></ul></div><p>Dans <b>Labo libre</b>, réalise un titrage d’oxydoréduction complet.</p>`,frame:p=>equiv(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Reconnaître oxydant et réducteur d’un couple.</li><li>Écrire une demi-équation et une équation d’oxydoréduction.</li><li>Repérer l’équivalence d’un titrage colorimétrique.</li><li>Exploiter la relation à l’équivalence.</li></ul></div><p>Dans <b>Labo libre</b>, réalise un titrage d’oxydoréduction complet.</p>`,frame:p=>equiv(1)}]};
 
 window.CHAP={num:3,level:'premiere',chip:'3',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Oxydoréduction et titrage',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},

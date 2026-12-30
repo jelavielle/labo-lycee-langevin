@@ -141,7 +141,7 @@ for(const b of document.querySelectorAll('[data-chk]'))b.onclick=()=>{
   const i=+b.dataset.chk,d=D[i],fb=$('#fb'+i);let ok=false,msg='';
   if(d.ch){const r=document.querySelector(`input[name=r${i}]:checked`);if(!r){fb.textContent='Choisis une réponse.';return}ok=+r.value===d.a;msg=ok?'Exact : uR = E à t = 0, donc i = E / R, puis i décroît.':'Non : regarde l’ampèremètre juste après la bascule.'}
   else{const v=parseFloat($('#in'+i).value.replace(',','.').replace(/\s/g,''));if(!isFinite(v)){fb.textContent='Écris un nombre (virgule acceptée).';return}
-    const e=(v-d.a)/d.a;ok=Math.abs(e)<=d.tol;msg=ok?'Bravo ! Valeur attendue : '+fr(d.a,0)+' '+d.u+' (écart '+fr(Math.abs(e)*100,0)+' %).':'Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+' ('+fr(Math.abs(e)*100,0)+' % d’écart). Vérifie ta mesure ou ton calcul.'}
+    const e=(v-d.a)/d.a;ok=Math.abs(e)<=d.tol;msg=ok?'C’est bon. Valeur attendue : '+fr(d.a,0)+' '+d.u+' (écart '+fr(Math.abs(e)*100,0)+' %).':'Pas encore : ta valeur est trop '+(e>0?'grande':'petite')+' ('+fr(Math.abs(e)*100,0)+' % d’écart). Vérifie ta mesure ou ton calcul.'}
   fb.textContent=msg;$('#df'+i).classList.toggle('ok',ok);if(ok){solved[i]=1;store.set('defis',solved)}score()};
 score();
 
@@ -151,7 +151,7 @@ for(const id of CRF){const el=$('#'+id);el.value=store.get(id,'');el.oninput=()=
 function crText(){
   const v=id=>$('#'+id).value.trim()||'(à compléter)';
   const rows=S.notes.map(n=>`  K en ${POS[n.k]} | E = ${fr(n.E,1)} V | R = ${fr(n.R,1)} kΩ | C = ${n.C==null?'?':fr(n.C,1)} µF | t = ${fT(n.t)} | uC = ${fr(n.u,2)} V`).join('\n')||'  (aucune mesure notée)';
-  return `COMPTE RENDU — Charge et décharge d'un condensateur (Terminale spécialité, chapitre 14)\nNom : ${v('crNom')}\n\nObjectif :\n${v('crObj')}\n\nProtocole :\n${v('crProt')}\n\nMesures :\n${rows}\n\nExploitation :\n${v('crExp')}\n\nConclusion :\n${v('crConc')}\n`}
+  return `COMPTE RENDU — Charge et décharge d’un condensateur (Terminale spécialité, chapitre 14)\nNom : ${v('crNom')}\n\nObjectif :\n${v('crObj')}\n\nProtocole :\n${v('crProt')}\n\nMesures :\n${rows}\n\nExploitation :\n${v('crExp')}\n\nConclusion :\n${v('crConc')}\n`}
 $('#bCopy').onclick=async()=>{const t=crText(),o=$('#crOut');try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Copié ! Colle-le dans ton ENT ou un traitement de texte.';o.style.display='none'}catch(e){o.value=t;o.style.display='block';o.focus();o.select();$('#copyMsg').textContent='Copie automatique impossible ici : sélectionne le texte ci-dessous et copie-le.'}};
 $('#bClear').onclick=()=>{if(!$('#bClear').dataset.sure){$('#bClear').dataset.sure=1;$('#bClear').textContent='Confirmer l’effacement';return}
   for(const id of CRF){$('#'+id).value='';store.set(id,'')}S.notes=[];store.set('notes',[]);renderNotes();delete $('#bClear').dataset.sure;$('#bClear').textContent='Tout effacer'};

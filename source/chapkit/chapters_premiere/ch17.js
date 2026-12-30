@@ -1,5 +1,5 @@
 {
-/* Première spécialité · Chapitre 17 · Description d'un fluide au repos */
+/* Première spécialité · Chapitre 17 · Description d’un fluide au repos */
 const {t:T,arrow,bubble,ease,seg,lerp,plot}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
@@ -49,11 +49,11 @@ const EXO={kick:'Exercice',vars:()=>{const P1=PICK([1.0,1.2,1.5]),V1=PICK([40,50
  {title:'Loi de Mariotte',kind:'num',html:v=>`<p>Une seringue bouchée contient ${v.V1} mL d’air à P₁ = ${fr(v.P1,1)} bar. On comprime lentement (température constante) jusqu’à V₂ = ${v.V2} mL.</p>`,q:'Calcule la pression P₂.',u:'bar',a:v=>v.P2,tol:.01,hints:['P₁ V₁ = P₂ V₂.'],frame:p=>mariotte(1)},
  {title:'Pression en plongée',kind:'num',html:v=>`<p>Un plongeur descend à ${v.h} m de profondeur. ρ = 1,0 × 10³ kg·m⁻³, g = 9,8 N·kg⁻¹, P₀ = 1,013 × 10⁵ Pa.</p>`,q:'Calcule la pression qu’il subit, en bar.',u:'bar',a:v=>(1.013e5+1e3*9.8*v.h)/1e5,tol:.01,hints:['P = P₀ + ρ g h, en Pa.','1 bar = 10⁵ Pa.'],frame:p=>plongee(1)},
  {title:'Même pression ?',kind:'choice',html:`<p>A, B et C sont dans l’eau au repos, sur un même plan horizontal.</p>`,q:'Comparer leurs pressions :',opts:['P_A = P_B = P_C','P_B est la plus grande','cela dépend de la forme du récipient'],a:0,hints:['Même fluide au repos, même altitude.'],frame:p=>niveaux(1)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une force pressante.</li><li>Utiliser la loi de Mariotte.</li><li>Appliquer P<sub>B</sub> − P<sub>A</sub> = ρ g (z<sub>A</sub> − z<sub>B</sub>).</li></ul></div><p>Dans <b>Manipuler</b>, vérifie la loi de Mariotte avec une seringue.</p>`,frame:plongee}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une force pressante.</li><li>Utiliser la loi de Mariotte.</li><li>Appliquer P<sub>B</sub> − P<sub>A</sub> = ρ g (z<sub>A</sub> − z<sub>B</sub>).</li></ul></div><p>Dans <b>Manipuler</b>, vérifie la loi de Mariotte avec une seringue.</p>`,frame:plongee}]};
 
 /* paillasse : loi de Mariotte */
-const DEF={views:[{id:'graph',t:()=>'📈 P = f(1/V)',empty:'Relève au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.07],[0,3],[{pts:S.pts.map(q=>[1/q[0],q[1]]),dots:1,c:'var(--energie)'}],'1/V (mL⁻¹)','P (bar)',{tx:[0,.02,.04,.06],ty:[0,1,2,3]}).svg}],
-title:'Vérifier la loi de Mariotte',kick:'Paillasse virtuelle · seringue et pressiomètre',
+const DEF={views:[{id:'graph',t:()=>'P = f(1/V)',empty:'Relève au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.07],[0,3],[{pts:S.pts.map(q=>[1/q[0],q[1]]),dots:1,c:'var(--energie)'}],'1/V (mL⁻¹)','P (bar)',{tx:[0,.02,.04,.06],ty:[0,1,2,3]}).svg}],
+title:'Vérifier la loi de Mariotte',kick:'Paillasse virtuelle : seringue et pressiomètre',
 mission(){return{k:PICK([48,54,60,66]),Vq:PICK([18,22,26])}},
 init(){return{V:60,pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> une seringue reliée à un pressiomètre contient de l’air. Fais varier le volume <b>lentement</b>, relève plusieurs couples (V ; P), puis détermine la constante P × V (en bar·mL) et prévois la pression pour <b>V = ${M.Vq} mL</b>.</p><p class="small">Le volume du tuyau est négligeable. L’onglet graphique trace P en fonction de 1/V.</p>`,
@@ -65,7 +65,7 @@ draw(S,M,E){let s=seringue(80,120,S.V,70,'var(--acc)',Date.now()/3000,14);s+=`<l
 controls(S,M){return[{label:'Volume',items:[{t:'− 5 mL',a:'m5'},{t:'− 1 mL',a:'m1'},{t:'+ 1 mL',a:'p1'},{t:'+ 5 mL',a:'p5'},{t:'Noter (V ; P)',a:'note'}]},{label:'Résultats',items:[{inp:'k',ph:'P × V =',u:'bar·mL'},{inp:'Pq',ph:'P =',u:'bar'},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){const st={m5:-5,m1:-1,p1:1,p5:5}[a];if(st!=null){S.V=Math.max(15,Math.min(70,S.V+st));return true}
   if(a==='note'){if(S.pts.some(q=>q[0]===S.V))return E.say('Déjà noté : change le volume.');S.pts.push([S.V,DEF.P(S,M)]);return true}
-  if(a==='check'){if(S.pts.length<4)return E.say('Relève au moins 4 couples (V ; P).');const k=E.inp('k'),pq=E.inp('Pq');S.ans={k,pq};const ok1=E.cmp(k,M.k,Math.abs(k-M.k)<=.03*M.k),ok2=E.cmp(pq,M.k/M.Vq,Math.abs(pq-M.k/M.Vq)<=.03*M.k/M.Vq);S.ans.ok=ok1&&ok2;return S.ans.ok?E.ok('Bravo : P × V ≈ '+M.k+' bar·mL, donc P = '+fr(M.k/M.Vq,2)+' bar pour '+M.Vq+' mL.'):E.err(ok1?'P = constante / V.':'Calcule P × V pour chaque relevé : la valeur doit être la même.','calc')}},
+  if(a==='check'){if(S.pts.length<4)return E.say('Relève au moins 4 couples (V ; P).');const k=E.inp('k'),pq=E.inp('Pq');S.ans={k,pq};const ok1=E.cmp(k,M.k,Math.abs(k-M.k)<=.03*M.k),ok2=E.cmp(pq,M.k/M.Vq,Math.abs(pq-M.k/M.Vq)<=.03*M.k/M.Vq);S.ans.ok=ok1&&ok2;return S.ans.ok?E.ok('Exact : P × V ≈ '+M.k+' bar·mL, donc P = '+fr(M.k/M.Vq,2)+' bar pour '+M.Vq+' mL.'):E.err(ok1?'P = constante / V.':'Calcule P × V pour chaque relevé : la valeur doit être la même.','calc')}},
 hint(S,M){if(S.pts.length<4)return 'Note des couples (V ; P) pour des volumes variés.';return 'P × V est constant : P est proportionnelle à 1/V (droite passant par l’origine).'},
 bilan(S,M,E){return{items:[[S.pts.length>=4,'Au moins 4 mesures'],[S.ans.k!=null&&Math.abs(S.ans.k-M.k)<=.03*M.k,'Constante P × V trouvée',M.k+' bar·mL'],[S.ans.pq!=null&&Math.abs(S.ans.pq-M.k/M.Vq)<=.03*M.k/M.Vq,'Prévision correcte','P = '+fr(M.k/M.Vq,2)+' bar']],html:'<p class="small">On comprime lentement pour que la température reste constante.</p>'}},
 demo:[['a','note'],['a','m5'],['a','m5'],['a','note'],['a','m5'],['a','m5'],['a','note'],['a','m5'],['a','m5'],['a','note'],['i','k',(S,M)=>String(M.k)],['i','Pq',(S,M)=>fr(M.k/M.Vq,3)],['a','check']]};
@@ -73,6 +73,6 @@ demo:[['a','note'],['a','m5'],['a','m5'],['a','note'],['a','m5'],['a','m5'],['a'
 window.CHAP={num:17,level:'premiere',chip:'17',theme:'mouvement',themeName:'Première spé · Mouvement et interactions',title:'Fluides au repos',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Étudie la poussée d’Archimède, conséquence de la pression dans un fluide.',items:[{t:'Poussée d’Archimède',d:'Masse volumique, flottaison.',href:'../labs/archimede.html'}]}]};
 }

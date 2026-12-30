@@ -1,5 +1,5 @@
 {
-/* Première spécialité · Chapitre 2 · Tableau d'avancement et dosage par étalonnage */
+/* Première spécialité · Chapitre 2 · Tableau d’avancement et dosage par étalonnage */
 const {t:T,arrow,bubble,ease,seg,lerp,plot,beaker,tube,spectro}=G;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const bench=`<rect x="0" y="384" width="600" height="36" style="fill:var(--soft)"/><line x1="0" y1="384" x2="600" y2="384" style="stroke:var(--line);stroke-width:2"/>`;
@@ -17,7 +17,7 @@ function etats(p){let s=bench;const k=ease(seg(p,.3,.85));
   if(p>.2)s+=T(150,410,'Ag⁺(aq), NO₃⁻(aq), Cu(s)',{s:12,c:'var(--mut)'});
   if(p>.85)s+=T(450,410,'Ag(s), Cu²⁺(aq), Cu(s) restant, NO₃⁻',{s:12,c:'var(--mut)'});
   if(p>.6)s+=bubble(160,30,300,'NO₃⁻ ne réagit pas : il est spectateur');return s}
-/* 2. ajuster l'équation */
+/* 2. ajuster l’équation */
 function ajuste(p){let s=T(300,110,'2 Ag⁺ + Cu → 2 Ag + Cu²⁺',{s:34,b:1});
   if(p>.25)s+=T(150,180,'Élément Ag : 2 = 2',{a:'start',s:20})+(p>.35?T(420,180,'✔',{s:22,b:1,c:'var(--acc)'}):'');
   if(p>.45)s+=T(150,225,'Élément Cu : 1 = 1',{a:'start',s:20})+(p>.55?T(420,225,'✔',{s:22,b:1,c:'var(--acc)'}):'');
@@ -30,7 +30,7 @@ function avancement(p,nA=4,nB=3){const xm=Math.min(nA/2,nB);const x=xm*ease(seg(
   s+=T(300,50,'x = '+fr(x,2)+' mol',{s:26,b:1,c:'var(--acc-ink)'});
   s+=T(170,85,'réactifs : on retire a x',{s:14,c:'var(--mut)'})+T(430,85,'produits : on ajoute c x',{s:14,c:'var(--mut)'});
   if(p>.85)s+=bubble(150,375,300,'Ag⁺ est épuisé : x_{max} = '+fr(xm,1)+' mol');return s}
-/* 4. tableau d'avancement */
+/* 4. tableau d’avancement */
 function tableau(p,rows=3){const X=[30,140,240,330,420,510],Y=[60,110,160,215,270];let s='';
   const cells=[['Équation','','2 Ag⁺','+ Cu','→ 2 Ag','+ Cu²⁺'],['État','x (mol)','','','',''],['Initial','0','4,0','3,0','0','0'],['En cours','x','4,0 − 2x','3,0 − x','2x','x'],['Final','x_{max}','4,0 − 2x_{max}','3,0 − x_{max}','2x_{max}','x_{max}']];
   for(let r=0;r<5;r++){if(r>=2&&p<.15+(r-2)*.25)break;s+=`<rect x="20" y="${Y[r]-30}" width="560" height="${r===1?40:50}" style="fill:${r===0?'var(--acc-soft)':'none'};stroke:var(--line)"/>`;cells[r].forEach((c,j)=>{s+=T(j<2?X[j]+45:X[j]+45,Y[r],c,{s:r>=3?14:16,b:r<2||j<2})})}
@@ -51,13 +51,13 @@ function couleur(p){let s='';const cx=150,cy=200,R=100;
   if(p>.3)s+=T(320,120,'lumière blanche',{s:12,c:'var(--mut)'});
   if(p>.4)s+=T(500,190,'vert absorbé',{s:14,b:1})+arrow(445,200,560,200,'#8e24aa');
   if(p>.75)s+=bubble(300,330,280,'couleur perçue : la complémentaire (violet-magenta)');return s}
-/* 7. spectre d'absorption */
+/* 7. spectre d’absorption */
 function spectre(p){const lm=528,pts=[];const lE=lerp(400,750,ease(seg(p,0,.6)));for(let l=400;l<=lE;l+=4)pts.push([l,1.1*Math.exp(-(((l-lm)/45)**2))+.04]);
   const P=plot(80,40,460,280,[400,750],[0,1.25],[{pts}],'λ (nm)','A',{tx:[400,500,600,700],ty:[0,.5,1]});let s=P.svg;
   for(let l=400;l<750;l+=10){const c=l<450?'#7b3fbf':l<490?'#1e88e5':l<560?'#43a047':l<590?'#fdd835':l<630?'#fb8c00':'#e53935';s+=`<rect x="${P.X(l)}" y="${P.Y(0)+19}" width="${P.X(l+10)-P.X(l)+.5}" height="6" style="fill:${c}"/>`}
   if(p>.65)s+=`<line x1="${P.X(lm)}" x2="${P.X(lm)}" y1="${P.Y(0)}" y2="${P.Y(1.14)}" style="stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4"/>`+T(P.X(lm)+8,P.Y(1.15),'λ_{max} = 528 nm',{a:'start',b:1,s:15,c:'var(--acc-ink)'});
   if(p>.85)s+=bubble(330,110,220,'on mesure à λ_{max} : c’est le plus sensible');return s}
-/* 8. échelle de teintes et droite d'étalonnage */
+/* 8. échelle de teintes et droite d’étalonnage */
 const CI=[1,2,3,4,5];
 function echelle(p){let s=bench;CI.forEach((c,i)=>{if(p<i*.12)return;s+=tube(70+i*70,376,.85,BLUE+(.08+c*.11).toFixed(2)+')','')+T(70+i*70,404,fr(c,0),{s:13,b:1})});
   s+=T(250,415,'C (× 10⁻⁵ mol·L⁻¹)',{s:11,c:'var(--mut)'});
@@ -97,7 +97,7 @@ const EXO={kick:'Exercice',vars:()=>{const nA=PICK([2,3,4,5,6]),nB=PICK([1,1.5,2
  {title:'L’état final',kind:'num',html:v=>`<p>x<sub>max</sub> = ${fr(v.xm,2)} mol.</p>`,q:'Quelle quantité d’argent Ag(s) s’est formée à l’état final ?',u:'mol',a:v=>2*v.xm,tol:.01,hints:['n(Ag) = 0 + 2 x<sub>max</sub>.'],frame:(p,c,v)=>avancement(1,v.nA,v.nB)},
  {title:'La couleur de la solution',kind:'choice',html:`<p>À l’état final, la solution contient des ions Cu²⁺ : elle absorbe surtout dans l’orange-rouge.</p>`,q:'Quelle est sa couleur ?',opts:['orange','bleue','incolore'],a:1,why:['C’est la couleur absorbée, pas la couleur perçue.','','Elle absorbe une partie de la lumière : elle est colorée.'],ok:'Le bleu est complémentaire de l’orange.',frame:couleur.bind(null,0)},
  {title:'Dosage des ions Cu²⁺',kind:'num',html:v=>`<p>On dose les ions Cu²⁺ par étalonnage. La droite d’étalonnage a pour équation A = ${fr(v.k,2)} × C, avec C en mmol·L⁻¹. La solution S donne A<sub>S</sub> = ${fr(v.As,3)}.</p>`,q:'Quelle est la concentration de S, en mmol·L⁻¹ ?',u:'mmol·L⁻¹',a:v=>v.Cx,tol:.02,hints:['A = k × C, donc C = A / k.'],frame:(p,c,v)=>etalonnage(1,v.k,v.Cx)},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Ajuster une équation de réaction.</li><li>Construire un tableau d’avancement.</li><li>Trouver x<sub>max</sub> et le réactif limitant.</li><li>Relier couleur perçue et couleur absorbée.</li><li>Exploiter une droite d’étalonnage A = k × C.</li></ul></div><p>Dans <b>Manipuler</b>, réalise toi-même un dosage par étalonnage au spectrophotomètre.</p>`,frame:p=>etalonnage(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Ajuster une équation de réaction.</li><li>Construire un tableau d’avancement.</li><li>Trouver x<sub>max</sub> et le réactif limitant.</li><li>Relier couleur perçue et couleur absorbée.</li><li>Exploiter une droite d’étalonnage A = k × C.</li></ul></div><p>Dans <b>Manipuler</b>, réalise toi-même un dosage par étalonnage au spectrophotomètre.</p>`,frame:p=>etalonnage(1)}]};
 
 window.CHAP={num:2,level:'premiere',chip:'2',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Tableau d’avancement et dosage par étalonnage',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},

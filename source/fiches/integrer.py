@@ -1,4 +1,4 @@
-"""Copie les fiches méthode compilées d'un niveau dans docs/<dossier>/fiches-methode et met à jour docs_<niveau>.json.
+"""Copie les fiches méthode compilées d’un niveau dans docs/<dossier>/fiches-methode et met à jour docs_<niveau>.json.
 Usage : python3 integrer.py <niveau> <dossier_pdf> [dossier_docs]"""
 import json, glob, os, sys, importlib, shutil, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

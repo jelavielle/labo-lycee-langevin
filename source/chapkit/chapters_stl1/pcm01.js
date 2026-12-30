@@ -18,7 +18,7 @@ function histo(p,band=false){let s='';const n=Math.max(1,Math.round(SER.length*e
   const m=mean(d),u=sd(SER);if(p>.65){s+=`<line x1="${X(m)}" x2="${X(m)}" y1="60" y2="330" style="stroke:var(--ink);stroke-width:3;stroke-dasharray:6 4"/>`+T(X(m),50,'moyenne m = '+fr(m,3),{s:15,b:1})}
   if(band&&p>.8){s+=`<rect x="${X(m-u)}" y="70" width="${X(m+u)-X(m-u)}" height="260" style="fill:var(--energie);opacity:.15"/>`+T(X(m+u)+6,90,'± s',{s:15,b:1,a:'start',c:'var(--energie)'})}
   s+=T(560,60,'n = '+n,{s:15,b:1,a:'end'});return s}
-/* lecture d'une graduation */
+/* lecture d’une graduation */
 function lecture(p){let s='';const x0=100;s+=`<rect x="${x0}" y="150" width="400" height="60" rx="4" style="fill:#f4ead0;stroke:var(--ink)"/>`;for(let i=0;i<=40;i++){const x=x0+i*10;s+=`<line x1="${x}" x2="${x}" y1="150" y2="${150+(i%10?14:i%5?20:28)}" style="stroke:var(--ink)"/>`;if(i%10===0)s+=T(x,195,String(i/10),{s:13})}
   const v=2.37,X=x0+v*100;s+=`<rect x="${x0}" y="110" width="${(X-x0)*ease(seg(p,0,.4))}" height="26" style="fill:var(--acc);opacity:.7"/>`;
   if(p>.45){s+=`<line x1="${X}" x2="${X}" y1="100" y2="215" style="stroke:var(--mouvement);stroke-width:2"/>`+T(300,90,'lecture : entre 2,3 et 2,4 cm',{s:15,b:1})}
@@ -42,17 +42,17 @@ const SL=[
  {title:'Écrire le résultat',dur:10,html:`<p>On écrit : <b>x = m ± u(x)</b>, avec l’unité.</p><p>u s’écrit avec 1 ou 2 chiffres significatifs, et la valeur est arrondie au même rang. Exemple : m = 9,8083 et u = 0,0076 → g = 9,808 ± 0,008 m/s².</p>`,frame:ecriture},
  {title:'Comparer à une valeur de référence',dur:12,html:`<p>On calcule l’écart normalisé :</p><p class="f">z = \\frac{|m − m_{réf}|}{u(m)}</p><p>Si z ≤ 2, le résultat est <b>compatible</b> avec la référence. Sinon, on cherche une erreur systématique.</p>`,frame:p=>zscore(p)}];
 
-/* exercice guidé : 6 mesures d'un volume */
+/* exercice guidé : 6 mesures d’un volume */
 const EXO={vars:()=>{const ref=PICK([10,20,25]);const sh=PICK([0,0,0.06]);const xs=Array.from({length:6},()=>+(ref+sh+gauss()*.035).toFixed(2));return{ref,xs,sh}},stages:[
  {title:'La série',kind:'num',html:v=>`<p>Six élèves mesurent le volume délivré par une même pipette de ${v.ref} mL en pesant l’eau. Résultats (mL) : <b>${v.xs.map(x=>fr(x,2)).join(' ; ')}</b>.</p>`,q:'Calcule la moyenne m.',u:'mL',a:v=>mean(v.xs),tol:.002,hints:['Additionne les six valeurs, divise par 6.'],frame:p=>histo(p)},
  {title:'L’écart-type',kind:'num',html:v=>`<p>Mesures : ${v.xs.map(x=>fr(x,2)).join(' ; ')}.</p>`,q:'Écart-type expérimental s (σ<sub>n−1</sub>) ?',u:'mL',a:v=>sd(v.xs),tol:.05,hints:['Calculatrice : mode statistiques, σ<sub>n−1</sub> (ou s<sub>x</sub>).'],frame:p=>histo(p,true)},
  {title:'L’incertitude-type',kind:'num',html:v=>`<p>s = ${fr(sd(v.xs),3)} mL ; n = 6.</p>`,q:'Incertitude-type u(m) ?',u:'mL',a:v=>sd(v.xs)/Math.sqrt(6),tol:.05,hints:['u = s / √n.'],frame:p=>histo(p,true)},
  {title:'L’écart normalisé',kind:'num',html:v=>`<p>m = ${fr(mean(v.xs),3)} mL ; u = ${fr(sd(v.xs)/Math.sqrt(6),3)} mL ; volume nominal : ${v.ref} mL.</p>`,q:'Calcule z.',u:'',a:v=>Math.abs(mean(v.xs)-v.ref)/(sd(v.xs)/Math.sqrt(6)),tol:.05,hints:['z = |m − m<sub>réf</sub>| / u.'],frame:(p,c,v)=>zscore(1,v.ref,mean(v.xs),sd(v.xs)/Math.sqrt(6))},
  {title:'Conclure',kind:'choice',html:v=>`<p>z = ${fr(Math.abs(mean(v.xs)-v.ref)/(sd(v.xs)/Math.sqrt(6)),2)}.</p>`,q:'La pipette délivre-t-elle bien son volume nominal ?',opts:['oui, résultat compatible','non : erreur systématique probable'],a:v=>Math.abs(mean(v.xs)-v.ref)/(sd(v.xs)/Math.sqrt(6))<=2?0:1,hints:['Compatible si z ≤ 2.'],frame:(p,c,v)=>zscore(1,v.ref,mean(v.xs),sd(v.xs)/Math.sqrt(6))},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une moyenne et un écart-type.</li><li>Évaluer une incertitude-type de type A ou B.</li><li>Écrire un résultat et le comparer à une référence.</li></ul></div><p>Dans <b>Manipuler</b>, mesure toi-même la période d’un pendule.</p>`,frame:p=>zscore(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une moyenne et un écart-type.</li><li>Évaluer une incertitude-type de type A ou B.</li><li>Écrire un résultat et le comparer à une référence.</li></ul></div><p>Dans <b>Manipuler</b>, mesure toi-même la période d’un pendule.</p>`,frame:p=>zscore(1)}]};
 
 /* paillasse : chronométrer un pendule */
-const DEF={title:'Chronométrer un pendule : incertitude de type A',kick:'Paillasse virtuelle · chronomètre',
+const DEF={title:'Chronométrer un pendule : incertitude de type A',kick:'Paillasse virtuelle : chronomètre',
 mission(){const L=PICK([.40,.50,.60,.75,.90,1.00]);return{L,T0:2*Math.PI*Math.sqrt(L/9.81)}},
 init(){return{t:0,data:[],run:null,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le pendule a une longueur L = ${fr(M.L,2)} m. Chronomètre <b>10 oscillations</b> au moins 8 fois (ton temps de réaction crée des erreurs aléatoires). Calcule la moyenne de T, son incertitude-type u(T) = s/√n, puis compare à la valeur théorique T<sub>réf</sub> = 2π√(L/g) = ${fr(M.T0,3)} s.</p>`,
@@ -80,5 +80,5 @@ demo:[...Array(9).fill(0).flatMap(()=>[['a','go'],['f',(S,M,B)=>{for(let i=0;i<3
 window.CHAP={num:1,level:'stl1',fam:'pcm',drill:'stl1-pcm1',chip:'1',theme:'matiere',themeName:'Première STL · Physique-chimie et mathématiques',title:'Mesure et incertitudes',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }

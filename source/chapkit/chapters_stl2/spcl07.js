@@ -10,5 +10,5 @@ const NEW=[
  SF('La loupe','<p>Une lentille convergente utilisée avec l’objet entre le foyer et la lentille donne une image virtuelle agrandie. Son <b>grossissement commercial</b> :</p>',[{p:['G_{c} = ',{f:['d_{m}','f′']}],n:'d_{m} = 25 cm, distance minimale de vision nette'},'f′ = 5,0 cm ⇒ G_{c} = 5']),
  SF('Le microscope','<p>Un <b>objectif</b> de très courte focale donne une image réelle agrandie, observée à travers un <b>oculaire</b> qui joue le rôle de loupe.</p>',['G = |γ_{objectif}| × G_{c,oculaire}','objectif × 40, oculaire × 10 : G = 400']),
  SF('Lunette et télescope','<p>Pour un objet à l’infini, la lunette afocale donne un grossissement G = f′₁ ÷ f′₂. Le <b>télescope</b> remplace l’objectif par un miroir concave : plus grand diamètre, plus de lumière collectée, pas d’aberrations chromatiques.</p>',[{p:['G = ',{f:['f′₁','f′₂']}]}])];
-window.CHAP=ST2({n:7,f:'spcl',th:'ondes',t:'Des ondes pour observer',cours:[...NEW,...CRS(A)],tabs:[...A.tabs.filter(t=>t.id!=='cours'&&t.id!=='labo'),TB(B,'paillasse',{id:'bessel',label:'Méthode de Bessel 🖐'})]});
+window.CHAP=ST2({n:7,f:'spcl',th:'ondes',t:'Des ondes pour observer',cours:[...NEW,...CRS(A)],tabs:[...A.tabs.filter(t=>t.id!=='cours'&&t.id!=='labo'),TB(B,'paillasse',{id:'bessel',label:'Méthode de Bessel'})]});
 }

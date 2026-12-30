@@ -50,11 +50,11 @@ const EXO={kick:'Exercice',vars:()=>{const E=PICK([4.5,6,9,12]),r=PICK([.5,1,1.5
  {title:'Pertes dans la pile',kind:'num',html:v=>`<p>Même pile : r = ${fr(v.r,1)} Ω, I = ${fr(v.I,1)} A.</p>`,q:'Calcule la puissance perdue par effet Joule dans la pile.',u:'W',a:v=>v.r*v.I*v.I,tol:.02,hints:['P<sub>J</sub> = r I².'],frame:p=>joule(1)},
  {title:'Rendement de la pile',kind:'num',html:v=>`<p>E = ${fr(v.E,1)} V, U<sub>PN</sub> = ${fr(v.U,2)} V.</p>`,q:'Calcule le rendement de la pile (en %).',u:'%',a:v=>v.U/v.E*100,tol:.01,hints:['η = U<sub>PN</sub> I / (E I) = U<sub>PN</sub> / E.'],frame:(p,c,v)=>bilan(1,v.U/v.E,['pile','chimique','électrique'])},
  {title:'Énergie consommée',kind:'num',html:v=>`<p>Un appareil de puissance ${v.P} W fonctionne ${fr(v.h,1)} h.</p>`,q:'Énergie consommée, en kWh ?',u:'kWh',a:v=>v.P/1000*v.h,tol:.01,hints:['E = P × Δt avec P en kW et Δt en h.'],frame:puissance},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier intensité et débit de charges.</li><li>Utiliser le modèle U<sub>PN</sub> = E − r I.</li><li>Faire un bilan de puissance et calculer un rendement.</li></ul></div><p>Dans <b>Manipuler</b>, trace la caractéristique d’une pile.</p>`,frame:p=>bilan(1)}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier intensité et débit de charges.</li><li>Utiliser le modèle U<sub>PN</sub> = E − r I.</li><li>Faire un bilan de puissance et calculer un rendement.</li></ul></div><p>Dans <b>Manipuler</b>, trace la caractéristique d’une pile.</p>`,frame:p=>bilan(1)}]};
 
-/* paillasse : caractéristique d'une pile */
-const DEF={views:[{id:'graph',t:()=>'📈 U = f(I)',empty:'Relève au moins 2 points de mesure.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,8],[{pts:S.pts.map(q=>[q[0],q[1]]),dots:1,c:'var(--energie)'}],'I (A)','U_PN (V)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8]}).svg}],
-title:'Tracer la caractéristique d’une pile',kick:'Paillasse virtuelle · source réelle',
+/* paillasse : caractéristique d’une pile */
+const DEF={views:[{id:'graph',t:()=>'U = f(I)',empty:'Relève au moins 2 points de mesure.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,8],[{pts:S.pts.map(q=>[q[0],q[1]]),dots:1,c:'var(--energie)'}],'I (A)','U_PN (V)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8]}).svg}],
+title:'Tracer la caractéristique d’une pile',kick:'Paillasse virtuelle : source réelle',
 mission(){return{E:PICK([4.5,4.8,6.0,7.2]),r:PICK([1.2,1.8,2.5,3.2])}},
 init(){return{R:20,pts:[],open:false,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> la pile alimente un rhéostat R. Fais varier R, relève U<sub>PN</sub> et I pour plusieurs réglages, puis détermine la <b>force électromotrice E</b> et la <b>résistance interne r</b> de la pile.</p><p class="small">Ouvre l’onglet graphique pour voir tes points.</p>`,
@@ -68,7 +68,7 @@ draw(S,M,E){const [I,U]=DEF.meas(S,M);let s=wire([[100,100],[100,60],[480,60],[4
 controls(S,M){return[{label:'Rhéostat',items:[{t:'R − 5 Ω',a:'m5'},{t:'R − 1 Ω',a:'m1'},{t:'R + 1 Ω',a:'p1'},{t:'R + 5 Ω',a:'p5'},{t:S.open?'Fermer l’interrupteur':'Ouvrir l’interrupteur',a:'sw'}]},{label:'Mesures',items:[{t:'Noter ce point',a:'note'}]},{label:'Résultats',items:[{inp:'E',ph:'E =',u:'V'},{inp:'r',ph:'r =',u:'Ω'},{t:'Vérifier',a:'check'}]}]},
 act(a,S,M,E){const st={m5:-5,m1:-1,p1:1,p5:5}[a];if(st!=null){S.R=Math.max(2,Math.min(50,S.R+st));return true}if(a==='sw'){S.open=!S.open;return true}
   if(a==='note'){const q=DEF.meas(S,M);if(S.pts.some(z=>Math.abs(z[0]-q[0])<1e-6))return E.say('Ce point est déjà noté : change R.');S.pts.push(q);return E.say('Point noté : I = '+fr(q[0],3)+' A, U = '+fr(q[1],2)+' V.')}
-  if(a==='check'){if(S.pts.length<4)return E.say('Relève au moins 4 points bien répartis.');const e=E.inp('E'),r=E.inp('r');S.ans={e,r};const ok1=E.cmp(e,M.E,Math.abs(e-M.E)<=.04*M.E),ok2=E.cmp(r,M.r,Math.abs(r-M.r)<=.08*M.r);S.ans.ok=ok1&&ok2;return S.ans.ok?E.ok('Bravo : E = '+fr(M.E,1)+' V et r = '+fr(M.r,1)+' Ω.'):E.err(ok1?'r est l’opposé de la pente de la droite U = f(I).':'E est l’ordonnée à l’origine (tension à vide, I = 0).','calc')}},
+  if(a==='check'){if(S.pts.length<4)return E.say('Relève au moins 4 points bien répartis.');const e=E.inp('E'),r=E.inp('r');S.ans={e,r};const ok1=E.cmp(e,M.E,Math.abs(e-M.E)<=.04*M.E),ok2=E.cmp(r,M.r,Math.abs(r-M.r)<=.08*M.r);S.ans.ok=ok1&&ok2;return S.ans.ok?E.ok('Exact : E = '+fr(M.E,1)+' V et r = '+fr(M.r,1)+' Ω.'):E.err(ok1?'r est l’opposé de la pente de la droite U = f(I).':'E est l’ordonnée à l’origine (tension à vide, I = 0).','calc')}},
 hint(S,M){if(S.pts.length<4)return 'Note plusieurs points pour des valeurs de R très différentes (et à vide, interrupteur ouvert).';return 'La droite U = E − r I : ordonnée à l’origine E, pente −r.'},
 bilan(S,M,E){return{items:[[S.pts.length>=4,'Au moins 4 points relevés'],[S.ans.e!=null&&Math.abs(S.ans.e-M.E)<=.04*M.E,'f.é.m. trouvée','E = '+fr(M.E,1)+' V'],[S.ans.r!=null&&Math.abs(S.ans.r-M.r)<=.08*M.r,'Résistance interne trouvée','r = '+fr(M.r,1)+' Ω']],html:'<p class="small">Une pile idéale aurait r = 0 : sa tension ne dépendrait pas du courant débité.</p>'}},
 demo:[['a','note'],['a','m5'],['a','note'],['a','m5'],['a','note'],['a','m5'],['a','note'],['i','E',(S,M)=>fr(M.E,2)],['i','r',(S,M)=>fr(M.r,2)],['a','check']]};
@@ -76,6 +76,6 @@ demo:[['a','note'],['a','m5'],['a','note'],['a','m5'],['a','note'],['a','m5'],['
 window.CHAP={num:16,level:'premiere',chip:'16',theme:'energie',themeName:'Première spé · L’énergie : conversions et transferts',title:'Énergie électrique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Étudie un convertisseur d’énergie réel.',items:[{t:'Panneau photovoltaïque',d:'Caractéristique et puissance maximale.',href:'../labs/panneau-pv.html'}]}]};
 }

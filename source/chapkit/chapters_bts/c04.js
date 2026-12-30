@@ -32,11 +32,11 @@ const EXO={vars:()=>({f1:PICK([50,100,200,500]),n:PICK([3,5,7]),A:PICK([1,2,4]),
  {title:'Encombrement spectral',kind:'num',html:v=>`<p>Les composantes significatives s’étendent de ${v.f1} Hz à ${v.fm} kHz.</p>`,q:'Δf (en Hz) ?',u:'Hz',a:v=>v.fm*1000-v.f1,tol:.01,hints:['Δf = f_max − f_min.'],frame:F(G2,4)},
  {title:'Amplification',kind:'num',html:v=>`<p>Dans la bande passante, une composante d’amplitude ${fr(v.Ae,2)} V en entrée ressort avec ${fr(v.Ae*v.T0,3)} V.</p>`,q:'T₀ ?',a:v=>v.T0,tol:.01,hints:['T₀ = A_s / A_e.'],frame:lin},
  {title:'Nature du filtrage',kind:'choice',html:`<p>Un système transmet les signaux de 10 Hz et de 100 Hz, mais atténue fortement ceux de 10 kHz.</p>`,q:'Nature du filtrage ?',opts:['Passe-bas','Passe-haut','Passe-bande','Coupe-bande'],a:0,why:[,'Il atténuerait les basses fréquences.','Il atténuerait aussi les très basses fréquences.','Il couperait une bande intermédiaire.'],hints:['Quelles fréquences passent ?'],frame:natures},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire un spectre : ⟨u⟩, fondamental, harmoniques, rang.</li><li>Connaître les spectres du carré et du triangle, l’encombrement spectral.</li><li>Reconnaître une nature de filtrage et calculer T₀.</li></ul></div>`,frame:natures}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire un spectre : ⟨u⟩, fondamental, harmoniques, rang.</li><li>Connaître les spectres du carré et du triangle, l’encombrement spectral.</li><li>Reconnaître une nature de filtrage et calculer T₀.</li></ul></div>`,frame:natures}]};
 
 /* paillasse : choisir un filtre pour isoler une composante */
 const FC=[.5,1.5,2.5,3.5,4.5,6];
-const DEF2={title:'Choisir un filtre pour isoler une composante',kick:'Paillasse virtuelle · spectre et filtrage',
+const DEF2={title:'Choisir un filtre pour isoler une composante',kick:'Paillasse virtuelle : spectre et filtrage',
 mission(){const k=PICK(['fond','dc','h3','alt']);return{k,f1:PICK([100,200,500,1000]),U0:PICK([1,1.5,2])}},
 objs(){return[]},
 init(){return{nat:'',c1:1,c2:2,ans:{}}},
@@ -57,6 +57,6 @@ window.CHAP={num:4,level:'bts',drill:'bts-c04',chip:'4',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {...STL.tab(G2,'fourier'),slides:STL.sl(G2,'fourier').map(s=>({...s,frame:(g=>p=>f1(g(p)))(s.frame)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(G2,'paillasse',{label:'Manipuler : synthèse de Fourier 🖐'}),
- {id:'filtrer',label:'Manipuler : filtrer un spectre 🖐',type:'manip',def:DEF2}]};
+ STL.tab(G2,'paillasse',{label:'Manipuler : synthèse de Fourier'}),
+ {id:'filtrer',label:'Manipuler : filtrer un spectre',type:'manip',def:DEF2}]};
 }

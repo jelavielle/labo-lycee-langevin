@@ -1,6 +1,6 @@
-{/* Paillasse ch15 : réaliser une lunette afocale sur banc d'optique */
+{/* Paillasse ch15 : réaliser une lunette afocale sur banc d’optique */
 const {t:T}=G;const X0=60,PXC=3.6,XR=cm=>X0+cm*PXC,LS=[10,20,50,100];
-const DEF={title:'Construire une lunette astronomique',kick:'Paillasse virtuelle · banc d’optique',help:'Prends une lentille, puis clique sur le banc pour la poser. Règle ensuite la position de l’oculaire pour obtenir une image nette.',
+const DEF={title:'Construire une lunette astronomique',kick:'Paillasse virtuelle : banc d’optique',help:'Prends une lentille, puis clique sur le banc pour la poser. Règle ensuite la position de l’oculaire pour obtenir une image nette.',
 mission(){const c=PICK([[50,10],[100,20],[100,10],[50,20]]);return{G:c[0]/c[1],f1:c[0],f2:c[1]}},
 init(){return{L:{},mode:'none',sel:null,obs:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> avec les lentilles disponibles (10, 20, 50 et 100 cm de distance focale), construis une lunette <b>afocale</b> de grossissement <b>G = ${String(M.G).replace('.',',')}</b> pour observer un objet très éloigné (à gauche). L’œil se place à droite.</p>`,
@@ -32,5 +32,5 @@ hint(S,M){const p=this.pair(S);if(!p)return 'Il faut G = f′₁ / f′₂ = '+M
 bilan(S,M,E){const p=this.pair(S);return{items:[[p&&p.o.f===M.f1&&p.k.f===M.f2,'Lentilles adaptées au grossissement demandé','objectif '+M.f1+' cm, oculaire '+M.f2+' cm'],[p&&p.o.f>p.k.f&&!E.has('inverse'),'Objectif du côté de l’objet'],[p&&Math.abs(p.d-(p.o.f+p.k.f))<.6&&S.obs,'Lunette afocale (image nette à l’infini)',p?'distance : '+E.fr(p.d,1)+' cm':''],[S.ans!=null&&p&&Math.abs(S.ans-p.o.f/p.k.f)/(p.o.f/p.k.f)<.03,'Grossissement','G = '+M.G]],
   html:'<p class="small">Afocale : F′₁ = F₂. Un objet à l’infini donne une image à l’infini, observée sans fatigue.</p>'}},
 demo:[['f',(S,M,B)=>{S.hand='l'+M.f1;S.mode='place';B.svgClick(XR(10),270);S.hand='l'+M.f2;S.mode='place';B.svgClick(XR(10+M.f1+M.f2-3),270)}],['f',(S,M,B)=>{for(let k=0;k<6;k++)B.act('m.5')}],['a','obs'],['i','g',(S,M)=>String(M.G).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
 }

@@ -38,10 +38,10 @@ const EXO={kick:'Exercice',vars:()=>({d:PICK([3.6,4.8,5.4,7.2]),dt:PICK([.04,.05
  {title:'Vitesse moyenne',kind:'num',html:v=>`<p>Un cycliste parcourt ${v.D} km en ${fr(v.h,2)} h.</p>`,q:'Vitesse moyenne, en km/h ?',u:'km/h',a:v=>v.D/v.h,tol:.01,hints:['v<sub>moy</sub> = d / Δt.'],frame:vmoy},
  {title:'Conversion',kind:'num',html:v=>`<p>Une voiture roule à ${v.kmh} km/h.</p>`,q:'Convertis en m/s.',u:'m/s',a:v=>v.kmh/3.6,tol:.01,hints:['On divise par 3,6.'],frame:conv},
  {title:'Relativité',kind:'choice',html:`<p>Un passager est assis dans un bus qui roule.</p>`,q:'Dans le référentiel du bus, le passager est :',opts:['immobile','en mouvement'],a:0,frame:valve},
- {title:'Bilan',kind:'end',html:`<p>Bravo !</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir un référentiel.</li><li>Décrire la nature d’un mouvement.</li><li>Calculer une vitesse et tracer un vecteur vitesse.</li></ul></div><p>Dans <b>Manipuler</b>, utilise deux capteurs pour mesurer des vitesses.</p>`,frame:types}]};
+ {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Choisir un référentiel.</li><li>Décrire la nature d’un mouvement.</li><li>Calculer une vitesse et tracer un vecteur vitesse.</li></ul></div><p>Dans <b>Manipuler</b>, utilise deux capteurs pour mesurer des vitesses.</p>`,frame:types}]};
 
 /* paillasse : deux cellules et un chariot */
-const DEF={title:'Mesurer des vitesses avec des cellules',kick:'Paillasse virtuelle · chronomètre à cellules',
+const DEF={title:'Mesurer des vitesses avec des cellules',kick:'Paillasse virtuelle : chronomètre à cellules',
 mission(){const k=PICK(['uniforme','accéléré','ralenti']);return{k,v0:k==='ralenti'?1.4:k==='accéléré'?.3:.8,a:k==='uniforme'?0:k==='accéléré'?.5:-.45}},
 init(){return{x1:.2,run:0,res:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un chariot de longueur <b>L = 10,0 cm</b> passe devant une cellule qui mesure sa durée de passage Δt. Place la cellule à plusieurs positions, déduis la vitesse v = L / Δt à chaque endroit, puis donne la <b>nature du mouvement</b>.</p>`,
@@ -65,6 +65,6 @@ demo:[['a','go'],['f',(S)=>{S.go=false}],['a','p'],['a','p'],['a','p'],['a','go'
 window.CHAP={num:3,level:'seconde',chip:'3',theme:'mouvement',themeName:'Seconde · Mouvement et interactions',title:'Décrire un mouvement',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Étudie des chronophotographies.',items:[{t:'Chronophotographie',d:'Positions et vecteurs vitesse.',href:'../labs/chronophotographie.html'}]}]};
 }

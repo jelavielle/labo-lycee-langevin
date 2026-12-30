@@ -34,7 +34,7 @@ const BINS=['acides et bases (neutralisés)','solvants non halogénés','solvant
 function dechets(p){let s='';BINS.forEach((b,i)=>{if(p<i*.12)return;const x=70+i*115;s+=`<rect x="${x-45}" y="140" width="90" height="140" rx="10" style="fill:${['#e8c06a','#9fc7e8','#b6a6e0','#9fd39b','#ddd'][i]};stroke:var(--ink)"/><rect x="${x-20}" y="125" width="40" height="18" rx="4" style="fill:#555"/>`;
   b.split(' ').reduce((a,w)=>{const l=a[a.length-1];if((l+' '+w).length>12)a.push(w);else a[a.length-1]=(l?l+' ':'')+w;return a},['']).forEach((l,j)=>{s+=T(x,190+j*18,l,{s:12,b:1,c:'#222'})})});
   if(p>.7)s+=T(300,340,'la rubrique 13 de la FDS indique le mode d’élimination',{s:15,b:1,c:'var(--acc-ink)'});return s}
-/* économie d'atomes */
+/* économie d’atomes */
 function atomes(p){let s='';const R=[['voie classique',42],['voie « verte »',87]];R.forEach(([n,v],i)=>{const y=150+i*110;const k=ease(seg(p,i*.25,i*.25+.5));s+=T(150,y+8,n,{s:16,b:1,a:'end'})+`<rect x="170" y="${y-22}" width="${360*v/100*k}" height="44" rx="8" style="fill:${i?'var(--matiere)':'var(--mut)'}"/>`+T(180+360*v/100*k,y+8,k>.95?v+' %':'',{s:16,b:1,a:'start'})});
   s+=T(300,70,'EA = M(produit recherché) ÷ somme des M(réactifs)',{s:17,b:1});if(p>.8)s+=T(300,380,'moins de déchets, solvants sûrs, catalyse, énergie économisée',{s:15,b:1,c:'var(--acc-ink)'});return s}
 
@@ -52,11 +52,11 @@ const EXO={vars:()=>({k:Math.floor(Math.random()*3),r:PICK([[46,60,88,'éthanoat
  {title:'Lire une FDS',kind:'choice',html:'<p>Tu cherches quels gants porter pour manipuler le dichlorométhane.</p>',q:'Quelle rubrique de la FDS consultes-tu ?',opts:['rubrique 8','rubrique 11','rubrique 13','rubrique 2'],a:0,hints:['Rubrique 8 : contrôles de l’exposition et protection individuelle.'],frame:fds},
  {title:'Éliminer un déchet',kind:'choice',html:v=>`<p>Déchet : ${['une solution de sulfate de cuivre(II)','du dichlorométhane usagé','une solution d’acide chlorhydrique diluée'][v.k]}.</p>`,q:'Dans quel bidon le verses-tu ?',opts:BINS,a:v=>[3,2,0][v.k],hints:['Ions métalliques, solvants halogénés (qui contiennent Cl, Br…), acides et bases.'],frame:dechets},
  {title:'Économie d’atomes',kind:'num',html:v=>`<p>Estérification : acide éthanoïque (M = 60 g/mol) + alcool (M = ${v.r[0]} g/mol) → ${v.r[3]} (M = ${v.r[2]} g/mol) + eau.</p>`,q:'Économie d’atomes (en %) ?',u:'%',a:v=>v.r[2]/(v.r[0]+v.r[1])*100,tol:.01,hints:['EA = M(produit recherché) / somme des M(réactifs) × 100.'],frame:atomes},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire une étiquette CLP et une FDS.</li><li>Choisir ses protections et éliminer un déchet.</li><li>Calculer une économie d’atomes.</li></ul></div><p>Dans <b>Manipuler</b>, prépare ta paillasse pour trois produits.</p>`,frame:vpictos}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Lire une étiquette CLP et une FDS.</li><li>Choisir ses protections et éliminer un déchet.</li><li>Calculer une économie d’atomes.</li></ul></div><p>Dans <b>Manipuler</b>, prépare ta paillasse pour trois produits.</p>`,frame:vpictos}]};
 
 /* paillasse : préparer sa paillasse */
 const PROD=[{n:'acide chlorhydrique concentré (37 %)',p:['GHS05','GHS07'],g:1,h:1,b:0},{n:'solution d’hydroxyde de sodium à 1 mol/L',p:['GHS05'],g:1,h:0,b:0},{n:'cyclohexane',p:['GHS02','GHS07','GHS08','GHS09'],g:1,h:1,b:1},{n:'dichlorométhane',p:['GHS08'],g:1,h:1,b:2},{n:'éthanol à 95 %',p:['GHS02','GHS07'],g:2,h:0,b:1},{n:'solution de sulfate de cuivre(II)',p:['GHS07','GHS09'],g:1,h:0,b:3},{n:'permanganate de potassium solide',p:['GHS03','GHS07','GHS09'],g:1,h:0,b:3}];
-const DEF={title:'Préparer sa paillasse en sécurité',kick:'Paillasse virtuelle · sécurité',
+const DEF={title:'Préparer sa paillasse en sécurité',kick:'Paillasse virtuelle : sécurité',
 mission(){const a=[...PROD].sort(()=>Math.random()-.5).slice(0,3);return{L:a}},
 init(){return{i:0,e:{B:0,L:0,G:0,H:0},bin:-1,res:[]}},
 missionHTML:M=>`<p><b>Mission :</b> pour chacun des trois produits, lis l’étiquette, choisis tes protections (blouse, lunettes, gants, hotte si nécessaire) et le bidon de récupération, puis valide.</p>`,
@@ -77,13 +77,13 @@ demo:[0,1,2].flatMap(i=>[['f',(S,M,B)=>{const P=M.L[S.i];B.act('eB');B.act('eL')
 window.CHAP={num:1,level:'stl1',fam:'spcl',drill:'stl1-spcl1',chip:'1',theme:'matiere',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Sécurité au laboratoire et chimie verte',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : pictogrammes et stockage */
 //@include tpkit.js
 const PIC=[['inflammable','🔥'],['corrosif','🧪'],['toxique','☠'],['comburant','⭕'],['dangereux pour l’environnement','🐟'],['danger pour la santé','⚠']];
 const PR=[['éthanol',[0]],['acide chlorhydrique concentré',[1]],['soude concentrée',[1]],['eau oxygénée à 30 %',[3,1]],['dichlorométhane',[5]],['sulfate de cuivre',[5,4]],['acétone',[0]],['méthanol',[0,2,5]]];
-ADD('pictos','Pictogrammes et stockage',{title:'Lire les pictogrammes et ranger les produits',kick:'Paillasse virtuelle · armoire de stockage',
+ADD('pictos','Pictogrammes et stockage',{title:'Lire les pictogrammes et ranger les produits',kick:'Paillasse virtuelle : armoire de stockage',
 mission(){return{ord:SHUF(PR.map((p,i)=>i)).slice(0,4)}},init(){return{k:0,sel:[],armoire:false}},
 missionHTML:()=>`<p><b>Mission :</b> pour chaque flacon, sélectionne tous les pictogrammes de danger qui figurent sur son étiquette (consulte la fiche de données de sécurité), puis valide. Termine par la règle de stockage.</p>`,
 objs(){return[]},
@@ -91,7 +91,7 @@ draw(S,M){if(S.k>3)return T(300,200,'Les quatre flacons sont étiquetés.',{s:18
  S.sel.forEach((i,j)=>{s+=`<rect x="${235+(j%3)*45}" y="${150+Math.floor(j/3)*50}" width="38" height="38" transform="rotate(45 ${254+(j%3)*45} ${169+Math.floor(j/3)*50})" style="fill:#fff;stroke:#c33;stroke-width:3"/>`+T(254+(j%3)*45,176+Math.floor(j/3)*50,PIC[i][1],{s:16})});return s},
 controls(S){return[{label:'Pictogrammes',items:PIC.map((p,i)=>({t:(S.sel.includes(i)?'✓ ':'')+p[1]+' '+p[0],a:'p'+i}))},{label:'Étiquette',items:[{t:'Valider l’étiquette',a:'ok'}]},{label:'Stockage',items:[{t:'Séparer acides et bases, inflammables en armoire ventilée',a:'s1'},{t:'Ranger par ordre alphabétique',a:'s2'}]}]},
 act(a,S,M,E){if(a[0]==='p'){const i=+a.slice(1);S.sel=S.sel.includes(i)?S.sel.filter(x=>x!==i):[...S.sel,i];return true}
- if(a==='ok'){if(S.k>3)return E.say('Terminé.');const p=PR[M.ord[S.k]];const good=p[1].every(i=>S.sel.includes(i))&&S.sel.every(i=>p[1].includes(i));if(!good)return E.err('Relis la fiche de sécurité de « '+p[0]+' » : il manque ou il y a un pictogramme de trop.','pic');S.k++;S.sel=[];return E.ok(S.k>3?'Bravo ! Il reste à choisir la règle de stockage.':'Étiquette correcte. Flacon suivant.')}
+ if(a==='ok'){if(S.k>3)return E.say('Terminé.');const p=PR[M.ord[S.k]];const good=p[1].every(i=>S.sel.includes(i))&&S.sel.every(i=>p[1].includes(i));if(!good)return E.err('Relis la fiche de sécurité de « '+p[0]+' » : il manque ou il y a un pictogramme de trop.','pic');S.k++;S.sel=[];return E.ok(S.k>3?'C’est bon. Il reste à choisir la règle de stockage.':'Étiquette correcte. Flacon suivant.')}
  if(a==='s1'||a==='s2'){if(S.k<4)return E.say('Termine d’abord les étiquettes.');S.armoire=a==='s1';return a==='s1'?E.ok('On sépare les produits incompatibles : jamais acides et bases ensemble, ni comburants et inflammables.'):E.err('L’ordre alphabétique peut placer côte à côte des produits incompatibles.','st')}},
 hint(){return 'Un produit peut porter plusieurs pictogrammes.'},
 bilan(S,M,E){return{items:[[S.k>3,'Quatre étiquettes complètes'],[!E.has('pic'),'Pictogrammes justes du premier coup'],[S.armoire,'Règle de stockage']]}},

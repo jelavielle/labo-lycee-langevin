@@ -24,10 +24,10 @@ const EXO={vars:()=>{const p=PICK(PF);return{p,v:PICK([2.2,4.7,6.8,15,33,47,220,
  {title:'Chiffres significatifs',kind:'num',html:`<p>Combien de chiffres significatifs compte 0,004 70 ?</p>`,q:'Nombre de CS ?',a:3,tol:.001,hints:['Les zéros de gauche ne comptent pas ; celui de droite compte.'],frame:cs},
  {title:'Unité dérivée',kind:'choice',html:`<p>On sait que P = U × I et que 1 W = 1 kg·m²·s⁻³.</p>`,q:'Le volt s’écrit en unités de base :',opts:['kg·m²·s⁻³·A⁻¹','kg·m²·s⁻²','kg·m·s⁻²·A','A·s'],a:0,why:[,'C’est le joule.','Ce n’est pas cohérent avec U = P / I.','C’est le coulomb.'],hints:['U = P / I.'],frame:p=>base(1)},
  {title:'Application numérique',kind:'num',html:`<p>R = 4,7 kΩ ; C = 220 nF. Calculer τ = R × C.</p>`,q:'τ (en ms) ?',u:'ms',a:4.7e3*220e-9*1e3,tol:.03,hints:['Convertis en unités SI, calcule, puis exprime en ms.'],frame:p=>chaineAN(p)},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les unités SI et leurs préfixes.</li><li>Écrire en notation scientifique avec le bon nombre de CS.</li><li>Isoler une grandeur et rédiger une application numérique.</li></ul></div>`,frame:p=>chaineAN(1)}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les unités SI et leurs préfixes.</li><li>Écrire en notation scientifique avec le bon nombre de CS.</li><li>Isoler une grandeur et rédiger une application numérique.</li></ul></div>`,frame:p=>chaineAN(1)}]};
 
-/* paillasse : lire des composants et faire l'AN */
-const DEF={title:'Lire une nomenclature de composants',kick:'Paillasse virtuelle · unités et applications numériques',
+/* paillasse : lire des composants et faire l’AN */
+const DEF={title:'Lire une nomenclature de composants',kick:'Paillasse virtuelle : unités et applications numériques',
 mission(){return{R:PICK([[1.5,'k',3],[4.7,'k',3],[22,'k',3],[100,'k',3],[1,'M',6]]),C:PICK([[10,'n',-9],[47,'n',-9],[220,'n',-9],[1,'µ',-6],[4.7,'µ',-6]])}},
 objs(){return[]},
 init(){return{ans:{}}},
@@ -45,13 +45,13 @@ demo:[['f',(S,M,B)=>{const R=M.R[0]*10**M.R[2],C=M.C[0]*10**M.C[2],tau=R*C;B.inp
 window.CHAP={num:0,level:'bts',drill:'bts-c00',chip:'0',theme:'mouvement',themeName:'BTS Ciel',title:'Unités, formules littérales et applications numériques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : code couleur des résistances */
 //@include tpkit.js
 const CC=[['noir','#111'],['marron','#7b4a2a'],['rouge','#d22'],['orange','#f08a1c'],['jaune','#f2d21b'],['vert','#2a9a3c'],['bleu','#2554c7'],['violet','#7a3bb8'],['gris','#888'],['blanc','#f4f4f4']];
 const E12=[10,12,15,18,22,27,33,39,47,56,68,82];
-ADD('codecouleur','Code couleur des résistances',{title:'Lire le code couleur d’une résistance',kick:'Paillasse virtuelle · résistances et ohmmètre',
+ADD('codecouleur','Code couleur des résistances',{title:'Lire le code couleur d’une résistance',kick:'Paillasse virtuelle : résistances et ohmmètre',
 mission(){return{L:[0,1,2].map(()=>({v:PICK(E12),e:PICK([1,2,3,4]),t:PICK([5,10])}))}},init(){return{k:0}},
 missionHTML:()=>`<p><b>Mission :</b> lis la valeur de trois résistances avec le code couleur (2 chiffres, multiplicateur, tolérance), puis vérifie que la mesure à l’ohmmètre est dans la tolérance.</p><table class="t">${CC.map((c,i)=>`<tr><td><span style="display:inline-block;width:14px;height:14px;background:${c[1]};border:1px solid #999"></span> ${c[0]}</td><td>${i}</td></tr>`).join('')}<tr><td>or / argent</td><td>± 5 % / ± 10 %</td></tr></table>`,
 objs(){return[]},

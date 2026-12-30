@@ -4,7 +4,7 @@
 const CAS=[{q:'la valve d’une roue de vélo qui avance',r:['vélo','sol'],a:['circulaire','cycloïde']},{q:'une balle lâchée par un passager d’un train qui roule à vitesse constante',r:['train','quai'],a:['rectiligne','parabolique']},{q:'un passager assis dans un manège',r:['manège','sol'],a:['immobile','circulaire']}];
 const FORMES=['immobile','rectiligne','circulaire','parabolique','cycloïde'];
 const traj=(f,p)=>{const P=[];for(let k=0;k<=40;k++){const t=k/40*p;let x,y;if(f==='circulaire'){x=300+90*Math.cos(t*2*Math.PI*2);y=200-90*Math.sin(t*2*Math.PI*2)}else if(f==='cycloïde'){const th=t*4*Math.PI;x=80+30*(th-Math.sin(th));y=290-30*(1-Math.cos(th))*1.6}else if(f==='rectiligne'){x=300;y=80+220*t*t}else if(f==='parabolique'){x=120+360*t;y=80+220*t*t}else{x=300;y=200}P.push([x,y])}return P};
-ADD('referentiel','Trajectoire et référentiel',{title:'Observer une trajectoire dans deux référentiels',kick:'Paillasse virtuelle · vidéos et pointage',
+ADD('referentiel','Trajectoire et référentiel',{title:'Observer une trajectoire dans deux référentiels',kick:'Paillasse virtuelle : vidéos et pointage',
 mission(){return{ord:SHUF([0,1,2])}},init(){return{k:0,r:0,p:0,ans:[]}},
 missionHTML:M=>`<p><b>Mission :</b> pour chaque mouvement, observe la vidéo dans chacun des deux référentiels proposés, puis décris la trajectoire du point étudié.</p><p class="small">La trajectoire dépend du référentiel choisi : il faut toujours le préciser.</p>`,
 objs(){return[]},
@@ -13,13 +13,13 @@ draw(S,M){if(S.k>2)return T(300,200,'Les trois mouvements sont décrits.',{s:18,
 controls(S){return[{label:'Vidéo',items:[{t:'Lire la vidéo',a:'play'},{t:'Changer de référentiel',a:'ref'}]},{label:'La trajectoire est…',items:FORMES.map(f=>({t:f,a:'f_'+f}))}]},
 act(a,S,M,E){if(S.k>2)return E.say('Mission terminée.');const c=CAS[M.ord[S.k]];if(a==='play'){S.p=1;return true}if(a==='ref'){S.r=1-S.r;S.p=0;return true}
  if(a.startsWith('f_')){if(S.p<1)return E.say('Regarde d’abord la vidéo.');if(a.slice(2)!==c.a[S.r])return E.err('Observe les positions successives du point dans ce référentiel.','f');S.ans.push(S.k+'-'+S.r);
-  if(S.ans.filter(x=>x.startsWith(S.k+'-')).length===2){S.k++;S.r=0;S.p=0;return E.ok(S.k>2?'Bravo : un même mouvement donne des trajectoires différentes selon le référentiel.':'Exact. Mouvement suivant.')}S.r=1-S.r;S.p=0;return E.ok('Exact. Observe maintenant dans l’autre référentiel.')}},
+  if(S.ans.filter(x=>x.startsWith(S.k+'-')).length===2){S.k++;S.r=0;S.p=0;return E.ok(S.k>2?'Exact : un même mouvement donne des trajectoires différentes selon le référentiel.':'Exact. Mouvement suivant.')}S.r=1-S.r;S.p=0;return E.ok('Exact. Observe maintenant dans l’autre référentiel.')}},
 hint(){return 'Décris la forme formée par les positions successives du point.'},
 bilan(S,M,E){return{items:[[S.k>2,'Trois mouvements décrits dans deux référentiels'],[!E.has('f'),'Trajectoires justes du premier coup']]}},
 demo:[0,1,2].map(i=>[['a','play'],['f',(S,M,B)=>B.act('f_'+CAS[M.ord[i]].a[0])],['a','play'],['f',(S,M,B)=>B.act('f_'+CAS[M.ord[i]].a[1])]]).flat()});
 
 /* TP7 : le vecteur vitesse */
-ADD('vitesse','Construire un vecteur vitesse',{title:'Calculer et tracer un vecteur vitesse',kick:'Paillasse virtuelle · chronophotographie',
+ADD('vitesse','Construire un vecteur vitesse',{title:'Calculer et tracer un vecteur vitesse',kick:'Paillasse virtuelle : chronophotographie',
 mission(){const ac=Math.random()<.5;const tau=.04;const P=[];let x=0;for(let i=0;i<9;i++){P.push(x);x+=ac?(.03+i*.008):.05}return{ac,tau,P,i:PICK([3,4,5])}},init(){return{v:null,L:null,mv:null}},
 missionHTML:M=>`<p><b>Mission :</b> un palet glisse sur une table ; ses positions sont enregistrées toutes les τ = 40 ms (échelle : 1 carreau = 1 cm sur la photo = 1 cm en réalité).</p><p>Calcule la vitesse au point M<sub>${M.i}</sub> avec v<sub>${M.i}</sub> = M<sub>${M.i-1}</sub>M<sub>${M.i+1}</sub> ÷ (2τ), puis trace le vecteur à l’échelle 1 cm ↔ 0,5 m/s. Enfin, décris le mouvement.</p>`,
 objs(){return[]},

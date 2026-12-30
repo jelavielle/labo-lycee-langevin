@@ -1,7 +1,7 @@
 {/* Seconde ch08 : paillasses tirées des TP 15 à 17 du professeur */
 //@include tpkit.js
 /* TP15 : la nature du son */
-ADD('cloche','Le son dans le vide',{title:'Le son peut-il se propager dans le vide ?',kick:'Paillasse virtuelle · cloche à vide',
+ADD('cloche','Le son dans le vide',{title:'Le son peut-il se propager dans le vide ?',kick:'Paillasse virtuelle : cloche à vide',
 mission(){return{}},init(){return{p:1013,on:false,lv:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> un réveil qui sonne est placé sous une cloche reliée à une pompe à vide. Fais le vide progressivement en relevant le niveau sonore perçu, puis laisse rentrer l’air. Conclus.</p>`,
 objs(){return[]},
@@ -17,8 +17,8 @@ bilan(S,M,E){return{items:[[S.lv.length>=3,'Relevés à différentes pressions']
 demo:[['a','on'],['a','note'],['a','pump'],['a','note'],['a','pump'],['a','note'],['a','pump'],['a','note'],['a','c1']]});
 
 /* TP17 : mesure de la vitesse du son */
-ADD('vson','Mesurer la vitesse du son',{title:'Mesurer la vitesse du son dans l’air',kick:'Paillasse virtuelle · deux microphones et oscilloscope',
-views:[{id:'graph',t:()=>'📈 d = f(Δt)',empty:'Fais au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,6],[0,2],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'Δt (ms)','d (m)',{tx:[0,1,2,3,4,5,6],ty:[0,.5,1,1.5,2]}).svg}],
+ADD('vson','Mesurer la vitesse du son',{title:'Mesurer la vitesse du son dans l’air',kick:'Paillasse virtuelle : deux microphones et oscilloscope',
+views:[{id:'graph',t:()=>'d = f(Δt)',empty:'Fais au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,6],[0,2],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'Δt (ms)','d (m)',{tx:[0,1,2,3,4,5,6],ty:[0,.5,1,1.5,2]}).svg}],
 mission(){return{v:PICK([340,343,346])}},init(){return{d:.5,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> deux micros sont alignés avec une source qui émet un clap. L’oscilloscope mesure le retard Δt entre les deux signaux. Fais varier la distance d entre les micros, relève Δt, trace d = f(Δt) et déduis-en la vitesse du son.</p>`,
 objs(){return[]},
@@ -35,7 +35,7 @@ demo:[['a','note'],['a','p'],['a','note'],['a','p'],['a','p'],['a','note'],['i',
 
 /* TP16 : produire un son avec Arduino */
 const NT=[['la₃',440],['do₄',523],['mi₄',659],['sol₃',392]];
-ADD('arduino','Produire un son avec Arduino',{title:'Programmer la fréquence d’un son',kick:'Paillasse virtuelle · carte Arduino et haut-parleur',
+ADD('arduino','Produire un son avec Arduino',{title:'Programmer la fréquence d’un son',kick:'Paillasse virtuelle : carte Arduino et haut-parleur',
 mission(){return{n:PICK(NT)}},init(){return{f:0,up:false,T:null,ok:false}},
 missionHTML:M=>`<p><b>Mission :</b> la fonction <code>tone(8, f)</code> fait vibrer le haut-parleur à la fréquence f (en Hz). Écris le programme qui joue la note <b>${M.n[0]}</b> (f = ${M.n[1]} Hz), téléverse-le, puis mesure la période du signal à l’oscilloscope pour vérifier.</p>`,
 objs(){return[]},

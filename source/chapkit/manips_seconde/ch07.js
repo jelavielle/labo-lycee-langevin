@@ -1,8 +1,8 @@
 {/* Seconde ch07 : paillasses tirées des TP 13 et 14 du professeur */
 //@include tpkit.js
 /* TP14 : stœchiométrie (vinaigre + hydrogénocarbonate de sodium) */
-ADD('stoechio','Stœchiométrie',{title:'Trouver le réactif limitant',kick:'Paillasse virtuelle · balance et dégagement de CO₂',
-views:[{id:'graph',t:()=>'📈 m(CO₂) = f(m(NaHCO₃))',empty:'Fais au moins 3 essais.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,4],[0,1.6],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'m NaHCO₃ (g)','m CO₂ (g)',{tx:[0,1,2,3,4],ty:[0,.4,.8,1.2,1.6]}).svg}],
+ADD('stoechio','Stœchiométrie',{title:'Trouver le réactif limitant',kick:'Paillasse virtuelle : balance et dégagement de CO₂',
+views:[{id:'graph',t:()=>'m(CO₂) = f(m(NaHCO₃))',empty:'Fais au moins 3 essais.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,4],[0,1.6],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'m NaHCO₃ (g)','m CO₂ (g)',{tx:[0,1,2,3,4],ty:[0,.4,.8,1.2,1.6]}).svg}],
 mission(){return{na:PICK([.020,.025,.030])}},init(){return{pts:[],m:.5,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> dans 20,0 mL de vinaigre, on ajoute une masse m d’hydrogénocarbonate de sodium NaHCO₃ (M = 84,0 g/mol). Le CO₂ (M = 44,0 g/mol) s’échappe : la perte de masse donne m(CO₂).</p><p>Fais plusieurs essais avec des masses croissantes. À partir de quelle masse l’acide devient-il le réactif limitant ? Déduis-en la quantité d’acide éthanoïque n(acide) dans 20,0 mL de vinaigre.</p><p class="small">CH₃COOH + HCO₃⁻ → CH₃COO⁻ + CO₂ + H₂O</p>`,
 objs(){return[]},
@@ -15,8 +15,8 @@ hint(){return 'Tant que m(CO₂) augmente, NaHCO₃ est limitant. Le palier mont
 bilan(S,M,E){return{items:[[S.pts.length>=4&&S.pts.some(p=>p[0]/84>M.na),'Essais de part et d’autre du changement de réactif limitant'],[S.ans!=null&&Math.abs(S.ans-M.na)<=M.na*.08,'Quantité d’acide déterminée',fr(M.na*1000,1)+' mmol']]}},
 demo:[...Array(7).fill(0).map((x,i)=>[['a','go'],['a','p']]).flat(),['i','n',(S,M)=>String(M.na).replace('.',',')],['a','n']]});
 
-/* TP13 : fusion de l'eau, énergie de changement d'état */
-ADD('fusion','Fusion de la glace',{title:'Mesurer l’énergie de fusion de la glace',kick:'Paillasse virtuelle · résistance chauffante et wattmètre',
+/* TP13 : fusion de l’eau, énergie de changement d’état */
+ADD('fusion','Fusion de la glace',{title:'Mesurer l’énergie de fusion de la glace',kick:'Paillasse virtuelle : résistance chauffante et wattmètre',
 mission(){return{m:PICK([50,80,100]),P:PICK([40,50,60])}},init(){return{t:0,on:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> une masse m = ${M.m} g de glace à 0 °C est chauffée par une résistance de puissance P = ${M.P} W. Mesure la durée nécessaire pour faire fondre toute la glace, puis calcule l’énergie massique de fusion L<sub>fus</sub> = P × Δt ÷ m (en J/g).</p><p class="small">On néglige les pertes thermiques.</p>`,
 objs(){return[]},

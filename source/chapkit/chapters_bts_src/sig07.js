@@ -31,11 +31,11 @@ const EXO={vars:()=>({f:PICK([.868,2.4,5,.433]),d:PICK([.5,1,2,5]),Pe:PICK([10,1
  {title:'Affaiblissement',kind:'num',html:v=>`<p>Distance d = ${fr(v.d,1)} km, porteuse ${fr(v.f*1000,0)} MHz.</p>`,q:'Affaiblissement en espace libre (en dB) ?',u:'dB',a:v=>20*Math.log10(4*Math.PI*v.d*1000/(3e8/(v.f*1e9))),tol:.01,hints:['A = 20 log(4πd / λ), d et λ en mètres.'],frame:friis},
  {title:'Puissance reçue',kind:'num',html:v=>`<p>P<sub>e</sub> = ${v.Pe} dBm ; antennes de ${v.G} dBi chacune ; affaiblissement total ${v.A} dB.</p>`,q:'P<sub>r</sub> (en dBm) ?',u:'dBm',a:v=>v.Pe+2*v.G-v.A,tol:.01,hints:['P_r = P_e + G_e + G_r − A.'],frame:friis},
  {title:'Quelle modulation ?',kind:'choice',html:`<p>Une porteuse garde une amplitude et une fréquence constantes, mais change de phase de 180° à chaque bit 0.</p>`,q:'De quelle modulation s’agit-il ?',opts:['PSK','ASK','FSK','Aucune modulation'],a:0,why:[,'L’amplitude est constante.','La fréquence est constante.','La phase change : c’est une modulation.'],hints:['Quelle grandeur de la porteuse varie ?'],frame:p=>modul(1,'psk')},
- {title:'Bilan',kind:'end',html:'<p>Bravo !</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier fréquence, longueur d’onde et taille d’antenne.</li><li>Faire un bilan de liaison radio en dB.</li><li>Reconnaître les modulations ASK, FSK, PSK.</li></ul></div><p>Dans <b>Manipuler</b>, dimensionne une liaison LoRa.</p>`,frame:friis}]};
+ {title:'Bilan',kind:'end',html:'<p>C’est terminé.</p>',end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier fréquence, longueur d’onde et taille d’antenne.</li><li>Faire un bilan de liaison radio en dB.</li><li>Reconnaître les modulations ASK, FSK, PSK.</li></ul></div><p>Dans <b>Manipuler</b>, dimensionne une liaison LoRa.</p>`,frame:friis}]};
 
 /* paillasse : bilan de liaison LoRa */
 const SF=[{n:7,s:-123,d:5470},{n:9,s:-129,d:1760},{n:10,s:-132,d:980},{n:12,s:-137,d:250}],ANT=[0,2,5];
-const DEF={title:'Dimensionner une liaison LoRa',kick:'Paillasse virtuelle · bilan de liaison radio',
+const DEF={title:'Dimensionner une liaison LoRa',kick:'Paillasse virtuelle : bilan de liaison radio',
 mission(){return{d:PICK([1,2,4,8,15]),Lo:PICK([10,15,20]),Pe:14}},
 objs(){return[]},
 init(){return{s:0,g:0,ans:{}}},
@@ -57,5 +57,5 @@ window.CHAP={num:14,level:'bts',drill:'bts-sig07',chip:'14',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'modulations',label:'ASK, FSK, PSK',type:'slides',kick:'Animation',slides:[['ask','Modulation d’amplitude'],['fsk','Modulation de fréquence'],['psk','Modulation de phase']].map(([k,t])=>({title:t,dur:8,html:'<p>Les mêmes 8 bits, transmis par la porteuse.</p>',frame:p=>modul(p,k)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
 }
