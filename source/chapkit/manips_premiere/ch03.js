@@ -20,7 +20,7 @@ act(a,S,M,E){const st={v1:1,v05:.5,v01:.1}[a];if(st!=null){if(S.V>=25)return E.s
 hint(S,M){if(S.V<M.VE*.6)return 'Verse par 1 mL tant que la teinte brune reste nette.';if(!S.emp)return 'La solution pâlit : ajoute l’empois d’amidon, la solution devient bleu foncé.';if(S.noted==null)return 'Verse goutte à goutte : l’équivalence est atteinte quand le bleu disparaît.';return '[I₂] = c × V_E / (2 V₀).'},
 bilan(S,M,E){return{items:[[S.emp,'Empois d’amidon utilisé'],[S.noted!=null&&Math.abs(S.noted-M.VE)<=.15,'Équivalence repérée à la goutte près','V_E = '+fr(M.VE,1)+' mL'],[!!S.ans.ok,'Concentration calculée','[I₂] = '+fr(M.c*1e3,2)+' × 10⁻³ mol/L']],html:'<p class="small">L’empois d’amidon rend visible la moindre trace de diiode (bleu foncé).</p>'}},
 demo:[['f',(S,M)=>{S.V=Math.floor(M.VE*10-3)/10}],['a','emp'],['a','v01'],['a','v01'],['a','v01'],['a','v01'],['f',(S,M)=>{S.V=Math.ceil(M.VE*10-1e-9)/10;S.cross=.1}],['a','note'],['i','c',(S,M)=>(1e-2*S.noted/20*1e3).toFixed(3).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
 {/* Première ch03 : TP 3 du professeur, découverte de l’oxydoréduction */
 //@include tpkit.js

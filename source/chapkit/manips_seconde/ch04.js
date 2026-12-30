@@ -22,7 +22,7 @@ demo:[['a','s0'],['a','s1'],['a','s2'],['a','val'],['a','q1']]});
 ADD('reciproque','Actions réciproques',{title:'Vérifier le principe des actions réciproques',kick:'Paillasse virtuelle : deux dynamomètres',
 mission(){return{}},init(){return{F:0,pts:[]}},
 missionHTML:()=>`<p><b>Mission :</b> deux dynamomètres A et B sont accrochés l’un à l’autre. Tire de plus en plus fort et relève les deux valeurs à chaque fois. Que peux-tu dire de F<sub>A/B</sub> et F<sub>B/A</sub> ?</p>`,
-views:[{id:'graph',t:()=>'F(B/A) = f(F(A/B))',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,10],[0,10],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'F A/B (N)','F B/A (N)',{tx:[0,2,4,6,8,10],ty:[0,2,4,6,8,10]}).svg}],
+views:[{id:'graph',t:()=>'📈 F(B/A) = f(F(A/B))',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,10],[0,10],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'F A/B (N)','F B/A (N)',{tx:[0,2,4,6,8,10],ty:[0,2,4,6,8,10]}).svg}],
 objs(){return[]},
 draw(S){const e=S.F*9;const dyn=(x,lab)=>`<rect x="${x}" y="170" width="120" height="30" rx="6" style="fill:var(--card);stroke:var(--ink)"/>`+T(x+60,160,lab,{s:14,b:1})+T(x+60,190,fr(S.F,1)+' N',{s:14,b:1,c:'var(--acc)'});
  return `<rect x="20" y="140" width="20" height="90" style="fill:#888"/>`+`<line x1="40" y1="185" x2="${120-e/2}" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+dyn(120-e/2,'A')+`<line x1="${240-e/2}" y1="185" x2="${300+e/2}" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+dyn(300+e/2,'B')+`<line x1="${420+e/2}" y1="185" x2="560" y2="185" style="stroke:var(--ink);stroke-width:2"/>`+T(560,215,'main',{s:13})+LOG(S.pts.map(p=>'A/B : '+fr(p[0],1)+' N ; B/A : '+fr(p[1],1)+' N'),300,270,4)},

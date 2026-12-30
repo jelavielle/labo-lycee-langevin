@@ -45,7 +45,7 @@ demo:[['f',(S,M,B)=>{const R=M.R[0]*10**M.R[2],C=M.C[0]*10**M.C[2],tau=R*C;B.inp
 window.CHAP={num:0,level:'bts',drill:'bts-c00',chip:'0',theme:'mouvement',themeName:'BTS Ciel',title:'Unités, formules littérales et applications numériques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : code couleur des résistances */
 //@include tpkit.js

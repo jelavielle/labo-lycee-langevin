@@ -681,7 +681,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -755,7 +755,7 @@ const ENER=[
  {title:'Sans frottement, pas à pas',dur:13,html:`<p>Chute libre d’une hauteur h, départ au repos.</p>`,frame:p=>fall(p,false)+deriv([{p:['E_{c,B} − 0 = W(P⃗)'],n:'théorème, v_A = 0'},{p:['½ m v_{B}² = m g h'],n:'z_A − z_B = h'},{p:['v_{B}² = 2 g h'],n:'÷ m, × 2'},{p:[box('v_{B} = √(2 g h)',A)]}],p,{x:220,y:80,fs:20})},
  {title:'Avec frottement : perte d’énergie',dur:10,html:`<p>Le travail des frottements est négatif : l’énergie mécanique diminue, elle est convertie en énergie thermique.</p>`,frame:p=>slope(p,true)+deriv([{p:['ΔE_{m} = W(f⃗) = −f × AB < 0']},{p:['½ m v_{B}² = m g h − f × AB'],n:'départ au repos'}],p,{x:24,y:50,fs:19})}];
 const g=9.81;
-const EXO={id:'exo',label:'Entraîne-toi',type:'exo',kick:'Valeurs aléatoires',
+const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoires',
  vars:()=>({te:pick([18,20,22]),t0:pick([60,70,80,90]),k:pick([.02,.03,.04,.05]),tx:0,E:pick([5,6,9,12]),tau:rnd(.5,4,1),v0:rnd(6,20,1),al:pick([30,35,40,45,50,55,60]),m:pick([.02,.05,.1,.2]),kf:pick([.01,.02,.04,.05]),ms:pick([.2,.5,1,2]),as:pick([15,20,25,30,35]),fs:pick([.5,1,1.5,2]),h:rnd(1,15,1)}),
  stages:[
  {title:'Refroidissement',kind:'num',html:v=>`<p>θ(t) = ${v.te} + ${v.t0-v.te} e<sup>−${f(v.k,2)} t</sup> (θ en °C, t en s).</p>`,q:v=>`À quelle date θ = ${Math.round((v.t0+v.te)/2)} °C ?`,u:'s',a:v=>-Math.log((Math.round((v.t0+v.te)/2)-v.te)/(v.t0-v.te))/v.k,tol:.02,hints:v=>[`${v.t0-v.te} e<sup>−${f(v.k,2)} t</sup> = ${Math.round((v.t0+v.te)/2)-v.te}`,'Isole l’exponentielle, applique ln, puis divise par −'+f(v.k,2)+'.'],frame:(p,c,v)=>gCool(1)},

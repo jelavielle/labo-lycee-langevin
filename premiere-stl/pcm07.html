@@ -499,7 +499,7 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
 <div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,7 +578,7 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
   q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
@@ -606,7 +606,7 @@ function tick(dt){if(!S)return;let ch=false;
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
 <div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>/* STL : réutiliser des onglets et des diapos des chapitres de spé */
 window.STL={
@@ -1330,7 +1330,7 @@ window.CHAP={num:10,level:'premiere',chip:'10',theme:'mouvement',themeName:'Prem
 
 {/* Paillasse ch06 : pointage vidéo d’une chronophotographie */
 const {t:T}=G;const TAU=.05,N=12,SC=200,RX=545,RT=70;
-const DEF={views:[{id:'graph',t:S=>'v_y = f(t)',empty:'Étalonne l’échelle et pointe au moins 4 positions successives pour obtenir v_y(t).',draw:S=>{if(!(S.pts.length>=4&&S.s2))return '';const V=DEF.vy(S);return V.length>=2?G.plot(80,40,470,310,[0,.6],[-6,4],[{pts:V,dots:1,c:'var(--energie)'}],'t (s)','v_y (m/s)',{tx:[0,.1,.2,.3,.4,.5,.6],ty:[-6,-4,-2,0,2,4]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Pointer une vidéo et mesurer g',kick:'Paillasse virtuelle : pointage vidéo',help:'Choisis un outil (origine, étalonnage, pointage), puis clique dans l’image. Le pointage passe automatiquement à l’image suivante.',
+const DEF={views:[{id:'graph',t:S=>'📈 v_y = f(t)',empty:'Étalonne l’échelle et pointe au moins 4 positions successives pour obtenir v_y(t).',draw:S=>{if(!(S.pts.length>=4&&S.s2))return '';const V=DEF.vy(S);return V.length>=2?G.plot(80,40,470,310,[0,.6],[-6,4],[{pts:V,dots:1,c:'var(--energie)'}],'t (s)','v_y (m/s)',{tx:[0,.1,.2,.3,.4,.5,.6],ty:[-6,-4,-2,0,2,4]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Pointer une vidéo et mesurer g',kick:'Paillasse virtuelle : pointage vidéo',help:'Choisis un outil (origine, étalonnage, pointage), puis clique dans l’image. Le pointage passe automatiquement à l’image suivante.',
 mission(){const kind=PICK(['chute','lancer']);const x0=kind==='chute'?250+Math.random()*80:80+Math.random()*40,y0=kind==='chute'?50:150+Math.random()*30;const vx=kind==='chute'?0:1.3+Math.random()*.5,vy=kind==='chute'?0:1.6+Math.random()*.8,g=9.81;
   const P=[];for(let i=0;i<N;i++){const t=i*TAU;P.push([x0+vx*t*SC,y0-(vy*t-g*t*t/2)*SC])}return{kind,P,g}},
 init(){return{mode:'none',img:0,O:null,s1:null,s2:null,pts:[],ans:null}},
@@ -1364,13 +1364,13 @@ bilan(S,M,E){const errs=S.pts.map(q=>Math.hypot(q.px[0]-M.P[q.i][0],q.px[1]-M.P[
   return{items:[[S.O&&Math.hypot(S.O[0]-M.P[0][0],S.O[1]-M.P[0][1])<15,'Origine du repère à la position initiale'],[S.s2&&Math.abs(d-SC)/SC<=.03,'Échelle étalonnée sur la règle'],[S.pts.length>=N,'Toutes les images pointées',S.pts.length+'/'+N],[em<6,'Pointage précis','écart moyen : '+E.fr(em,1)+' px'],[S.ans!=null&&S.gm&&Math.abs(S.ans-S.gm)/S.gm<.06&&Math.abs(S.ans-9.81)<1,'Valeur de g déduite de v_y(t)','g = 9,81 m/s²']],
   html:'<p class="small">v_y,i ≈ (y_{i+1} − y_{i−1}) / (2τ). Avec l’axe y vers le haut, v_y(t) est une droite de pente −g.</p>'}},
 demo:[['a','origin'],['p',(S,M)=>M.P[0]],['a','scale'],['p',()=>[RX,RT]],['p',()=>[RX,RT+SC]],['a','point'],...Array.from({length:N},(_,i)=>['p',(S,M)=>[M.P[S.img][0]+1,M.P[S.img][1]-1]]),['i','g',(S)=>{const V=DEF.vy(S);const n=V.length,mx=V.reduce((a,p)=>a+p[0],0)/n,my=V.reduce((a,p)=>a+p[1],0)/n;return(-V.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/V.reduce((a,p)=>a+(p[0]-mx)**2,0)).toFixed(2).replace('.',',')}],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
 
 {/* Première ch10 : TP 13 du professeur, variation de vitesse et forces */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -1452,7 +1452,7 @@ window.CHAP={num:6,theme:'mouvement',themeName:'Mouvement et interactions',title
 
 {/* Paillasse ch06 : pointage vidéo d’une chronophotographie */
 const {t:T}=G;const TAU=.05,N=12,SC=200,RX=545,RT=70;
-const DEF={views:[{id:'graph',t:S=>'v_y = f(t)',empty:'Étalonne l’échelle et pointe au moins 4 positions successives pour obtenir v_y(t).',draw:S=>{if(!(S.pts.length>=4&&S.s2))return '';const V=DEF.vy(S);return V.length>=2?G.plot(80,40,470,310,[0,.6],[-6,4],[{pts:V,dots:1,c:'var(--energie)'}],'t (s)','v_y (m/s)',{tx:[0,.1,.2,.3,.4,.5,.6],ty:[-6,-4,-2,0,2,4]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Pointer une vidéo et mesurer g',kick:'Paillasse virtuelle : pointage vidéo',help:'Choisis un outil (origine, étalonnage, pointage), puis clique dans l’image. Le pointage passe automatiquement à l’image suivante.',
+const DEF={views:[{id:'graph',t:S=>'📈 v_y = f(t)',empty:'Étalonne l’échelle et pointe au moins 4 positions successives pour obtenir v_y(t).',draw:S=>{if(!(S.pts.length>=4&&S.s2))return '';const V=DEF.vy(S);return V.length>=2?G.plot(80,40,470,310,[0,.6],[-6,4],[{pts:V,dots:1,c:'var(--energie)'}],'t (s)','v_y (m/s)',{tx:[0,.1,.2,.3,.4,.5,.6],ty:[-6,-4,-2,0,2,4]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Pointer une vidéo et mesurer g',kick:'Paillasse virtuelle : pointage vidéo',help:'Choisis un outil (origine, étalonnage, pointage), puis clique dans l’image. Le pointage passe automatiquement à l’image suivante.',
 mission(){const kind=PICK(['chute','lancer']);const x0=kind==='chute'?250+Math.random()*80:80+Math.random()*40,y0=kind==='chute'?50:150+Math.random()*30;const vx=kind==='chute'?0:1.3+Math.random()*.5,vy=kind==='chute'?0:1.6+Math.random()*.8,g=9.81;
   const P=[];for(let i=0;i<N;i++){const t=i*TAU;P.push([x0+vx*t*SC,y0-(vy*t-g*t*t/2)*SC])}return{kind,P,g}},
 init(){return{mode:'none',img:0,O:null,s1:null,s2:null,pts:[],ans:null}},
@@ -1486,7 +1486,7 @@ bilan(S,M,E){const errs=S.pts.map(q=>Math.hypot(q.px[0]-M.P[q.i][0],q.px[1]-M.P[
   return{items:[[S.O&&Math.hypot(S.O[0]-M.P[0][0],S.O[1]-M.P[0][1])<15,'Origine du repère à la position initiale'],[S.s2&&Math.abs(d-SC)/SC<=.03,'Échelle étalonnée sur la règle'],[S.pts.length>=N,'Toutes les images pointées',S.pts.length+'/'+N],[em<6,'Pointage précis','écart moyen : '+E.fr(em,1)+' px'],[S.ans!=null&&S.gm&&Math.abs(S.ans-S.gm)/S.gm<.06&&Math.abs(S.ans-9.81)<1,'Valeur de g déduite de v_y(t)','g = 9,81 m/s²']],
   html:'<p class="small">v_y,i ≈ (y_{i+1} − y_{i−1}) / (2τ). Avec l’axe y vers le haut, v_y(t) est une droite de pente −g.</p>'}},
 demo:[['a','origin'],['p',(S,M)=>M.P[0]],['a','scale'],['p',()=>[RX,RT]],['p',()=>[RX,RT+SC]],['a','point'],...Array.from({length:N},(_,i)=>['p',(S,M)=>[M.P[S.img][0]+1,M.P[S.img][1]-1]]),['i','g',(S)=>{const V=DEF.vy(S);const n=V.length,mx=V.reduce((a,p)=>a+p[0],0)/n,my=V.reduce((a,p)=>a+p[1],0)/n;return(-V.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/V.reduce((a,p)=>a+(p[0]-mx)**2,0)).toFixed(2).replace('.',',')}],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
 
 const R=window.CHAP;window.CHAP=SAVE;return R})();

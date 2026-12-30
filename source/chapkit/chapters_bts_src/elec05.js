@@ -50,5 +50,5 @@ window.CHAP={num:5,level:'bts',drill:'bts-elec05',chip:'5',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'veille',label:'Le rôle de la veille',type:'slides',kick:'Animation',slides:[{title:'Une mesure par minute',dur:8,html:'<p>Le courant moyen reste dominé par les émissions.</p>',frame:p=>profil(p,40,2,.01,60)},{title:'Une mesure toutes les 5 minutes',dur:8,html:'<p>Le courant moyen est presque divisé par 5 : l’autonomie est multipliée d’autant.</p>',frame:p=>profil(p,40,2,.01,300)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

@@ -17,7 +17,7 @@ bilan(S,M,E){return{items:[[!!S.ans.n,'Quantités de matière'],[!!S.ans.l,'Réa
 demo:[['f',(S,M,B)=>{const s=SYN[M.s],n1=DR.nq(s.a),n2=DR.nq(s.b);B.input('n1',fr(n1,4));B.input('n2',fr(n2,4));B.act('n');B.act(n1<n2?'l1':'l2');B.act('pes');const nmax=Math.min(n1,n2),mp=Math.round(nmax*M.r*s.p[1]*100)/100;B.input('r',fr(mp/(nmax*s.p[1])*100,2));B.act('r')}]]});
 const DR=D_RDT();
 const D_STAT=()=>({title:'Loi fondamentale de la statique des fluides',kick:'Paillasse virtuelle : capteur de pression dans une colonne de liquide',
-views:[{id:'graph',t:()=>'p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
+views:[{id:'graph',t:()=>'📈 p = f(z)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,.5],[1010,1070],[{pts:S.pts.map(p=>[p[0],p[1]/100]),dots:1,c:'var(--mouvement)'}],'profondeur h (m)','p (hPa)',{tx:[0,.1,.2,.3,.4,.5],ty:[1010,1020,1030,1040,1050,1060,1070]}).svg}],
 mission(){return{rho:PICK([1000,1030,1260]),p0:PICK([101300,101500])}},init(){return{h:0,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> descends la sonde d’un capteur de pression dans une éprouvette remplie d’un liquide inconnu. Relève p pour plusieurs profondeurs h, trace p = f(h) puis déduis la masse volumique ρ du liquide (g = 9,81 N/kg).</p><p class="small">p = p₀ + ρ × g × h</p>`,
 objs(){return[]},

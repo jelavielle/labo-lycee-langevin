@@ -24,5 +24,5 @@ act(a,S,M,E){if(S.i>=2)return E.say('Mission terminée.');const [sp,n]=DEF2.cur(
 hint(S,M){const [sp,n]=DEF2.cur(S,M);return sp.st==='s'?'m = n × M = '+fr(n,2)+' × '+fr(sp.M,1)+' : pose la coupelle, tare, puis ajoute le solide.':'m = n × M, puis V = m / ρ.'},
 bilan(S,M,E){return{items:[[S.done>=1,'Solide pesé à 2 % près',fr(M.L[0][1]*M.L[0][0].M,2)+' g'],[S.done>=2,'Liquide mesuré à 2 % près',fr(M.L[1][1]*M.L[1][0].M/M.L[1][0].rho,1)+' mL'],[!E.has('tare')&&!E.has('cup'),'Balance bien utilisée (coupelle, tare)']],html:'<p class="small">Pour un liquide, on mesure plus facilement un volume qu’une masse : V = n M / ρ.</p>'}},
 demo:[['a','cup'],['a','tare'],['f',(S,M,B)=>{S.m=Math.round(M.L[0][1]*M.L[0][0].M*100)/100;B.act('ok')}],['f',(S,M,B)=>{S.V=Math.round(M.L[1][1]*M.L[1][0].M/M.L[1][0].rho*10)/10;B.act('ok')}]]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(i+1,0,{id:'prelever',label:'Prélever n mol',type:'manip',def:DEF2});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(i+1,0,{id:'prelever',label:'Prélever n mol 🖐',type:'manip',def:DEF2});
 }

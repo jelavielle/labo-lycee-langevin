@@ -13,6 +13,6 @@ window.CHAP={num:5,level:'stl1',fam:'pcm',drill:'stl1-pcm5',chip:'5',theme:'mati
  STL.tab(A,'exercice'),
  STL.tab(B,'exercice',{id:'exercice2',label:'Exercice : prédominance'}),
  STL.tab(A,'paillasse'),
- STL.tab(B,'paillasse',{id:'pki',label:'Indicateur coloré'}),
+ STL.tab(B,'paillasse',{id:'pki',label:'Indicateur coloré 🖐'}),
  STL.tab(A,'labo')]};
 }

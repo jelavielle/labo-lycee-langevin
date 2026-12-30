@@ -179,7 +179,7 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
 <div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -204,7 +204,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){

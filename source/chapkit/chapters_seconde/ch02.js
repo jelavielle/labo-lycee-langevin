@@ -49,5 +49,5 @@ const EXO={kick:'Exercice',vars:()=>({m:PICK([2.5,5,7.5,10,12]),V:PICK([100,200,
 window.CHAP={num:2,level:'seconde',chip:'2',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Solutions aqueuses',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'bench',noPH:true,unit:'g/L',c0:[10,20,50,100],sol:'de sirop de menthe',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'bench',noPH:true,unit:'g/L',c0:[10,20,50,100],sol:'de sirop de menthe',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
 }

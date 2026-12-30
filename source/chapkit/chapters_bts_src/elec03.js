@@ -60,5 +60,5 @@ window.CHAP={num:3,level:'bts',drill:'bts-elec03',chip:'3',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'rebonds',label:'Les rebonds d’un bouton',type:'slides',kick:'Animation',slides:[{title:'Sans filtre',dur:8,html:'<p>Chaque rebond du contact produit un front : le programme croit à plusieurs appuis.</p>',frame:p=>rebond(p,0)},{title:'Avec un filtre RC',dur:8,html:'<p>Le condensateur ne peut pas changer de tension brutalement : les rebonds sont lissés.</p>',frame:p=>rebond(p,.8)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

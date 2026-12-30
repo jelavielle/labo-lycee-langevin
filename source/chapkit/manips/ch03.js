@@ -3,7 +3,7 @@ const {t:T,beaker,pissette,burette,meter,electrode,zoom,drop}=G;
 const SODE='rgba(150,190,240,.45)',ACI='rgba(240,200,120,.28)',BX=300,BT=40,BL=230;
 const Kw=1e-14;
 function pHof(Ca,Va,Cb,Vb,Ka){const Vt=Va+40+Vb,na=Cb*Vb/Vt,ca=Ca*Va/Vt;let lo=-14,hi=0;for(let i=0;i<60;i++){const m=(lo+hi)/2,h=10**m;const f=na+h-Kw/h-(Ka?ca*Ka/(Ka+h):ca);if(f>0)hi=m;else lo=m}return -(lo+hi)/2}
-const DEF={views:[{id:'graph',t:S=>'Courbe pH = f(V)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Verse la solution titrante et note le pH pour tracer la courbe.',draw:S=>S.pts.length?G.plot(80,40,470,310,[0,25],[0,14],[{pts:S.pts,dots:1,c:'var(--acc)'}],'V versé (mL)','pH',{tx:[0,5,10,15,20,25],ty:[0,2,4,6,8,10,12,14]}).svg.replace(/r="6"/g,'r="4.5"'):''}],title:'Titrer une solution d’acide',kick:'Paillasse virtuelle : titrage pH-métrique',
+const DEF={views:[{id:'graph',t:S=>'📈 Courbe pH = f(V)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Verse la solution titrante et note le pH pour tracer la courbe.',draw:S=>S.pts.length?G.plot(80,40,470,310,[0,25],[0,14],[{pts:S.pts,dots:1,c:'var(--acc)'}],'V versé (mL)','pH',{tx:[0,5,10,15,20,25],ty:[0,2,4,6,8,10,12,14]}).svg.replace(/r="6"/g,'r="4.5"'):''}],title:'Titrer une solution d’acide',kick:'Paillasse virtuelle : titrage pH-métrique',
 mission(){const weak=Math.random()<.5;return{weak,Ka:weak?10**-4.76:0,nom:weak?'acide éthanoïque':'acide chlorhydrique',Ca:Math.round((.06+Math.random()*.09)*1000)/1000,Cb:.100,Va:10.0}},
 init(M){return{rW:false,rS:false,r:null,bub:false,under:null,tit:{x:470,bar:false},stir:false,elec:'sup',Vt:0,pts:[],r0:null,cbEff:M.Cb,ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> le bécher contient <b>V<sub>A</sub> = 10,0 mL</b> d’une solution d’<b>${M.nom}</b> (et de l’eau). Titre-la par la soude à <b>C<sub>B</sub> = 0,100 mol/L</b> en suivant le pH, puis détermine sa concentration C<sub>A</sub>.</p>`,
@@ -68,5 +68,5 @@ bilan(S,M,E){const VE=M.Ca*M.Va/M.Cb,near=S.pts.filter(p=>Math.abs(p[0]-VE)<1.5)
 demo:[['c','pis'],['c','bur'],['c','fl'],['c','bur'],['c','pou'],['c','bur'],['c','fl'],['c','bur'],['a','chase'],['h','drip',60,(S)=>S.r>=0],['f',S=>{S.r=0}],['c','pou'],['c','pou'],['c','tit'],['c','bur'],['c','bar'],['c','tit'],['c','elec'],['c','tit'],['a','stir'],['t',.5],
   ['f',(S,M,B)=>{const VE=M.Ca*M.Va/M.Cb;const vs=[0,2,4,6];for(let v=8;v<25;v+=Math.abs(v-VE)<1.6?.2:1.5)vs.push(v);for(const v of vs){if(v>24)break;while(S.r<v-.001){S.hold='open';B.tick(Math.min(.05,(v-S.r)/.7+.0001))}S.hold=null;for(let i=0;i<10;i++)B.tick(.1);B.act('note')}}],
   ['i','ve',(S,M)=>(M.Ca*M.Va/M.Cb).toFixed(2).replace('.',',')],['i','ca',(S,M)=>String(M.Ca).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

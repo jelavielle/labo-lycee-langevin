@@ -77,5 +77,5 @@ demo:[['a','pese'],['a','temp'],['f',(S,M)=>{S.burn=1.6}],['a','pese'],['a','tem
 window.CHAP={num:12,level:'premiere',chip:'12',theme:'energie',themeName:'Première spé · L’énergie : conversions et transferts',title:'Combustions',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

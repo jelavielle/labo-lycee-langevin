@@ -2,7 +2,7 @@
 //@include tpkit.js
 const LED=[['rouge',630],['orange',600],['jaune',590],['vert',525],['bleu',470]];
 ADD('led','Constante de Planck avec des LED',{title:'Estimer la constante de Planck avec des LED',kick:'Paillasse virtuelle : générateur réglable et LED',
-views:[{id:'graph',t:()=>'E = f(1/λ)',empty:'Note au moins 3 LED.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,2.4],[0,4.5e-19*1e19],[{pts:S.pts.map(p=>[p[0],p[1]*1e19]),dots:1,c:'var(--ondes)'}],'1/λ (×10⁶ m⁻¹)','E (×10⁻¹⁹ J)',{tx:[0,.5,1,1.5,2],ty:[0,1,2,3,4]}).svg}],
+views:[{id:'graph',t:()=>'📈 E = f(1/λ)',empty:'Note au moins 3 LED.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,2.4],[0,4.5e-19*1e19],[{pts:S.pts.map(p=>[p[0],p[1]*1e19]),dots:1,c:'var(--ondes)'}],'1/λ (×10⁶ m⁻¹)','E (×10⁻¹⁹ J)',{tx:[0,.5,1,1.5,2],ty:[0,1,2,3,4]}).svg}],
 mission(){return{}},init(){return{i:0,U:0,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> une LED ne s’allume que si la tension dépasse une tension seuil U<sub>s</sub>. L’énergie d’un photon émis vaut alors E = e × U<sub>s</sub> (e = 1,60 × 10⁻¹⁹ C). Pour chaque LED, augmente la tension jusqu’à ce qu’elle s’allume, note U<sub>s</sub>, trace E = f(1/λ) et déduis-en h = pente ÷ c (c = 3,00 × 10⁸ m/s).</p>`,
 objs(){return[]},

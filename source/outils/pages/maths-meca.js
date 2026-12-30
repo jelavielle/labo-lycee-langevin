@@ -36,7 +36,7 @@ const ENER=[
  {title:'Sans frottement, pas à pas',dur:13,html:`<p>Chute libre d’une hauteur h, départ au repos.</p>`,frame:p=>fall(p,false)+deriv([{p:['E_{c,B} − 0 = W(P⃗)'],n:'théorème, v_A = 0'},{p:['½ m v_{B}² = m g h'],n:'z_A − z_B = h'},{p:['v_{B}² = 2 g h'],n:'÷ m, × 2'},{p:[box('v_{B} = √(2 g h)',A)]}],p,{x:220,y:80,fs:20})},
  {title:'Avec frottement : perte d’énergie',dur:10,html:`<p>Le travail des frottements est négatif : l’énergie mécanique diminue, elle est convertie en énergie thermique.</p>`,frame:p=>slope(p,true)+deriv([{p:['ΔE_{m} = W(f⃗) = −f × AB < 0']},{p:['½ m v_{B}² = m g h − f × AB'],n:'départ au repos'}],p,{x:24,y:50,fs:19})}];
 const g=9.81;
-const EXO={id:'exo',label:'Entraîne-toi',type:'exo',kick:'Valeurs aléatoires',
+const EXO={id:'exo',label:'Entraîne-toi 🎲',type:'exo',kick:'Valeurs aléatoires',
  vars:()=>({te:pick([18,20,22]),t0:pick([60,70,80,90]),k:pick([.02,.03,.04,.05]),tx:0,E:pick([5,6,9,12]),tau:rnd(.5,4,1),v0:rnd(6,20,1),al:pick([30,35,40,45,50,55,60]),m:pick([.02,.05,.1,.2]),kf:pick([.01,.02,.04,.05]),ms:pick([.2,.5,1,2]),as:pick([15,20,25,30,35]),fs:pick([.5,1,1.5,2]),h:rnd(1,15,1)}),
  stages:[
  {title:'Refroidissement',kind:'num',html:v=>`<p>θ(t) = ${v.te} + ${v.t0-v.te} e<sup>−${f(v.k,2)} t</sup> (θ en °C, t en s).</p>`,q:v=>`À quelle date θ = ${Math.round((v.t0+v.te)/2)} °C ?`,u:'s',a:v=>-Math.log((Math.round((v.t0+v.te)/2)-v.te)/(v.t0-v.te))/v.k,tol:.02,hints:v=>[`${v.t0-v.te} e<sup>−${f(v.k,2)} t</sup> = ${Math.round((v.t0+v.te)/2)-v.te}`,'Isole l’exponentielle, applique ln, puis divise par −'+f(v.k,2)+'.'],frame:(p,c,v)=>gCool(1)},

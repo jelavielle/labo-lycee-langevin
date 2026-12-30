@@ -56,6 +56,6 @@ window.CHAP={num:3,level:'bts',drill:'bts-c03',chip:'3',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'phase',label:'La phase à l’origine',type:'slides',kick:'Animation',slides:PH.slice(0,6).map(([v,l])=>({title:'φ = '+l,dur:6,html:'<p>En pointillé, le cosinus de phase nulle.</p>',frame:p=>cosw(p,3,1,v,{ref:1,lab:'u(t) = 3 cos(ωt '+(v?(v>0?'+ ':'')+l.replace('−','− '):'')+')'})})),},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(G1,'paillasse',{label:'Manipuler : régler l’oscilloscope'}),
- {id:'expression',label:'Manipuler : écrire u(t)',type:'manip',def:DEF2}]};
+ STL.tab(G1,'paillasse',{label:'Manipuler : régler l’oscilloscope 🖐'}),
+ {id:'expression',label:'Manipuler : écrire u(t) 🖐',type:'manip',def:DEF2}]};
 }

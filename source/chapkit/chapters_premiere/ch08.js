@@ -82,5 +82,5 @@ demo:[['a','run'],['f',(S,M)=>{S.run=1;S.done=true;S.ans.f=COMP[M.k].fam}]]};
 window.CHAP={num:8,level:'premiere',chip:'8',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Composés organiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

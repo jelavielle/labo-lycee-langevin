@@ -44,7 +44,7 @@ const EXO={kick:'Exercice',vars:()=>({m:PICK([.5,2,5,12,60,75]),astre:PICK([['la
 
 /* paillasse : dynamomètre et masses marquées */
 const MASSES=[50,100,200,500];
-const DEF={views:[{id:'graph',t:()=>'P = f(m)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,12],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'m (kg)','P (N)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8,10,12]}).svg}],
+const DEF={views:[{id:'graph',t:()=>'📈 P = f(m)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,12],[{pts:S.pts,dots:1,c:'var(--mouvement)'}],'m (kg)','P (N)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8,10,12]}).svg}],
 title:'Mesurer l’intensité de la pesanteur',kick:'Paillasse virtuelle : dynamomètre',
 mission(){return{g:PICK([9.81,9.78,9.83])}},
 init(){return{hung:[],pts:[],ans:{}}},
@@ -67,5 +67,5 @@ demo:[['a','h100'],['a','note'],['a','h200'],['a','note'],['a','h500'],['a','not
 window.CHAP={num:4,level:'seconde',chip:'4',theme:'mouvement',themeName:'Seconde · Mouvement et interactions',title:'Modéliser une action mécanique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

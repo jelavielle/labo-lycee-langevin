@@ -52,8 +52,8 @@ demo:[['f',(S,M,B)=>{const D=Math.ceil(4.6*M.f/10)*10+10;while(S.D<D)B.act('D1')
 window.CHAP={num:8,level:'stl1',fam:'spcl',drill:'stl1-spcl8',chip:'8',theme:'ondes',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Lentilles minces et focométrie',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:[SLX[0],...STL.sl(A,'cours',0,1,2,3,4,5),SLX[1],SLX[2]]},
  STL.tab(A,'exercice'),
- STL.tab(A,'paillasse',{label:'Image nette'}),
- {id:'bessel',label:'Méthode de Bessel',type:'manip',def:DEF}]};
+ STL.tab(A,'paillasse',{label:'Image nette 🖐'}),
+ {id:'bessel',label:'Méthode de Bessel 🖐',type:'manip',def:DEF}]};
 
 /* paillasses ajoutées dans les pages sources */
 {const C=window.CHAP;{const t=STL.tab(A,'conjugaison');let k=-1;C.tabs.forEach((x,j)=>{if(x.type==='manip'||x.type==='bench')k=j});if(!C.tabs.some(x=>x.id==='conjugaison'))C.tabs.splice(k+1,0,t)}}

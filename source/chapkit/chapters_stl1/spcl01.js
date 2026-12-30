@@ -77,7 +77,7 @@ demo:[0,1,2].flatMap(i=>[['f',(S,M,B)=>{const P=M.L[S.i];B.act('eB');B.act('eL')
 window.CHAP={num:1,level:'stl1',fam:'spcl',drill:'stl1-spcl1',chip:'1',theme:'matiere',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Sécurité au laboratoire et chimie verte',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : pictogrammes et stockage */
 //@include tpkit.js

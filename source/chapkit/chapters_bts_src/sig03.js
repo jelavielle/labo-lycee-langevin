@@ -53,5 +53,5 @@ window.CHAP={num:10,level:'bts',drill:'bts-sig03',chip:'10',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'bruit',label:'Filtrer un bruit',type:'slides',kick:'Animation',slides:[{title:'Un signal bruité',dur:10,html:'<p>Un signal utile à 100 Hz, perturbé par un bruit à 3 kHz, traverse un passe-bas de fréquence de coupure 300 Hz.</p>',frame:p=>filtre(p)},{title:'Coupure trop haute',dur:9,html:'<p>Avec f<sub>c</sub> = 3 kHz, le bruit passe presque intégralement.</p>',frame:p=>filtre(p,3000)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

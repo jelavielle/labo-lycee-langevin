@@ -70,5 +70,5 @@ demo:[0,1,2].map(()=>['f',(S,M,B)=>{S.c=[...DEF.eq(S,M).sol];B.act('ok')}])};
 window.CHAP={num:7,level:'seconde',chip:'7',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Compter et transformer la matière',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

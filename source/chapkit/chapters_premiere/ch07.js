@@ -94,5 +94,5 @@ demo:[['a','lone'],['f',(S,M)=>{S.ans.g=MOL[M.k].geo;S.ans.p=MOL[M.k].pol}]]};
 window.CHAP={num:7,level:'premiere',chip:'7',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Structure et polarité des molécules',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

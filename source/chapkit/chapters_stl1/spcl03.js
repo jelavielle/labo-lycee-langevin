@@ -67,7 +67,7 @@ demo:[['a','k'],['a','d'],['a','f'],['t',2.2],['f',(S,M,B)=>B.act('c'+M.a[2])]]}
 window.CHAP={num:3,level:'stl1',fam:'spcl',drill:'stl1-spcl3',chip:'3',theme:'matiere',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Réactions de synthèse',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : rendement d’une synthèse */
 //@include tpkit.js

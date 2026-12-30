@@ -57,5 +57,5 @@ window.CHAP={num:7,level:'bts',drill:'bts-elec07',chip:'7',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'trms',label:'Pourquoi TRMS ?',type:'slides',kick:'Animation',slides:[{title:'Un signal carré',dur:10,html:'<p>Pour ce signal 0 V – 5 V de rapport cyclique 25 %, U<sub>eff</sub> = 5 × √0,25 = 2,5 V. Un multimètre non TRMS suppose une sinusoïde et se trompe.</p>',frame:trms}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

@@ -53,7 +53,7 @@ const EXO={kick:'Exercice',vars:()=>{const E=PICK([4.5,6,9,12]),r=PICK([.5,1,1.5
  {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Relier intensité et débit de charges.</li><li>Utiliser le modèle U<sub>PN</sub> = E − r I.</li><li>Faire un bilan de puissance et calculer un rendement.</li></ul></div><p>Dans <b>Manipuler</b>, trace la caractéristique d’une pile.</p>`,frame:p=>bilan(1)}]};
 
 /* paillasse : caractéristique d’une pile */
-const DEF={views:[{id:'graph',t:()=>'U = f(I)',empty:'Relève au moins 2 points de mesure.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,8],[{pts:S.pts.map(q=>[q[0],q[1]]),dots:1,c:'var(--energie)'}],'I (A)','U_PN (V)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8]}).svg}],
+const DEF={views:[{id:'graph',t:()=>'📈 U = f(I)',empty:'Relève au moins 2 points de mesure.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,1.2],[0,8],[{pts:S.pts.map(q=>[q[0],q[1]]),dots:1,c:'var(--energie)'}],'I (A)','U_PN (V)',{tx:[0,.2,.4,.6,.8,1,1.2],ty:[0,2,4,6,8]}).svg}],
 title:'Tracer la caractéristique d’une pile',kick:'Paillasse virtuelle : source réelle',
 mission(){return{E:PICK([4.5,4.8,6.0,7.2]),r:PICK([1.2,1.8,2.5,3.2])}},
 init(){return{R:20,pts:[],open:false,ans:{}}},
@@ -76,6 +76,6 @@ demo:[['a','note'],['a','m5'],['a','note'],['a','m5'],['a','note'],['a','m5'],['
 window.CHAP={num:16,level:'premiere',chip:'16',theme:'energie',themeName:'Première spé · L’énergie : conversions et transferts',title:'Énergie électrique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Étudie un convertisseur d’énergie réel.',items:[{t:'Panneau photovoltaïque',d:'Caractéristique et puissance maximale.',href:'../labs/panneau-pv.html'}]}]};
 }

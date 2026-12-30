@@ -72,5 +72,5 @@ demo:[['f',(S,M)=>{let best=.05,bd=9;for(let h=.05;h<=.8;h+=.01){const v=Math.sq
 window.CHAP={num:11,level:'premiere',chip:'11',theme:'energie',themeName:'Première spé · L’énergie : conversions et transferts',title:'Énergie mécanique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

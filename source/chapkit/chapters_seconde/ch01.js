@@ -70,5 +70,5 @@ demo:[['a','pose'],['a','tare'],['a','v10'],['a','v10'],['a','v10'],['a','v10'],
 window.CHAP={num:1,level:'seconde',chip:'1',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Corps purs et mélanges',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

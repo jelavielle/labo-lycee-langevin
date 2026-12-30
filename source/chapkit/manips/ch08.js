@@ -1,7 +1,7 @@
 {/* Paillasse ch08 : observer un satellite de Jupiter et appliquer la 3e loi de Kepler */
 const {t:T}=G;const PX=9,CX=300,CY=200,GG=6.674e-11,RJ=7.1492e7;
 const MO=[{n:'Io',T:1.769,a:5.90},{n:'Europe',T:3.551,a:9.40},{n:'Ganymède',T:7.155,a:14.97}];
-const DEF={views:[{id:'graph',t:S=>'x = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Mesure la position du satellite à plusieurs dates pour tracer x(t).',draw:S=>{if(!S.pts.length)return '';const tm=Math.max(24,S.t),st=tm>96?24:tm>48?12:6,tx=[];for(let v=0;v<=tm;v+=st)tx.push(v);return G.plot(80,40,470,310,[0,tm],[-16,16],[{pts:S.pts.map(p=>[p.t,p.x]),dots:1,c:'var(--energie)'}],'t (h)','x (R_J)',{tx,ty:[-15,-10,-5,0,5,10,15]}).svg.replace(/r="6"/g,'r="4.5"')}}],title:'Peser Jupiter avec ses satellites',kick:'Paillasse virtuelle : lunette astronomique',help:'Fais la mise au point, puis clique « Mesurer » et clique sur le satellite étudié. Passe ensuite à l’observation suivante.',
+const DEF={views:[{id:'graph',t:S=>'📈 x = f(t)'+(S.pts.length?' ('+S.pts.length+')':''),empty:'Mesure la position du satellite à plusieurs dates pour tracer x(t).',draw:S=>{if(!S.pts.length)return '';const tm=Math.max(24,S.t),st=tm>96?24:tm>48?12:6,tx=[];for(let v=0;v<=tm;v+=st)tx.push(v);return G.plot(80,40,470,310,[0,tm],[-16,16],[{pts:S.pts.map(p=>[p.t,p.x]),dots:1,c:'var(--energie)'}],'t (h)','x (R_J)',{tx,ty:[-15,-10,-5,0,5,10,15]}).svg.replace(/r="6"/g,'r="4.5"')}}],title:'Peser Jupiter avec ses satellites',kick:'Paillasse virtuelle : lunette astronomique',help:'Fais la mise au point, puis clique « Mesurer » et clique sur le satellite étudié. Passe ensuite à l’observation suivante.',
 mission(){const m=PICK(MO);return{m,phi:Math.random()*6.28,dt:Math.round(m.T*24/7),f0:Math.round(-4+Math.random()*8)}},
 init(){return{t:0,focus:0,mode:'none',pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> suivre le satellite <b>${M.m.n}</b> de Jupiter. Toutes les <b>${M.dt} h</b>, mesure sa position x par rapport au centre de Jupiter (en rayons joviens R<sub>J</sub>). Déduis sa période T et le rayon a de son orbite, puis la <b>masse de Jupiter</b> par la 3ᵉ loi de Kepler.</p><p class="small">Données : G = 6,67×10⁻¹¹ m³·kg⁻¹·s⁻² ; R<sub>J</sub> = 7,15×10⁷ m ; 1 jour = 86 400 s.</p>`,
@@ -35,5 +35,5 @@ bilan(S,M,E){const span=S.pts.length?S.pts[S.pts.length-1].t-S.pts[0].t:0;
   html:'<p class="small">Pour un satellite en orbite circulaire : T² / a³ = 4π² / (G M_J).</p>'}},
 demo:[['f',(S,M)=>{S.focus=M.f0}],...Array.from({length:12},()=>[['a','mes'],['p',(S,M)=>[CX+DEF.xof(M,S.t)*PX,CY]],['a','next'],['f',(S,M)=>{S.focus=M.f0}]]).flat(),
   ['i','T',(S,M)=>String(M.m.T).replace('.',',')],['i','a',(S,M)=>String(M.m.a).replace('.',',')],['i','M',(S,M)=>(4*Math.PI**2*(M.m.a*RJ)**3/(GG*(M.m.T*86400)**2)/1e27).toFixed(3).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

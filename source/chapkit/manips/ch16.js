@@ -3,7 +3,7 @@ const {t:T,meter}=G;const VOC=6.0,AA=.42,SA=.0100;
 const TM={pp:{x:120,y:110,n:'la borne + du panneau'},pm:{x:120,y:230,n:'la borne − du panneau'},aa:{x:270,y:300,n:'la borne A de l’ampèremètre'},ac:{x:320,y:300,n:'la borne COM de l’ampèremètre'},
   vv:{x:420,y:300,n:'la borne V du voltmètre'},vc:{x:470,y:300,n:'la borne COM du voltmètre'},r1:{x:300,y:110,n:'une borne de la boîte de résistances'},r2:{x:400,y:110,n:'l’autre borne de la boîte de résistances'}};
 const RV=[1,2,5,10,15,18,20,22,25,27,30,35,40,50,60,80,100,150,200,500,1000];
-const DEF={views:[{id:'graph',t:S=>'Graphique'+(S.pts.length?' ('+S.pts.length+')':''),draw:(S,M,E)=>DEF.graph(S,M,E)}],title:'Tracer la caractéristique d’un panneau solaire',kick:'Paillasse virtuelle : conversion photovoltaïque',help:'Prends un fil, puis clique sur deux bornes. Pour retirer un fil, clique sur sa croix ✕ (ou utilise « Retirer le dernier fil » / « Débrancher tout »).',
+const DEF={views:[{id:'graph',t:S=>'📈 Graphique'+(S.pts.length?' ('+S.pts.length+')':''),draw:(S,M,E)=>DEF.graph(S,M,E)}],title:'Tracer la caractéristique d’un panneau solaire',kick:'Paillasse virtuelle : conversion photovoltaïque',help:'Prends un fil, puis clique sur deux bornes. Pour retirer un fil, clique sur sa croix ✕ (ou utilise « Retirer le dernier fil » / « Débrancher tout »).',
 mission(){const E=Math.round(600+Math.random()*300);return{E,Isc:.30*E/1000}},
 init(){return{wires:[],wp:null,ri:8,lamp:false,sens:null,pts:[],ans:{},view:'bench',pu:false}},
 missionHTML:M=>`<p><b>Mission :</b> trace la caractéristique I(U) d’un panneau photovoltaïque de surface <b>S = 100 cm²</b> éclairé par une lampe, en faisant varier la résistance de charge. Déduis la <b>puissance maximale</b> et le <b>rendement</b> η = P<sub>max</sub> / (E × S).</p>`,
@@ -68,5 +68,5 @@ bilan(S,M,E){let best=0;for(let u=0;u<VOC;u+=.01)best=Math.max(best,u*this.I(u,M
   html:'<p class="small">Le panneau convertit l’énergie lumineuse en énergie électrique ; le reste est dissipé sous forme thermique.</p>'}},
 demo:[...[['pp','aa'],['ac','r1'],['r2','pm'],['vv','pp'],['vc','pm']].map(([a,b])=>[['c','fil'],['c',a],['c',b]]).flat(),['a','lamp'],['c','sens'],['c','pan'],['f',S=>{S.ri=0}],...Array.from({length:14},()=>[['a','note'],['a','r+']]).flat(),
   ['f',(S,M,B)=>{let best=0;for(let u=0;u<VOC;u+=.01)best=Math.max(best,u*DEF.I(u,M,{lamp:true}));B.input('pm',best.toFixed(3).replace('.',','));B.input('eta',(best/(M.E*SA)*100).toFixed(1).replace('.',','))}],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

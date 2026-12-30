@@ -84,5 +84,5 @@ demo:[['c','n0'],['f',(S,M)=>{S.hi=M.a-1}],['c','n1'],['i','E',(S,M)=>(h*c/(M.la
 window.CHAP={num:5,level:'premiere',chip:'5',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Modèle ondulatoire et particulaire de la lumière',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

@@ -74,5 +74,5 @@ demo:[['f',(S,M)=>{S.U=Math.round(DEF.Ueq(M))}],['i','q',(S,M)=>(M.m*9.81*M.d/S.
 window.CHAP={num:15,level:'premiere',chip:'15',theme:'mouvement',themeName:'Première spé · Mouvement et interactions',title:'Interactions et champs',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

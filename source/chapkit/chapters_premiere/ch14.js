@@ -82,6 +82,6 @@ demo:[['a','d_P'],['a','d_ref1'],['a','d_ref2'],['a','d_ref3'],['a','go'],['f',(
 window.CHAP={num:14,level:'premiere',chip:'14',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Synthèses organiques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Réalise la synthèse complète d’un ester.',items:[{t:'Synthèse d’un ester',d:'Chauffage à reflux, rendement.',href:'../labs/synthese-ester.html'}]}]};
 }

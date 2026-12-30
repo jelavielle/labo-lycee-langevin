@@ -47,5 +47,5 @@ window.CHAP={num:9,level:'bts',drill:'bts-sig02',chip:'9',theme:'ondes',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'fourier',label:'Construire un carré',type:'slides',kick:'Animation',slides:[1,3,5,9,21].map(n=>({title:'Jusqu’au rang '+n,dur:6,html:`<p>Somme des harmoniques impairs jusqu’au rang ${n}.</p>`,frame:p=>synth(p,n)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

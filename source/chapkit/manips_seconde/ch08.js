@@ -18,7 +18,7 @@ demo:[['a','on'],['a','note'],['a','pump'],['a','note'],['a','pump'],['a','note'
 
 /* TP17 : mesure de la vitesse du son */
 ADD('vson','Mesurer la vitesse du son',{title:'Mesurer la vitesse du son dans l’air',kick:'Paillasse virtuelle : deux microphones et oscilloscope',
-views:[{id:'graph',t:()=>'d = f(Δt)',empty:'Fais au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,6],[0,2],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'Δt (ms)','d (m)',{tx:[0,1,2,3,4,5,6],ty:[0,.5,1,1.5,2]}).svg}],
+views:[{id:'graph',t:()=>'📈 d = f(Δt)',empty:'Fais au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,6],[0,2],[{pts:S.pts,dots:1,c:'var(--ondes)'}],'Δt (ms)','d (m)',{tx:[0,1,2,3,4,5,6],ty:[0,.5,1,1.5,2]}).svg}],
 mission(){return{v:PICK([340,343,346])}},init(){return{d:.5,pts:[],ans:null}},
 missionHTML:()=>`<p><b>Mission :</b> deux micros sont alignés avec une source qui émet un clap. L’oscilloscope mesure le retard Δt entre les deux signaux. Fais varier la distance d entre les micros, relève Δt, trace d = f(Δt) et déduis-en la vitesse du son.</p>`,
 objs(){return[]},

@@ -46,5 +46,5 @@ bilan(S,M,E){const ok=S.bk.every(b=>b.s&&b.l&&b.s===b.l);return{items:[[ok&&!E.h
   html:'<p class="small">Au pôle − (zinc) : Zn → Zn²⁺ + 2 e⁻ (oxydation). Au pôle + (cuivre) : Cu²⁺ + 2 e⁻ → Cu (réduction).</p>'}},
 demo:[['c','fc'],['c','b0'],['c','fz'],['c','b1'],['c','cu'],['c','b0'],['c','zn'],['c','b1'],['c','pont'],['c','b0'],['c','fil'],['c','tcu'],['c','tV'],['c','fil'],['c','tzn'],['c','tC'],['i','e',(S,M)=>M.E.toFixed(2).replace('.',',')],['a','check'],['a','pcu']]};
 function E_(x){return String(x).replace('.',',')}
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

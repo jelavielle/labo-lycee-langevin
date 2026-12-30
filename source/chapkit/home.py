@@ -30,7 +30,7 @@ def acts(page):
     s=open('../site/'+page).read();out=[]
     titles=_re.findall(r"title:'([^']+)',kick:'Paillasse",s);ti=0
     for tid,lab,ty in _re.findall(r"\{id:'([\w-]+)',label:'([^']+)',type:'(\w+)'",s):
-        lab=_re.sub(r'\s*[🖐]','',lab).strip()
+        lab=_re.sub(r'\s*[🖐🎲]','',lab).strip()
         if tid=='alea':continue
         if ty=='slides' and tid!='cours':out.append(('anim','Animation : '+lab,page+'#'+tid))
         elif ty=='exo':out.append(('exo',lab,page+'#'+tid))
@@ -75,7 +75,7 @@ MAN=json.load(open(_MP[0])) if _MP else {}
 def acts_m(page):
     out=[]
     for tid,lab,ty,ti in MAN.get(page,[]):
-        lab=_re.sub(r'\s*[🖐]','',lab).strip()
+        lab=_re.sub(r'\s*[🖐🎲]','',lab).strip()
         if tid=='alea':out.append(('exo','Entraîne-toi : exercices à valeurs aléatoires',page+'#alea'));continue
         if ty=='slides' and tid!='cours':out.append(('anim','Animation : '+lab,page+'#'+tid))
         elif ty=='exo':out.append(('exo',lab,page+'#'+tid))

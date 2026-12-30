@@ -54,6 +54,6 @@ window.CHAP={num:9,level:'bts',drill:'bts-c09',chip:'9',theme:'energie',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  STL.tab(G5,'ali'),
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'sommateur',label:'Manipuler : sommateur',type:'manip',def:DEF2},
- STL.tab(G5,'paillasse',{label:'Manipuler : adapter un capteur'})]};
+ {id:'sommateur',label:'Manipuler : sommateur 🖐',type:'manip',def:DEF2},
+ STL.tab(G5,'paillasse',{label:'Manipuler : adapter un capteur 🖐'})]};
 }

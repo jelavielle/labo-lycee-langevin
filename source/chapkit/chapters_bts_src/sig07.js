@@ -57,5 +57,5 @@ window.CHAP={num:14,level:'bts',drill:'bts-sig07',chip:'14',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'modulations',label:'ASK, FSK, PSK',type:'slides',kick:'Animation',slides:[['ask','Modulation d’amplitude'],['fsk','Modulation de fréquence'],['psk','Modulation de phase']].map(([k,t])=>({title:t,dur:8,html:'<p>Les mêmes 8 bits, transmis par la porteuse.</p>',frame:p=>modul(p,k)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

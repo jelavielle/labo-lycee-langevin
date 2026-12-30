@@ -65,6 +65,6 @@ demo:[['a','go'],['f',(S)=>{S.go=false}],['a','p'],['a','p'],['a','p'],['a','go'
 window.CHAP={num:3,level:'seconde',chip:'3',theme:'mouvement',themeName:'Seconde · Mouvement et interactions',title:'Décrire un mouvement',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Étudie des chronophotographies.',items:[{t:'Chronophotographie',d:'Positions et vecteurs vitesse.',href:'../labs/chronophotographie.html'}]}]};
 }

@@ -11,5 +11,5 @@ const NEW=[
  SF('Enthalpie de réaction','<p>À pression constante, le transfert thermique d’une transformation est sa variation d’<b>enthalpie</b> ΔH. Δ<sub>r</sub>H < 0 : réaction exothermique ; Δ<sub>r</sub>H > 0 : endothermique.</p>',['Q_{p} = ΔH = ξ × Δ_{r}H','Δ_{r}H en kJ/mol']),
  {title:'Énergies de liaison et loi de Hess',dur:14,html:'<p>On estime Δ<sub>r</sub>H en passant par les atomes séparés : on rompt toutes les liaisons des réactifs, puis on forme celles des produits.</p><p class="f">Δ_{r}H ≈ ΣE_{rompues} − ΣE_{formées}</p>',frame:hess},
  SF('Pouvoir calorifique','<p>Le <b>pouvoir calorifique</b> d’un combustible est l’énergie libérée par la combustion complète d’un kilogramme (ou d’un litre) de combustible.</p>',[{p:['PC = ',{f:['|Δ_{r}H|','M']}],n:'en kJ/kg'},'méthane : 50 MJ/kg ; éthanol : 30 MJ/kg'])];
-window.CHAP=ST2({n:8,f:'pcm',th:'energie',t:'Énergie chimique',cours:[...CRS(A),...NEW],tabs:[...A.tabs.filter(t=>t.id!=='cours'&&t.id!=='labo'),TB(B,'calo',{label:'Calorimétrie'})]});
+window.CHAP=ST2({n:8,f:'pcm',th:'energie',t:'Énergie chimique',cours:[...CRS(A),...NEW],tabs:[...A.tabs.filter(t=>t.id!=='cours'&&t.id!=='labo'),TB(B,'calo',{label:'Calorimétrie 🖐'})]});
 }

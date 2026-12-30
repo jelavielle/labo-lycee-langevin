@@ -80,5 +80,5 @@ demo:[...Array(9).fill(0).flatMap(()=>[['a','go'],['f',(S,M,B)=>{for(let i=0;i<3
 window.CHAP={num:1,level:'stl1',fam:'pcm',drill:'stl1-pcm1',chip:'1',theme:'matiere',themeName:'Première STL · Physique-chimie et mathématiques',title:'Mesure et incertitudes',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

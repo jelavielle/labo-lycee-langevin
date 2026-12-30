@@ -681,7 +681,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -807,7 +807,7 @@ const MES=[
  {title:'Écrire un résultat',dur:10,html:`<p>Un résultat s’écrit avec une unité et un nombre raisonnable de chiffres significatifs : autant que la donnée la moins précise.</p><p>On le compare à une valeur de référence avec l’<b>écart relatif</b>.</p>`,frame:D([{p:['g_{mesuré} = 9,82 N/kg ; g_{réf} = 9,81 N/kg']},{p:['écart relatif = ',{f:['|9,82 − 9,81|','9,81']}]},{p:[box('= 0,1 %',A)],n:'très faible : mesure en accord'}],{fs:22,x:40})}];
 
 /* exercices */
-const EXO={id:'exercice',label:'Exercices',type:'exo',kick:'Entraînement',vars:()=>({m:rnd(5,40,0),V:pick([10,20,25,40,50]),V2:pick([15,30,60,80]),kmh:pick([36,54,72,90,108]),mL:pick([25,50,125,250,750]),T:pick([2,2.5,4,5,8]),R:pick([47,100,220]),U:rnd(1,12,1),i1:pick([20,30,40,50]),pref:pick([['5,0 km','m',5000],['250 mg','g',.25],['40 ms','s',.04],['3,2 µm','m',3.2e-6]])}),stages:[
+const EXO={id:'exercice',label:'Exercices 🎲',type:'exo',kick:'Entraînement',vars:()=>({m:rnd(5,40,0),V:pick([10,20,25,40,50]),V2:pick([15,30,60,80]),kmh:pick([36,54,72,90,108]),mL:pick([25,50,125,250,750]),T:pick([2,2.5,4,5,8]),R:pick([47,100,220]),U:rnd(1,12,1),i1:pick([20,30,40,50]),pref:pick([['5,0 km','m',5000],['250 mg','g',.25],['40 ms','s',.04],['3,2 µm','m',3.2e-6]])}),stages:[
  {title:'Produit en croix',kind:'num',html:v=>`<p>${v.V} mL d’un liquide ont une masse de ${v.m} g.</p>`,q:v=>`Masse de ${v.V2} mL du même liquide ?`,u:'g',a:v=>v.m*v.V2/v.V,tol:.02,hints:['m est proportionnelle à V.','m = '+'(masse connue × nouveau volume) ÷ volume connu.'],frame:gCroix},
  {title:'Convertir une vitesse',kind:'num',html:v=>`<p>v = ${v.kmh} km/h.</p>`,q:'Convertis en m/s.',u:'m/s',a:v=>v.kmh/3.6,tol:.01,hints:['÷ 3,6.'],frame:CONV[2].frame},
  {title:'Convertir un volume',kind:'num',html:v=>`<p>V = ${v.mL} mL.</p>`,q:'En litres ?',u:'L',a:v=>v.mL/1000,tol:.01,hints:['1 L = 1 000 mL.'],frame:CONV[1].frame},

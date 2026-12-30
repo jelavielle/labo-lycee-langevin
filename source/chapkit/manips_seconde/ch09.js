@@ -30,7 +30,7 @@ act(a,S,M,E){if(a[0]==='e'){S.E=Math.max(2,Math.min(80,Math.round((S.E+parseFloa
 hint(S,M){if(!S.ans.f)return S.obj==='loin'?'Déplace l’écran jusqu’à ce que le paysage soit net.':'Clique sur « Viser le paysage ».';return 'Image de même taille : essaie OA = 2 × f′, puis cherche l’image nette.'},
 bilan(S,M,E){return{items:[[!!S.ans.f,'Distance focale mesurée','f′ = '+fr(M.f,1)+' cm'],[!!S.ans.g,'Image de même taille obtenue','γ = −1, objet à 2f′']],html:'<p class="small">Une image réelle est toujours renversée : le grandissement est négatif.</p>'}},
 demo:[['f',(S,M)=>{S.E=M.f}],['i','f',(S,M)=>fr(M.f,1)],['a','vf'],['a','obj'],['f',(S,M)=>{S.OA=-2*M.f;S.E=2*M.f}],['i','g',()=>'-1'],['a','vg']]};
-const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique',type:'manip',def:DEFL});
+const pi=C.tabs.findIndex(t=>t.id==='paillasse');C.tabs.splice(pi+1,0,{id:'banc',label:'Banc d’optique 🖐',type:'manip',def:DEFL});
 }
 {/* Seconde ch09 : spectres d’étoiles (TP 20 du professeur) */
 //@include tpkit.js

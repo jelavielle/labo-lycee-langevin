@@ -60,7 +60,7 @@ demo:[['a','P200'],['i','lo',(S,M)=>fr(M.c-.6,1)],['i','hi',(S,M)=>fr(M.c+.6,1)]
 window.CHAP={num:11,level:'stl1',fam:'spcl',drill:'stl1-spcl11',chip:'11',theme:'energie',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'Régulation tout ou rien',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : identifier les éléments d’une boucle de régulation */
 //@include tpkit.js

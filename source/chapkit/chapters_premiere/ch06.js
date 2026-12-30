@@ -99,5 +99,5 @@ demo:[['f',(S,M)=>{S.OA=-40;S.E=Math.round(1/(1/M.f-1/40)*2)/2}],['f',(S,M)=>{S.
 window.CHAP={num:6,level:'premiere',chip:'6',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Lentilles minces',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

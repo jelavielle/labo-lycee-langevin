@@ -53,5 +53,5 @@ window.CHAP={num:7,level:'bts',drill:'bts-c07',chip:'7',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'q',label:'Le facteur de qualité',type:'slides',kick:'Animation',slides:[1,3,8].map(Q=>({title:'Passe-bande, Q = '+Q,dur:7,html:'<p>Plus Q est grand, plus la bande passante est étroite.</p>',frame:p=>bande(p,Q)})).concat([{title:'Résonance d’un passe-bas d’ordre 2',dur:9,html:'<p>Courbes pour plusieurs valeurs de Q.</p>',frame:reso}])},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler : passe-bande RLC',type:'manip',def:DEF2}]};
+ {id:'paillasse',label:'Manipuler : passe-bande RLC 🖐',type:'manip',def:DEF2}]};
 }

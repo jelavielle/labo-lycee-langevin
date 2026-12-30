@@ -52,7 +52,7 @@ const EXO={kick:'Exercice',vars:()=>({i1:PICK([20,30,40,50,60]),n2:PICK([1.33,1.
  {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Appliquer la loi de Snell-Descartes.</li><li>Construire l’image d’un objet par une lentille convergente.</li><li>Relier lentille et œil.</li></ul></div><p>Dans <b>Manipuler</b>, mesure l’indice d’un demi-cylindre de plexiglas.</p>`,frame:prisme}]};
 
 /* paillasse : indice d’un demi-cylindre */
-const DEF={views:[{id:'graph',t:()=>'sin i₁ = f(sin i₂)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.8],[0,1],[{pts:S.pts.map(q=>[Math.sin(rad(q[1])),Math.sin(rad(q[0]))]),dots:1,c:'#e0302a'}],'sin i₂','sin i₁',{tx:[0,.2,.4,.6,.8],ty:[0,.2,.4,.6,.8,1]}).svg}],
+const DEF={views:[{id:'graph',t:()=>'📈 sin i₁ = f(sin i₂)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.8],[0,1],[{pts:S.pts.map(q=>[Math.sin(rad(q[1])),Math.sin(rad(q[0]))]),dots:1,c:'#e0302a'}],'sin i₂','sin i₁',{tx:[0,.2,.4,.6,.8],ty:[0,.2,.4,.6,.8,1]}).svg}],
 title:'Mesurer l’indice de réfraction du plexiglas',kick:'Paillasse virtuelle : rapporteur et demi-cylindre',
 mission(){return{n:PICK([1.45,1.49,1.52])}},
 init(){return{i1:20,pts:[],ans:{}}},
@@ -75,5 +75,5 @@ demo:[['a','note'],['a','p10'],['a','note'],['a','p10'],['a','note'],['i','n',(S
 window.CHAP={num:9,level:'seconde',chip:'9',theme:'ondes',themeName:'Seconde · Ondes et signaux',title:'Optique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

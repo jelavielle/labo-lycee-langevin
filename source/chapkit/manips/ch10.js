@@ -1,7 +1,7 @@
 {/* Paillasse ch10 : pKi du bleu de bromothymol (pH-mètre + spectrophotomètre) */
 const {t:T,tube,pissette,spectro,meter,electrode}=G;const PKI=7.1,N=6,TX=i=>40+i*46;
 const colAt=(ph,d)=>{if(!d)return'rgba(230,235,240,.5)';const f=1/(1+10**(PKI-ph));const r=Math.round(230*(1-f)+40*f),g=Math.round(200*(1-f)+110*f),b=Math.round(40*(1-f)+200*f);return`rgba(${r},${g},${b},.7)`};
-const DEF={views:[{id:'graph',t:S=>{const n=Object.keys(S.A).filter(k=>S.phm[k]!=null).length;return 'A = f(pH)'+(n?' ('+n+')':'')},empty:'Mesure le pH et l’absorbance de plusieurs tubes pour tracer A = f(pH).',draw:S=>{const pts=Object.keys(S.A).filter(k=>S.phm[k]!=null).map(k=>[S.phm[k],S.A[k]]);return pts.length?G.plot(80,40,470,310,[5,9],[0,1],[{pts,dots:1}],'pH','A',{tx:[5,5.5,6,6.5,7,7.5,8,8.5,9],ty:[0,.2,.4,.6,.8,1]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Déterminer le pK_i du BBT',kick:'Paillasse virtuelle : indicateur coloré',
+const DEF={views:[{id:'graph',t:S=>{const n=Object.keys(S.A).filter(k=>S.phm[k]!=null).length;return '📈 A = f(pH)'+(n?' ('+n+')':'')},empty:'Mesure le pH et l’absorbance de plusieurs tubes pour tracer A = f(pH).',draw:S=>{const pts=Object.keys(S.A).filter(k=>S.phm[k]!=null).map(k=>[S.phm[k],S.A[k]]);return pts.length?G.plot(80,40,470,310,[5,9],[0,1],[{pts,dots:1}],'pH','A',{tx:[5,5.5,6,6.5,7,7.5,8,8.5,9],ty:[0,.2,.4,.6,.8,1]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Déterminer le pK_i du BBT',kick:'Paillasse virtuelle : indicateur coloré',
 mission(){const ph=[];for(let i=0;i<N;i++)ph.push(+(5.6+i*.6+(Math.random()-.5)*.3).toFixed(2));return{ph,Am:.85+Math.random()*.1}},
 init(){return{dr:Array(N).fill(0),e:'sup',eRinsed:true,last:null,phm:{},cuve:{c:null,w:false,inn:false},A:{},ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> les ${N} tubes contiennent des solutions tampons de pH différents. Ajoute <b>5 gouttes de BBT</b> dans chaque tube, mesure le <b>pH</b> et l’<b>absorbance à 620 nm</b> (forme basique bleue), puis détermine <b>pK<sub>i</sub></b>.</p>`,
@@ -39,5 +39,5 @@ bilan(S,M,E){return{items:[[S.dr.every(d=>d===5),'Même quantité d’indicateur
   html:'<p class="small">La zone de virage du BBT s’étend environ de pK_i − 1 à pK_i + 1 : du jaune (forme acide) au bleu (forme basique).</p>'}},
 demo:[...Array.from({length:N},(_,i)=>[['c','cg'],['c','t'+i]]).flat(),...Array.from({length:N},(_,i)=>[['c','elec'],['c','t'+i],['a','nph'],['c','elec'],['c','pis'],['c','elec']]).flat(),
   ...Array.from({length:N},(_,i)=>[['c','t'+i],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','na'],['c','cuve'],['f',S=>{S.hand=null}],['c','pis'],['c','cuve']]).flat(),['i','pk','7,1'],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

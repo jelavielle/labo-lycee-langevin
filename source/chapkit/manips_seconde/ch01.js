@@ -22,7 +22,7 @@ demo:[0,1,2].map(i=>[['a','c'+i],['f',(S,M,B)=>B.act('t_'+['feu','buche','chaux'
 /* TP2.1 : solidification du cyclohexane */
 const CYC=(pur,t)=>{if(pur){if(t<150)return 6.5+13.5*Math.exp(-t/55);if(t<570)return 6.5;return 6.5-8*(1-Math.exp(-(t-570)/200))}return 5.0+15*Math.exp(-t/60)-1.6*(t/600)*(t>120?1:t/120)};
 ADD('solidif','Solidification du cyclohexane',{title:'Tracer une courbe de solidification',kick:'Paillasse virtuelle : bain de glace et thermomètre',
-views:[{id:'graph',t:()=>'θ = f(t)',empty:'Note au moins 3 relevés.',draw:(S)=>S.pts.length<3?'':plot(80,40,470,300,[0,900],[-4,22],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'t (s)','θ (°C)',{tx:[0,150,300,450,600,750,900],ty:[-4,0,4,8,12,16,20]}).svg}],
+views:[{id:'graph',t:()=>'📈 θ = f(t)',empty:'Note au moins 3 relevés.',draw:(S)=>S.pts.length<3?'':plot(80,40,470,300,[0,900],[-4,22],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'t (s)','θ (°C)',{tx:[0,150,300,450,600,750,900],ty:[-4,0,4,8,12,16,20]}).svg}],
 mission(){return{pur:Math.random()<.6}},init(){return{t:0,pts:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> un tube contient du cyclohexane, peut-être mélangé à une autre espèce. Plonge-le dans un bain eau-glace et relève sa température toutes les 30 s pendant au moins 12 min.</p><p>Trace la courbe θ = f(t) puis réponds : l’échantillon est-il un <b>corps pur</b> ? Si oui, donne sa température de solidification.</p><p class="small">Donnée : le cyclohexane pur se solidifie à 6,5 °C.</p>`,
 objs(){return[]},

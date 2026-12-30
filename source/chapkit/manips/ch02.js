@@ -5,7 +5,7 @@ const CI=[1,2,3,4,5];/* ×10⁻⁵ mol/L */
 const A=(S,M,c)=>c*M.k*Math.exp(-(((S.lam-M.sp.l)/42)**2));
 const col=(M,c)=>`rgba(${M.sp.c.join(',')},${Math.min(.85,.08+c/5*.6).toFixed(3)})`;
 const TX=i=>40+i*44;
-const DEF={views:[{id:'graph',t:S=>'Droite d’étalonnage ('+Object.keys(S.meas).filter(k=>k!=='X').length+')',draw:S=>DEF.calib(S),empty:'Mesure d’abord l’absorbance des solutions étalons.'}],title:'Doser une solution par étalonnage',kick:'Paillasse virtuelle : spectrophotométrie',
+const DEF={views:[{id:'graph',t:S=>'📈 Droite d’étalonnage ('+Object.keys(S.meas).filter(k=>k!=='X').length+')',draw:S=>DEF.calib(S),empty:'Mesure d’abord l’absorbance des solutions étalons.'}],title:'Doser une solution par étalonnage',kick:'Paillasse virtuelle : spectrophotométrie',
 mission(){const sp=PICK(SP);return{sp,k:.2+Math.random()*.03,cx:Math.round((1.4+Math.random()*3.2)*100)/100}},
 init(M){return{lam:500,blank:null,cuve:{c:null,w:false,inn:false},meas:{},lamUsed:[],trace:false,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> la solution S contient du <b>${M.sp.n}</b> à une concentration inconnue C<sub>S</sub>. Avec les 5 solutions étalons (1,0 à 5,0 ×10⁻⁵ mol/L), trace la droite d’étalonnage A = f(C) et détermine C<sub>S</sub>.</p>`,
@@ -59,5 +59,5 @@ bilan(S,M,E){const n=Object.keys(S.meas).filter(k=>k!=='X').length,lamOk=S.lamUs
 demo:[['f',(S,M)=>{S.lam=M.sp.l}],['c','pis'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','blank'],['a','out'],['c','cuve'],['c','pou'],
   ...[0,1,2,3,4].flatMap(i=>[['c','t'+i],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','meas'],['a','out'],['c','cuve'],['c','pou']]),
   ['c','tX'],['c','cuve'],['c','pap'],['c','cuve'],['c','cuve'],['c','spec'],['a','meas'],['i','cs',(S,M)=>(S.meas.X/S.slope).toFixed(2).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

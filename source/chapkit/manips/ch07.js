@@ -38,5 +38,5 @@ bilan(S,M,E){const Dm=S.marks.length?S.marks.reduce((a,b)=>a+b,0)/S.marks.length
 demo:[['f',(S,M,B)=>{B.act('c'+M.cr);while(S.al<45)B.act('a+')}],['f',(S,M,B)=>{const D=M.v[M.cr-1]**2/g;S.hand='carbone';S.mode='carb';B.svgClick(X(D),371)}],['a','tir'],['a','tir'],['a','tir'],['c','ruban'],['c','m0'],
   ['i','D',(S)=>(S.marks.reduce((a,b)=>a+b,0)/S.marks.length).toFixed(2).replace('.',',')],['i','v',(S)=>Math.sqrt((S.marks.reduce((a,b)=>a+b,0)/S.marks.length)*g/Math.sin(2*S.alUsed*Math.PI/180)).toFixed(2).replace('.',',')],['a','check']]};
 function E_t(S){return S.anim&&S.anim.k==='fly'?S.anim.t/S.anim.d:1}
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

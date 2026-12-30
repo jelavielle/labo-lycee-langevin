@@ -499,7 +499,7 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
 <div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,7 +578,7 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
   q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
@@ -606,7 +606,7 @@ function tick(dt){if(!S)return;let ch=false;
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
 <div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>/* STL : réutiliser des onglets et des diapos des chapitres de spé */
 window.STL={
@@ -1394,7 +1394,7 @@ const {t:T}=G;
 const SRC={a:{n:'α',iso:'américium 241',att:{pap:0,al:0,pb:0},range:4},b:{n:'β⁻',iso:'strontium 90',att:{pap:.92,al:.03,pb:0},range:99},g:{n:'γ',iso:'cobalt 60',att:{pap:1,al:.93,pb:.32},range:99}};
 const SCR={pap:{n:'feuille de papier',c:'#f4f1e6'},al:{n:'plaque d’aluminium (3 mm)',c:'#c9ced6'},pb:{n:'plaque de plomb (2 cm)',c:'#6d7480'}};
 const poisson=m=>Math.max(0,Math.round(m+Math.sqrt(m)*((Math.random()+Math.random()+Math.random()+Math.random()-2)*1.22)));
-const DEF={views:[{id:'tab',t:S=>'Mesures'+(S.tab.length?' ('+S.tab.length+')':''),empty:'Lance un comptage de 60 s pour remplir le tableau.',draw:S=>{if(!S.tab.length)return '';let s=`<rect x="60" y="30" width="480" height="${44+S.tab.length*34}" rx="12" style="fill:var(--card);stroke:var(--line)"/>`+T(80,60,'Mesure',{a:'start',s:15,b:1})+T(520,60,'N en 60 s',{a:'end',s:15,b:1});S.tab.forEach((r,i)=>{s+=`<line x1="74" x2="526" y1="${70+i*34}" y2="${70+i*34}" style="stroke:var(--line)"/>`+T(80,94+i*34,r[0],{a:'start',s:15})+T(520,94+i*34,String(r[1]),{a:'end',s:15,b:1})});return s}}],title:'Identifier un rayonnement',kick:'Paillasse virtuelle : compteur Geiger',
+const DEF={views:[{id:'tab',t:S=>'📋 Mesures'+(S.tab.length?' ('+S.tab.length+')':''),empty:'Lance un comptage de 60 s pour remplir le tableau.',draw:S=>{if(!S.tab.length)return '';let s=`<rect x="60" y="30" width="480" height="${44+S.tab.length*34}" rx="12" style="fill:var(--card);stroke:var(--line)"/>`+T(80,60,'Mesure',{a:'start',s:15,b:1})+T(520,60,'N en 60 s',{a:'end',s:15,b:1});S.tab.forEach((r,i)=>{s+=`<line x1="74" x2="526" y1="${70+i*34}" y2="${70+i*34}" style="stroke:var(--line)"/>`+T(80,94+i*34,r[0],{a:'start',s:15})+T(520,94+i*34,String(r[1]),{a:'end',s:15,b:1})});return s}}],title:'Identifier un rayonnement',kick:'Paillasse virtuelle : compteur Geiger',
 mission(){const k=PICK(['a','b','g']);return{k,R0:Math.round(40+Math.random()*40),bg:.3+Math.random()*.4}},
 init(){return{src:'chat',held:false,d:2,scr:null,N:null,run:0,tab:[],ans:{}}},
 missionHTML:M=>`<p><b>Mission :</b> une source radioactive inconnue est rangée dans le château de plomb. Mesure le bruit de fond, puis le comptage de la source avec et sans écrans pour <b>identifier le rayonnement émis</b> (α, β⁻ ou γ) et déterminer le <b>taux de comptage net</b> à 2 cm.</p>`,
@@ -1442,12 +1442,12 @@ bilan(S,M,E){const ref=S.N2!=null&&S.bgN!=null?(S.N2-S.bgN)/60:null;
   return{items:[[S.bgN!=null,'Bruit de fond mesuré'],[!E.has('main'),'Source manipulée uniquement avec la pince'],[S.N2!=null,'Comptage à 2 cm sans écran'],[S.scrs&&Object.keys(S.scrs).length>=3,'Effet des trois écrans testé'],[S.ans.t===M.k,'Rayonnement identifié','source : '+SRC[M.k].iso+' ('+SRC[M.k].n+')'],[ref!=null&&S.ans.n!=null&&Math.abs(S.ans.n-ref)<=Math.max(.05*ref,.3),'Taux de comptage net',ref!=null?'n ≈ '+E.fr(ref,1)+' coups/s':''],[S.src==='chat'&&!S.held,'Source rangée dans le château en fin de séance']],
     html:'<p class="small">Le comptage est aléatoire : deux mesures identiques ne donnent jamais exactement le même nombre.</p>'}},
 demo:[['a','count'],['c','pin'],['c','src'],['c','sup'],['a','count'],['c','pap'],['c','sup'],['a','count'],['c','slot'],['c','al'],['c','sup'],['a','count'],['c','slot'],['c','pb'],['c','sup'],['a','count'],['c','slot'],['f',(S,M,B)=>B.act('t'+M.k)],['i','n',(S)=>String(((S.N2-S.bgN)/60).toFixed(2)).replace('.',',')],['a','check'],['c','pin'],['c','src'],['c','chat']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
 {/* Terminale ch04 : TP 5 du professeur, décroissance de la mousse de bière (modèle de la décroissance radioactive) */
 /* outils communs des paillasses ajoutées (TP du professeur) */
 const {t:T}=G;const fr=(x,d)=>Number(x).toFixed(d).replace('.',',').replace('-','−');const plot=G.plot;
-const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+'',type:'manip',def})};
+const ADD=(id,label,def)=>{const C=window.CHAP;let i=-1;C.tabs.forEach((t,k)=>{if(t.type==='manip'||t.type==='bench'||t.id==='paillasse')i=k});if(i<0)i=C.tabs.findIndex(t=>t.id==='exercice');C.tabs.splice(i+1,0,{id,label:label+' 🖐',type:'manip',def})};
 const TUBE=(x,y,h,fill,lv=.6,lab='')=>`<path d="M${x-14} ${y} L${x-14} ${y+h-14} A14 14 0 0 0 ${x+14} ${y+h-14} L${x+14} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<path d="M${x-12} ${y+h-(h-14)*lv} L${x-12} ${y+h-14} A12 12 0 0 0 ${x+12} ${y+h-14} L${x+12} ${y+h-(h-14)*lv} Z" style="fill:${fill};opacity:.9"/>`:'')+(lab?T(x,y+h+20,lab,{s:13,b:1}):'');
 const BECH=(x,y,w,h,fill,lv=.5,lab='')=>`<path d="M${x} ${y} L${x} ${y+h} L${x+w} ${y+h} L${x+w} ${y}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`+(lv>0?`<rect x="${x+2}" y="${y+h-h*lv}" width="${w-4}" height="${h*lv-2}" style="fill:${fill};opacity:.85"/>`:'')+(lab?T(x+w/2,y+h+20,lab,{s:13,b:1}):'');
 const THERMO=(x,y,h,v,a,b)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return `<rect x="${x-5}" y="${y}" width="10" height="${h}" rx="5" style="fill:var(--card);stroke:var(--ink)"/><circle cx="${x}" cy="${y+h+8}" r="10" style="fill:#d33"/><rect x="${x-2}" y="${y+h-h*f}" width="4" height="${h*f}" style="fill:#d33"/>`+T(x+16,y+14,fr(v,1)+' °C',{s:14,b:1,a:'start'})};
@@ -1456,7 +1456,7 @@ const LOG=(L,x=470,y=60,n=8)=>L.length?T(x,y,'relevés',{s:13,b:1})+L.slice(-n).
 const SHUF=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 ADD('mousse','Décroissance de la mousse de bière',{title:'Modéliser la décroissance de la mousse de bière',kick:'Paillasse virtuelle : éprouvette et chronomètre',
-views:[{id:'graph',t:()=>'ln h = f(t)',empty:'Note au moins 4 mesures.',draw:S=>S.pts.length<4?'':plot(80,40,440,290,[0,300],[0,2.5],[{pts:S.pts.map(p=>[p[0],Math.log(p[1])]),dots:1,c:'var(--matiere)'}],'t (s)','ln(h / 1 cm)',{tx:[0,60,120,180,240,300],ty:[0,.5,1,1.5,2,2.5]}).svg}],
+views:[{id:'graph',t:()=>'📈 ln h = f(t)',empty:'Note au moins 4 mesures.',draw:S=>S.pts.length<4?'':plot(80,40,440,290,[0,300],[0,2.5],[{pts:S.pts.map(p=>[p[0],Math.log(p[1])]),dots:1,c:'var(--matiere)'}],'t (s)','ln(h / 1 cm)',{tx:[0,60,120,180,240,300],ty:[0,.5,1,1.5,2,2.5]}).svg}],
 mission(){return{h0:PICK([8,10,12]),tau:PICK([90,110,130])}},init(){return{t:0,pts:[],ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> la hauteur h de mousse dans une éprouvette diminue au cours du temps. Relève h toutes les 30 s, trace ln h = f(t) et vérifie que la décroissance est exponentielle comme celle des noyaux radioactifs. Déduis-en le « temps de demi-vie » t<sub>1/2</sub> de la mousse.</p>`,
 objs(){return[]},

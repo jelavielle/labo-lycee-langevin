@@ -29,5 +29,5 @@ act(a,S,M,E){if(a[0]==='a'){S.a=+a.slice(1);return true}if(a[0]==='b'){S.b=+a.sl
 hint(S,M){return 'Le produit des concentrations après mélange est maximal quand V₁ = V₂.'},
 bilan(S,M){return{items:[[!!S.ans.ok,'Objectif atteint','Q comparé à K_s']],html:'<p class="small">C’est le test des ions chlorure au nitrate d’argent : un précipité blanc qui noircit à la lumière.</p>'}},
 demo:[['f',(S,M,B)=>{for(let i=0;i<VS.length;i++)for(let j=0;j<VS.length;j++){const Q=(M.ca*VS[i]/(VS[i]+VS[j]))*(M.cb*VS[j]/(VS[i]+VS[j]));if((Q>=1.8e-10)===!!M.want){B.act('a'+i);B.act('b'+j);B.input('q',Q.toExponential(4).replace('.',','));B.act('ok');return}}}]]};
-window.CHAP=ST2({n:2,f:'spcl',th:'matiere',t:'Solubilité et précipitation',cours:SL,tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},{id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]});
+window.CHAP=ST2({n:2,f:'spcl',th:'matiere',t:'Solubilité et précipitation',cours:SL,tabs:[{id:'exercice',label:'Exercice guidé',type:'exo',...EXO},{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]});
 }

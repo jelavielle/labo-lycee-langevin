@@ -57,6 +57,6 @@ window.CHAP={num:4,level:'bts',drill:'bts-c04',chip:'4',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {...STL.tab(G2,'fourier'),slides:STL.sl(G2,'fourier').map(s=>({...s,frame:(g=>p=>f1(g(p)))(s.frame)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(G2,'paillasse',{label:'Manipuler : synthèse de Fourier'}),
- {id:'filtrer',label:'Manipuler : filtrer un spectre',type:'manip',def:DEF2}]};
+ STL.tab(G2,'paillasse',{label:'Manipuler : synthèse de Fourier 🖐'}),
+ {id:'filtrer',label:'Manipuler : filtrer un spectre 🖐',type:'manip',def:DEF2}]};
 }

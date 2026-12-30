@@ -2,7 +2,7 @@
 //@include tpkit.js
 /* TP14 : stœchiométrie (vinaigre + hydrogénocarbonate de sodium) */
 ADD('stoechio','Stœchiométrie',{title:'Trouver le réactif limitant',kick:'Paillasse virtuelle : balance et dégagement de CO₂',
-views:[{id:'graph',t:()=>'m(CO₂) = f(m(NaHCO₃))',empty:'Fais au moins 3 essais.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,4],[0,1.6],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'m NaHCO₃ (g)','m CO₂ (g)',{tx:[0,1,2,3,4],ty:[0,.4,.8,1.2,1.6]}).svg}],
+views:[{id:'graph',t:()=>'📈 m(CO₂) = f(m(NaHCO₃))',empty:'Fais au moins 3 essais.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,4],[0,1.6],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'m NaHCO₃ (g)','m CO₂ (g)',{tx:[0,1,2,3,4],ty:[0,.4,.8,1.2,1.6]}).svg}],
 mission(){return{na:PICK([.020,.025,.030])}},init(){return{pts:[],m:.5,ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> dans 20,0 mL de vinaigre, on ajoute une masse m d’hydrogénocarbonate de sodium NaHCO₃ (M = 84,0 g/mol). Le CO₂ (M = 44,0 g/mol) s’échappe : la perte de masse donne m(CO₂).</p><p>Fais plusieurs essais avec des masses croissantes. À partir de quelle masse l’acide devient-il le réactif limitant ? Déduis-en la quantité d’acide éthanoïque n(acide) dans 20,0 mL de vinaigre.</p><p class="small">CH₃COOH + HCO₃⁻ → CH₃COO⁻ + CO₂ + H₂O</p>`,
 objs(){return[]},

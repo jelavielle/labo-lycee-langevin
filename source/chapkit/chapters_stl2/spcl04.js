@@ -21,7 +21,7 @@ window.CHAP=ST2({n:4,f:'spcl',th:'matiere',t:'Mécanismes réactionnels et stér
 {/* paillasse ajoutée : loi de Biot au polarimètre de Laurent */
 //@include tpkit.js
 ADD('biot','Polarimètre et loi de Biot',{title:'Vérifier la loi de Biot et doser du saccharose',kick:'Paillasse virtuelle : polarimètre de Laurent',
-views:[{id:'graph',t:()=>'α = f(c)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,250],[0,35],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'c (g/L)','α (°)',{tx:[0,50,100,150,200,250],ty:[0,5,10,15,20,25,30,35]}).svg}],
+views:[{id:'graph',t:()=>'📈 α = f(c)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[0,250],[0,35],[{pts:S.pts,dots:1,c:'var(--matiere)'}],'c (g/L)','α (°)',{tx:[0,50,100,150,200,250],ty:[0,5,10,15,20,25,30,35]}).svg}],
 mission(){return{cx:PICK([65,90,135,170])}},init(){return{c:50,rot:0,pts:[],ans:null,x:false}},
 missionHTML:()=>`<p><b>Mission :</b> le saccharose est une espèce chirale : sa solution fait tourner le plan de polarisation de la lumière d’un angle α = [α] × ℓ × c (ℓ = 2,00 dm). Pour chaque solution étalon, tourne l’analyseur jusqu’à l’égalité d’éclairement des deux plages, relève α, puis dose la solution inconnue.</p><p class="small">[α] = 66,5 °·dm⁻¹·g⁻¹·mL ; c en g/mL dans la formule.</p>`,
 objs(){return[]},

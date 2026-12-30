@@ -53,5 +53,5 @@ window.CHAP={num:12,level:'bts',drill:'bts-sig05',chip:'12',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'ali',label:'Les montages à ALI',type:'slides',kick:'Animation',slides:[{title:'Non inverseur',dur:7,html:'<p>Gain positif, au moins égal à 1.</p>',frame:p=>ali(p)},{title:'Inverseur',dur:7,html:'<p>Gain négatif ; impédance d’entrée R₁.</p>',frame:p=>ali(p,1)},{title:'Suiveur',dur:7,html:'<p>Gain 1, adaptateur d’impédance.</p>',frame:suiveur}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

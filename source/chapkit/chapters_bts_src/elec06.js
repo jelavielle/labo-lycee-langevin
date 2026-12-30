@@ -58,5 +58,5 @@ window.CHAP={num:6,level:'bts',drill:'bts-elec06',chip:'6',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'vitesse',label:'MLI et vitesse',type:'slides',kick:'Animation',slides:[{title:'α = 25 %',dur:7,html:'<p>Valeur moyenne faible : le moteur tourne lentement.</p>',frame:p=>mli(p,.25)+''},{title:'Le moteur à 25 %',dur:6,html:'<p>Vitesse proportionnelle à ⟨u⟩.</p>',frame:p=>moteur(p,.25)},{title:'α = 80 %',dur:7,html:'<p>Valeur moyenne élevée.</p>',frame:p=>mli(p,.8)},{title:'Le moteur à 80 %',dur:6,html:'<p>Le moteur tourne plus de trois fois plus vite.</p>',frame:p=>moteur(p,.8)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

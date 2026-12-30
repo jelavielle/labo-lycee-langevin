@@ -32,5 +32,5 @@ hint(S,M){const p=this.pair(S);if(!p)return 'Il faut G = f′₁ / f′₂ = '+M
 bilan(S,M,E){const p=this.pair(S);return{items:[[p&&p.o.f===M.f1&&p.k.f===M.f2,'Lentilles adaptées au grossissement demandé','objectif '+M.f1+' cm, oculaire '+M.f2+' cm'],[p&&p.o.f>p.k.f&&!E.has('inverse'),'Objectif du côté de l’objet'],[p&&Math.abs(p.d-(p.o.f+p.k.f))<.6&&S.obs,'Lunette afocale (image nette à l’infini)',p?'distance : '+E.fr(p.d,1)+' cm':''],[S.ans!=null&&p&&Math.abs(S.ans-p.o.f/p.k.f)/(p.o.f/p.k.f)<.03,'Grossissement','G = '+M.G]],
   html:'<p class="small">Afocale : F′₁ = F₂. Un objet à l’infini donne une image à l’infini, observée sans fatigue.</p>'}},
 demo:[['f',(S,M,B)=>{S.hand='l'+M.f1;S.mode='place';B.svgClick(XR(10),270);S.hand='l'+M.f2;S.mode='place';B.svgClick(XR(10+M.f1+M.f2-3),270)}],['f',(S,M,B)=>{for(let k=0;k<6;k++)B.act('m.5')}],['a','obs'],['i','g',(S,M)=>String(M.G).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

@@ -72,7 +72,7 @@ window.CHAP={num:5,level:'bts',drill:'bts-c05',chip:'5',theme:'energie',themeNam
  {id:'bruit',label:'Bruit blanc, bruit rose',type:'slides',kick:'Animation',slides:[{title:'Bruit blanc',dur:8,html:'<p>Même puissance de bruit dans chaque hertz de bande.</p>',frame:p=>dsp(p,0)},{title:'Bruit rose',dur:8,html:'<p>Plus de bruit aux basses fréquences.</p>',frame:p=>dsp(p,1)},{title:'Signal bruité',dur:8,html:'<p>Le bruit se superpose au signal utile.</p>',frame:bruit}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
  STL.tab(E7,'trms',{label:'Pourquoi TRMS ?'}),
- {id:'paillasse',label:'Manipuler : analyseur de spectre',type:'manip',def:DEF2}]};
+ {id:'paillasse',label:'Manipuler : analyseur de spectre 🖐',type:'manip',def:DEF2}]};
 }
 {/* paillasse ajoutée : rapport signal sur bruit et atténuation */
 //@include tpkit.js

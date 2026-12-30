@@ -55,5 +55,5 @@ window.CHAP={num:15,level:'bts',drill:'bts-sig08',chip:'15',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'gain',label:'Influence du gain',type:'slides',kick:'Animation',slides:[1,4,9,13].map(K=>({title:'K = '+K,dur:7,html:`<p>Réponse à un échelon de consigne, gain K = ${K}.</p>`,frame:p=>rep(p,[K],1)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

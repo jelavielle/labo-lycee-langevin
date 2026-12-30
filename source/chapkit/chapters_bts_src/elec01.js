@@ -83,5 +83,5 @@ window.CHAP={num:1,level:'bts',drill:'bts-elec01',chip:'1',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'courant',label:'Voir le courant',type:'slides',kick:'Animation',slides:[{title:'Un courant faible',dur:8,html:'<p>Les charges avancent lentement : l’intensité est faible.</p>',frame:p=>flux(p,.5)},{title:'Un courant trois fois plus fort',dur:8,html:'<p>Trois fois plus de charges traversent une section chaque seconde : I triple.</p>',frame:p=>flux(p,1.5)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

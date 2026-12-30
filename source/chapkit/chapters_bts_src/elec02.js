@@ -55,5 +55,5 @@ window.CHAP={num:2,level:'bts',drill:'bts-elec02',chip:'2',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'alim',label:'Limiter le courant',type:'slides',kick:'Animation',slides:[{title:'Limite à 1 A',dur:7,html:'<p>La charge de 8 Ω demande 0,625 A : la limite n’est pas atteinte (CV).</p>',frame:p=>alim(p,1)},{title:'Limite à 0,2 A',dur:7,html:'<p>La limite est atteinte : l’alimentation passe en CC et sa tension baisse à 1,6 V.</p>',frame:p=>alim(p,.2)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

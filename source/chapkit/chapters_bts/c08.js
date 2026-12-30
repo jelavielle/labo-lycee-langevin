@@ -53,6 +53,6 @@ window.CHAP={num:8,level:'bts',drill:'bts-c08',chip:'8',theme:'ondes',themeName:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'ordre',label:'Ordre et gabarit',type:'slides',kick:'Animation',slides:[1,2,4].map(n=>({title:'Butterworth d’ordre '+n,dur:7,html:'<p>Même fréquence de coupure ; la pente augmente avec l’ordre.</p>',frame:p=>gab(p,1000,n)}))},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(G3,'paillasse',{label:'Manipuler : relever un Bode'}),
- {id:'gabarit',label:'Manipuler : respecter un gabarit',type:'manip',def:DEF2}]};
+ STL.tab(G3,'paillasse',{label:'Manipuler : relever un Bode 🖐'}),
+ {id:'gabarit',label:'Manipuler : respecter un gabarit 🖐',type:'manip',def:DEF2}]};
 }

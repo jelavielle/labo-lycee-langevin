@@ -63,7 +63,7 @@ demo:[['f',(S,M,B)=>{let c=null;ISO.forEach(i=>{if(c)return;NS.forEach(n=>TS.for
 window.CHAP={num:9,level:'stl1',fam:'spcl',drill:'stl1-spcl9',chip:'9',theme:'ondes',themeName:'Première STL · Sciences physiques et chimiques en laboratoire',title:'L’appareil photographique numérique',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : mise au point d’un appareil photo */
 //@include tpkit.js

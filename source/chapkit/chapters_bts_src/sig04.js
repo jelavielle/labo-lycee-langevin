@@ -53,5 +53,5 @@ window.CHAP={num:11,level:'bts',drill:'bts-sig04',chip:'11',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'shannon',label:'Échantillonner trop lentement',type:'slides',kick:'Animation',slides:[{title:'f_e = 8 f',dur:7,html:'<p>Beaucoup d’échantillons par période : la sinusoïde est bien décrite.</p>',frame:p=>ech(p,1,8)},{title:'f_e = 2,5 f',dur:7,html:'<p>Juste au-dessus du critère de Shannon.</p>',frame:p=>ech(p,1,2.5)},{title:'f_e = 1,25 f',dur:8,html:'<p>Critère non respecté : les échantillons décrivent une fausse sinusoïde lente.</p>',frame:p=>ech(p,1.6,2,{alias:1})}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

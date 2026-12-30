@@ -94,5 +94,5 @@ demo:[['a','s_cyclo'],['a','cap'],['a','shake'],['a','deg'],['a','shake'],['a','
 window.CHAP={num:13,level:'premiere',chip:'13',theme:'matiere',themeName:'Première spé · Constitution et transformations de la matière',title:'Cohésion et solubilité',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

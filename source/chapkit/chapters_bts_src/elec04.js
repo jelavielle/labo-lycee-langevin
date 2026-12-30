@@ -58,5 +58,5 @@ window.CHAP={num:4,level:'bts',drill:'bts-elec04',chip:'4',theme:'energie',theme
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'fresnel',label:'Vecteurs tournants',type:'slides',kick:'Animation',slides:[{title:'Deux vecteurs qui tournent ensemble',dur:10,html:'<p>Les deux vecteurs tournent à la même vitesse ω : l’angle entre eux, le déphasage, reste constant.</p>',frame:p=>fresnel(p)},{title:'Le déphasage à l’écran',dur:9,html:'<p>Sur l’oscilloscope, l’angle entre les vecteurs devient un décalage temporel Δt.</p>',frame:p=>dephas(p,Math.PI/2)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

@@ -88,5 +88,5 @@ demo:[['f',(S,M)=>{S.on={R:M.t.includes('R'),V:M.t.includes('V'),B:M.t.includes(
 window.CHAP={num:4,level:'premiere',chip:'4',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Vision et couleurs',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

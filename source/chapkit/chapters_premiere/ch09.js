@@ -73,5 +73,5 @@ demo:[['f',(S,M)=>{S.x=0}],['a','mark'],['f',(S,M)=>{S.x=Math.round(10*M.v/M.f*1
 window.CHAP={num:9,level:'premiere',chip:'9',theme:'ondes',themeName:'Première spé · Ondes et signaux',title:'Ondes mécaniques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

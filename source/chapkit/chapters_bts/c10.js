@@ -56,6 +56,6 @@ window.CHAP={num:10,level:'bts',drill:'bts-c10',chip:'10',theme:'ondes',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  STL.tab(G4,'shannon'),
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'can',label:'Manipuler : CAN et CNA',type:'manip',def:DEF2},
- STL.tab(G4,'paillasse',{label:'Manipuler : choisir fe et n'})]};
+ {id:'can',label:'Manipuler : CAN et CNA 🖐',type:'manip',def:DEF2},
+ STL.tab(G4,'paillasse',{label:'Manipuler : choisir fe et n 🖐'})]};
 }

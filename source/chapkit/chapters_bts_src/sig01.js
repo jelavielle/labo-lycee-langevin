@@ -56,5 +56,5 @@ window.CHAP={num:8,level:'bts',drill:'bts-sig01',chip:'8',theme:'ondes',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'trigger',label:'Le déclenchement',type:'slides',kick:'Animation',slides:[{title:'Stabiliser l’image',dur:12,html:'<p>Sans déclenchement, chaque balayage commence à un instant quelconque : l’image défile. Le trigger fait démarrer chaque balayage au même point du signal.</p>',frame:trig}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

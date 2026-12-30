@@ -499,7 +499,7 @@ function finish(){const V=S.delivered||0;const ok=(b,t,d)=>`<li class="${b?'okk'
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse : clique sur le matériel pour manipuler"></svg></div>
 <div class="side"><p class="kick">Paillasse virtuelle : à toi de manipuler</p><h2>Prépare la solution, comme en vrai</h2><div class="scroll"><div class="bscroll"></div><div class="bctrl"></div></div>
-<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
+<div class="ctrl"><button class="b-tip">Coup de pouce</button><button class="b-new">🎲 Nouvelle mission</button><button class="b-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 svg.addEventListener('click',e=>{const t=e.target.closest('[data-o]');if(t)click(t.dataset.o)});
 function draw(){svg.innerHTML=scene()}
@@ -524,7 +524,7 @@ function renderCtrl(){const c=q('.bctrl');let h='';
 window.addEventListener('pointerup',()=>{if(S&&S.hold&&S.hold!=='Vfull'){S.hold=null;P.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));renderSide()}});
 q('.b-new').onclick=()=>{mission();renderSide();draw()};
 q('.b-end').onclick=()=>pushAct('end');
-q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say(nextHint())};
+q(".b-tip").onclick=()=>{if(S.done)return;S.hints=(S.hints||0)+1;say('💡 '+nextHint())};
 function nextHint(){const tp=tolP(),tf=tolF();
   if(S.A.v<5&&S.delivered==null)return 'Commence par verser un peu de S₀ dans le bécher : clique sur le flacon, puis sur le bécher.';
   if(S.delivered==null){
@@ -569,7 +569,7 @@ const E={fr,SCI:window.SCI,G,
   redraw(){S.dirty=true},side:()=>side()};
 function start(){M=def.mission();S=Object.assign({hand:null,log:[],hints:0,anim:null,hold:null,done:false,msg:'',msgK:'info',dirty:true,inputs:{},view:'bench'},def.init(M));side();draw()}
 const VIEWS=def.views||[],curV=()=>VIEWS.find(v=>v.id===S.view);
-function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
+function vtabs(){if(!VIEWS.length)return;const b=q('.vtabs');const L=[{id:'bench',t:'🧪 Paillasse'}].concat(VIEWS);b.innerHTML=L.map(v=>{const t=typeof v.t==='function'?v.t(S,M,E):v.t;return`<button type="button" data-v="${v.id}" class="${S.view===v.id?'on':''}" aria-pressed="${S.view===v.id}">${t}</button>`}).join('')}
 function setView(v){S.view=v;vtabs();side();draw()}
 const NAMES=()=>{const o={};(def.objs(S,M)||[]).forEach(b=>o[b.id]=b.name);return o};
 function click(o){if(S.anim||S.done)return;
@@ -578,7 +578,7 @@ function click(o){if(S.anim||S.done)return;
   if(!S.hand){if(ob&&ob.pick){S.hand=o;E.say('Tu prends '+(ob.name||o)+'. Clique maintenant sur ce avec quoi tu veux l’utiliser.')}else if(def.use&&def.use(null,o,S,M,E)!==false){}else E.say('Prends d’abord un objet, puis clique sur '+(ob?ob.name:'ce récipient')+'.');return draw()}
   if(S.hand===o){S.hand=null;E.say('Tu reposes '+(N[o]||o)+'.');return draw()}
   if(!def.use||def.use(S.hand,o,S,M,E)===false)E.say('Cette action n’est pas possible ici.');draw()}
-function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say((def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
+function act(a){if(S.anim||S.done)return;if(a==='__end')return finish();if(a==='__tip'){S.hints++;return E.say('💡 '+(def.hint?def.hint(S,M,E):'Observe bien la paillasse.'))}def.act&&def.act(a,S,M,E);side();draw()}
 function finish(){const b=def.bilan(S,M,E);S.done=true;S.hand=null;
   q('.mscroll').innerHTML=`<p class="lab">Bilan de ta manipulation</p><ul class="bil">${b.items.map(([ok,t,d])=>`<li class="${ok?'okk':'bad'}">${ok?'✔':'✘'} ${t}${d?` <small>${d}</small>`:''}</li>`).join('')}</ul>${b.html||''}<p class="small">${S.log.length} remarque(s) pendant la manipulation, ${S.hints} coup(s) de pouce.</p>`;q('.mctrl').innerHTML='';draw()}
 /* ----- dessin ----- */
@@ -606,7 +606,7 @@ function tick(dt){if(!S)return;let ch=false;
 /* ----- interface ----- */
 P.innerHTML=`<div class="stagebox bench${(def.views||[]).length?' hasv':''}">${(def.views||[]).length?'<div class="vtabs" role="group" aria-label="Affichage"></div>':''}<svg viewBox="0 0 600 420" role="img" aria-label="${def.alt||'Paillasse : clique sur le matériel pour manipuler'}"></svg></div>
 <div class="side"><p class="kick">${def.kick||'Paillasse virtuelle : à toi de manipuler'}</p><h2>${def.title}</h2><div class="scroll"><div class="mscroll"></div><div class="mctrl bctrl"></div></div>
-<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
+<div class="ctrl"><button class="m-tip">Coup de pouce</button><button class="m-new">🎲 Nouvelle mission</button><button class="m-end">Terminer : voir le bilan</button></div></div>`;
 const q=x=>P.querySelector(x),svg=q('svg');
 if(VIEWS.length)q('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
 svg.addEventListener('click',e=>{const V=curV();if(V){if(V.svgClick){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(V.svgClick(r.x,r.y,S,M,E)!==false){side();draw()}}return}const t=e.target.closest('[data-o]');if(t&&!(def.svgClick&&S.mode&&S.mode!=='none'))return click(t.dataset.o);
@@ -876,7 +876,7 @@ window.Chap=function(CH){
   /* ---------- exercice de laboratoire guidé ---------- */
   function exo(P,T,ti){
     P.innerHTML=`<div class="stagebox"><svg viewBox="0 0 600 420" role="img" aria-label="Paillasse de l’exercice"></svg></div><div class="side"><p class="kick"></p><ul class="steps">${T.stages.map(()=>'<li></li>').join('')}</ul><h2></h2><div class="scroll"></div>
-    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
+    <div class="ctrl"><button class="b-hint">Coup de pouce</button><button class="b-restart">Recommencer</button>${T.vars?'<button class="b-new ghost" style="margin-right:auto">🎲 Nouvelles valeurs</button>':'<span style="margin-right:auto"></span>'}<button class="b-go pri">Valider</button></div></div>`;
     const svg=P.querySelector('svg'),q=s=>P.querySelector(s);let V=T.vars?(()=>{const G=T.vars(),S=st.get('exov'+ti,null);return S&&typeof S==='object'&&Object.keys(G).every(q=>q in S&&typeof S[q]===typeof G[q])?S:G})():{};const newV=()=>{if(T.vars){V=T.vars();st.set('exov'+ti,V)}};if(T.vars)st.set('exov'+ti,V);(window.__EXOV=window.__EXOV||{})[ti]=()=>V;const val=x=>typeof x==='function'?x(V):x;let k=st.get('exo'+ti,0),solved=false,hints=0,ap=0,anim=false,picked=[],ctx={};
     if(k>=T.stages.length)k=T.stages.length-1;
     function render(){const S=T.stages[k];solved=false;hints=0;ap=0;anim=false;picked=[];
@@ -1247,8 +1247,8 @@ Object.assign(DSTL,{
 'bts-c01':DSTL['bts-elec07'],'bts-c02':DSTL['bts-elec01'],'bts-c03':DSTL['bts-sig01'],'bts-c04':DSTL['bts-sig02'],'bts-c06':DSTL['bts-elec04'],'bts-c08':DSTL['bts-sig03'],'bts-c09':DSTL['bts-sig05'],'bts-c10':DSTL['bts-sig04']});
 
 
-window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
-  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
+window.addDrills=CH=>{let d=CH.drill!==undefined?(typeof DSTL!=='undefined'?DSTL[CH.drill]:null):(CH.level==='premiere'?(typeof D1!=='undefined'?D1:{}):CH.level==='seconde'?(typeof D2!=='undefined'?D2:{}):D)[+CH.num];if(typeof d==='function')d=d();if(!d)return;const st=[...d.stages,{title:'Bilan',kind:'end',html:'<p>Exercice terminé. Clique sur « 🎲 Nouvelles valeurs » pour recommencer avec d’autres données.</p>',end:'',frame:()=>''}];
+  const i=CH.tabs.findIndex(t=>t.type==='labs');CH.tabs.splice(i<0?CH.tabs.length:i,0,{id:'alea',label:'Entraîne-toi 🎲',type:'exo',consigne:false,kick:'Valeurs aléatoires',vars:d.vars,stages:st})};
 }
 </script><script>{
 const {t:T,arrow,bubble,ease,seg,lerp,plot,meter}=G;
@@ -1296,7 +1296,7 @@ window.CHAP={num:14,theme:'ondes',themeName:'Ondes et signaux',title:'Dynamique 
 const {t:T}=G;const E0=5;
 const TM={gp:{x:70,y:120,n:'la borne + du générateur'},gm:{x:70,y:250,n:'la borne − du générateur'},k1:{x:190,y:70,n:'la position 1 de l’interrupteur'},k2:{x:190,y:130,n:'la position 2 de l’interrupteur'},kc:{x:250,y:100,n:'la borne commune de l’interrupteur'},
   ra:{x:310,y:100,n:'une borne du conducteur ohmique'},rb:{x:410,y:100,n:'l’autre borne du conducteur ohmique'},ca:{x:470,y:160,n:'la borne haute du condensateur'},cb:{x:470,y:250,n:'la borne basse du condensateur'},ea:{x:390,y:330,n:'l’entrée EA0 de l’interface'},gnd:{x:470,y:330,n:'la masse de l’interface'}};
-const DEF={views:[{id:'graph',t:S=>'Acquisition u_C(t)',empty:'Lance une acquisition pour afficher u_C(t).',
+const DEF={views:[{id:'graph',t:S=>'📈 Acquisition u_C(t)',empty:'Lance une acquisition pour afficher u_C(t).',
  draw:(S,M,E)=>{if(!S.acq||S.acq.pts.length<2)return '';const ym=Math.max(5.5,...S.acq.pts.map(p=>Math.abs(p[1]))),y0=Math.min(0,...S.acq.pts.map(p=>p[1]))-.2,T1=S.dur*1000,tx=[0,1,2,3,4,5].map(k=>+(k*T1/5).toFixed(0)),ty=[];for(let v=0;v<=ym;v+=1)ty.push(v);const P=G.plot(80,40,470,300,[0,T1],[y0,ym],[{pts:S.acq.pts,c:'var(--acc)',w:2.5}],'t (ms)','u_C (V)',{tx,ty});let s=P.svg;
   if(S.cur!=null){const p=S.acq.pts.reduce((a,b)=>Math.abs(b[0]-S.cur)<Math.abs(a[0]-S.cur)?b:a);s+=`<line x1="${P.X(p[0])}" y1="40" x2="${P.X(p[0])}" y2="340" style="stroke:var(--energie);stroke-width:2;stroke-dasharray:5 4"/><circle cx="${P.X(p[0])}" cy="${P.Y(p[1])}" r="5" style="fill:var(--energie)"/>`+G.t(300,404,'Curseur : t = '+E.fr(p[0],0)+' ms ; u_C = '+E.fr(p[1],2)+' V',{s:14,b:1,c:'var(--energie)'})}else s+=G.t(300,404,'Clique sur le graphique pour placer un curseur.',{s:13,c:'var(--mut)'});return s},
  svgClick:(x,y,S)=>{if(!S.acq||x<80||x>550||y<40||y>345)return false;S.cur=Math.max(0,Math.min(S.dur*1000,(x-80)/470*S.dur*1000))}}],title:'Charger un condensateur et mesurer sa capacité',kick:'Paillasse virtuelle : circuit RC',help:'Prends un fil, puis clique sur deux bornes pour les relier. Pour retirer un fil, clique sur sa croix ✕ (ou utilise « Retirer le dernier fil » / « Débrancher tout »).',
@@ -1336,14 +1336,14 @@ act(a,S,M,E){if(a==='undo'){S.wires.pop();S.wp=null;return E.say('Dernier fil re
   if(a==='check'){const tau=E.inp('tau'),cc=E.inp('c'),tt=M.R*M.C*1000;S.ans={tau,c:cc};const okT=E.cmp(tau,tt,Math.abs(tau-tt)/tt<.06),okC=Math.abs(cc-M.C*1e6)/(M.C*1e6)<.07;
     return okT&&okC?E.ok('Exact : τ ≈ '+E.fr(tt,1)+' ms et C = τ / R ≈ '+E.fr(M.C*1e6,1)+' µF.'):E.err(!okT?'τ : date à laquelle u_C atteint 63 % de E (3,15 V), ou intersection de la tangente à l’origine avec l’asymptote.':'C = τ / R (τ en s, R en Ω).','res')}},
 tick(dt,S,M,E){if(!S.acq||S.acq.done)return false;const A=S.acq;A.t+=dt*S.dur/2.5;const tau=M.R*M.C;const u=A.t1==null?A.u0:A.u0+(E0-A.u0)*(1-Math.exp(-(A.t-A.t1)/tau));A.pts.push([+(A.t*1000).toFixed(2),+(A.sig*u+(Math.random()-.5)*.02).toFixed(3)]);
-  if(A.t>=S.dur){A.done=true;S.view='graph';if(A.t1==null)E.err('Tu n’as pas basculé K en position 1 pendant l’acquisition.','pasBascule');else if(S.dur<5*tau)E.err('La durée d’acquisition est trop courte : le régime permanent (u_C = E) n’est pas atteint.','duree');else E.ok('Acquisition terminée : la courbe s’affiche dans l’onglet « Acquisition ». Clique dessus pour placer un curseur.')}return true},
+  if(A.t>=S.dur){A.done=true;S.view='graph';if(A.t1==null)E.err('Tu n’as pas basculé K en position 1 pendant l’acquisition.','pasBascule');else if(S.dur<5*tau)E.err('La durée d’acquisition est trop courte : le régime permanent (u_C = E) n’est pas atteint.','duree');else E.ok('Acquisition terminée : la courbe s’affiche dans l’onglet « 📈 Acquisition ». Clique dessus pour placer un curseur.')}return true},
 hint(S,M){const c=this.check(S);if(!c.ok)return 'Câble : + du générateur → K(1) ; K(commun) → R ; R → borne haute de C ; borne basse de C → − du générateur ; K(2) → borne basse de C.';if(!c.sig)return 'Relie EA0 à la borne haute de C et la masse de l’interface à sa borne basse.';
   if(!S.acq||!S.acq.done)return 'Mets K en position 2, choisis une durée d’au moins 5τ, lance l’acquisition puis bascule K en position 1.';return 'Clique sur la courbe pour trouver la date où u_C = 0,63 × 5 = 3,15 V : c’est τ. Puis C = τ / R.'},
 bilan(S,M,E){const c=this.check(S),tt=M.R*M.C*1000;return{items:[[c.ok&&!E.has('court'),'Circuit de charge/décharge correctement câblé'],[c.sig===1,'Interface branchée aux bornes du condensateur (EA0, masse)'],[S.acq&&S.acq.done&&!E.has('declenche')&&!E.has('pasBascule'),'Acquisition déclenchée avant la charge'],[S.acq&&S.acq.done&&S.dur>=5*M.R*M.C,'Durée d’acquisition suffisante (≥ 5τ)'],[S.ans.tau!=null&&Math.abs(S.ans.tau-tt)/tt<.06,'Constante de temps','τ ≈ '+E.fr(tt,1)+' ms'],[S.ans.c!=null&&Math.abs(S.ans.c-M.C*1e6)/(M.C*1e6)<.07,'Capacité','C ≈ '+E.fr(M.C*1e6,1)+' µF']],
   html:'<p class="small">u_C(t) = E (1 − e^{−t/τ}) avec τ = R C : à t = τ, u_C = 0,63 E.</p>'}},
 demo:[...[['gp','k1'],['kc','ra'],['rb','ca'],['cb','gm'],['k2','cb'],['ea','ca'],['gnd','cb']].map(([a,b])=>[['c','fil'],['c',a],['c',b]]).flat(),['a','k2'],['f',(S,M,B)=>{const t=5*M.R*M.C;B.act(t<=.5?'d.5':t<=2?'d2':'d5')}],['a','acq'],['a','k1'],['t',3],
   ['i','tau',(S,M)=>(M.R*M.C*1000).toFixed(1).replace('.',',')],['i','c',(S,M)=>(M.C*1e6).toFixed(1).replace('.',',')],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }
 
 window.CHAP.tabs.push({"id": "maths", "label": "Outils maths ∫", "type": "labs", "kick": "Boîte à outils", "title": "Les outils mathématiques de ce chapitre", "html": "Ces fiches rappellent les outils de maths utilisés dans ce chapitre.", "items": [{"t": "Résoudre y′ = a y + b", "d": "Fiche animée", "href": "../outils/maths-meca.html#resoudre", "cta": "Ouvrir la fiche"}, {"t": "Vérifier une solution d’équation différentielle", "d": "Fiche animée", "href": "../outils/maths-meca.html#verifier", "cta": "Ouvrir la fiche"}, {"t": "Dérivées", "d": "Fiche animée", "href": "../outils/maths.html#derivees", "cta": "Ouvrir la fiche"}, {"t": "Quel outil pour quel chapitre ?", "d": "La carte des outils de Terminale", "href": "../outils/maths.html#carte", "cta": "Ouvrir"}]});</script><script>addDrills(window.CHAP);Chap(window.CHAP);</script><script>/* Fractions écrites « comme à la main » : a / b → fraction empilée (HTML et SVG).

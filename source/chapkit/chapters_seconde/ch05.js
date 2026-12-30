@@ -73,5 +73,5 @@ demo:[...[0,1,2].map(k=>['f',(S,M,B)=>{const t=M.L[S.i];S.p=t[1];S.n=t[0]-t[1];S
 window.CHAP={num:5,level:'seconde',chip:'5',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Les atomes',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

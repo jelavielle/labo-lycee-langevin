@@ -59,6 +59,6 @@ window.CHAP={num:6,level:'bts',drill:'bts-c06',chip:'6',theme:'energie',themeNam
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  STL.tab(E4,'fresnel'),
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- STL.tab(E4,'paillasse',{label:'Manipuler : identifier un condensateur'}),
- {id:'gbf',label:'Manipuler : résistance de sortie',type:'manip',def:DEF2}]};
+ STL.tab(E4,'paillasse',{label:'Manipuler : identifier un condensateur 🖐'}),
+ {id:'gbf',label:'Manipuler : résistance de sortie 🖐',type:'manip',def:DEF2}]};
 }

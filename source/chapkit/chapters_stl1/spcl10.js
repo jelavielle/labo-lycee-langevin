@@ -64,12 +64,12 @@ window.CHAP={num:10,level:'stl1',fam:'spcl',drill:'stl1-spcl10',chip:'10',theme:
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'can',label:'Le CAN en 8 bits',type:'slides',kick:'Animation',slides:[{title:'Un CAN de 3 bits',dur:8,html:'<p>Avec 3 bits, seulement 8 valeurs : la conversion est grossière.</p>',frame:p=>can(p,3)},{title:'Un CAN de 8 bits',dur:8,html:'<p>Avec 8 bits, 256 valeurs : le quantum est 32 fois plus petit.</p>',frame:p=>can(p,8)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }
 {/* paillasse ajoutée : étalonner un capteur de pression */
 //@include tpkit.js
 ADD('pression','Étalonner un capteur de pression',{title:'Étalonner un capteur de pression',kick:'Paillasse virtuelle : seringue, manomètre et voltmètre',
-views:[{id:'graph',t:()=>'U = f(P)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[60,200],[0,4.5],[{pts:S.pts,dots:1,c:'var(--energie)'}],'P (kPa)','U (V)',{tx:[60,100,140,180],ty:[0,1,2,3,4]}).svg}],
+views:[{id:'graph',t:()=>'📈 U = f(P)',empty:'Note au moins 3 mesures.',draw:S=>S.pts.length<3?'':plot(80,40,440,290,[60,200],[0,4.5],[{pts:S.pts,dots:1,c:'var(--energie)'}],'P (kPa)','U (V)',{tx:[60,100,140,180],ty:[0,1,2,3,4]}).svg}],
 mission(){return{a:PICK([.02,.022,.025]),b:PICK([.1,.2]),px:PICK([85,125,160])}},init(){return{P:100,pts:[],ans:{}}},
 missionHTML:()=>`<p><b>Mission :</b> la tension U délivrée par le capteur est une fonction affine de la pression : U = a × P + b. Fais varier la pression avec la seringue, relève U et P (manomètre de référence), détermine a, puis mesure la pression inconnue d’un ballon.</p>`,
 objs(){return[]},

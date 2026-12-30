@@ -1,6 +1,6 @@
 {/* Paillasse ch11 : diffraction par une fente, mesure de λ */
 const {t:T}=G;const AS=[40,60,80,100,120],D=2.00,SX=40,SW=520,MM=120,PXM=SW/MM,SY=40,CXs=SX+SW/2;
-const DEF={views:[{id:'graph',t:S=>'L = f(1/a)'+(Object.keys(S.pts).length?' ('+Object.keys(S.pts).length+')':''),empty:'Mesure la largeur L de la tache centrale pour plusieurs fentes.',draw:S=>{const P=Object.entries(S.pts).map(([a,L])=>[1000/(+a),L]);return P.length?G.plot(80,40,470,310,[0,26],[0,75],[{pts:P,dots:1}],'1/a (mm⁻¹)','L (mm)',{tx:[0,5,10,15,20,25],ty:[0,15,30,45,60,75]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Mesurer la longueur d’onde d’un laser',kick:'Paillasse virtuelle : diffraction',help:'Place une fente, allume le laser, puis clique « Mesurer L » et clique sur les deux bords de la tache centrale.',
+const DEF={views:[{id:'graph',t:S=>'📈 L = f(1/a)'+(Object.keys(S.pts).length?' ('+Object.keys(S.pts).length+')':''),empty:'Mesure la largeur L de la tache centrale pour plusieurs fentes.',draw:S=>{const P=Object.entries(S.pts).map(([a,L])=>[1000/(+a),L]);return P.length?G.plot(80,40,470,310,[0,26],[0,75],[{pts:P,dots:1}],'1/a (mm⁻¹)','L (mm)',{tx:[0,5,10,15,20,25],ty:[0,15,30,45,60,75]}).svg.replace(/r="6"/g,'r="4.5"'):''}}],title:'Mesurer la longueur d’onde d’un laser',kick:'Paillasse virtuelle : diffraction',help:'Place une fente, allume le laser, puis clique « Mesurer L » et clique sur les deux bords de la tache centrale.',
 mission(){return{lam:PICK([532,633,650])}},
 init(){return{slit:null,on:false,mode:'none',c1:null,pts:{},ans:null}},
 missionHTML:M=>`<p><b>Mission :</b> l’écran est à <b>D = 2,00 m</b> de la fente. Pour plusieurs fentes de largeur a, mesure la largeur <b>L</b> de la tache centrale, trace L en fonction de 1/a et déduis la <b>longueur d’onde λ</b> du laser (L = 2 λ D / a).</p>`,
@@ -34,5 +34,5 @@ hint(S){if(!S.slit)return 'Prends une fente et place-la sur le support.';if(!S.o
 bilan(S,M,E){const n=Object.keys(S.pts).length;return{items:[[n>=4,'Au moins quatre fentes étudiées',n+' fente(s)'],[!E.has('mesure'),'Largeur de la tache centrale mesurée entre les deux extinctions'],[S.ans!=null&&Math.abs(S.ans-M.lam)/M.lam<.05,'Longueur d’onde du laser','λ = '+M.lam+' nm']],
   html:'<p class="small">Mesure : '+Object.entries(S.pts).map(([a,L])=>'a = '+a+' µm → L = '+E.fr(L,1)+' mm').join(' ; ')+'.</p>'}},
 demo:[['c','sw'],...AS.slice(0,5).map(a=>[['c','f'+a],['c','sup'],['a','mes'],['p',(S,M)=>[CXs-2*M.lam*1e-9*D/(a*1e-6)*1000/2*PXM,SY+40]],['p',(S,M)=>[CXs+2*M.lam*1e-9*D/(a*1e-6)*1000/2*PXM,SY+40]],['c','fin']]).flat(),['i','lam',(S,M)=>String(M.lam)],['a','check']]};
-const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler',type:'manip',def:DEF});
+const C=window.CHAP,i=C.tabs.findIndex(t=>t.type==='exo');C.tabs.splice(i+1,0,{id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF});
 }

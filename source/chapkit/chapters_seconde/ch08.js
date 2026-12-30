@@ -62,5 +62,5 @@ demo:[['a','s1'],['i','T',(S,M)=>fr(1000/M.N[1],3)],['i','f',(S,M)=>String(M.N[1
 window.CHAP={num:8,level:'seconde',chip:'8',theme:'ondes',themeName:'Seconde · Ondes et signaux',title:'Le son',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

@@ -71,5 +71,5 @@ demo:[0,1,2].map(()=>['f',(S,M,B)=>{const Z=M.L[S.i];S.ne=Z-ionCharge(Z);B.act('
 window.CHAP={num:6,level:'seconde',chip:'6',theme:'matiere',themeName:'Seconde · Constitution et transformations de la matière',title:'Structure électronique et stabilité',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

@@ -55,5 +55,5 @@ window.CHAP={num:13,level:'bts',drill:'bts-sig06',chip:'13',theme:'ondes',themeN
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL},
  {id:'echo',label:'Échos sur une ligne',type:'slides',kick:'Animation',slides:[{title:'Ligne ouverte',dur:8,html:'<p>Une ligne non terminée renvoie l’impulsion vers l’émetteur.</p>',frame:p=>reflex(p,0)},{title:'Ligne adaptée',dur:8,html:'<p>Terminée par sa résistance caractéristique, la ligne absorbe l’onde.</p>',frame:p=>reflex(p,1)}]},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

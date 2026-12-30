@@ -47,7 +47,7 @@ const EXO={kick:'Exercice',vars:()=>({I1:PICK([.12,.2,.25,.35]),I2:PICK([.08,.15
  {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Utiliser les lois des nœuds et des mailles.</li><li>Appliquer la loi d’Ohm.</li><li>Exploiter une caractéristique et un capteur.</li></ul></div><p>Dans <b>Manipuler</b>, trace la caractéristique d’une résistance inconnue.</p>`,frame:fonctionnement}]};
 
 /* paillasse : loi d’Ohm */
-const DEF={views:[{id:'graph',t:()=>'U = f(I)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,90],[0,13],[{pts:S.pts,dots:1,c:'var(--acc)'}],'I (mA)','U (V)',{tx:[0,30,60,90],ty:[0,4,8,12]}).svg}],
+const DEF={views:[{id:'graph',t:()=>'📈 U = f(I)',empty:'Note au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,90],[0,13],[{pts:S.pts,dots:1,c:'var(--acc)'}],'I (mA)','U (V)',{tx:[0,30,60,90],ty:[0,4,8,12]}).svg}],
 title:'Déterminer une résistance inconnue',kick:'Paillasse virtuelle : loi d’Ohm',
 mission(){return{R:PICK([150,220,330,470,680])}},
 init(){return{U:0,pts:[],ans:{}}},
@@ -68,5 +68,5 @@ demo:[['a','p1'],['a','p1'],['a','note'],['a','p1'],['a','p1'],['a','note'],['a'
 window.CHAP={num:10,level:'seconde',chip:'10',theme:'energie',themeName:'Seconde · Ondes et signaux',title:'Circuits électriques',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF}]};
 }

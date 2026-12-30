@@ -52,7 +52,7 @@ const EXO={kick:'Exercice',vars:()=>{const P1=PICK([1.0,1.2,1.5]),V1=PICK([40,50
  {title:'Bilan',kind:'end',html:`<p>C’est terminé.</p>`,end:`<div class="q"><p class="lab">Tu sais maintenant</p><ul><li>Calculer une force pressante.</li><li>Utiliser la loi de Mariotte.</li><li>Appliquer P<sub>B</sub> − P<sub>A</sub> = ρ g (z<sub>A</sub> − z<sub>B</sub>).</li></ul></div><p>Dans <b>Manipuler</b>, vérifie la loi de Mariotte avec une seringue.</p>`,frame:plongee}]};
 
 /* paillasse : loi de Mariotte */
-const DEF={views:[{id:'graph',t:()=>'P = f(1/V)',empty:'Relève au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.07],[0,3],[{pts:S.pts.map(q=>[1/q[0],q[1]]),dots:1,c:'var(--energie)'}],'1/V (mL⁻¹)','P (bar)',{tx:[0,.02,.04,.06],ty:[0,1,2,3]}).svg}],
+const DEF={views:[{id:'graph',t:()=>'📈 P = f(1/V)',empty:'Relève au moins 2 mesures.',draw:(S,M)=>S.pts.length<2?'':plot(80,40,470,310,[0,.07],[0,3],[{pts:S.pts.map(q=>[1/q[0],q[1]]),dots:1,c:'var(--energie)'}],'1/V (mL⁻¹)','P (bar)',{tx:[0,.02,.04,.06],ty:[0,1,2,3]}).svg}],
 title:'Vérifier la loi de Mariotte',kick:'Paillasse virtuelle : seringue et pressiomètre',
 mission(){return{k:PICK([48,54,60,66]),Vq:PICK([18,22,26])}},
 init(){return{V:60,pts:[],ans:{}}},
@@ -73,6 +73,6 @@ demo:[['a','note'],['a','m5'],['a','m5'],['a','note'],['a','m5'],['a','m5'],['a'
 window.CHAP={num:17,level:'premiere',chip:'17',theme:'mouvement',themeName:'Première spé · Mouvement et interactions',title:'Fluides au repos',tabs:[
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'manip',def:DEF},
+ {id:'paillasse',label:'Manipuler 🖐',type:'manip',def:DEF},
  {id:'labo',label:'Labo libre',type:'labs',kick:'Labo libre',title:'Expérimente librement',html:'Étudie la poussée d’Archimède, conséquence de la pression dans un fluide.',items:[{t:'Poussée d’Archimède',d:'Masse volumique, flottaison.',href:'../labs/archimede.html'}]}]};
 }

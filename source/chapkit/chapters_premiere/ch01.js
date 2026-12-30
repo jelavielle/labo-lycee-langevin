@@ -115,5 +115,5 @@ window.CHAP={num:1,level:'premiere',chip:'1',theme:'matiere',themeName:'Premièr
  {id:'cours',label:'Cours animé',type:'slides',kick:'Cours',slides:SL_C},
  {id:'dissolution',label:'Préparer une solution',type:'slides',kick:'Animation',slides:SL_D},
  {id:'exercice',label:'Exercice guidé',type:'exo',...EXO},
- {id:'paillasse',label:'Manipuler',type:'bench',noPH:true,sol:'de sulfate de cuivre (II)',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
+ {id:'paillasse',label:'Manipuler 🖐',type:'bench',noPH:true,sol:'de sulfate de cuivre (II)',scenarios:[[10,100,10],[5,50,10],[4,100,25],[20,100,5],[5,100,20],[2,100,50],[10,50,5],[5,250,50],[25,250,10],[10,250,25]]}]};
 }
