@@ -28,8 +28,8 @@ nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--lin
 nav a[aria-current]{background:var(--bleu);color:#0e1117;border-color:var(--bleu);font-weight:600}
 </style>
 <header class="wrap">
-<h1>Vidéos animées · <b id="lvname">Terminale spé</b></h1>
-<p>Pour chaque chapitre : d’abord les rappels de maths et des années précédentes, puis le cours découpé en courtes vidéos.</p>
+<h1>Vidéos animées : <b id="lvname">Terminale spé</b></h1>
+<p>Dans chaque chapitre, on commence par les rappels de maths et des années précédentes, puis vient le cours, découpé en courtes vidéos.</p>
 </header>
 <div class="bar"><nav class="wrap" id="lv"></nav>
 <nav class="wrap" id="nav"></nav></div>
@@ -62,8 +62,8 @@ function show(){
   lvn.textContent=L.n;
   lv.innerHTML=D.map(x=>`<a href="#${x.k}-${x.ch[0].id}"${x===L?' aria-current="page"':''}>${esc(x.n)}</a>`).join('');
   nav.innerHTML=L.ch.map(x=>`<a href="#${L.k}-${x.id}"${x===c?' aria-current="page"':''}>${esc(lab(x))}</a>`).join('');
-  main.innerHTML=`<h2>${esc(typeof c.l==='number'?'Chapitre '+c.l:c.l)} · ${esc(c.t)}</h2><p class="kick">${esc(L.n)} · ${c.v.length} vidéo${c.v.length>1?'s':''}</p><div class="grid">`+
-   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="${VB}${s}.mp4#t=1.5"></video><div><small>${k+1} · ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
+  main.innerHTML=`<h2>${esc(typeof c.l==='number'?'Chapitre '+c.l:c.l)}. ${esc(c.t)}</h2><p class="kick">${esc(L.n)}, ${c.v.length} vidéo${c.v.length>1?'s':''}</p><div class="grid">`+
+   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="${VB}${s}.mp4#t=1.5"></video><div><small>${k+1}. ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
    `<div class="nav2">${i>0?`<a href="#${L.k}-${L.ch[i-1].id}">← ${esc(lab(L.ch[i-1]))}</a>`:'<span></span>'}${i<L.ch.length-1?`<a href="#${L.k}-${L.ch[i+1].id}">${esc(lab(L.ch[i+1]))} →</a>`:''}</div>`;
 }
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();

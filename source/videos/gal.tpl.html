@@ -25,7 +25,7 @@ nav a[aria-current]{background:var(--bleu);color:#0e1117;border-color:var(--bleu
 </style>
 <header class="wrap">
 <h1>Vidéos animées · <b>Terminale spé</b></h1>
-<p>Pour chaque chapitre : d’abord les rappels de maths et des années précédentes, puis le cours découpé en courtes vidéos. Aperçu privé, rien n’est encore sur le site.</p>
+<p>Dans chaque chapitre, on commence par les rappels de maths et des années précédentes, puis vient le cours, découpé en courtes vidéos. Aperçu privé, rien n’est encore sur le site.</p>
 </header>
 <nav class="wrap" id="nav"></nav>
 <style>
@@ -55,7 +55,7 @@ function show(){
   nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.id===id(c)));
   nav.querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
   main.innerHTML=`<h2>Chapitre ${c.n} · ${esc(c.t)}</h2><p class="kick">${c.v.length} vidéos</p><div class="grid">`+
-   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="v/${s}.mp4#t=1.5"></video><div><small>${k+1} · ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
+   c.v.map(([s,t],k)=>`<div class="card"><video controls preload="metadata" src="v/${s}.mp4#t=1.5"></video><div><small>${k+1}. ${kind(t)}</small><b>${esc(t.replace(/^Rappels (de maths|du [^:]+|de [^:]+) : /,''))}</b></div></div>`).join('')+`</div>`+
    `<div class="nav2">${i>0?`<a href="#${id(D[i-1])}">← Chapitre ${D[i-1].n}</a>`:'<span></span>'}${i<D.length-1?`<a href="#${id(D[i+1])}">Chapitre ${D[i+1].n} →</a>`:''}</div>`;
 }
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
