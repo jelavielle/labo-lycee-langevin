@@ -63,6 +63,7 @@ LS2={('pcm', 2): [('Mesurer un pH, diluer une solution', 'labs/ph-dilution.html'
 LBT={('c',6):[('Charge d’un condensateur','labs/rc.html#charge'),('Décharge d’un condensateur','labs/rc.html#decharge')],('c',7):[('Charge d’un condensateur','labs/rc.html#charge'),('Décharge d’un condensateur','labs/rc.html#decharge')],('c',8):[('Charge d’un condensateur','labs/rc.html#charge'),('Décharge d’un condensateur','labs/rc.html#decharge')]}
 SB=[('c',0,'mouvement','Unités, formules littérales et applications numériques'),('c',1,'mouvement','Mesures et incertitudes'),('c',2,'energie','Systèmes électriques en régime continu'),('c',3,'ondes','Caractéristiques et représentations temporelles de signaux'),('c',4,'ondes','Représentations fréquentielles de signaux, systèmes filtrants'),('c',5,'energie','Puissance d’un signal variable, niveaux de puissance, rapport signal sur bruit'),('c',6,'energie','Impédances électriques, adaptations d’impédances'),('c',7,'ondes','Transmittance isochrone (fonction de transfert)'),('c',8,'ondes','Diagramme de Bode d’un système linéaire'),('c',9,'energie','Systèmes comportant un ALI'),('c',10,'ondes','Numérisation d’une tension')]
 VID=json.load(open('../chapkit/videos_counts.json')) if os.path.exists('../chapkit/videos_counts.json') else {}
+PAJ=json.load(open('../chapkit/physalea.json'))
 FLC=json.load(open('../chapkit/flash_counts.json')) if os.path.exists('../chapkit/flash_counts.json') else {}
 DISPO=json.load(open('../chapkit/dispo.json')) if os.path.exists('../chapkit/dispo.json') else {}
 def dz(lv,n,L):
@@ -187,6 +188,7 @@ footer{{color:var(--mut);font-size:14px;margin-top:36px}}
 {{
 const VIDS={json.dumps(VID,ensure_ascii=False)},VK={{terminale:'tspe',premiere:'p1spe',seconde:'seconde',stl2:'tstl',stl1:'pstl',sti2:'tsti',sti1:'psti'}},vidid=c=>(c.fam||'')+String(c.n).padStart(2,'0'),vidn=c=>((VIDS[VK[LV]]||{{}})[vidid(c)]||0);const FLC={json.dumps(FLC,ensure_ascii=False)},fln=c=>((FLC[LV]||{{}})[vidid(c)]||0);
 const DATA={json.dumps(data,ensure_ascii=False)},TH={json.dumps(TH,ensure_ascii=False)},LN={{seconde:'Seconde',premiere:'Première spécialité',terminale:'Terminale spécialité',stl1:'Première STL',stl2:'Terminale STL',sti1:'Première STI2D',sti2:'Terminale STI2D',bts:'BTS Ciel'}},GR={{seconde:['seconde'],spe:['premiere','terminale'],stl:['stl1','stl2'],sti2d:['sti1','sti2'],bts:['bts']}},SUBL={{premiere:'Première',terminale:'Terminale',stl1:'Première STL',stl2:'Terminale STL',sti1:'Première',sti2:'Terminale'}},GOF=l=>Object.keys(GR).find(k=>GR[k].includes(l)),FAM={{pcm:'Physique-chimie et mathématiques (PCM)',spcl:'Sciences physiques et chimiques en laboratoire (SPCL)',elec:'Électricité',sig:'Ondes et signaux'}};
+const PA={json.dumps(PAJ['exos'],ensure_ascii=False,separators=(',',':'))},PAM={json.dumps(PAJ['chapitres'],ensure_ascii=False,separators=(',',':'))},PAN={{'2':'Seconde','1':'Première',T:'Terminale'}},PAL={{seconde:'2',premiere:'1',stl1:'1',sti1:'1',terminale:'T',stl2:'T',sti2:'T'}},pal=(l,c)=>((PAM[l]||{{}})[(c.fam||'')+String(c.n).padStart(2,'0')]||[]).filter(k=>PA[k]).map(k=>({{lab:PA[k][1],url:`https://physalea.ensciences.fr/alea/?uuid=${{PA[k][0]}}&id=${{k}}&n=3&i=1&v=eleve`,niv:PAN[k[0]]&&k[0]!==PAL[l]?'Niveau '+PAN[k[0]]:''}}));
 const g=document.getElementById('grid');let D=[],LV='terminale';const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a[0],cap=x=>x[0].toUpperCase()+x.slice(1),nl=n=>n===1?'un labo':n+' labos';
 function render(l){{LV=l;D=DATA[l];document.body.classList.toggle('bts',l==='bts');const G=GOF(l);document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===G));try{{localStorage.setItem('niv_'+G,l)}}catch(e){{}}
  const sb=document.getElementById('sub');sb.innerHTML=GR[G].length>1?GR[G].map(k=>`<button role="tab" data-l="${{k}}" aria-selected="${{k===l}}">${{SUBL[k]}}</button>`).join(''):'';sb.querySelectorAll('button').forEach(b=>b.onclick=()=>render(b.dataset.l));document.getElementById('kick').textContent='Physique-chimie en '+LN[l]+', au lycée Paul Langevin';try{{localStorage.setItem('niveau',l)}}catch(e){{}};if(location.hash.slice(1)!==l)history.replaceState(null,'','#'+l);
@@ -202,7 +204,7 @@ g.innerHTML=`<a class="tile pa" href="https://physalea.ensciences.fr/alea/" targ
 const ov=document.getElementById('ov'),win=document.getElementById('win');let last=null;
 function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`);
  const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),T={{apprendre:[],methodes:[],labo:[],simu:[],explic:[],entrainer:[]}};
- const add=(t,tag,lab,url,off)=>T[t].push({{tag,lab,url,off}});
+ const add=(t,tag,lab,url,off,niv)=>T[t].push({{tag,lab,url,off,niv}});
  const dl=d=>`docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent(d[0]==='Cours'?'Cours · chapitre '+c.n+' · '+c.t:d[0])}}`;
  const lock=d=>d[2]&&new Date()<new Date(d[2].length>10?d[2]:d[2]+'T00:00:00')?'disponible le '+new Date(d[2].slice(0,10)+'T12:00:00').toLocaleDateString('fr-FR',{{day:'numeric',month:'long'}})+(d[2].length>10?' à '+(+d[2].slice(11,13))+' h'+(d[2].slice(14,16)!=='00'?d[2].slice(14,16):''):''):'';
  if(typeof vidn==='function'&&vidn(c))add('apprendre','Vidéo',`Rappels et cours en ${{vidn(c)}} vidéo${{vidn(c)>1?'s':''}}`,`videos/index.html#${{VK[LV]}}-${{vidid(c)}}`);
@@ -214,6 +216,7 @@ function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`)
   else if(m=L.match(/^TP ?: ?(.*)$/))add('labo','TP',m[1],dl(d),o);
   else if(/^(DS|TD|Contrôle|Interro|Évaluation)/.test(L))add('entrainer',L.split(/[ ·]/)[0],L,dl(d),o);
   else add('apprendre','PDF',L,dl(d),o)}});
+ pal(LV,c).forEach(x=>add('entrainer','PhysAléa',x.lab,x.url,'',x.niv));
  (c.acts||[]).forEach(x=>{{if(x[0]==='manip')add('labo','Paillasse',x[1].replace('Paillasse : ',''),x[2]);else if(x[0]==='anim')add('labo','Animation',x[1].replace('Animation : ',''),x[2]);else add('entrainer','Exercice',x[1].replace('Entraîne-toi : ',''),x[2])}});
  (c.labs||[]).forEach(l=>add('labo','Labo libre',l[0],l[1]));
  (c.py||[]).forEach(d=>{{const m=d[0].match(/^(Animation|Explication|Programme) : (.*)$/)||[0,'Programme',d[0]];m[1]==='Explication'?add('explic','Explication',m[2],d[1]):add('simu',m[1],m[2],d[1])}});
@@ -221,7 +224,7 @@ function open(i){{const c=D[i];win.style.setProperty('--acc',`var(--${{c.th}})`)
  const NOM={{apprendre:'Apprendre',methodes:'Méthodes',labo:'Labo',simu:'Python · simu',explic:'Python · explications',entrainer:'S’entraîner'}},K=Object.keys(T).filter(k=>T[k].length);
  let cur=null;try{{cur=localStorage.getItem('onglet')}}catch(e){{}}if(!K.includes(cur))cur=K[0];
  const tab=k=>{{cur=k;try{{localStorage.setItem('onglet',k)}}catch(e){{}}win.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-  win.querySelector('.its').innerHTML=T[k].map(x=>x.off?`<span class="it off"><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}<small>${{x.off}}</small></span></span>`:`<a class="it" href="${{x.url}}"><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}</span></a>`).join('')}};
+  win.querySelector('.its').innerHTML=T[k].map(x=>x.off?`<span class="it off"><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}<small>${{x.off}}</small></span></span>`:`<a class="it" href="${{x.url}}"${{/^http/.test(x.url)?' target="_blank" rel="noopener"':''}}><span class="tag">${{E(x.tag)}}</span><span class="lb">${{E(x.lab)}}${{x.niv?`<small>${{x.niv}}</small>`:''}}</span></a>`).join('')}};
  win.innerHTML=`<div class="head"><span class="n num">${{c.n}}</span><div><div class="th">${{LN[LV]}}${{c.fam?' · '+c.fam.toUpperCase():''}}${{LV==='bts'||!TH[c.th]?'':' · '+TH[c.th]}} · Chapitre ${{c.n}}</div><h2 id="wt">${{c.t}}</h2></div><button class="x" aria-label="Fermer">✕</button></div>`+
  (c.page?`<a class="item big" href="${{c.page}}">Cours animé <span>→</span></a>`:`<p class="soon">Cours animé et exercice de labo guidé : bientôt disponibles.</p>`)+
  (K.length?`<div class="tabs" role="tablist">${{K.map(k=>`<button class="tab" role="tab" data-k="${{k}}">${{NOM[k]}} <b>${{T[k].length}}</b></button>`).join('')}}</div><div class="its"></div>`:'');
@@ -237,12 +240,13 @@ ov.onclick=e=>{{if(e.target===ov)close()}};document.addEventListener('keydown',e
  const I=[{{t:'PhysAléa : exercices à valeurs aléatoires',w:'De la Seconde à la Terminale',k:'Exercices',u:'https://physalea.ensciences.fr/alea/'}},{{t:'enSciences : animations et TP virtuels',w:'Lycée',k:'Animation',u:'https://www.ensciences.fr/anims'}},{{t:'enSciences : cours de physique-chimie',w:'Lycée',k:'Cours',u:'https://www.ensciences.fr/'}}];for(const l in DATA)DATA[l].forEach((c,i)=>{{const w=`${{LN[l]}} · ch. ${{c.fam?c.fam.toUpperCase()+' ':''}}${{c.n}}`;
   I.push({{t:c.t,w,k:'Chapitre',l,i}});
   (c.docs||[]).forEach(d=>I.push({{t:d[0]==='Cours'?'Cours · '+c.t:d[0],w,k:/^Fiche méthode/.test(d[0])?'Fiche méthode':/^Fiche/.test(d[0])?'Fiche de cours':/^TP/.test(d[0])?'TP':/^(DS|TD)/.test(d[0])?'DS':'PDF',u:`docs/lire.html?f=${{encodeURIComponent(d[1].replace(/^docs\//,''))}}&t=${{encodeURIComponent(d[0])}}`}}));
+  pal(l,c).forEach(x=>I.push({{t:'PhysAléa : '+x.lab,w,k:'Exercices',u:x.url}}));
   (c.acts||[]).forEach(x=>I.push({{t:x[1],w,k:x[0]==='manip'?'Paillasse':x[0]==='anim'?'Animation':'Exercice',u:x[2]}}));
   (c.labs||[]).forEach(x=>I.push({{t:x[0],w,k:'Labo',u:x[1]}}));(c.py||[]).forEach(x=>I.push({{t:x[0],w,k:'Python',u:x[1]}}));(c.ece||[]).forEach(x=>I.push({{t:x[0],w,k:'ECE',u:x[1]}}))}});
  I.forEach(x=>x.n=N(x.t+' '+x.w));
  q.oninput=()=>{{const m=N(q.value).split(/\s+/).filter(x=>x.length>1);if(!m.length){{R.innerHTML='';R.hidden=true;return}}
   const r=I.filter(x=>m.every(y=>x.n.includes(y))).slice(0,40);R.hidden=false;
-  R.innerHTML=r.length?r.map((x,j)=>`<a class="rs" href="${{x.u||'#'}}" data-j="${{j}}"><span class="tag">${{x.k}}</span><span class="lb">${{E(x.t)}}<small>${{E(x.w)}}</small></span></a>`).join(''):'<p class="soon">Aucun résultat.</p>';
+  R.innerHTML=r.length?r.map((x,j)=>`<a class="rs" href="${{x.u||'#'}}"${{/^http/.test(x.u||'')?' target="_blank" rel="noopener"':''}} data-j="${{j}}"><span class="tag">${{x.k}}</span><span class="lb">${{E(x.t)}}<small>${{E(x.w)}}</small></span></a>`).join(''):'<p class="soon">Aucun résultat.</p>';
   R.querySelectorAll('a.rs').forEach(a=>{{const x=r[+a.dataset.j];if(x.k==='Chapitre')a.onclick=e=>{{e.preventDefault();render(x.l);open(x.i)}}}})}};
  document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&!R.hidden){{R.hidden=true}}}})}})();
 }}
