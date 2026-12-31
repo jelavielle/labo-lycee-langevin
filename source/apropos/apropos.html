@@ -14,7 +14,7 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}.box{bo
 <h1>Crédits, bibliothèques et outils</h1>
 <p class="lead">Comment ce site est fait et avec quels outils, pour les collègues ou les élèves qui voudraient le reprendre, le corriger ou le compléter.</p>
 <h2>Le site et son auteur</h2>
-<div class="box"><p>Je suis M. Lavielle, professeur de physique-chimie au lycée Paul Langevin de Beauvais, et j’ai monté ce site pour mes élèves.</p>
+<div class="box"><p>Je suis J. L., professeur de physique-chimie en lycée, et j’ai monté ce site pour mes élèves.</p>
 <p>Je l’ai fait avec l’aide de Claude, une IA d’Anthropic (<a href="https://claude.ai" rel="noopener">claude.ai</a>). Je lui ai donné mes cours, mes TP et mes DS en LaTeX, mes programmes Python et mes animations. À partir de là, Claude a écrit une grande partie du code, des animations, des vidéos, des exercices et des flashcards, en les adaptant à chaque niveau. J’ai choisi les contenus et la progression, puis j’ai tout relu.</p>
 <p>Il reste sûrement des erreurs. Si vous en trouvez une, dites-le moi avec le bouton « Signaler · Idée » en bas des pages.</p></div>
 <h2 id="merci">Merci à Thibault Giauffret</h2>
@@ -32,11 +32,11 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}.box{bo
 <p>Un <i>skill</i> est un ensemble d’instructions et d’exemples qu’on donne à l’IA pour qu’elle travaille selon des règles précises. Ceux qui ont servi pour ce projet :</p>
 <table><tr><th>Skill</th><th>Usage</th><th>Où le trouver</th></tr>
 <tr><td>manimce-best-practices</td><td>bonnes pratiques Manim Community, pour écrire les vidéos</td><td><a href="https://github.com/adithya-s-k/manim_skill" rel="noopener">github.com/adithya-s-k/manim_skill</a></td></tr><tr><td>Scientific Agent Skills</td><td>bibliothèque de skills scientifiques (Python, tracés, unités et incertitudes)</td><td><a href="https://github.com/K-Dense-AI/scientific-agent-skills" rel="noopener">github.com/K-Dense-AI/scientific-agent-skills</a></td></tr><tr><td>Mes skills : tppc, dspc, differenciationpc, animpc, datapc</td><td>fiches de TP, DS corrigés, différenciation, animations Python, exploitation de données ; partagés sous licence CC BY-SA 4.0</td><td><a href="skills/" rel="noopener">skills/</a></td></tr></table>
-<p>Mes skills sont aussi téléchargeables directement, un fichier <code>.zip</code> par skill, à importer dans Claude : <a href="skills/" rel="noopener">page des skills</a> (mode d’emploi dans <a href="https://github.com/jelavielle/labo-lycee-langevin/blob/main/skills/README.md" rel="noopener">le README des skills</a>).</p>
+<p>Mes skills sont aussi téléchargeables directement, un fichier <code>.zip</code> par skill, à importer dans Claude : <a href="skills/" rel="noopener">page des skills</a> (mode d’emploi dans <a href="skills/README.md" rel="noopener">le README des skills</a>).</p>
 <p>Assistant utilisé : Claude (Anthropic), <a href="https://claude.ai" rel="noopener">claude.ai</a>.</p>
 <h2>Reprendre ou améliorer le site</h2>
 <ul>
-<li>Code source : <a href="https://github.com/jelavielle/labo-lycee-langevin" rel="noopener">github.com/jelavielle/labo-lycee-langevin</a> et sur La Forge des communs numériques éducatifs : <a href="https://forge.apps.education.fr/jerlav/labo-lycee-langevin" rel="noopener">forge.apps.education.fr/jerlav/labo-lycee-langevin</a>.</li>
+<li>Code source : disponible sur demande, avec le bouton « Signaler · Idée ».</li>
 <li>Licences : code sous licence MIT, contenus pédagogiques sous licence CC BY-SA 4.0 (fichiers <code>LICENSE</code> et <code>LICENCE-CONTENUS.md</code> du dépôt ; détails dans les <a href="mentions-legales.html">mentions légales</a>).</li>
 <li>Reconstruire le site : <code>sh source/build.sh</code> (Python 3 suffit).</li>
 <li>Ajouter des flashcards : fichiers texte <code>source/flash/data/*.txt</code>, une carte par ligne au format <code>question :: réponse</code>, puis <code>python3 source/flash/mkflash.py lycee flash</code>.</li>

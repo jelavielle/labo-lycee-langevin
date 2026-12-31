@@ -3,7 +3,6 @@ import sys
 site, out = sys.argv[1], sys.argv[2]
 LY = site == 'lycee'
 NOM = 'Labo Lycée Langevin' if LY else 'Labo Collège'
-DEPOT = 'labo-lycee-langevin' if LY else 'labo-college'
 A = lambda url, txt=None: f'<a href="{url}" rel="noopener">{txt or url.replace("https://", "")}</a>'
 libs = [('three.js', 'MIT', 'https://github.com/mrdoob/three.js', 'scènes 3D et animations'), ('KaTeX', 'MIT', 'https://github.com/KaTeX/KaTeX', 'écriture des formules et des vecteurs dans les flashcards')]
 if LY:
@@ -20,7 +19,7 @@ outils = [('Python 3', 'https://github.com/python/cpython', 'génère toutes les
           ('Playwright', 'https://github.com/microsoft/playwright', 'tests automatiques des pages avant publication')]
 skills = [('manimce-best-practices', 'https://github.com/adithya-s-k/manim_skill', 'bonnes pratiques Manim Community, pour écrire les vidéos'),
           ('Scientific Agent Skills', 'https://github.com/K-Dense-AI/scientific-agent-skills', 'bibliothèque de skills scientifiques (Python, tracés, unités et incertitudes)'),
-          ('Mes skills : tppc, dspc, differenciationpc, animpc, datapc', ('skills/' if LY else 'https://jerlav.forge.apps.education.fr/labo-lycee-langevin/skills/'), 'fiches de TP, DS corrigés, différenciation, animations Python, exploitation de données ; partagés sous licence CC BY-SA 4.0')]
+          ('Mes skills : tppc, dspc, differenciationpc, animpc, datapc', ('skills/' if LY else 'https://laboratoire-pc.forge.apps.education.fr/laboratoire-pc-lycee/skills/'), 'fiches de TP, DS corrigés, différenciation, animations Python, exploitation de données ; partagés sous licence CC BY-SA 4.0')]
 row = lambda cells: '<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
 html = f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -38,7 +37,7 @@ code{{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}}.box{
 <h1>Crédits, bibliothèques et outils</h1>
 <p class="lead">Comment ce site est fait et avec quels outils, pour les collègues ou les élèves qui voudraient le reprendre, le corriger ou le compléter.</p>
 <h2>Le site et son auteur</h2>
-<div class="box"><p>Je suis M. Lavielle, professeur de physique-chimie au lycée Paul Langevin de Beauvais, et j’ai monté ce site {'pour mes élèves' if LY else 'pour les élèves de collège, de la 6e à la 3e'}.</p>
+<div class="box"><p>Je suis J. L., professeur de physique-chimie en lycée, et j’ai monté ce site {'pour mes élèves' if LY else 'pour les élèves de collège, de la 6e à la 3e'}.</p>
 <p>Je l’ai fait avec l’aide de Claude, une IA d’Anthropic ({A('https://claude.ai', 'claude.ai')}). Je lui ai donné mes cours, mes TP et mes DS en LaTeX, mes programmes Python et mes animations. À partir de là, Claude a écrit une grande partie du code, des animations, des vidéos, des exercices et des flashcards, en les adaptant à chaque niveau. J’ai choisi les contenus et la progression, puis j’ai tout relu.</p>
 <p>Il reste sûrement des erreurs. Si vous en trouvez une, dites-le moi avec le bouton « Signaler · Idée » en bas des pages.</p></div>
 <h2 id="merci">Merci à Thibault Giauffret</h2>
@@ -55,11 +54,11 @@ code{{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:14px}}.box{
 <p>Un <i>skill</i> est un ensemble d’instructions et d’exemples qu’on donne à l’IA pour qu’elle travaille selon des règles précises. Ceux qui ont servi pour ce projet :</p>
 <table><tr><th>Skill</th><th>Usage</th><th>Où le trouver</th></tr>
 {''.join(row([n, r, A(u)]) for n, u, r in skills)}</table>
-<p>Mes skills sont aussi téléchargeables directement, un fichier <code>.zip</code> par skill, à importer dans Claude : {A(('' if LY else 'https://jerlav.forge.apps.education.fr/labo-lycee-langevin/') + 'skills/', 'page des skills')} (mode d’emploi dans {A('https://github.com/jelavielle/labo-lycee-langevin/blob/main/skills/README.md', 'le README des skills')}).</p>
+<p>Mes skills sont aussi téléchargeables directement, un fichier <code>.zip</code> par skill, à importer dans Claude : {A(('' if LY else 'https://laboratoire-pc.forge.apps.education.fr/laboratoire-pc-lycee/') + 'skills/', 'page des skills')} (mode d’emploi dans {A(('' if LY else 'https://laboratoire-pc.forge.apps.education.fr/laboratoire-pc-lycee/') + 'skills/README.md', 'le README des skills')}).</p>
 <p>Assistant utilisé : Claude (Anthropic), {A('https://claude.ai', 'claude.ai')}.</p>
 <h2>Reprendre ou améliorer le site</h2>
 <ul>
-<li>Code source : {A(f'https://github.com/jelavielle/{DEPOT}')} et sur La Forge des communs numériques éducatifs : {A(f'https://forge.apps.education.fr/jerlav/{DEPOT}')}.</li>
+<li>Code source : disponible sur demande, avec le bouton « Signaler · Idée ».</li>
 <li>Licences : code sous licence MIT, contenus pédagogiques sous licence CC BY-SA 4.0 (fichiers <code>LICENSE</code> et <code>LICENCE-CONTENUS.md</code> du dépôt ; détails dans les <a href="mentions-legales.html">mentions légales</a>).</li>
 <li>Reconstruire le site : {'<code>sh source/build.sh</code>' if LY else '<code>python3 source/kit/gen.py</code>'} (Python 3 suffit).</li>
 <li>Ajouter des flashcards : fichiers texte <code>source/flash/data/*.txt</code>, une carte par ligne au format <code>question :: réponse</code>, puis <code>python3 source/flash/mkflash.py {"lycee" if LY else "college"} flash</code>.</li>
