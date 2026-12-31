@@ -18,7 +18,7 @@ if copy:
     for i in used: shutil.copy(f'/home/claude/v3b/hd/{i}.mp4', f'{out}/v/{i}.mp4')
 html = open('/home/claude/v3b/gal2.tpl.html').read().replace('__DATA__', json.dumps(data, ensure_ascii=False))
 if '--college' in sys.argv:
-    html = html.replace('Labo Lycée Langevin', 'Labo Collège').replace('du lycée (Seconde, Première et Terminale spécialité, STL, STI2D)', 'du collège (6e, 5e, 4e, 3e, panneau maths et brevet)').replace('>Terminale spé<', '>6e<')
+    html = html.replace('Labo Lycée', 'Labo Collège').replace('du lycée (Seconde, Première et Terminale spécialité, STL, STI2D)', 'du collège (6e, 5e, 4e, 3e, panneau maths et brevet)').replace('>Terminale spé<', '>6e<')
 if '--tout' in sys.argv:
     html = html.replace('du lycée (Seconde, Première et Terminale spécialité, STL, STI2D)', 'du lycée et du collège')
 open(out + '/index.html', 'w').write(html)

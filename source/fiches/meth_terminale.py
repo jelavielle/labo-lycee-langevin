@@ -1,4 +1,4 @@
-# Fiches méthode — Terminale spécialité (notations des cours de M. Lavielle)
+# Fiches méthode — Terminale spécialité (notations des cours de J. L.)
 F = {}
 
 F[7] = dict(n='7.1', pt=10, chap='Chapitre 7 · Mouvement dans un champ uniforme',

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atelier Python · Labo Lycée Langevin</title>
+<title>Atelier Python · Labo Lycée</title>
 <style>/*
 VOICE: labo de classe vivant, clair, encourageant — pour des élèves de terminale
 IDEA: un classeur de TP à intercalaires colorés, un par grand thème du programme
@@ -127,7 +127,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 const $=id=>document.getElementById(id);
 const free=!F;let T=Q.get('t')||(free?'Éditeur libre':'Python');
 if(F&&!/^codes\/[\w\-\/]+\.py$/.test(F)){$('info').textContent='Programme introuvable.';$('run').disabled=true;return}
-document.title=T+' · Atelier Python · Labo Lycée Langevin';$('ttl').textContent=T;
+document.title=T+' · Atelier Python · Labo Lycée';$('ttl').textContent=T;
 if(R&&/^\.\.\/[\w\-\/]+\.html(#[\w\-]*)?$/.test(R))$('back').href=R;
 let fname=free?'programme.py':F.split('/').pop();$('fname').textContent=fname;
 const KEY='py.edit.'+(F||'libre');

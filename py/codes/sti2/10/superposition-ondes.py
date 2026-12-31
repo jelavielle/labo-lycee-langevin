@@ -1,4 +1,4 @@
-# Créé par Jeremy, version EduPython 07/01/2026
+# Créé par J. L., version EduPython 07/01/2026
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation

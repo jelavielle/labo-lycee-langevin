@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Document · Labo Lycée Langevin</title>
+<title>Document · Labo Lycée</title>
 <style>__THEME__
 .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
 .bar h1{flex:1;font-size:17px;margin:0 6px;min-width:160px}
@@ -15,7 +15,7 @@
 <script type="module">
 const q=new URLSearchParams(location.search),f=q.get('f')||'',t=q.get('t')||'Document';
 const msg=document.getElementById('msg'),box=document.getElementById('pages');
-document.getElementById('ttl').textContent=t;document.title=t+' · Labo Lycée Langevin';
+document.getElementById('ttl').textContent=t;document.title=t+' · Labo Lycée';
 if(document.referrer&&new URL(document.referrer).origin===location.origin)document.getElementById('back').onclick=e=>{e.preventDefault();history.back()};
 const LOCK=__LOCK__;
 if(!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\.pdf$/.test(f)){msg.textContent='Document introuvable.'}

@@ -1,4 +1,4 @@
-# Créé par Jeremy, SLIDERS + 2 VUES STATIQUES FIXES EduPython 07/01/2026
+# Créé par J. L., SLIDERS + 2 VUES STATIQUES FIXES EduPython 07/01/2026
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider

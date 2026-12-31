@@ -4,7 +4,7 @@ Les contenus pédagogiques de ce dépôt (textes de cours, énoncés d’exercic
 
 Vous pouvez les partager et les adapter, y compris pour un usage commercial, à condition :
 
-- de **citer l’auteur** (Jérémy Lavielle, Labo Lycée Langevin) et d’indiquer si des modifications ont été faites ;
+- de **citer l’auteur** (J. L., Labo Lycée) et d’indiquer si des modifications ont été faites ;
 - de **diffuser vos adaptations sous la même licence**.
 
 Texte complet de la licence : https://creativecommons.org/licenses/by-sa/4.0/legalcode.fr

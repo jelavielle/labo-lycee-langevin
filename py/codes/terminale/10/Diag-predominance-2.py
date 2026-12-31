@@ -1,4 +1,4 @@
-# Créé par Jeremy, le 18/12/2025 en Python 3.7
+# Créé par J. L., le 18/12/2025 en Python 3.7
 
 import numpy as np
 import matplotlib.pyplot as plt

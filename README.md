@@ -1,6 +1,6 @@
-# Labo Lycée Langevin
+# Labo Lycée
 
-Labos virtuels et cours animés de physique-chimie, Lycée Paul Langevin (Beauvais).
+Labos virtuels et cours animés de physique-chimie.
 
 Site en ligne : https://jerlav.forge.apps.education.fr/labo-lycee-langevin/
 
@@ -29,12 +29,12 @@ Le script régénère toutes les pages à partir de `source/` et les recopie à 
 
 ## Fabriqué avec
 
-Site réalisé par M. Lavielle avec l’aide de Claude, l’IA d’Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
+Site réalisé par J. L. avec l’aide de Claude, l’IA d’Anthropic (https://claude.ai). La page `apropos.html` détaille tout :
 
 - les bibliothèques embarquées : three.js, PDF.js, Pyodide, NumPy, Matplotlib, polices Atkinson Hyperlegible et Fredoka ;
 - les outils de fabrication : Python, Manim Community, LuaLaTeX, FFmpeg, Playwright ;
 - les skills IA : manimce-best-practices (https://github.com/adithya-s-k/manim_skill) et Scientific Agent Skills (https://github.com/K-Dense-AI/scientific-agent-skills).
-- les skills de M. Lavielle (TP, DS, différenciation, animations Python, exploitation de données) : dossier [`skills/`](skills/), sous licence CC BY-SA 4.0, avec un `.zip` par skill à importer dans Claude.
+- les skills de J. L. (TP, DS, différenciation, animations Python, exploitation de données) : dossier [`skills/`](skills/), sous licence CC BY-SA 4.0, avec un `.zip` par skill à importer dans Claude.
 
 Pour les collègues qui veulent contribuer :
 

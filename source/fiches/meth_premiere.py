@@ -1,4 +1,4 @@
-# Fiches méthode — Première spécialité (notations des cours de M. Lavielle : \vec, unités avec ·)
+# Fiches méthode — Première spécialité (notations des cours de J. L. : \vec, unités avec ·)
 VEC = 'vec'
 F = {}
 U = lambda u: r'~\mathrm{%s}' % u

@@ -49,6 +49,7 @@ R = [
     ('data-repo="labo-lycee-langevin"', 'data-repo="laboratoire-pc-lycee"'),
     ('data-repo="labo-college"', 'data-repo="laboratoire-pc-college"'),
     ('Labo Lycée Langevin', 'Laboratoire PC Lycée'),
+    ('Labo Lycée', 'Laboratoire PC Lycée'),
     ('Labo Collège', 'Laboratoire PC Collège'),
     ('Labo Prépa', 'Laboratoire PC Prépa'),
 ]

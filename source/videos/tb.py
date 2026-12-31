@@ -1,4 +1,4 @@
-"""Boîte à outils commune aux vidéos « style 3Blue1Brown » — Terminale spé, Lycée Paul Langevin."""
+"""Boîte à outils commune aux vidéos « style 3Blue1Brown » — Terminale spé."""
 from manim import *
 import numpy as np
 

@@ -21,7 +21,7 @@ def label(k):
 if site == 'lycee':
     names = [('seconde', 'Seconde'), ('premiere', 'Première spé'), ('terminale', 'Terminale spé'), ('stl1', 'Première STL'), ('stl2', 'Terminale STL'), ('sti1', 'Première STI2D'), ('sti2', 'Terminale STI2D'), ('bts', 'BTS Ciel')]
     data = {k: parse(D + k + '.txt')[None] for k, _ in names}
-    title, key = 'Labo Lycée Langevin', 'labo-lycee-flash'
+    title, key = 'Labo Lycée', 'labo-lycee-flash'
 else:
     names = [('c6', '6e'), ('c5', '5e'), ('c4', '4e'), ('c3', '3e'), ('dnb', 'Brevet')]
     data = parse(D + 'college.txt'); title, key = 'Labo Collège', 'labo-college-flash'

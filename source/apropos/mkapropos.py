@@ -2,7 +2,7 @@
 import sys
 site, out = sys.argv[1], sys.argv[2]
 LY = site == 'lycee'
-NOM = 'Labo Lycée Langevin' if LY else 'Labo Collège'
+NOM = 'Labo Lycée' if LY else 'Labo Collège'
 A = lambda url, txt=None: f'<a href="{url}" rel="noopener">{txt or url.replace("https://", "")}</a>'
 libs = [('three.js', 'MIT', 'https://github.com/mrdoob/three.js', 'scènes 3D et animations'), ('KaTeX', 'MIT', 'https://github.com/KaTeX/KaTeX', 'écriture des formules et des vecteurs dans les flashcards')]
 if LY:

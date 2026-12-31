@@ -1,4 +1,4 @@
-# Fiches méthode — Seconde (notations des cours de M. Lavielle : \overrightarrow, g.L^{-1}, m.s^{-1})
+# Fiches méthode — Seconde (notations des cours de J. L. : \overrightarrow, g.L^{-1}, m.s^{-1})
 F = {}
 C1 = 'Chapitre 1 · Corps purs et mélanges'; C2 = 'Chapitre 2 · Solutions aqueuses'; C3 = 'Chapitre 3 · Décrire un mouvement'
 C4 = 'Chapitre 4 · Modéliser une action mécanique'; C5 = 'Chapitre 5 · Les atomes'; C6 = 'Chapitre 6 · Structure électronique et stabilité'

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Document · Labo Lycée Langevin</title>
+<title>Document · Labo Lycée</title>
 <style>/*
 VOICE: labo de classe vivant, clair, encourageant — pour des élèves de terminale
 IDEA: un classeur de TP à intercalaires colorés, un par grand thème du programme
@@ -81,7 +81,7 @@ sub,sup{font-size:.7em;line-height:0}
 <script type="module">
 const q=new URLSearchParams(location.search),f=q.get('f')||'',t=q.get('t')||'Document';
 const msg=document.getElementById('msg'),box=document.getElementById('pages');
-document.getElementById('ttl').textContent=t;document.title=t+' · Labo Lycée Langevin';
+document.getElementById('ttl').textContent=t;document.title=t+' · Labo Lycée';
 if(document.referrer&&new URL(document.referrer).origin===location.origin)document.getElementById('back').onclick=e=>{e.preventDefault();history.back()};
 const LOCK={"terminale/TP12-Diagrammes-de-distribution-et-pKi-du-BBT.pdf": "2027-01-06T18:00", "terminale/TP13-Mesure-de-la-vitesse-par-effet-Doppler.pdf": "2027-01-27T18:00", "terminale/TP14-Phenomene-de-diffraction.pdf": "2027-02-03T18:00", "terminale/TP15-Etude-des-interferences-lumineuses.pdf": "2027-01-20T18:00", "terminale/TP16-Calorimetrie.pdf": "2027-02-10T18:00", "terminale/TP17-Transferts-thermiques-loi-de-Newton.pdf": "2027-02-17T18:00", "terminale/TP18-Etude-dun-condensateur.pdf": "2027-03-10T18:00", "terminale/TP-Cuivrage-dune-piece-en-etain-par-electrolyse.pdf": "2027-01-06T18:00", "terminale/TP19-La-lunette-astronomique.pdf": "2027-03-17T18:00", "terminale/TP20-Generateur-photovoltaique.pdf": "2027-03-24T18:00", "terminale/TP21-Mecanique-des-fluides.pdf": "2027-03-31T18:00", "bts/TD06-corrige.pdf": "2027-01-18", "bts/TP11-Mesurages-de-limpedance-complexe-dun-condensateur.pdf": "2027-01-18", "bts/TP12-Adaptations-dimpedances.pdf": "2027-01-25", "bts/TD07-corrige.pdf": "2027-02-08", "bts/TP13-Determination-dune-transmittance-isochrone-passe-bas-dordre-2.pdf": "2027-02-01", "bts/TP14-Determination-dune-transmittance-isochrone-passe-haut-dordre-2.pdf": "2027-02-08", "bts/TD08-corrige.pdf": "2027-03-22", "bts/TP15-Diagramme-de-Bode-dun-systeme-lineaire.pdf": "2027-02-22", "bts/TP16-Diagramme-de-Bode-de-systemes-passifs-dordre-2.pdf": "2027-03-15", "bts/TP16bis-Diagramme-de-Bode-de-systemes-dordre-n.pdf": "2027-03-22", "bts/TD09-corrige.pdf": "2027-04-12", "bts/TP17-Etude-du-systeme-sommateur.pdf": "2027-04-05", "bts/TP18-Filtres-actifs.pdf": "2027-04-12", "bts/TD10-corrige.pdf": "2027-05-17", "bts/TP19-Echantillonner-correctement-un-signal-analogique.pdf": "2027-05-10", "bts/TP20-Conversion-analogique-numerique.pdf": "2027-05-17"};
 if(!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\.pdf$/.test(f)){msg.textContent='Document introuvable.'}
@@ -229,7 +229,7 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});
  const ctx=()=>{const seg=(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0])||'';const tab=((document.querySelector('[role=tab][aria-selected=true]')||{}).textContent||'').trim();
   const step=(((document.querySelector('.panel.on')||document.body||{}).innerText||'').match(/étape\s*\d+\s*\/\s*\d+/i)||[''])[0];
-  return [LV[seg]||'Accueil',(document.title||'').replace(/\s*·\s*Labo Lycée Langevin.*$/,''),tab,step].filter(Boolean).join(' · ')+' · '+(innerWidth<700?'téléphone':'ordinateur')};
+  return [LV[seg]||'Accueil',(document.title||'').replace(/\s*·\s*Labo Lycée.*$/,''),tab,step].filter(Boolean).join(' · ')+' · '+(innerWidth<700?'téléphone':'ordinateur')};
  const close=()=>{w.hidden=true;b.focus()};
  b.onclick=()=>{w.hidden=false;$('.fbmsg').textContent='';$('#fb-tx').focus()};
  $('[data-c=close]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});

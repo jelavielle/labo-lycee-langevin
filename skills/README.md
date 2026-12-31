@@ -1,6 +1,6 @@
 # Skills Claude pour la physique-chimie
 
-M. Lavielle a écrit ces *skills* pour travailler avec Claude, l'IA d'Anthropic. Un skill est un dossier d'instructions (fichier `SKILL.md`, parfois avec des modèles) : il explique à l'IA comment produire un type de document selon des règles précises (programme officiel, mise en page, vérifications). Ils sont partagés pour que les collègues puissent les réutiliser et les adapter.
+J. L. a écrit ces *skills* pour travailler avec Claude, l'IA d'Anthropic. Un skill est un dossier d'instructions (fichier `SKILL.md`, parfois avec des modèles) : il explique à l'IA comment produire un type de document selon des règles précises (programme officiel, mise en page, vérifications). Ils sont partagés pour que les collègues puissent les réutiliser et les adapter.
 
 | Skill | À quoi il sert | Sortie |
 |---|---|---|

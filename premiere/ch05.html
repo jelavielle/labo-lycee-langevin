@@ -1691,7 +1691,7 @@ const ui=()=>{if(document.querySelector('.fbbtn'))return;
  w.querySelectorAll('.fbtabs button').forEach(t=>t.onclick=()=>{mode=t.dataset.m;w.querySelectorAll('.fbtabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#fb-tx').placeholder=PH[mode];$('#fb-tx').focus()});
  const ctx=()=>{const seg=(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0])||'';const tab=((document.querySelector('[role=tab][aria-selected=true]')||{}).textContent||'').trim();
   const step=(((document.querySelector('.panel.on')||document.body||{}).innerText||'').match(/étape\s*\d+\s*\/\s*\d+/i)||[''])[0];
-  return [LV[seg]||'Accueil',(document.title||'').replace(/\s*·\s*Labo Lycée Langevin.*$/,''),tab,step].filter(Boolean).join(' · ')+' · '+(innerWidth<700?'téléphone':'ordinateur')};
+  return [LV[seg]||'Accueil',(document.title||'').replace(/\s*·\s*Labo Lycée.*$/,''),tab,step].filter(Boolean).join(' · ')+' · '+(innerWidth<700?'téléphone':'ordinateur')};
  const close=()=>{w.hidden=true;b.focus()};
  b.onclick=()=>{w.hidden=false;$('.fbmsg').textContent='';$('#fb-tx').focus()};
  $('[data-c=close]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});
