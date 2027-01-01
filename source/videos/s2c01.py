@@ -18,10 +18,10 @@ class S201V1(Auto):
 
 class S201V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels du collège", "Mélanges et changements d'état"
-    SPEC = [("t", "Les changements d'état"),
-            ("c", [tx("solide $\\to$ liquide : fusion \\quad liquide $\\to$ solide : solidification"), tx("liquide $\\to$ gaz : vaporisation \\quad gaz $\\to$ liquide : liquéfaction")], {"size": 40}),
-            ("l", "Pendant le changement d'état d'un corps pur, la température reste constante : c'est un palier."),
-            ("b", [tx("Fusion, solidification, vaporisation, liquéfaction"), tx("Palier de température : corps pur")])]
+    SPEC = [("t", "Le palier de température"),
+            ("g", {"xr": [0, 10, 2], "yr": [-20, 40, 20], "xl": r"t", "yl": r"\theta\ (^\circ\mathrm{C})", "f": [(lambda t: -15 + 15 * t if t < 1 else (0 if t < 6 else 8 * (t - 6)), BLEU, None)], "dom": [0, 10],
+                   "leg": r"Pendant la fusion de la glace pure, la température reste à $0\,^\circ$C : c'est un palier."}),
+            ("b", [tx("Six changements d'état, la masse se conserve"), tx("Palier de température : signe d'un corps pur")])]
 
 
 class S201V3(Auto):
@@ -53,5 +53,6 @@ class S201V5(Auto):
         self.legende("Proportions en volume : dans 100 L d'air, environ 78 L de diazote et 21 L de dioxygène.")
 
     SPEC = [("t", "Un mélange de gaz"), ("x", air),
+            ("e",), ("t", "Le pourcentage massique"),
             ("d", [(r"w=\frac{m_{\text{espèce}}}{m_{\text{mélange}}}", "Pourcentage massique d'une espèce dans un mélange.")]),
-            ("b", [tx("Air : 78 \\% $\\ce{N2}$, 21 \\% $\\ce{O2}$"), r"w=\frac{m_{espèce}}{m_{mélange}}"])]
+            ("b", [tx("Air : 78 \\% $\\ce{N2}$, 21 \\% $\\ce{O2}$"), r"w=\frac{m_{\text{espèce}}}{m_{\text{mélange}}}"])]

@@ -18,9 +18,11 @@ class P107V1(Auto):
 
 class P107V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels de 2de", "Électrons de valence et octet"
-    SPEC = [("t", "La couche de valence"),
-            ("c", [r"\mathrm{H}:1s^1\qquad\mathrm{C}:1s^22s^22p^2\qquad\mathrm{O}:1s^22s^22p^4", tx("Électrons de valence : ceux de la dernière couche")], {"size": 42, "align": ORIGIN}),
-            ("l", "Les atomes forment des liaisons pour acquérir la configuration du gaz noble le plus proche : duet pour H, octet sinon."),
+    AVANT = [("t", "La couche de valence"),
+             ("c", [r"\mathrm{H}:1s^1\qquad\mathrm{C}:1s^22s^22p^2\qquad\mathrm{O}:1s^22s^22p^4", tx("Électrons de valence : ceux de la dernière couche")], {"size": 42, "align": ORIGIN})]
+    TITRE_ANIM = "La règle de l'octet"
+    SPEC = [("t", "Dans une molécule"),
+            ("c", [tx("Les atomes mettent des électrons en commun : ce sont les liaisons."), tx("L'hydrogène cherche 2 électrons externes : c'est la règle du duet.")]),
             ("b", [tx("H : 1 liaison ; C : 4 ; N : 3 ; O : 2"), tx("Règles du duet et de l'octet")])]
 
 
@@ -44,8 +46,7 @@ class P107V3(Auto):
 
 class P107V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "La géométrie des molécules"
-    SPEC = [("t", "Les doublets se repoussent"),
-            ("l", "Autour d'un atome central, les doublets (liants et non liants) s'écartent le plus possible."),
+    SPEC = [("t", "Compter les liaisons et les doublets"),
             ("c", [tx(r"$\ce{CH4}$ : 4 liaisons $\to$ tétraédrique"), tx(r"$\ce{NH3}$ : 3 liaisons + 1 doublet $\to$ pyramidale"),
                    tx(r"$\ce{H2O}$ : 2 liaisons + 2 doublets $\to$ coudée"), tx(r"$\ce{CO2}$ : 2 liaisons doubles $\to$ linéaire")], {"size": 40}),
             ("b", [tx("Géométrie : répulsion des doublets autour de l'atome central"), tx("Tétraédrique, pyramidale, coudée, linéaire")])]

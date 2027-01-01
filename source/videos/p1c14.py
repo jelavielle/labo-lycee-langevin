@@ -36,11 +36,11 @@ class P114V2(Auto):
 
 class P114V3(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Les étapes d'une synthèse"
-    SPEC = [("t", "Quatre étapes"),
-            ("c", [tx(r"\textbf{1. Transformation} : chauffage à reflux (plus rapide, sans perte de matière)"), tx(r"\textbf{2. Séparation} : filtration, extraction, décantation"),
-                   tx(r"\textbf{3. Purification} : recristallisation, distillation"), tx(r"\textbf{4. Identification} : CCM, température de fusion, spectres")], {"size": 38}),
-            ("l", "Le chauffage à reflux accélère la réaction ; le réfrigérant condense les vapeurs, qui retombent dans le ballon."),
-            ("b", [tx("Transformation, séparation, purification, identification")])]
+    AVANT = [("t", "Quatre étapes"),
+             ("c", [tx(r"\textbf{1. Transformation} : chauffage à reflux"), tx(r"\textbf{2. Séparation} : filtration, extraction, décantation"),
+                    tx(r"\textbf{3. Purification} : recristallisation, distillation"), tx(r"\textbf{4. Identification} : CCM, température de fusion, spectres")], {"size": 38})]
+    TITRE_ANIM = "La première étape : le chauffage à reflux"
+    SPEC = [("b", [tx("Transformation, séparation, purification, identification"), tx("Reflux : on chauffe sans perdre de matière")])]
 
 
 class P114V4(Auto):

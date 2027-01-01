@@ -17,10 +17,7 @@ VIDEOS = [("TLP01V1", "Stéréochimie : isomérie Z/E"),
 
 class TLP01V1(Auto):
     CHAP, KICK, TITRE = "PCM 1", "Terminale STL", "Isomérie Z/E"
-    SPEC = [("t", "Une double liaison bloque la rotation"),
-            ("c", [mt(r"\mathrm{CH_3-CH=CH-CH_3}", size=52), tx("Les deux groupes méthyle du même côté : isomère Z ; de part et d'autre : isomère E.")], {"align": ORIGIN}),
-            ("l", "Z/E : on compare, sur chaque carbone de la double liaison, le groupe prioritaire (numéro atomique le plus grand)."),
-            ("b", [tx("Isomérie Z/E : double liaison C=C, deux groupes différents sur chaque carbone"), tx("Z : même côté ; E : opposés")])]
+    SPEC = [("b", [tx("Isomérie Z/E : il faut une double liaison C=C"), tx("Sur chaque carbone : deux groupes différents"), tx("Z : groupes prioritaires du même côté"), tx("E : groupes prioritaires de part et d'autre")])]
 
 
 class TLP01V2(Auto):
@@ -51,7 +48,7 @@ class TLS02V1(Auto):
     CHAP, KICK, TITRE = "SPCL 2", "Terminale STL", "Produit de solubilité"
     SPEC = [("t", "Un équilibre de dissolution"),
             ("c", [ce(r"AgCl_{(s)} <=> Ag^+_{(aq)} + Cl^-_{(aq)}", 48), mt(r"K_s=[\mathrm{Ag^+}]_{eq}\,[\mathrm{Cl^-}]_{eq}", size=50)], {"align": ORIGIN}),
-            ("d", [(r"K_s=s^{2}\ \Rightarrow\ s=\sqrt{K_s}", r"Solubilité $s$ dans l'eau pure (en $\mathrm{mol\cdot L^{-1}}$).")]),
+            ("d", [(r"K_s=s^{2}\ \Rightarrow\ s=\sqrt{K_s}", r"La solubilité $s$ est la quantité maximale que l'on peut dissoudre, en $\mathrm{mol\cdot L^{-1}}$.")]),
             ("b", [r"K_s=[\mathrm{Ag^+}][\mathrm{Cl^-}]", r"s=\sqrt{K_s}\ \text{(type AB)}", r"\mathrm{p}K_s=-\log K_s"])]
 
 

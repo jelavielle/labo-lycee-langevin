@@ -16,7 +16,8 @@ class S209V1(Auto):
 
 class S209V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels du collège", "Propagation rectiligne"
-    SPEC = [("c", [tx("Dans un milieu homogène et transparent, la lumière se propage en ligne droite."), tx(r"Dans le vide : $c = 3{,}00\times10^{8}\ \mathrm{m\cdot s^{-1}}$.")], {"size": 42}), ("b", [r"c=3{,}00\times10^8\ \mathrm{m\cdot s^{-1}}"])]
+    SPEC = [("t", "La vitesse de la lumière"), ("c", [r"c=3{,}00\times10^{8}\ \mathrm{m\cdot s^{-1}}", tx("C'est la vitesse de la lumière dans le vide.")], {"size": 50, "align": ORIGIN}),
+            ("b", [tx("Milieu homogène et transparent : propagation en ligne droite"), r"c=3{,}00\times10^8\ \mathrm{m\cdot s^{-1}}"])]
 
 
 class S209V3(Auto):
@@ -54,6 +55,6 @@ class S209V4(Auto):
 
 class S209V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Les lentilles minces convergentes"
-    SPEC = [("c", [tx("Un faisceau parallèle à l'axe converge au foyer image $F'$."), tx(r"Distance focale $f' = OF'$."), tx("L'œil : le cristallin (lentille) forme l'image sur la rétine (écran).")], {"size": 40}),
-            ("c", [r"\gamma=\frac{A'B'}{AB}"], {"top": DOWN * 0.8, "size": 52, "align": ORIGIN}),
+    SPEC = [("t", "Le grandissement"), ("c", [r"\gamma=\frac{A'B'}{AB}", tx("Il compare la taille de l'image à celle de l'objet.")], {"size": 52, "align": ORIGIN}),
+            ("l", "Dans l'œil, le cristallin joue le rôle de la lentille et la rétine celui de l'écran."),
             ("b", [tx("Foyer image $F'$, distance focale $f'$"), r"\gamma=\frac{A'B'}{AB}"])]

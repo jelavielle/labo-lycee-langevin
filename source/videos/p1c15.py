@@ -42,7 +42,7 @@ class P115V4(Auto):
             ("c", [r"\vec F=q\,\vec E\qquad(E\ \text{en}\ \mathrm{V\cdot m^{-1}})", r"\vec F=m\,\vec{\mathcal G}\qquad(\mathcal G\ \text{en}\ \mathrm{N\cdot kg^{-1}})"], {"size": 48, "align": ORIGIN}),
             ("l", "Le champ décrit l'effet qu'aurait une charge (ou une masse) placée en ce point."),
             ("e",), ("t", "Le condensateur plan"),
-            ("c", [r"E=\frac{U}{d}", tx("Entre deux plaques chargées, le champ est uniforme, dirigé de la plaque $+$ vers la plaque $-$.")], {"size": 50, "align": ORIGIN}),
+            ("c", [r"E=\frac{U}{d}", tx("Le champ va de la plaque $+$ vers la plaque $-$ ; $U$ en volts, $d$ en mètres.")], {"size": 50, "align": ORIGIN}),
             ("b", [r"\vec F=q\vec E", r"\vec F=m\vec{\mathcal G}", r"E=\frac Ud"])]
 
 

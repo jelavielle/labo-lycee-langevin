@@ -73,8 +73,7 @@ class P104V4(Auto):
 
 class P104V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "La couleur d'un objet"
-    SPEC = [("t", "Absorption et diffusion"),
-            ("c", [tx("Un objet éclairé absorbe certaines radiations et diffuse les autres."), tx("Sa couleur perçue est celle de la lumière diffusée."),
-                   tx("Elle dépend donc aussi de la lumière qui l'éclaire.")]),
-            ("l", "Une tomate (rouge) éclairée en lumière verte paraît noire : elle absorbe le vert et ne diffuse rien."),
-            ("b", [tx("Couleur perçue = lumière diffusée"), tx("Elle dépend de l'objet et de l'éclairage")])]
+    AVANT = [("t", "Absorption et diffusion"),
+             ("c", [tx("Un objet éclairé absorbe certaines radiations et diffuse les autres."), tx("Sa couleur perçue est celle de la lumière diffusée.")])]
+    TITRE_ANIM = "L'exemple de la tomate"
+    SPEC = [("b", [tx("Couleur perçue = lumière diffusée"), tx("Elle dépend de l'objet et de l'éclairage")])]

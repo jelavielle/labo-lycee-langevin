@@ -58,8 +58,8 @@ class P106V3(Auto):
 
 class P106V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "La relation de conjugaison"
-    SPEC = [("t", "Relier position de l'objet et de l'image"),
-            ("c", [r"\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=\frac{1}{f'}", tx(r"Vergence : $V = \dfrac{1}{f'}$ en dioptries ($\delta$), $f'$ en mètres", 36)], {"size": 54, "align": ORIGIN}),
+    SPEC = [("t", "La vergence d'une lentille"),
+            ("c", [r"V=\frac{1}{f'}", tx(r"$V$ en dioptries ($\delta$), $f'$ en mètres", 36)], {"size": 54, "align": ORIGIN}),
             ("e",), ("t", "Exemple"),
             ("d", [(r"\frac{1}{\overline{OA'}}=\frac{1}{f'}+\frac{1}{\overline{OA}}", r"On isole $\dfrac{1}{\overline{OA'}}$."),
                    (r"\frac{1}{\overline{OA'}}=\frac{1}{0{,}20}+\frac{1}{-0{,}30}\approx1{,}67\ \mathrm{m^{-1}}", r"$f' = 20$ cm, objet à 30 cm devant."),
@@ -70,7 +70,6 @@ class P106V4(Auto):
 class P106V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Le grandissement"
     SPEC = [("t", "Taille et sens de l'image"),
-            ("c", [r"\gamma=\frac{\overline{A'B'}}{\overline{AB}}=\frac{\overline{OA'}}{\overline{OA}}"], {"size": 58, "align": ORIGIN}),
-            ("c", [tx(r"$|\gamma| > 1$ : image agrandie ; $|\gamma| < 1$ : image réduite"), tx(r"$\gamma < 0$ : image renversée ; $\gamma > 0$ : image droite")], {"top": DOWN * 0.3}),
-            ("l", r"Avec l'exemple précédent : $\gamma = \dfrac{0{,}60}{-0{,}30} = -2$ : image deux fois plus grande, renversée."),
+            ("c", [tx(r"$|\gamma| > 1$ : image agrandie ; $|\gamma| < 1$ : image réduite"), tx(r"$\gamma < 0$ : image renversée ; $\gamma > 0$ : image droite")], {"top": UP * 1.2}),
+            ("l", r"Avec $\overline{OA} = -0{,}30$ m et $\overline{OA'} = 0{,}60$ m : $\gamma = \dfrac{0{,}60}{-0{,}30} = -2$."),
             ("b", [r"\gamma=\frac{\overline{OA'}}{\overline{OA}}", tx("Signe : sens ; valeur absolue : taille")])]

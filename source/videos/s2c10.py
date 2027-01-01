@@ -17,27 +17,23 @@ class S210V1(Auto):
 
 class S210V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels du collège", "Série et dérivation"
-    SPEC = [("c", [tx("Série : une seule boucle ; si une lampe grille, tout s'éteint."), tx("Dérivation : plusieurs boucles ; les branches sont indépendantes.")], {"size": 42}), ("b", [tx("Série : une boucle ; dérivation : plusieurs")])]
+    SPEC = [("t", "Et en série ?"), ("c", [tx("Dans un circuit en série, il n'y a qu'une seule boucle."), tx("Si une lampe grille, tout s'éteint.")], {"size": 42}), ("b", [tx("Série : une boucle ; dérivation : plusieurs")])]
 
 
 class S210V3(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Intensité et loi des nœuds"
-    SPEC = [("c", [tx("L'intensité se mesure en ampères avec un ampèremètre branché en série."), r"I=I_1+I_2"], {"size": 44, "align": ORIGIN}),
-            ("l", "En un nœud, la somme des intensités qui arrivent est égale à la somme des intensités qui repartent."),
+    SPEC = [("t", "Mesurer l'intensité"), ("c", [tx("L'intensité se mesure en ampères avec un ampèremètre branché en série.")], {"size": 44, "align": ORIGIN}),
             ("l", "Dans un circuit série, l'intensité est la même partout."), ("b", [r"I=I_1+I_2", tx("Ampèremètre : en série")])]
 
 
 class S210V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Tension et loi des mailles"
-    SPEC = [("c", [tx("La tension se mesure en volts avec un voltmètre branché en dérivation."), r"U_G=U_1+U_2"], {"size": 44, "align": ORIGIN}),
-            ("l", "Dans une maille, la tension du générateur est égale à la somme des tensions des récepteurs."),
+    SPEC = [("t", "Mesurer la tension"), ("c", [tx("La tension se mesure en volts avec un voltmètre branché en dérivation.")], {"size": 44, "align": ORIGIN}),
             ("l", "Des dipôles en dérivation ont la même tension à leurs bornes."), ("b", [r"U_G=U_1+U_2", tx("Voltmètre : en dérivation")])]
 
 
 class S210V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "La loi d'Ohm et les capteurs"
-    SPEC = [("c", [r"U=R\times I"], {"size": 64, "align": ORIGIN}),
-            ("l", r"$U$ en volts, $I$ en ampères, $R$ en ohms ($\Omega$). La caractéristique d'un conducteur ohmique est une droite."),
-            ("e",), ("t", "Les capteurs"),
-            ("c", [tx("Thermistance : sa résistance dépend de la température."), tx("Photorésistance : elle dépend de l'éclairement."), tx("Une courbe d'étalonnage relie la grandeur mesurée à la résistance.")], {"size": 40}),
-            ("b", [r"U=RI", tx("Capteur : courbe d'étalonnage")])]
+    SPEC = [("t", "D'autres capteurs"),
+            ("c", [tx("Photorésistance : sa résistance dépend de l'éclairement."), tx("Une courbe d'étalonnage relie la grandeur mesurée à la résistance.")], {"size": 40}),
+            ("b", [tx("Conducteur ohmique : la caractéristique est une droite"), r"U=RI", tx("Capteur : courbe d'étalonnage")])]

@@ -1,6 +1,7 @@
 """Animations sur mesure pour les vidéos de Seconde, Première spé, STL et STI2D."""
 from kvis import *
 from kvis import _rect_circuit
+from refonte import melange_puis_etats, isomerie_ZE
 
 
 def tri_n(s, titres, cols, items):
@@ -203,10 +204,10 @@ def trois_transfo(s):
 # ============ Seconde : son, lumière, électricité ============
 def decibels(s):
     lv = [(0, "seuil d'audition", VERT), (30, "chuchotement", VERT), (60, "conversation", VERT), (85, "danger si exposition longue", ORANGE), (100, "concert", ROUGE), (120, "seuil de douleur", ROUGE)]
-    bar = Rectangle(width=0.5, height=5, stroke_width=0).set_fill(color=[VERT, ORANGE, ROUGE], opacity=0.8).shift(LEFT * 3 + DOWN * 0.2)
+    bar = Rectangle(width=0.5, height=4.5, stroke_width=0).set_fill(color=[VERT, ORANGE, ROUGE], opacity=0.8).shift(LEFT * 3 + UP * 0.35)
     s.play(FadeIn(bar))
     for d, t, c in lv:
-        y = bar.get_bottom()[1] + 5 * d / 130
+        y = bar.get_bottom()[1] + 4.5 * d / 130
         m = VGroup(Line([-2.7, y, 0], [-2.3, y, 0], color=WHITE), mt(rf"{d}\ \mathrm{{dB}}", size=30).move_to([-1.5, y, 0]), lbl(t, 28, c).move_to([-0.6, y, 0], aligned_edge=LEFT))
         s.play(FadeIn(m), run_time=0.6)
     L(s, "Le niveau d'intensité sonore se mesure en décibels avec un sonomètre. Au-delà de 85 dB, l'oreille peut être abîmée.", 2.2)
@@ -370,13 +371,13 @@ def couleur_objet(s):
     s.play(FadeIn(S), FadeIn(tomate))
     cols = [ROUGE, VERT, BLEU]
     inc = VGroup(*[Arrow(S.get_center() + DOWN * 0.15 * k, tomate.get_left() + UP * (0.3 - 0.3 * k), buff=0.45, color=c, stroke_width=4) for k, c in enumerate(cols)])
-    s.play(LaggedStart(*[GrowArrow(a) for a in inc], lag_ratio=0.2), Write(lbl("lumière blanche", 28).next_to(S, DOWN)))
+    s.play(LaggedStart(*[GrowArrow(a) for a in inc], lag_ratio=0.2), Write(lum := lbl("lumière blanche", 28).next_to(S, DOWN)))
     s.play(inc[1].animate.set_opacity(0.15), inc[2].animate.set_opacity(0.15))
     d = Arrow(tomate.get_top(), tomate.get_top() + UR * 1.8, buff=0.05, color=ROUGE, stroke_width=5)
     e = oeil().scale(1.3).next_to(d.get_end(), UR, buff=0.1)
     s.play(GrowArrow(d), FadeIn(e))
     L(s, "La tomate absorbe le vert et le bleu, et diffuse le rouge : elle nous paraît rouge.", 1.4)
-    s.play(FadeOut(inc[0]), FadeOut(d), inc[2].animate.set_opacity(0), inc[1].animate.set_opacity(1), tomate.animate.set_fill(BLACK, 1).set_stroke(GRIS))
+    s.play(FadeOut(inc[0]), FadeOut(d), inc[2].animate.set_opacity(0), inc[1].animate.set_opacity(1), FadeOut(lum), FadeIn(lbl("lumière verte", 28, VERT).next_to(S, DOWN)), tomate.animate.set_fill(BLACK, 1).set_stroke(GRIS))
     L(s, "Éclairée en lumière verte, elle absorbe tout : elle paraît noire.", 1.8)
 
 
@@ -529,7 +530,7 @@ def travail(s):
 def barres(s, items, unite, leg, mx=None):
     mx = mx or max(v for _, v, _ in items)
     for k, (n, v, c) in enumerate(items):
-        y = 1.6 - 1.0 * k
+        y = 2.1 - 0.95 * k
         r = Rectangle(width=max(7.5 * v / mx, 0.1), height=0.55, stroke_width=0, fill_color=c, fill_opacity=0.8).move_to([-2.6, y, 0], aligned_edge=LEFT)
         s.play(Write(lbl(n, 28).move_to([-4.3, y, 0])), GrowFromEdge(r, LEFT), Write(mt(rf"{str(v).replace('.', '{,}')}\ \mathrm{{{unite}}}", size=30).next_to(r, RIGHT)), run_time=0.8)
     L(s, leg, 2.0)
@@ -603,7 +604,7 @@ def ccm(s):
 
 
 def champ(s):
-    q = VGroup(Circle(radius=0.35, color=ROUGE, fill_color=ROUGE, fill_opacity=0.8), mt("+", size=48)).shift(LEFT * 3.2)
+    q = VGroup(Circle(radius=0.35, color=ROUGE, fill_color=ROUGE, fill_opacity=0.8), mt("+", size=48)).shift(LEFT * 3.2 + UP * 0.35)
     s.play(FadeIn(q))
     V = VGroup()
     for r in (1.0, 1.7):
@@ -668,21 +669,6 @@ def tableau_donnees(s):
 
 
 # ============ filières ============
-def isomerie_ZE(s):
-    def alc(z, x):
-        c1, c2 = np.array([x - 0.6, 0, 0]), np.array([x + 0.6, 0, 0])
-        g = VGroup(Line(c1 + UP * 0.08, c2 + UP * 0.08, stroke_width=4), Line(c1 + DOWN * 0.08, c2 + DOWN * 0.08, stroke_width=4))
-        sub = [(c1, UL, "CH_3"), (c1, DL, "H"), (c2, UR if z else DR, "CH_3"), (c2, DR if z else UR, "H")]
-        for c, d, t in sub:
-            e = c + d * 0.9
-            g.add(Line(c, e, stroke_width=4), mt(r"\mathrm{" + t + "}", size=30, color=ORANGE if "CH" in t else WHITE).next_to(e, d, buff=0.05))
-        return g
-    Z, E = alc(True, -3.3), alc(False, 3.3)
-    s.play(Create(Z), Write(lbl("(Z) : du même côté", 30, TURQ).next_to(Z, DOWN, buff=0.8)))
-    s.play(Create(E), Write(lbl("(E) : de part et d'autre", 30, TURQ).next_to(E, DOWN, buff=0.8)))
-    L(s, "La double liaison C=C empêche la rotation : les deux arrangements sont deux molécules différentes, des isomères Z et E.", 2.2)
-
-
 def chiral(s):
     def mol(sg):
         c = atome("C").scale(1.2)
@@ -766,9 +752,12 @@ def rotation_couple(s):
     s.play(Create(gr))
     F = always_redraw(lambda: Arrow(ray.get_end(), ray.get_end() + 1.6 * np.array([-np.sin(ray.get_angle()), np.cos(ray.get_angle()), 0]), buff=0, color=JAUNE, stroke_width=6))
     s.add(F)
-    s.play(Write(mt(r"\vec F", size=36, color=JAUNE).move_to(LEFT * 0.0 + UP * 1.2)), Write(mt("r", size=36).next_to(ray, DOWN, buff=0.1)))
+    noms = VGroup(mt(r"\vec F", size=36, color=JAUNE).next_to(F, RIGHT, buff=0.15), mt("r", size=36).next_to(ray, DOWN, buff=0.1))
+    s.play(Write(noms))
+    s.play(FadeOut(noms), run_time=0.4)
     s.play(Rotate(VGroup(ray), angle=TAU, about_point=r.get_center()), run_time=3, rate_func=linear)
     F.clear_updaters()
+    s.play(FadeIn(noms), run_time=0.4)
     s.play(Write(mt(r"C=F\times r\ \ (\mathrm{N\cdot m})", size=40, color=JAUNE).move_to(RIGHT * 3.5 + UP * 1.0)), Write(mt(r"P=C\times\omega\ \ (\mathrm{W})", size=40, color=TURQ).move_to(RIGHT * 3.5 + DOWN * 0.2)))
     L(s, "Le couple mesure l'effet de rotation d'une force. La puissance mécanique est le couple multiplié par la vitesse angulaire (en rad/s).", 2.2)
 
@@ -795,7 +784,7 @@ def stades(s, texte, items):
 
 LVIS = {
     # Seconde
-    "S201V2": changements, "S201V4": kofler, "S202V2": P(dissolution, sature=True), "S202V3": concentration, "S202V4": fiole_dissolution, "S202V5": dilution_protocole,
+    "S201V2": melange_puis_etats, "S201V4": kofler, "S202V2": P(dissolution, sature=True), "S202V3": concentration, "S202V4": fiole_dissolution, "S202V5": dilution_protocole,
     "S203V2": vitesse_route, "S204V2": poids, "S204V4": inertie, "S205V2": molecules, "S205V4": echelle_atome, "S205V5": isotopes,
     "S206V1": tableau_donnees, "S206V2": P(atome_modele, True), "S206V3": config_elec, "S206V4": familles, "S206V5": octet,
     "S207V2": reaction, "S207V3": mole, "S207V4": reaction, "S207V5": limitant, "S207V6": trois_transfo,
@@ -803,7 +792,7 @@ LVIS = {
     "S210V2": P(circuit, "derivation"), "S210V3": noeuds, "S210V4": mailles, "S210V5": cascade(ohm, ctn),
     # Première spé
     "P101V3": qte_matiere, "P101V4": concentration, "P102V2": reaction, "P102V4": limitant,
-    "P103V2": redox_transfert, "P103V4": titrage, "P103V5": titrage, "P104V5": couleur_objet, "P105V3": spectre_em, "P105V4": photon,
+    "P103V2": redox_transfert, "P103V4": titrage, "P104V5": couleur_objet, "P105V3": spectre_em, "P105V4": photon,
     "P106V2": cascade(lampe_rayons, lentille), "P106V4": P(lentille, mode="conj"), "P106V5": P(lentille, mode="gamma"),
     "P107V1": tetraedre, "P107V2": octet, "P107V4": geometries, "P108V2": isomeres, "P108V4": groupes, "P108V5": spectre_ir,
     "P109V2": son_vibration, "P109V4": retard, "P110V2": relativite, "P110V4": delta_v, "P111V2": poids, "P111V3": energie_cin, "P111V4": travail,
@@ -822,7 +811,7 @@ LVIS = {
     "PLS04V1": P(tests_tubes, ions3), "PLS09V1": P(lentille, mode="photo"),
     "PLS10V1": P(chaine, [("Capteur", TURQ), ("Conditionneur", BLEU), ("Afficheur", JAUNE)], ["signal électrique", "valeur"], leg="Le capteur convertit la grandeur mesurée en signal électrique, que l'on conditionne puis affiche."),
     # STI2D
-    "DT05V1": rotation_couple, "DT15V1": trois_transfo, "DT16V1": P(chaine, [("Centrale", ORANGE), ("Ligne haute tension", BLEU), ("Maison", JAUNE)], ["", ""], perte=(1, "pertes par effet Joule"), leg="On transporte l'électricité sous très haute tension : à puissance égale, l'intensité est plus faible, donc moins de pertes."),
+    "DT05V1": rotation_couple, "DT15V1": trois_transfo, "DT16V1": P(chaine, [("Centrale", ORANGE), ("Ligne haute tension", BLEU), ("Maison", JAUNE)], ["", ""], perte=(1, "pertes par effet Joule"), leg="On transporte l'électricité sous très haute tension, puis on l'abaisse avant la maison."),
     "DP10V1": P(tri_n, ["Métaux", "Polymères", "Céramiques"], [GRIS, VERT, ORANGE], [("acier", 0), ("PVC", 1), ("verre", 2), ("aluminium", 0), ("polyéthylène", 1), ("porcelaine", 2)]),
     "DP12V1": corrosion,
 }

@@ -52,6 +52,6 @@ class P110V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Variation de vitesse et somme des forces"
     SPEC = [("t", "Une relation approchée de la deuxième loi de Newton"),
             ("c", [r"m\,\frac{\Delta\vec v}{\Delta t}\approx\sum\vec F"], {"size": 64, "align": ORIGIN}),
-            ("l", r"$\Delta\vec v$ a la direction et le sens de la somme des forces. À force égale, plus la masse est grande, plus $\Delta\vec v$ est petit."),
+            ("l", r"À force égale, plus la masse est grande, plus $\Delta\vec v$ est petit."),
             ("l", r"Exemple : pour une balle lancée, seule force (sans frottement) : le poids. $\Delta\vec v$ est donc vertical, vers le bas."),
             ("b", [r"m\frac{\Delta\vec v}{\Delta t}\approx\sum\vec F", tx(r"$\Delta\vec v$ et $\sum\vec F$ ont même direction et même sens")])]

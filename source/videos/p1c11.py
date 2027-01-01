@@ -31,10 +31,11 @@ class P111V2(Auto):
 
 class P111V3(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Énergie cinétique"
-    SPEC = [("t", "L'énergie liée au mouvement"),
-            ("c", [r"E_c=\tfrac12\,m\,v^{2}"], {"size": 64, "align": ORIGIN}),
-            ("l", r"En joules, avec $m$ en kg et $v$ en $\mathrm{m\cdot s^{-1}}$. Doubler la vitesse multiplie l'énergie cinétique par 4."),
-            ("e",), ("t", "Le théorème de l'énergie cinétique"),
+    AVANT = [("t", "L'énergie liée au mouvement"),
+             ("c", [r"E_c=\tfrac12\,m\,v^{2}"], {"size": 64, "align": ORIGIN}),
+             ("l", r"En joules, avec $m$ en kg et $v$ en $\mathrm{m\cdot s^{-1}}$.")]
+    TITRE_ANIM = "L'effet de la vitesse"
+    SPEC = [("t", "Le théorème de l'énergie cinétique"),
             ("c", [r"\Delta E_c=E_c(B)-E_c(A)=\sum W_{AB}(\vec F)"], {"size": 50, "align": ORIGIN}),
             ("l", "La variation d'énergie cinétique est égale à la somme des travaux des forces appliquées."),
             ("b", [r"E_c=\tfrac12mv^2", r"\Delta E_c=\sum W_{AB}(\vec F)"])]
@@ -42,9 +43,8 @@ class P111V3(Auto):
 
 class P111V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Travail d'une force"
-    SPEC = [("t", "Une force constante"),
-            ("c", [r"W_{AB}(\vec F)=\vec F\cdot\overrightarrow{AB}=F\,AB\cos\alpha"], {"size": 50, "align": ORIGIN}),
-            ("c", [tx("Moteur ($W > 0$), résistant ($W < 0$) ou nul")], {"top": DOWN * 0.2, "align": ORIGIN}),
+    SPEC = [("t", "Moteur, résistant ou nul"),
+            ("c", [tx(r"$\alpha < 90^\circ$ : travail moteur, $W > 0$"), tx(r"$\alpha > 90^\circ$ : travail résistant, $W < 0$"), tx(r"$\alpha = 90^\circ$ : travail nul")]),
             ("e",), ("t", "Le travail du poids"),
             ("d", [(r"W_{AB}(\vec P)=m\,g\,(z_A-z_B)", "Il ne dépend que de la différence d'altitude, pas du chemin suivi."),
                    (r"W=0{,}50\times9{,}81\times2{,}0\approx9{,}8\ \mathrm{J}", "Une masse de 500 g qui descend de 2,0 m.")]),

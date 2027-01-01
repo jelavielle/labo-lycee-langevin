@@ -17,7 +17,8 @@ class S208V1(Auto):
 
 class S208V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels du collège", "Le son"
-    SPEC = [("c", [tx("Le son a besoin d'un milieu matériel : il ne se propage pas dans le vide."), tx(r"Vitesse dans l'air : environ $340\ \mathrm{m\cdot s^{-1}}$.")], {"size": 42}), ("b", [tx("Pas de son dans le vide"), r"v_{air}\approx340\ \mathrm{m\cdot s^{-1}}"])]
+    SPEC = [("t", "La vitesse du son"), ("c", [r"v_{air}\approx340\ \mathrm{m\cdot s^{-1}}", tx("Le son va plus vite dans l'eau, et encore plus vite dans l'acier.")], {"size": 50, "align": ORIGIN}),
+            ("b", [tx("Pas de son dans le vide"), r"v_{air}\approx340\ \mathrm{m\cdot s^{-1}}"])]
 
 
 class S208V3(Auto):
@@ -37,12 +38,12 @@ class S208V3(Auto):
 
 class S208V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Période, fréquence et hauteur"
-    SPEC = [("c", [r"f=\frac{1}{T}", tx("Plus la fréquence est grande, plus le son est aigu."), tx("Audible : de 20 Hz à 20 000 Hz ; au-delà : ultrasons ; en dessous : infrasons.")], {"size": 44, "align": ORIGIN}),
+    SPEC = [("c", [r"f=\frac{1}{T}", tx("Au-dessus de 20 000 Hz : ultrasons ; au-dessous de 20 Hz : infrasons.")], {"size": 44, "align": ORIGIN}),
             ("l", "Le timbre dépend de la forme du signal : un piano et une flûte jouant la même note n'ont pas le même timbre."),
             ("b", [r"f=\frac1T", tx("Hauteur : fréquence ; timbre : forme du signal")])]
 
 
 class S208V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Niveau sonore"
-    SPEC = [("c", [tx("Le niveau d'intensité sonore se mesure en décibels (dB) avec un sonomètre."), tx("Au-delà de 85 dB, l'exposition prolongée est dangereuse ; 120 dB : seuil de douleur.")], {"size": 40}),
-            ("l", "Se protéger : s'éloigner de la source, réduire la durée d'exposition, porter des bouchons d'oreille."), ("b", [tx("dB, sonomètre"), tx("Danger : 85 dB ; douleur : 120 dB")])]
+    SPEC = [("t", "Se protéger du bruit"), ("c", [tx("S'éloigner de la source"), tx("Réduire la durée d'exposition"), tx("Porter des bouchons d'oreille")], {"size": 42}),
+            ("b", [tx("Le niveau sonore se mesure en dB avec un sonomètre"), tx("Danger : 85 dB ; douleur : 120 dB")])]

@@ -37,7 +37,7 @@ class P112V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Énergie libérée et pouvoir calorifique"
     SPEC = [("t", "Énergie molaire de combustion"),
             ("d", [(r"E=n\times E_{comb}", r"$E_{comb}$ en $\mathrm{kJ\cdot mol^{-1}}$ : énergie libérée par la combustion d'une mole."),
-                   (r"PC=\frac{E_{comb}}{M}", r"Pouvoir calorifique : énergie libérée par kilogramme de combustible.")]),
+                   (r"PC=\frac{E_{comb}}{M}", r"On retrouve le pouvoir calorifique $PC$ avec la masse molaire $M$ en $\mathrm{kg\cdot mol^{-1}}$.")]),
             ("e",), ("t", "Les énergies de liaison"),
             ("l", "Casser des liaisons coûte de l'énergie, en former en libère. Le bilan donne l'énergie de réaction."),
             ("c", [r"E_r=\sum E_{\text{liaisons rompues}}-\sum E_{\text{liaisons formées}}"], {"size": 44, "align": ORIGIN}),

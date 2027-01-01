@@ -22,8 +22,8 @@ class S207V2(Auto):
 
 class S207V3(Auto):
     CHAP, KICK, TITRE = C, "Cours", "La mole"
-    SPEC = [("t", "Compter par paquets"), ("d", [(r"n=\frac{N}{N_A}", r"$N_A = 6{,}02\times10^{23}\ \mathrm{mol^{-1}}$ : nombre d'entités dans une mole."),
-                                                  (r"n=\frac{m}{m_{\text{entité}}\times N_A}", r"À partir de la masse d'un échantillon.")]),
+    SPEC = [("t", "À partir de la masse d'un échantillon"), ("d", [(r"n=\frac{m}{m_{\text{entité}}\times N_A}", "La masse de l'échantillon divisée par celle d'une entité donne $N$."),
+                                                  (r"n=\frac{18\ \mathrm{g}}{2{,}99\times10^{-23}\ \mathrm{g}\times6{,}02\times10^{23}\ \mathrm{mol^{-1}}}=1{,}0\ \mathrm{mol}", "Exemple : 18 g d'eau.")]),
             ("b", [r"n=\frac N{N_A}", r"N_A=6{,}02\times10^{23}\ \mathrm{mol^{-1}}"])]
 
 
@@ -35,14 +35,14 @@ class S207V4(Auto):
 
 class S207V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Réactif limitant"
-    SPEC = [("t", "Qui s'épuise en premier ?"),
-            ("c", [tx("Le réactif limitant est entièrement consommé ; il arrête la transformation."), tx("On compare les quantités introduites, en tenant compte des coefficients.")], {"size": 40}),
-            ("d", [(r"\ce{2\,H2 + O2 -> 2\,H2O}", "Exemple : 3 mol de dihydrogène et 2 mol de dioxygène."), (r"\frac{3}{2}=1{,}5\ <\ \frac{2}{1}=2", "Le plus petit rapport désigne le limitant : ici le dihydrogène.")]),
+    SPEC = [("t", "Le trouver par le calcul"),
+            ("d", [(r"\ce{2\,H2 + O2 -> 2\,H2O}", "Avec 3 mol de dihydrogène et 2 mol de dioxygène, on divise par les coefficients."), (r"\frac{3}{2}=1{,}5\ <\ \frac{2}{1}=2", "Le plus petit rapport désigne le limitant : ici le dihydrogène.")]),
             ("b", [tx("Limitant : plus petit rapport $n/\\text{coefficient}$")])]
 
 
 class S207V6(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Transformations physiques et nucléaires"
-    SPEC = [("c", [tx("Physique : changement d'état, l'espèce ne change pas."), tx("Chimique : les espèces changent, les éléments se conservent."), tx("Nucléaire : les noyaux changent, les éléments ne se conservent pas.")], {"size": 40}),
-            ("c", [r"{}^{2}_{1}\mathrm{H}+{}^{3}_{1}\mathrm{H}\ \to\ {}^{4}_{2}\mathrm{He}+{}^{1}_{0}\mathrm{n}"], {"top": DOWN * 0.8, "size": 46, "align": ORIGIN}),
-            ("l", "Une équation nucléaire conserve le nombre de nucléons A et le nombre de charge Z."), ("b", [tx("Physique, chimique, nucléaire"), tx("Nucléaire : conservation de $A$ et $Z$")])]
+    SPEC = [("t", "Une transformation nucléaire : la fusion"),
+            ("c", [r"{}^{2}_{1}\mathrm{H}+{}^{3}_{1}\mathrm{H}\ \to\ {}^{4}_{2}\mathrm{He}+{}^{1}_{0}\mathrm{n}"], {"top": UP * 0.6, "size": 54, "align": ORIGIN}),
+            ("l", "Une équation nucléaire conserve le nombre de nucléons A et le nombre de charge Z."),
+            ("b", [tx("Physique : mêmes espèces ; chimique : mêmes éléments"), tx("Nucléaire : les éléments changent, $A$ et $Z$ se conservent")])]

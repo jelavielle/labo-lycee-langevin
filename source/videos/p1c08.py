@@ -18,9 +18,13 @@ class P108V1(Auto):
 
 class P108V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels de 2de", "Formules et isomères"
-    SPEC = [("t", "Même formule brute, molécules différentes"),
+    AVANT = [("t", "Formule brute et formule semi-développée"),
+             ("c", [tx("La formule brute donne la nature et le nombre des atomes."), tx("La formule semi-développée montre comment ils sont liés."),
+                    tx("Isomères : même formule brute, enchaînements d'atomes différents")], {"size": 40})]
+    TITRE_ANIM = "Deux isomères de formule brute C₄H₁₀"
+    SPEC = [("t", "Un autre exemple"),
             ("c", [r"\mathrm{C_2H_6O}", r"\mathrm{CH_3-CH_2-OH}\qquad\mathrm{CH_3-O-CH_3}"], {"size": 50, "align": ORIGIN}),
-            ("l", "Ces deux molécules sont des isomères : même formule brute, enchaînements d'atomes différents."),
+            ("l", "À gauche, l'éthanol ; à droite, le méthoxyméthane."),
             ("b", [tx("Isomères : même formule brute, formules développées différentes")])]
 
 

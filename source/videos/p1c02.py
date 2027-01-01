@@ -19,10 +19,9 @@ class P102V1(Auto):
 
 class P102V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels de 2de", "Transformation chimique et équation"
-    SPEC = [("t", "Ajuster une équation"),
-            ("d", [(r"\ce{CH4 + O2 -> CO2 + H2O}", "Les éléments doivent se conserver…"),
-                   (r"\ce{CH4 + 2\,O2 -> CO2 + 2\,H2O}", "…on ajuste avec des coefficients stœchiométriques.")]),
-            ("l", "Il y a autant d'atomes de chaque élément, et autant de charges, de chaque côté."),
+    SPEC = [("t", "Équilibrer aussi les charges"),
+            ("d", [(r"\ce{Cu + Ag+ -> Cu^{2+} + Ag}", "Les éléments sont conservés, mais pas la charge : +1 à gauche, +2 à droite."),
+                   (r"\ce{Cu + 2\,Ag+ -> Cu^{2+} + 2\,Ag}", "Avec deux ions argent, la charge totale vaut +2 de chaque côté.")]),
             ("e",), ("t", "Réactifs et produits"),
             ("c", [tx("Réactifs : espèces consommées (à gauche)"), tx("Produits : espèces formées (à droite)"), tx("Espèce spectatrice : présente mais non transformée")]),
             ("b", [tx("Conservation des éléments et des charges"), tx("Coefficients stœchiométriques : les plus petits entiers possibles")])]
@@ -51,7 +50,7 @@ class P102V3(Auto):
 class P102V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Réactif limitant et stœchiométrie"
     SPEC = [("t", "Le réactif limitant"),
-            ("c", [tx("C'est le réactif entièrement consommé à l'état final."), tx("Il fixe l'avancement maximal et les quantités de produits."),
+            ("c", [tx("Il fixe l'avancement maximal et les quantités de produits."),
                    tx("L'autre réactif est en excès.")]),
             ("e",), ("t", "Le mélange stœchiométrique"),
             ("d", [(r"\ce{a\,A + b\,B -> produits}", "Pour une réaction quelconque…"),

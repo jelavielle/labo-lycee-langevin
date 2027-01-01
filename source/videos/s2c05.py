@@ -16,8 +16,7 @@ class S205V1(Auto):
 
 class S205V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels du collège", "Atomes et molécules"
-    SPEC = [("c", [tx("Une molécule est un assemblage d'atomes."), tx(r"$\ce{H2O}$ : deux atomes d'hydrogène, un atome d'oxygène.")], {"size": 42}),
-            ("b", [tx("Formule chimique : nature et nombre des atomes")])]
+    SPEC = [("b", [tx("Molécule : assemblage d'atomes"), tx("Formule chimique : nature et nombre des atomes")])]
 
 
 class S205V3(Auto):
@@ -41,15 +40,17 @@ class S205V3(Auto):
 class S205V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Masse et taille de l'atome"
     SPEC = [("t", "La masse est dans le noyau"),
-            ("d", [(r"m_{\text{atome}}\approx A\times m_{\text{nucléon}}", r"$m_{nucléon} \approx 1{,}67\times10^{-27}$ kg ; la masse des électrons est négligeable."),
+            ("d", [(r"m_{\text{atome}}\approx A\times m_{\text{nucléon}}", r"$m_{\text{nucléon}} \approx 1{,}67\times10^{-27}$ kg ; la masse des électrons est négligeable."),
                    (r"m(\mathrm{C})\approx12\times1{,}67\times10^{-27}\approx2{,}0\times10^{-26}\ \mathrm{kg}", "Exemple : le carbone 12.")]),
-            ("l", "Structure lacunaire : si le noyau avait la taille d'une bille, l'atome ferait la taille d'un stade."),
             ("b", [r"m_{atome}\approx A\,m_n", tx("Atome $\\approx 10^{5}$ fois plus grand que le noyau")])]
 
 
 class S205V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Éléments chimiques et isotopes"
-    SPEC = [("c", [tx("Un élément chimique est caractérisé par son numéro atomique $Z$."), mt(r"{}^{12}_{6}\mathrm{C}\qquad{}^{13}_{6}\mathrm{C}\qquad{}^{14}_{6}\mathrm{C}", size=56)], {"align": ORIGIN}),
-            ("l", "Même Z, nombres de neutrons différents : ce sont des isotopes du même élément."),
-            ("l", "Lors d'une transformation chimique, les éléments se conservent."),
+    AVANT = [("t", "Le numéro atomique"),
+             ("c", [tx("$Z$ est le nombre de protons du noyau."), tx("Un élément chimique est caractérisé par son numéro atomique $Z$.")], {"size": 40})]
+    TITRE_ANIM = "Deux isotopes du carbone"
+    SPEC = [("t", "Les éléments se conservent"),
+            ("c", [ce(r"C + O2 -> CO2", 56)], {"align": ORIGIN, "top": UP * 0.6}),
+            ("l", "Lors d'une transformation chimique, on retrouve les mêmes éléments avant et après."),
             ("b", [tx("Élément : caractérisé par $Z$"), tx("Isotopes : même $Z$, $A$ différents")])]

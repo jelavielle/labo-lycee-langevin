@@ -40,8 +40,8 @@ class DT03V1(Auto):
 
 class DT05V1(Auto):
     CHAP, KICK, TITRE = "STI2D", "Mouvement", "Rotation : couple et puissance"
-    SPEC = [("c", [r"M=F\times d", r"P=C\times\omega", r"\omega=2\pi n\quad(n\ \text{en tours par seconde})", r"E_c=\tfrac12 J\,\omega^{2}"], {"size": 46}),
-            ("l", r"Le couple $C$ ($\mathrm{N\cdot m}$) fait tourner ; la vitesse angulaire $\omega$ s'exprime en $\mathrm{rad\cdot s^{-1}}$ ; $J$ est le moment d'inertie."),
+    SPEC = [("c", [r"\omega=2\pi n\quad(n\ \text{en tours par seconde})", r"E_c=\tfrac12 J\,\omega^{2}"], {"size": 46}),
+            ("l", r"$J$ est le moment d'inertie, en $\mathrm{kg\cdot m^2}$ : il mesure la difficulté à faire tourner l'objet."),
             ("b", [r"P=C\,\omega", r"\omega=2\pi n", r"E_c=\tfrac12J\omega^2"])]
 
 
@@ -88,5 +88,5 @@ class DP12V1(Auto):
     CHAP, KICK, TITRE = "STI2D", "Matière", "Corrosion et protection"
     SPEC = [("c", [ce(r"Fe -> Fe^{2+} + 2e-", 48), ce(r"O2 + 2\,H2O + 4e- -> 4\,HO-", 48)], {"align": ORIGIN}),
             ("l", "La corrosion est une oxydation du métal par le dioxygène et l'eau."),
-            ("l", "Protections : peinture, galvanisation (zinc), anode sacrificielle (un métal plus réducteur s'oxyde à la place du fer)."),
+            ("l", "Autres protections : la peinture et la galvanisation, une couche de zinc sur l'acier."),
             ("b", [tx("Corrosion : oxydation du métal"), tx("Anode sacrificielle : métal plus réducteur")])]

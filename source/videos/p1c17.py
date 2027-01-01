@@ -10,13 +10,13 @@ C = 17
 
 class P117V1(Auto):
     CHAP, KICK, TITRE = C, "Rappels de maths", "Aires et conversions"
-    SPEC = [("c", [r"1\ \mathrm{cm^{2}}=10^{-4}\ \mathrm{m^{2}}", r"1\ \mathrm{L}=10^{-3}\ \mathrm{m^{3}}", r"1\ \mathrm{bar}=10^{5}\ \mathrm{Pa}"], {"size": 50, "align": ORIGIN}),
-            ("l", "Pour une aire, le facteur de conversion est élevé au carré."), ("b", [r"1\ \mathrm{cm^2}=10^{-4}\ \mathrm{m^2}", r"1\ \mathrm{bar}=10^5\ \mathrm{Pa}"])]
+    SPEC = [("t", "Deux autres conversions utiles"), ("c", [r"1\ \mathrm{L}=10^{-3}\ \mathrm{m^{3}}", r"1\ \mathrm{bar}=10^{5}\ \mathrm{Pa}"], {"size": 50, "align": ORIGIN}),
+            ("b", [r"1\ \mathrm{cm^2}=10^{-4}\ \mathrm{m^2}", r"1\ \mathrm{bar}=10^5\ \mathrm{Pa}"])]
 
 
 class P117V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels de 2de", "Masse volumique"
-    SPEC = [("c", [r"\rho=\frac{m}{V}", tx(r"eau : $1\,000\ \mathrm{kg\cdot m^{-3}}$ ; air : $1{,}2\ \mathrm{kg\cdot m^{-3}}$")], {"size": 52, "align": ORIGIN}),
+    SPEC = [("t", "Deux valeurs à connaître"), ("c", [tx(r"eau : $1\,000\ \mathrm{kg\cdot m^{-3}}$", 50), tx(r"air : $1{,}2\ \mathrm{kg\cdot m^{-3}}$", 50)], {"size": 52, "align": ORIGIN}),
             ("b", [r"\rho=\frac mV"])]
 
 
@@ -60,8 +60,6 @@ class P117V4(Auto):
 
 class P117V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Statique des fluides"
-    SPEC = [("t", "La pression augmente avec la profondeur"),
-            ("c", [r"P_B-P_A=\rho\,g\,(z_A-z_B)"], {"size": 56, "align": ORIGIN}),
-            ("l", "Fluide incompressible au repos, axe z orienté vers le haut."),
-            ("d", [(r"\Delta P=1\,000\times9{,}81\times10\approx1{,}0\times10^{5}\ \mathrm{Pa}", "Dans l'eau, 10 m de profondeur ajoutent environ 1 bar.")]),
+    SPEC = [("t", "Le calcul pour 10 m d'eau"),
+            ("d", [(r"\Delta P=1\,000\times9{,}81\times10\approx1{,}0\times10^{5}\ \mathrm{Pa}", "Le fluide est incompressible et au repos, l'axe z est orienté vers le haut.")]),
             ("b", [r"P_B-P_A=\rho g(z_A-z_B)", tx("Eau : +1 bar tous les 10 m")])]

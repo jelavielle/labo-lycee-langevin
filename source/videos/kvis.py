@@ -145,20 +145,12 @@ def etats3(s, legende=True):
     return VGroup(B, labs)
 
 
-def changements(s):
-    S_, L_, G_ = [etiq_box(t, c, w=2.4, size=34) for t, c in [("Solide", BLEU), ("Liquide", TURQ), ("Gaz", JAUNE)]]
-    VGroup(S_, L_, G_).arrange(RIGHT, buff=2.2).shift(UP * 0.2)
-    s.play(LaggedStart(FadeIn(S_), FadeIn(L_), FadeIn(G_), lag_ratio=0.3))
-    fl = [(S_, L_, "fusion", UP, -1), (L_, S_, "solidification", DOWN, -1), (L_, G_, "vaporisation", UP, -1), (G_, L_, "liquéfaction", DOWN, -1)]
-    for a, b, t, side, sg in fl:
-        dx = 0.6 if a.get_x() < b.get_x() else -0.6
-        st, en = a.get_edge_center(side) + RIGHT * dx, b.get_edge_center(side) - RIGHT * dx
-        col = ROUGE if side is UP else BLEU
-        ar = CurvedArrow(st + side * 0.08, en + side * 0.08, angle=-1.0, color=col, stroke_width=4)
-        tl = lbl(t, 28, col).next_to(ar, side, buff=0.1)
-        s.play(Create(ar), Write(tl), run_time=1.0)
-    L(s, "En chauffant, on va vers la droite ; en refroidissant, vers la gauche.", 1.8)
-    L(s, "La masse se conserve : les particules ne changent pas, seule leur organisation change.", 2.0)
+def _refonte(nom, **k):
+    """Scène définie dans refonte.py (import tardif : refonte importe kvis)."""
+    def f(s):
+        import refonte
+        getattr(refonte, nom)(s, **k)
+    return f
 
 
 # ============ mesures ============
@@ -615,7 +607,7 @@ def circuit(s, mode="simple"):
             b1 = VGroup(Line(L_.get_left() + LEFT * 0.3, [L_.get_left()[0] - 0.3, V.get_y(), 0]), Line([L_.get_left()[0] - 0.3, V.get_y(), 0], V.get_left()),
                         Line(V.get_right(), [L_.get_right()[0] + 0.3, V.get_y(), 0]), Line([L_.get_right()[0] + 0.3, V.get_y(), 0], L_.get_right() + RIGHT * 0.3)).set_stroke(ORANGE, 3)
             s.play(Create(b1), FadeIn(V), tr.animate.set_value(2), run_time=2, rate_func=linear)
-            s.play(Write(mt(r"U=4{,}5\ \mathrm{V}", size=40, color=ORANGE).next_to(V, RIGHT, buff=0.3)))
+            s.play(Write(mt(r"U=4{,}5\ \mathrm{V}", size=40, color=ORANGE).next_to(V, DOWN, buff=0.2)))
             L(s, "Le voltmètre se branche en dérivation, aux bornes du dipôle : il mesure la tension en volts (V).", 2.0)
         if mode == "serie":
             L(s, "Circuit en série : une seule boucle, le même courant traverse les deux lampes.", 1.2)
@@ -724,14 +716,14 @@ def atome_modele(s, ion=False):
     for k, (e, o) in enumerate(zip(es, orb)):
         e.add_updater(lambda m, k=k, o=o: m.move_to(o.point_from_proportion((0.3 * k + trk.get_value() * (1 + 0.2 * k)) % 1)))
     s.add(es)
-    s.play(Write(lbl("noyau : protons $(+)$ et neutrons", 28, ROUGE).next_to(noy, DOWN, buff=1.2)), Write(lbl("électrons ($-$)", 28, BLEU).move_to(RIGHT * 3.6 + UP * 1.6)), trk.animate.set_value(1.5), run_time=3, rate_func=linear)
+    s.play(Write(lbl("noyau : protons $(+)$ et neutrons", 28, ROUGE).next_to(noy, DOWN, buff=1.75)), Write(lbl("électrons ($-$)", 28, BLEU).move_to(RIGHT * 3.6 + UP * 1.6)), trk.animate.set_value(1.5), run_time=3, rate_func=linear)
     L(s, "L'atome est électriquement neutre : autant de charges + dans le noyau que d'électrons autour.", 1.0)
     s.play(trk.animate.set_value(3), run_time=3, rate_func=linear)
     if ion:
         e = es[2]
         e.clear_updaters()
         s.play(e.animate.move_to(RIGHT * 6 + UP * 2.5), trk.animate.set_value(4), run_time=2, rate_func=linear)
-        q = mt("+", size=60, color=JAUNE).next_to(noy, UR, buff=0.2)
+        q = mt("+", size=70, color=JAUNE).move_to(RIGHT * 2.5 + DOWN * 1.0)
         s.play(Write(q))
         L(s, r"Il perd un électron : il devient un ion positif, par exemple $\ce{Na+}$. S'il en gagne, c'est un ion négatif, comme $\ce{Cl-}$.", 2.0)
     for e in es:
@@ -758,11 +750,11 @@ def masse_volumique(s):
     for k, (n, c, rho) in enumerate(cubes):
         cu = Square(side_length=1.2, color=c, fill_color=c, fill_opacity=0.6)
         G.add(VGroup(cu, lbl(n, 30).next_to(cu, DOWN), mt(rf"1\ \mathrm{{cm^3}} \to {str(rho).replace('.', '{,}')}\ \mathrm{{g}}", size=32).next_to(cu, UP)))
-    G.arrange(RIGHT, buff=1.6).shift(DOWN * 0.2)
+    G.arrange(RIGHT, buff=1.6).shift(DOWN * 0.6)
     for g in G:
         s.play(FadeIn(g[0]), Write(g[1]), Write(g[2]))
     L(s, "Même volume, masses différentes : chaque matière a sa masse volumique.", 1.6)
-    f = mt(r"\rho=\frac{m}{V}", size=52, color=JAUNE).to_edge(UP, buff=1.0)
+    f = mt(r"\rho=\frac{m}{V}", size=52, color=JAUNE).to_edge(UP, buff=1.35)
     s.play(Write(f))
     L(s, r"$\rho_{\text{fer}} = 7{,}9\ \mathrm{g/cm^3}$ : un centimètre cube de fer a une masse de 7,9 g.", 1.8)
 
@@ -863,7 +855,7 @@ def force_fleche(s):
     s.play(Create(d), Write(lbl("direction", 26, GRIS).next_to(d.get_end(), UP)))
     f = Arrow(A, A + RIGHT * 3, buff=0, color=JAUNE, stroke_width=7)
     s.play(GrowArrow(f), Write(lbl("sens", 26, JAUNE).next_to(f.get_end(), UP)))
-    ec = VGroup(Line(LEFT * 0.5, RIGHT * 0.5, color=WHITE), lbl("1 cm $\\leftrightarrow$ 10 N", 26)).arrange(RIGHT).to_corner(DR, buff=1.2).shift(UP * 0.2)
+    ec = VGroup(Line(LEFT * 0.5, RIGHT * 0.5, color=WHITE), lbl("1 cm $\\leftrightarrow$ 10 N", 26)).arrange(RIGHT).to_corner(DR, buff=1.2).shift(UP * 0.6)
     s.play(FadeIn(ec), Write(mt(r"F=30\ \mathrm{N}", size=40, color=JAUNE).next_to(f, UP, buff=0.4)))
     L(s, "Une force se représente par une flèche : point d'application, direction, sens et longueur proportionnelle à la valeur.", 2.2)
 
@@ -1094,7 +1086,7 @@ VIS = {
     "K604V2": P(tri, ["Renouvelables", "Non renouvelables"], [("Soleil", 0), ("Pétrole", 1), ("Vent", 0), ("Charbon", 1), ("Eau qui coule", 0), ("Gaz", 1)]),
     "K604V3": P(chaine, [("Pile", ORANGE), ("Lampe", BLEU), ("Lumière", JAUNE)], ["électrique", "lumineuse"], perte=(1, "chaleur (perdue)"), leg="Lampe de poche : l'énergie chimique de la pile devient électrique, puis lumineuse. Une partie part en chaleur."),
     "K605V1": P(lampe_rayons, voir=True), "K605V2": cascade(lampe_rayons, P(lampe_rayons, ombre=True)), "K605V3": P(son_vibration, True),
-    "K501V1": etats3, "K501V2": changements, "K502V1": melanges, "K502V2": corps_pur, "K502V3": P(tests_tubes, tests2),
+    "K501V1": etats3, "K501V2": _refonte("triangle", exemples=True), "K502V1": melanges, "K502V2": corps_pur, "K502V3": P(tests_tubes, tests2),
     "K503V1": dissolution, "K503V2": P(dissolution, pesee=True), "K503V3": P(dissolution, sature=True), "K504V1": melanges, "K504V2": P(filtration, True), "K504V3": distillation,
     "K505V2": vitesse_route, "K505V3": chrono,
     "K506V1": P(tri, ["Renouvelables", "Non renouvelables"], [("Soleil", 0), ("Uranium", 1), ("Vent", 0), ("Pétrole", 1)]),
@@ -1102,8 +1094,8 @@ VIS = {
     "K506V3": P(tri, ["Renouvelables", "Non renouvelables"], [("Biomasse", 0), ("Gaz naturel", 1), ("Géothermie", 0), ("Charbon", 1), ("Barrage", 0)]),
     "K507V1": circuit, "K507V2": P(circuit, "serie"), "K507V3": P(circuit, "derivation"),
     "K508V1": lampe_rayons, "K508V2": P(lampe_rayons, voir=True), "K508V3": cascade(P(lampe_rayons, ombre=True), lumiere_vitesse),
-    "K401V1": corps_pur, "K401V2": molecules, "K401V3": etats3, "K402V1": changements, "K402V2": reaction,
-    "K403V2": masse_volumique, "K403V3": flottaison, "K404V1": dissolution, "K404V2": echelle_ph, "K404V3": cascade(dilution_ions, P(echelle_ph, True)),
+    "K401V1": corps_pur, "K401V2": molecules, "K401V3": etats3, "K402V1": _refonte("triangle", fin="La masse se conserve : ce sont toujours les mêmes particules."), "K402V2": reaction,
+    "K403V2": masse_volumique, "K403V3": flottaison, "K404V1": dissolution, "K404V2": echelle_ph, "K404V3": dilution_ions,
     "K405V1": vitesse_route, "K405V2": relativite, "K405V3": P(vitesse_route, 100, 10, "m", "s"),
     "K406V1": deformation, "K406V2": actions, "K406V3": force_fleche,
     "K407V1": P(circuit, "derivation"), "K407V2": P(circuit, "amperemetre"), "K407V3": P(circuit, "voltmetre"),

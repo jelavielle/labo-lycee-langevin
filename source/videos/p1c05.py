@@ -40,21 +40,17 @@ class P105V2(Auto):
 
 class P105V3(Auto):
     CHAP, KICK, TITRE = C, "Cours", "La lumière, une onde électromagnétique"
-    SPEC = [("t", "Les domaines du spectre électromagnétique"),
-            ("c", [tx(r"$\gamma$ \quad X \quad UV \quad \textbf{visible} \quad IR \quad micro-ondes \quad radio", 40),
-                   tx(r"$\longrightarrow$ longueur d'onde croissante, fréquence décroissante", 34, GRIS)], {"align": ORIGIN}),
-            ("e",), ("t", "Une onde qui se propage dans le vide"),
+    SPEC = [("t", "Longueur d'onde et fréquence"),
             ("c", [r"c=\lambda\,\nu", r"c=3{,}00\times10^{8}\ \mathrm{m\cdot s^{-1}}"], {"size": 56, "align": ORIGIN}),
             ("l", r"Exemple : $\lambda = 600$ nm donne $\nu = \dfrac{3{,}00\times10^{8}}{600\times10^{-9}} = 5{,}0\times10^{14}$ Hz."),
-            ("b", [r"c=\lambda\nu", tx(r"Visible : 400 – 800 nm"), tx("Ondes électromagnétiques : propagation possible dans le vide")])]
+            ("b", [r"c=\lambda\nu", tx("Visible : de 400 à 800 nm"), tx("Plus la longueur d'onde est petite, plus la fréquence est grande")])]
 
 
 class P105V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Le photon"
-    SPEC = [("t", "Un modèle particulaire"),
-            ("l", "La lumière est aussi un flux de particules sans masse : les photons."),
+    SPEC = [("t", "Calculer l'énergie d'un photon"),
             ("d", [(r"E=h\,\nu", r"Énergie d'un photon ; $h = 6{,}63\times10^{-34}\ \mathrm{J\cdot s}$."),
-                   (r"E=\frac{h\,c}{\lambda}", r"Avec $\nu = c/\lambda$ : un photon UV porte plus d'énergie qu'un photon rouge."),
+                   (r"E=\frac{h\,c}{\lambda}", r"Avec $\nu = c/\lambda$ , la longueur d'onde s'exprime en mètres."),
                    (r"1\ \mathrm{eV}=1{,}60\times10^{-19}\ \mathrm{J}", "Unité adaptée : l'électronvolt.")]),
             ("b", [r"E=h\nu=\frac{hc}{\lambda}", r"1\ \mathrm{eV}=1{,}60\times10^{-19}\ \mathrm{J}"])]
 

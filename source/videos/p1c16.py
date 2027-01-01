@@ -23,10 +23,10 @@ class P116V2(Auto):
 
 class P116V3(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Porteurs de charge et intensité"
-    SPEC = [("t", "Qui porte le courant ?"),
-            ("c", [tx("Dans un métal : les électrons libres."), tx("Dans une solution : les ions."), tx("Sens conventionnel : de la borne $+$ vers la borne $-$ à l'extérieur du générateur.")], {"size": 40}),
+    SPEC = [("t", "Dans une solution et dans un circuit"),
+            ("c", [tx("Dans une solution, ce sont les ions qui portent le courant."), tx("Sens conventionnel : de la borne $+$ vers la borne $-$ à l'extérieur du générateur.")], {"size": 40}),
             ("e",), ("t", "L'intensité, un débit de charges"),
-            ("d", [(r"I=\frac{Q}{\Delta t}", r"$Q$ en coulombs, $\Delta t$ en secondes, $I$ en ampères."), (r"Q=N\,e", r"$e = 1{,}60\times10^{-19}$ C : charge élémentaire.")]),
+            ("d", [(r"Q=N\,e", r"$Q$ : charge transportée par $N$ électrons, en coulombs."), (r"I=\frac{N\,e}{\Delta t}", r"$e = 1{,}60\times10^{-19}$ C : charge élémentaire.")]),
             ("b", [r"I=\frac{Q}{\Delta t}", r"e=1{,}60\times10^{-19}\ \mathrm{C}"])]
 
 

@@ -42,9 +42,8 @@ class P109V3(Auto):
 
 class P109V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Le retard"
-    SPEC = [("t", "Deux points, un décalage"),
-            ("d", [(r"\tau=\frac{d}{v}", r"Le point B reproduit le mouvement du point A avec un retard $\tau$."),
-                   (r"d=1{,}7\ \mathrm{m},\ v=340\ \mathrm{m\cdot s^{-1}}\ \Rightarrow\ \tau=5{,}0\ \mathrm{ms}", "Exemple : deux micros écartés de 1,7 m.")]),
+    SPEC = [("t", "Un exemple avec le son"),
+            ("d", [(r"d=1{,}7\ \mathrm{m},\ v=340\ \mathrm{m\cdot s^{-1}}\ \Rightarrow\ \tau=5{,}0\ \mathrm{ms}", "Deux micros écartés de 1,7 m, dans l'air.")]),
             ("l", "On mesure souvent le retard entre deux capteurs pour calculer une célérité."),
             ("b", [r"\tau=\frac{d}{v}"])]
 

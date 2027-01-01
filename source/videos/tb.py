@@ -76,7 +76,7 @@ class Lecon(Scene):
             self.play(ReplacementTransform(self._leg, new))
         self._leg = new
         if wait:
-            self.wait(wait)
+            self.wait(max(wait, min(4.5, 0.035 * len(s))))  # temps de lecture
         return new
 
     def sans_legende(self):
@@ -113,7 +113,7 @@ class Lecon(Scene):
             cur = m
             if leg:
                 self.legende(leg, wait=0)
-            self.wait(wait)
+            self.wait(max(wait, min(4.5, 0.035 * len(leg or ""))))
         return cur
 
     # ---------- colonne de lignes écrites l'une après l'autre ----------
@@ -128,7 +128,7 @@ class Lecon(Scene):
         g.next_to(top, DOWN, buff=0).set_x(0)
         for m in g:
             self.play(Write(m) if not isinstance(m, Text) else FadeIn(m), run_time=1.1)
-            self.wait(wait)
+            self.wait(max(wait, 1.5))
         return g
 
     def boite(self, m, color=JAUNE):
@@ -177,6 +177,8 @@ class Auto(Lecon):
     ("g", {xr, yr, xl, yl, f: [(fonction, couleur, étiquette)], leg, nums}) · ("e",) efface
     ("x", fonction(scène)) animation sur mesure · ("b", [items]) bilan final"""
     SPEC = []
+    AVANT = []          # étapes montrées avant l'animation (définitions, protocole)
+    TITRE_ANIM = None   # titre affiché pendant l'animation, sinon TITRE
 
     def construct(self):
         self.ouverture()
@@ -188,7 +190,8 @@ class Auto(Lecon):
             except ImportError:
                 LVIS = {}
             if n in LVIS:
-                spec = [("t", self.TITRE), ("x", LVIS[n]), ("e",)] + spec
+                avant = list(self.AVANT) + [("e",)] if self.AVANT else []
+                spec = avant + [("t", self.TITRE_ANIM or self.TITRE), ("x", LVIS[n]), ("e",)] + spec
         for st in spec:
             k = st[0]
             if k == "t":

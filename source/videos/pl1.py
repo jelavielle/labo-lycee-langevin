@@ -48,30 +48,27 @@ class PLP08V1(Auto):
 
 class PLS01V1(Auto):
     CHAP, KICK, TITRE = "SPCL 1", "Première STL", "Sécurité et chimie verte"
-    SPEC = [("c", [tx("Pictogrammes de danger, mentions H (danger) et P (prudence)."), tx("Fiche de données de sécurité : propriétés, risques, élimination."), tx("Équipement : blouse, lunettes, gants, hotte.")], {"size": 40}),
-            ("l", "Chimie verte : moins de déchets, solvants moins toxiques, économie d'atomes, énergie économisée."),
+    SPEC = [("t", "Avant de manipuler"), ("c", [tx("Pictogrammes de danger, mentions H (danger) et P (prudence)."), tx("Fiche de données de sécurité : propriétés, risques, élimination.")], {"size": 40}),
             ("b", [tx("Lire étiquette et FDS avant de manipuler"), tx("Chimie verte : réduire déchets, toxicité et énergie")])]
 
 
 class PLS04V1(Auto):
     CHAP, KICK, TITRE = "SPCL 4", "Première STL", "Tests d'ions"
-    SPEC = [("c", [tx("Chlorure : précipité blanc avec le nitrate d'argent, qui noircit à la lumière."), tx("Cuivre(II) : précipité bleu avec la soude."),
-                   tx("Fer(II) : précipité vert ; fer(III) : précipité rouille.")], {"size": 40}),
+    SPEC = [("t", "Le test des ions chlorure"), ("c", [tx("Chlorure : précipité blanc avec le nitrate d'argent, qui noircit à la lumière."),], {"size": 40}),
             ("b", [tx("$\\ce{Cl-}$ + $\\ce{Ag+}$ : blanc"), tx("$\\ce{Cu^{2+}}$, $\\ce{Fe^{2+}}$, $\\ce{Fe^{3+}}$ + $\\ce{HO-}$ : bleu, vert, rouille")])]
 
 
 class PLS09V1(Auto):
     CHAP, KICK, TITRE = "SPCL 9", "Première STL", "L'appareil photographique"
-    SPEC = [("c", [tx("Objectif : lentille convergente ; capteur : écran où se forme l'image réelle."), tx("Mise au point : on déplace l'objectif pour que l'image soit sur le capteur."),
-                   tx("Diaphragme : règle la quantité de lumière et la profondeur de champ.")], {"size": 40}),
+    SPEC = [("t", "Les réglages"), ("c", [tx("Diaphragme : règle la quantité de lumière et la profondeur de champ.")], {"size": 40}),
             ("c", [r"\frac{1}{\overline{OA'}}-\frac{1}{\overline{OA}}=\frac{1}{f'}"], {"top": DOWN * 1.0, "size": 48, "align": ORIGIN}),
             ("b", [tx("Objectif + capteur : modèle de la lentille et de l'écran"), tx("Mise au point : relation de conjugaison")])]
 
 
 class PLS10V1(Auto):
     CHAP, KICK, TITRE = "SPCL 10", "Première STL", "La chaîne de mesure"
-    SPEC = [("c", [tx("Grandeur à mesurer $\\to$ capteur $\\to$ conditionneur $\\to$ conversion numérique $\\to$ affichage"), tx("Caractéristiques d'un instrument : étendue, résolution, sensibilité, justesse.")], {"size": 38}),
-            ("l", "Une courbe d'étalonnage relie la grandeur mesurée au signal du capteur."), ("b", [tx("Capteur, conditionneur, CAN, affichage"), tx("Étendue, résolution, sensibilité")])]
+    SPEC = [("t", "Choisir un instrument"), ("c", [tx("Caractéristiques d'un instrument : étendue, résolution, sensibilité, justesse.")], {"size": 38}),
+            ("l", "Une courbe d'étalonnage relie la grandeur mesurée au signal du capteur."), ("b", [tx("Capteur, conditionneur, affichage"), tx("Étendue, résolution, sensibilité")])]
 
 
 class PLS11V1(Auto):

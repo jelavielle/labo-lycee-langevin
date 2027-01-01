@@ -48,9 +48,8 @@ class P113V4(Auto):
 
 class P113V5(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Extraction et miscibilité"
-    SPEC = [("t", "L'extraction liquide-liquide"),
-            ("c", [tx("Le solvant extracteur doit être non miscible au solvant initial,"), tx("et l'espèce doit y être plus soluble.")], {"size": 42}),
-            ("l", "Dans l'ampoule à décanter, la phase la plus dense est en dessous."),
+    SPEC = [("t", "Séparer les deux phases"),
+            ("c", [tx("Dans l'ampoule à décanter, la phase la plus dense est en dessous."), tx("On ouvre le robinet pour la recueillir en premier.")], {"size": 42}),
             ("e",), ("t", "Les savons"),
             ("l", "Un ion carboxylate à longue chaîne a une tête hydrophile et une queue hydrophobe : il entoure les graisses."),
             ("b", [tx("Solvant extracteur : non miscible, espèce plus soluble"), tx("Phase dense en bas"), tx("Savon : tête hydrophile, queue hydrophobe")])]

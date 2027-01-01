@@ -20,10 +20,11 @@ class P103V1(Auto):
 
 class P103V2(Auto):
     CHAP, KICK, TITRE = C, "Rappels de 2de", "Ions et charge électrique"
-    SPEC = [("t", "Des atomes aux ions"),
-            ("c", [ce(r"Na -> Na+ + e-", 48), ce(r"Cl + e- -> Cl-", 48), ce(r"Cu -> Cu^{2+} + 2e-", 48)], {"align": ORIGIN}),
-            ("l", "Un cation a perdu des électrons, un anion en a gagné."),
-            ("b", [tx("Cation : électrons perdus ; anion : électrons gagnés"), tx("Une équation conserve les éléments et la charge")])]
+    AVANT = [("t", "Des atomes aux ions"),
+             ("c", [ce(r"Na -> Na+ + e-", 48), ce(r"Cl + e- -> Cl-", 48), ce(r"Cu -> Cu^{2+} + 2e-", 48)], {"align": ORIGIN}),
+             ("l", "Un cation a perdu des électrons, un anion en a gagné.")]
+    TITRE_ANIM = "Des électrons passent d'une espèce à l'autre"
+    SPEC = [("b", [tx("Cation : électrons perdus ; anion : électrons gagnés"), tx("Une équation conserve les éléments et la charge")])]
 
 
 class P103V3(Auto):
@@ -50,13 +51,13 @@ class P103V3(Auto):
 
 class P103V4(Auto):
     CHAP, KICK, TITRE = C, "Cours", "Le titrage colorimétrique"
-    SPEC = [("t", "Principe"),
-            ("c", [tx("On fait réagir l'espèce à doser (titrée) avec une espèce de concentration connue (titrante)."),
-                   tx("La réaction support doit être rapide, totale et unique."),
-                   tx("À l'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques.")], {"size": 38}),
-            ("e",), ("t", "Repérer l'équivalence"),
-            ("l", r"Exemple : les ions permanganate, violets, sont décolorés tant qu'il reste du réactif titré."),
-            ("l", r"La première goutte qui laisse une teinte violette persistante marque l'équivalence : on note $V_E$."),
+    AVANT = [("t", "Principe"),
+             ("c", [tx("On fait réagir l'espèce à doser (titrée) avec une espèce de concentration connue (titrante)."),
+                    tx("La réaction support doit être rapide, totale et unique.")], {"size": 38})]
+    TITRE_ANIM = "Repérer l'équivalence"
+    SPEC = [("t", "Un exemple : les ions permanganate"),
+            ("c", [ce(r"MnO4- + 5\,Fe^{2+} + 8\,H+ -> Mn^{2+} + 5\,Fe^{3+} + 4\,H2O", 44)], {"align": ORIGIN, "top": UP * 0.6}),
+            ("l", r"Les ions permanganate sont violets : la première teinte violette qui persiste donne le volume $V_E$."),
             ("b", [tx("Titrage : réaction rapide, totale, unique"), tx("Équivalence : changement de réactif limitant, repéré par une couleur")])]
 
 
